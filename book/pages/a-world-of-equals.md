@@ -1927,6 +1927,47 @@ The numbers are made by `python3 research/efficient/E50/e74.py` (with
 > To play these trials again: `python3 gol_lab.py run E74`.
 <!-- /runs -->
 
+### Do the brains of one world get better?
+
+<!-- experiment E75 -->
+
+Experiment 74 left one thing standing out. In the world with 30 numbers
+and seed 6301, the later brains won all 16 coins of the two pairs played
+there. That was read afterwards, in the one world of four where it
+showed, so it proves nothing yet.
+
+Experiment 75 tests it on a pair no contest has played: the brains of
+iteration 37,500 against those of 30,000, the two steps of Experiment 74
+taken as one. Beside it the same brains play those of 26,000 and of
+22,500, kept by the run of Experiment 71. If the brains of this world do
+get better, the longer steps should show more.
+
+<!-- thesis E75 -->
+> [!quote] The thesis of Experiment 75, written down before any of its runs existed
+> **The claim.** In the world with 30 numbers and seed 6301 the brains get better under a coalition counted by heads: the brains of iteration 37,500 beat those of iteration 30,000.
+>
+> **Why it would be so.** Read afterwards in Experiment 74, the later brains of this world won all 16 coins of two pairs: those of 31,500 held 0.681 of the agents against those of 30,000, and those of 37,500 held 0.597 against those of 31,500, in the earlier era's world as in the later one's. Experiment 72 had the same world ahead in 17 of 24 coins. The world differs from the other three in how it moved. It never had a burst of births. It grew slowly, by children that lived, from 1,006 agents to 7,320 and back to 2,521, and a child that lives is where one brain can leave more behind than another. If the two steps are real and add up, the brains of 37,500 beat those of 30,000, and no contest has played that pair. It may be otherwise. The world was picked because it stood out among four, and so was the world of Experiment 72, whose advantage at home did not show again in Experiment 74. And gains need not add up: in Experiment 72 the brains of 26,000 beat those of 22,500, and those of 30,000 did not.
+>
+> **It holds if:** A contest plays 100 iterations in one of the two eras' worlds, under that run's rules, with the brains of the two eras dealt to its agents by coin. A coin is two contests with one deal, the two sides in swapped places; a score is the mean of its coins and its band two standard errors either side. The thesis reads one pair of the world with 30 numbers and seed 6301, both eras from the run of Experiment 73: 37,500 against 30,000, 16 coins, eight in each era's world. It holds if the later brains' share of the agents has a band that lies wholly above 0.5.
+>
+> **It fails if:** That band includes 0.5 or lies wholly below it: the two steps of Experiment 74 do not add up to a gain over 7,500 iterations. Known before: this world's pairs of Experiments 72 and 74, whose later brains held 0.520 (30,000 against 26,000), 0.588 (26,000 against 22,500), 0.562 (30,000 against 22,500), 0.681 (31,500 against 30,000) and 0.597 (37,500 against 31,500). Reported beside it, with no line drawn: 37,500 against 26,000 and against 22,500, 16 coins each, the earlier brains from the run of Experiment 71, which should be the larger gains if gains add up; 34,500 against 31,500 and 37,500 against 34,500, eight coins each; each pair in each of its two worlds; and the share of the tokens.
+<!-- /thesis -->
+
+*Planned; the result follows here when the contests are played.*
+
+<!-- runs E75 -->
+> [!info]- The trials behind this page
+> **128 trials**, contests: the world of one era, its agents given brains drawn by coin from two eras, every mutation off, and the later era's share of the agents counted at the end; each plays 100 iterations, from a world another run kept in its archive.
+>
+> - **30 numbers, seed 6301: 37,500 against 30,000** — 32 trials: worlds `B1-40000-142067-s7301-on2e1434`; eras 30,000, 37,500; coins 7,501 to 7,516, every 1.
+> - **30 numbers, seed 6301: 37,500 against 26,000** — 32 trials: worlds `B1-40000-142067-s7101-oncc8e47`, `B1-40000-142067-s7301-on2e1434`; eras 26,000, 37,500; coins 7,517 to 7,532, every 1.
+> - **30 numbers, seed 6301: 37,500 against 22,500** — 32 trials: worlds `B1-40000-142067-s7101-oncc8e47`, `B1-40000-142067-s7301-on2e1434`; eras 22,500, 37,500; coins 7,533 to 7,548, every 1.
+> - **30 numbers, seed 6301: 34,500 against 31,500** — 16 trials: worlds `B1-40000-142067-s7301-on2e1434`; eras 31,500, 34,500; coins 7,549 to 7,556, every 1.
+> - **30 numbers, seed 6301: 37,500 against 34,500** — 16 trials: worlds `B1-40000-142067-s7301-on2e1434`; eras 34,500, 37,500; coins 7,557 to 7,564, every 1.
+>
+> To play these trials again: `python3 gol_lab.py run E75`.
+<!-- /runs -->
+
 ### A few who play otherwise
 
 <!-- experiment E62 -->
@@ -2008,7 +2049,7 @@ Experiments 56, 57 and 58 are read by
 Experiments 69, 70 and 71 by `python3 research/efficient/E50/e69.py` (with
 `E70` or `E71` after it), the stars of Experiment 70 by `e70_star.py` and
 the turnover of brains in Experiment 71 by `e71_lines.py`; Experiment 72 by
-`python3 research/efficient/E50/e72.py`, Experiment 73 by `e73.py` and
-Experiment 74 by `e74.py`. What the agents
+`python3 research/efficient/E50/e72.py`, Experiment 73 by `e73.py`,
+Experiment 74 by `e74.py` and Experiment 75 by `e75.py`. What the agents
 of the world of equals do is read from the statistics of Experiment 53's
 runs by `python3 research/efficient/E50/e53.py`.
