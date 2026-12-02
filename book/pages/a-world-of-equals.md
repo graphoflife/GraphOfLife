@@ -101,6 +101,13 @@ and none became a [star](measuring-networks.md#stars-and-hubs "An agent joined t
 fewer links at the end than at the start, and one was growing fast when
 the run ended.
 
+Experiment 74 tested what Experiment 72 had shown in one world: that a
+brain does better in the world of its own [era](measuring-evolution.md#eras-contests-and-invasions-does-a-world-keep-getting-better "Brains of a world at two moments, its eras, played against each other: do the later ones win?") when the world has
+changed. Over four such changes the home era's brains held 0.543 of the
+agents (0.493 to 0.592), the same as where the world had not changed;
+refuted. Read afterwards, the later brains of one world won all its 16
+coins; that is not yet tested.
+
 Taken together: the world of equals is a state these rules fall into when
 copies are faithful enough. With a step of 10 or 20 numbers it lasts. With
 larger steps it wears away, and a world that loses it, or never finds it,
@@ -1591,7 +1598,7 @@ The numbers are made by `python3 research/efficient/E50/e69.py E71`.
 Experiment 71 left four worlds that lived 7,500 iterations under a head
 count, three of them with times of many births. Experiment 72 asks what
 Experiment 54 asked of the first world of equals: are the later brains
-better than the earlier ones? It plays the brains of two [eras](measuring-evolution.md#eras-contests-and-invasions-does-a-world-keep-getting-better "Brains of a world at two moments, its eras, played against each other: do the later ones win?") against
+better than the earlier ones? It plays the brains of two eras against
 each other in the world of one of them, for 100 iterations, and counts
 whose brains hold more of the agents at the end.
 
@@ -1848,7 +1855,62 @@ it did not, and counts how the brains do at home.
 > **It fails if:** That band includes 0.5 or lies wholly below it: a brain does no better in its own era's world, and what Experiment 72 showed in one world was that world's own. Reported beside it, with no line drawn: the home era's share over the 24 coins of three pairs between which the world did not change (50 numbers and seed 6303 at 30,000 and 37,500, 559 agents with 47 links both times; 30 numbers and seed 6302 at 31,000 and 33,500, 970 agents with 27 links; 50 numbers and seed 6302 at 35,500 and 37,500, 1,422 and 1,367 agents with 18 links), where the thesis expects a half; each pair alone, in each of its two worlds; the later brains' share; and the share of the tokens.
 <!-- /thesis -->
 
-*Planned; the result follows here when the contests are played.*
+**The thesis is refuted.** The 112 contests were played on 28 November
+2026, in 4.2 hours of play. Over the four pairs between which a world
+changed, the brains playing in their own era's world held 0.543 of the
+agents, with a band from 0.493 to 0.592. The band includes a half.
+
+The home era's share of the agents, with its band; eight coins a pair.
+
+| pair | the world between the two eras | the home era's share |
+|---|---|---|
+| 30 numbers, seed 6301: 30,000 and 31,500 | grew thin | 0.627 (0.488 to 0.766) |
+| 30 numbers, seed 6301: 31,500 and 37,500 | came back | 0.480 (0.405 to 0.555) |
+| 50 numbers, seed 6302: 30,000 and 36,000 | its births ended | 0.534 (0.459 to 0.609) |
+| 30 numbers, seed 6302: 36,000 and 37,500 | began to grow | 0.530 (0.450 to 0.609) |
+| **the four that changed, 32 coins** | | **0.543 (0.493 to 0.592)** |
+| 50 numbers, seed 6303: 30,000 and 37,500 | did not change | 0.480 (0.360 to 0.601) |
+| 30 numbers, seed 6302: 31,000 and 33,500 | did not change | 0.588 (0.521 to 0.655) |
+| 50 numbers, seed 6302: 35,500 and 37,500 | did not change | 0.591 (0.523 to 0.659) |
+| the three that did not, 24 coins | | 0.553 (0.500 to 0.606) |
+
+- **A change of the world makes no difference.** The thesis expected an
+  advantage at home where the world changed and none where it did not.
+  The two groups score the same, 0.543 and 0.553.
+- **There may be a small advantage at home everywhere.** Read afterwards,
+  over all 56 coins the home era's brains held 0.547 (0.511 to 0.583), 38
+  coins above a half and 18 below. That is far from the 0.97 against 0.25
+  of the one world in Experiment 72.
+- **The share of the tokens reads the same**: 0.548 (0.497 to 0.599) for
+  the four pairs that changed.
+
+**In one world the later brains won every coin.** Read afterwards, by
+which era's brains won and not by where they played. In the world with 30
+numbers and seed 6301, the one that grew thin and came back, the brains
+of 31,500 held 0.681 (0.582 to 0.780) against those of 30,000, and the
+brains of 37,500 held 0.597 (0.575 to 0.619) against those of 31,500. All
+16 coins lie above a half, in the earlier era's world as in the later
+one's. In the other five pairs the later brains held 0.507 (0.467 to
+0.548), 20 coins of 40. Experiment 72 had the same world ahead as well,
+less clearly: its later brains won 17 of 24 coins there.
+
+**What this shows.** That a brain fits the state of its world is not
+shown. What Experiment 72 saw in one world, a great advantage at home
+after a burst of births, did not show again in four other changes of a
+world; it was that burst's own, or chance. Where a world changed, the
+brains did about as well away as at home.
+
+**What it does not show.** Eight coins a pair give wide bands, and the
+pooled band rules out a home share above 0.592 only. The small advantage
+over all 56 coins was read afterwards. So was the one world where the
+later brains won everywhere: it was picked because it stood out, one of
+four worlds, and that is how the finding of Experiment 72 was picked
+that failed here. It needs its own contests, with the thesis written
+first: if the brains of that world do get better, those of 37,500 should
+beat those of 30,000 and of 22,500 by more than one step does.
+
+The numbers are made by `python3 research/efficient/E50/e74.py` (with
+`tokens` after it for the share of the tokens).
 
 <!-- runs E74 -->
 > [!info]- The trials behind this page

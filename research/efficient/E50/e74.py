@@ -37,6 +37,14 @@ if __name__ == "__main__":
         for name in group:
             show(f"    {name}", [of(c, c["home"]) for c in played if c["set"] == name])
         show(f"  pooled: {title}", [of(c, c["home"]) for c in played if c["set"] in group])
+    show("  pooled: all seven pairs (read afterwards)", [of(c, c["home"]) for c in played])
+    print("the later era's brains, each pair (read afterwards)")
+    later = lambda c: of(c, era(c["set"].split(": ")[1].split(" against ")[0]))
+    for name in CHANGED + SAME:
+        show(f"    {name}", [later(c) for c in played if c["set"] == name])
+    first = "30 numbers, seed 6301"
+    show(f"  pooled: the two pairs of {first}", [later(c) for c in played if c["set"].startswith(first)])
+    show("  pooled: the other five pairs", [later(c) for c in played if not c["set"].startswith(first)])
     print("the later era's brains, each pair in each of its two worlds")
     for name in CHANGED + SAME:
         late, early = (era(t) for t in name.split(": ")[1].split(" against "))

@@ -1,0 +1,210 @@
+{
+ "    30 numbers, seed 6301: 31,500 against 30,000": {
+  "coins": 8,
+  "score": 0.6777873298819064,
+  "low": 0.5766240165029921,
+  "high": 0.7789506432608206,
+  "won": 8,
+  "lost": 0
+ },
+ "    30 numbers, seed 6301: 37,500 against 31,500": {
+  "coins": 8,
+  "score": 0.6184902440353608,
+  "low": 0.6008000070926401,
+  "high": 0.6361804809780814,
+  "won": 8,
+  "lost": 0
+ },
+ "    50 numbers, seed 6302: 36,000 against 30,000": {
+  "coins": 8,
+  "score": 0.5136277393398787,
+  "low": 0.43110545089576324,
+  "high": 0.5961500277839942,
+  "won": 4,
+  "lost": 4
+ },
+ "    30 numbers, seed 6302: 37,500 against 36,000": {
+  "coins": 8,
+  "score": 0.5196842297384164,
+  "low": 0.43234716667817996,
+  "high": 0.6070212927986529,
+  "won": 4,
+  "lost": 4
+ },
+ "  pooled: the four pairs of a world that changed (the thesis)": {
+  "coins": 32,
+  "score": 0.5483969969976747,
+  "low": 0.49741454619553643,
+  "high": 0.599379447799813,
+  "won": 20,
+  "lost": 12
+ },
+ "    50 numbers, seed 6303: 37,500 against 30,000": {
+  "coins": 8,
+  "score": 0.5215774787331561,
+  "low": 0.40112663886345634,
+  "high": 0.6420283186028558,
+  "won": 5,
+  "lost": 3
+ },
+ "    30 numbers, seed 6302: 33,500 against 31,000": {
+  "coins": 8,
+  "score": 0.5130447181503817,
+  "low": 0.4191477511990947,
+  "high": 0.6069416851016686,
+  "won": 4,
+  "lost": 4
+ },
+ "    50 numbers, seed 6302: 37,500 against 35,500": {
+  "coins": 8,
+  "score": 0.4528655091971241,
+  "low": 0.36419913956858896,
+  "high": 0.5415318788256592,
+  "won": 3,
+  "lost": 5
+ },
+ "  pooled: the three pairs of a world that did not": {
+  "coins": 24,
+  "score": 0.5526627967226738,
+  "low": 0.49930366342312527,
+  "high": 0.6060219300222224,
+  "won": 18,
+  "lost": 6
+ },
+ "  pooled: all seven pairs (read afterwards)": {
+  "coins": 56,
+  "score": 0.5502251968798173,
+  "low": 0.5135134925274935,
+  "high": 0.5869369012321412,
+  "won": 38,
+  "lost": 18
+ },
+ "  pooled: the two pairs of 30 numbers, seed 6301": {
+  "coins": 16,
+  "score": 0.6481387869586337,
+  "low": 0.5962218623007358,
+  "high": 0.7000557116165316,
+  "won": 16,
+  "lost": 0
+ },
+ "  pooled: the other five pairs": {
+  "coins": 40,
+  "score": 0.5041599350317914,
+  "low": 0.46285137054454256,
+  "high": 0.5454684995190401,
+  "won": 20,
+  "lost": 20
+ },
+ "    30 numbers, seed 6301: 31,500 against 30,000, in the world of 30,000": {
+  "coins": 4,
+  "score": 0.5478388679087951,
+  "low": 0.5029380880705847,
+  "high": 0.5927396477470055,
+  "won": 4,
+  "lost": 0
+ },
+ "    30 numbers, seed 6301: 31,500 against 30,000, in the world of 31,500": {
+  "coins": 4,
+  "score": 0.8077357918550178,
+  "low": 0.7810577022835474,
+  "high": 0.8344138814264881,
+  "won": 4,
+  "lost": 0
+ },
+ "    30 numbers, seed 6301: 37,500 against 31,500, in the world of 31,500": {
+  "coins": 4,
+  "score": 0.62344055677929,
+  "low": 0.606075742600615,
+  "high": 0.640805370957965,
+  "won": 4,
+  "lost": 0
+ },
+ "    30 numbers, seed 6301: 37,500 against 31,500, in the world of 37,500": {
+  "coins": 4,
+  "score": 0.6135399312914316,
+  "low": 0.5804714786576751,
+  "high": 0.646608383925188,
+  "won": 4,
+  "lost": 0
+ },
+ "    50 numbers, seed 6302: 36,000 against 30,000, in the world of 30,000": {
+  "coins": 4,
+  "score": 0.4783318101005586,
+  "low": 0.33485072112047076,
+  "high": 0.6218128990806464,
+  "won": 1,
+  "lost": 3
+ },
+ "    50 numbers, seed 6302: 36,000 against 30,000, in the world of 36,000": {
+  "coins": 4,
+  "score": 0.5489236685791987,
+  "low": 0.46020669611605103,
+  "high": 0.6376406410423464,
+  "won": 3,
+  "lost": 1
+ },
+ "    30 numbers, seed 6302: 37,500 against 36,000, in the world of 36,000": {
+  "coins": 4,
+  "score": 0.48639032021621953,
+  "low": 0.3786799091362261,
+  "high": 0.594100731296213,
+  "won": 1,
+  "lost": 3
+ },
+ "    30 numbers, seed 6302: 37,500 against 36,000, in the world of 37,500": {
+  "coins": 4,
+  "score": 0.5529781392606133,
+  "low": 0.40793078731352583,
+  "high": 0.6980254912077009,
+  "won": 3,
+  "lost": 1
+ },
+ "    50 numbers, seed 6303: 37,500 against 30,000, in the world of 30,000": {
+  "coins": 4,
+  "score": 0.5402614607117733,
+  "low": 0.3343659034453568,
+  "high": 0.7461570179781898,
+  "won": 2,
+  "lost": 2
+ },
+ "    50 numbers, seed 6303: 37,500 against 30,000, in the world of 37,500": {
+  "coins": 4,
+  "score": 0.5028934967545389,
+  "low": 0.3467461341045282,
+  "high": 0.6590408594045496,
+  "won": 3,
+  "lost": 1
+ },
+ "    30 numbers, seed 6302: 33,500 against 31,000, in the world of 31,000": {
+  "coins": 4,
+  "score": 0.426408464462705,
+  "low": 0.3433211410262441,
+  "high": 0.5094957878991658,
+  "won": 1,
+  "lost": 3
+ },
+ "    30 numbers, seed 6302: 33,500 against 31,000, in the world of 33,500": {
+  "coins": 4,
+  "score": 0.5996809718380585,
+  "low": 0.48041134443118116,
+  "high": 0.7189505992449358,
+  "won": 3,
+  "lost": 1
+ },
+ "    50 numbers, seed 6302: 37,500 against 35,500, in the world of 35,500": {
+  "coins": 4,
+  "score": 0.3628293907381622,
+  "low": 0.28746106673239724,
+  "high": 0.4381977147439272,
+  "won": 0,
+  "lost": 4
+ },
+ "    50 numbers, seed 6302: 37,500 against 35,500, in the world of 37,500": {
+  "coins": 4,
+  "score": 0.542901627656086,
+  "low": 0.44599793382230635,
+  "high": 0.6398053214898656,
+  "won": 3,
+  "lost": 1
+ }
+}

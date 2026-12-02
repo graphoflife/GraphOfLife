@@ -98,6 +98,13 @@ became a star. But the three worlds that moved have fewer links than
 15,000 iterations before (7.5 after 26, 19 after 57, 19 after 46), and one
 was growing fast at the end.
 
+**Added after Experiment 74.** A brain does not fit the state of its
+world in any way the contests show: where a world changed between two
+eras the home era's brains held 0.543 (0.493 to 0.592), where it did not
+0.553. What Experiment 72 showed in one world was that world's own. One
+thing stands out, read afterwards: in the world that grew thin and came
+back (30 numbers, seed 6301) the later brains won all 16 coins.
+
 **So there are two kinds of world, and neither is open-ended.** With large
 steps: churn, where nothing that is found is kept. With small steps: an
 order that keeps itself and then stands still. And the step itself, left to
@@ -844,3 +851,25 @@ hours in the lab beside Experiment 48, 8.5 GB.
   19; 40 and 48.
 - Not shown: whether the thinning goes on toward the star; anything about
   brains (no contest played).
+
+### Experiment 74: does a brain fit the state of its world? (refuted)
+
+Plan `book/experiments/E74.json`; reader `E50/e74.py` (with `tokens`);
+112 contests of 100 iterations in Experiment 73's worlds, played 28
+November 2026 in 4.2 hours of play. Seven pairs of eras, eight coins
+each, four in each era's world.
+
+- Thesis: the home era's share over the four pairs between which the
+  world changed has a band wholly above a half. It is 0.543 (0.493 to
+  0.592), 20 of 32 coins: refuted.
+- Each changed pair: 0.627, 0.480, 0.534, 0.530. The three pairs of an
+  unchanged world: 0.480, 0.588, 0.591; pooled 0.553 (0.500 to 0.606).
+  No difference between the groups.
+- Read afterwards: all 56 coins, home 0.547 (0.511 to 0.583).
+- Read afterwards: the later era's brains. 30 numbers seed 6301: 0.681
+  (31,500 against 30,000) and 0.597 (37,500 against 31,500), 16 of 16
+  coins above a half, in both worlds of each pair. The other five pairs
+  0.507 (0.467 to 0.548), 20 of 40. In Experiment 72 the same world's
+  later brains won 17 of 24 coins.
+- Not shown: that this one world's brains get better. It was picked
+  because it stood out, as the world of Experiment 72 was.
