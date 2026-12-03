@@ -293,6 +293,22 @@ twice) can pay there. What lasts is a line of copies moving through nodes.
 The four long-lived worlds are the ones to read for structure; they are on
 the external drive.
 
+*Checked on 3 December 2026 against the ages the frames record
+(`research/efficient/A8/ages.py`; ten iterations from 2,000 to 2,900 of each
+of the 82 worlds).* The reckoning by births is right for most worlds and too
+low for some, because it counts children who are gone again in the phase
+they are born in.
+- The median agent of the median world is 1.0 iterations old; in 54 of the
+  82 worlds it is at most 2. So the finding stands: in most worlds an agent
+  decides once or twice and is gone.
+- But 14 worlds, not 4, have a median age of ten iterations or more. The
+  oldest: s3090 118.5 (reckoned 4.4 by births), s3004 95 (19), s3043 77.5
+  (19), s3054 69.5 (4.8), s3065 38 (18).
+- In 17 worlds fewer than half the children are still there when their
+  birth phase ends (s3090: 6%; s3054: 16%). There the births say little
+  about how long the standing agents live.
+- The two readings agree in rank (a rank correlation of 0.66).
+
 ### A9. The same readings on round 3's long-lived worlds (added)
 
 Worlds s3004, s3043, s3065, s3019 (agents live 12 to 19 iterations), s3080
