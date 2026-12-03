@@ -279,6 +279,11 @@ Object.assign(Viewer, {
       cells.netFlowShare = pct(s.netFlowShare);
     }
     if (s.redistributed !== null) cells.redistributed = formatNumber(s.redistributed);
+    // A flow through the world: present only in a world with a source or a sink.
+    if (s.tokensIn !== null && s.tokensIn !== undefined) cells.tokensIn = formatNumber(s.tokensIn);
+    if (s.tokensOut !== null && s.tokensOut !== undefined) cells.tokensOut = formatNumber(s.tokensOut);
+    if (s.sourceMoved !== null && s.sourceMoved !== undefined) cells.sourceMoved = s.sourceMoved ? 'yes' : 'no';
+    if (s.sourceLost !== null && s.sourceLost !== undefined) cells.sourceLost = s.sourceLost ? 'yes' : 'no';
 
     // Counts of agents also read as a share of those who entered the phase.
     for (const key of RunStats.POPULATION_COUNTS) {

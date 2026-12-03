@@ -49,6 +49,10 @@ const RunStats = {
       starved: 'Starved',
       orphaned: 'Culled',
       redistributed: 'Redistributed',
+      tokensIn: 'Came in at the source',
+      tokensOut: 'Paid out by the sink',
+      sourceMoved: 'Source moved',
+      sourceLost: 'Source lost',
       cutRiskBefore: 'Worst cut, pre-cull',
       distinctBrains: 'Distinct brains',
       brainDiversity: 'Brain diversity',
@@ -166,7 +170,7 @@ const RunStats = {
   EXPLANATIONS: {
     nodes: 'How many agents are alive right now. Agents appear by reproduction and vanish by starving, or by being cut off from the largest connected group and culled with it.',
     edges: 'How many connections exist. An edge is created when a newborn is wired into its parent\u2019s neighbourhood, and pruned at the end of a game phase if it carried no tokens through it.',
-    worldTokens: 'All the tokens in the world: what the agents hold and, in a run where every link holds a token (link_token), what the links hold. Tokens are conserved by default, so a flat line is the expected behaviour and any drift would mean a bug. It moves only if the run was configured to mint tokens each phase.',
+    worldTokens: 'All the tokens in the world: what the agents hold and, in a run where every link holds a token (link_token), what the links hold. Tokens are conserved by default, so a flat line is the expected behaviour and any drift would mean a bug. It moves only if the run was configured to mint tokens each phase, or has a source (tokens that come in on one node) or a sink (a token every agent pays out of the world in every game).',
     tokens: 'How many tokens the agents hold between them. In most runs that is every token in the world. Where every link holds a token (link_token), the agents hold the world’s tokens less one for every link, so this line falls as links are made and rises as they go. Held by links is the rest, and Tokens the two together.',
     linkTokens: 'How many tokens the links hold. Where every link holds a token (link_token), its maker pays one when it makes the link, and the token goes back to one of the link’s two ends when the link lapses or one of them dies. So this is the number of links, and with what the agents hold it makes up all the tokens in the world.',
     meanDegree: 'The average number of connections an agent has: twice the number of connections divided by the number of agents, since every connection is counted at both of its ends.',
@@ -259,6 +263,10 @@ const RunStats = {
     maxTokenLost: 'The largest loss any single agent took this phase, given as a positive number. In a reproduction phase that is a parent paying for a child; in a game phase it is an agent that spent its pile on neighbours and got little back. Summed across everyone, gains exceed losses by exactly what the agents who did not survive the phase were holding when it began. Those agents are gone from the recorded frame, so their losses are never counted, while the tokens they let go of turn up as gains for the survivors \u2014 some spent on neighbours during the phase, the rest scattered by cleanup. Tokens are still conserved overall; it is the bookkeeping that is one-sided, because a frame can only describe agents still alive to be described.',
     gainers: 'How many agents ended the phase holding more tokens than they started it with.',
     losers: 'How many agents ended the phase holding fewer tokens than they started it with.',
+    tokensIn: 'How many tokens came in this phase on the source node (source = node): the run\u2019s tokens per phase, given to the agent on that node at the start of the phase, before anyone looks. Zero once the source is lost. Empty in a world without a source.',
+    tokensOut: 'How many tokens left the world this phase through the sink (sink = agents): one from every agent that held a token after the game. Only a game phase has a payment. Empty in a world without a sink.',
+    sourceMoved: 'Whether the source passed to another node in this phase\u2019s cleanup (1) or stayed where it was (0). It passes only when its node dies, to the living neighbour that holds the most tokens. Empty in a world without a source.',
+    sourceLost: 'Whether the source was lost in this phase\u2019s cleanup (1): its node died with no living neighbour to pass to, and from then on no tokens come in. Empty in a world without a source.',
     redistributed: 'How many tokens were shared out over the survivors at the end of the phase \u2014 evenly unless the run names another rule for the estate of the dead \u2014 which is what keeps the global count conserved. Mostly this is what the agents who died this phase were holding, plus anything the run was configured to mint each phase; that setting is zero by default, and while it is, this is the estate of the dead and nothing else. It reads zero when there were no survivors to scatter it over \u2014 the pool is then dropped, and a single fresh agent is given the whole world instead.'
   },
 

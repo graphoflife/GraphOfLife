@@ -36,6 +36,8 @@ NO_PARENT = -1
 # row at once, which is how the power-law statistics came to be computed and
 # then dropped on the way out.
 #
+# 24: a flow — `tokensIn`, `tokensOut`, `sourceMoved` and `sourceLost`, from
+# the cleanup report of a world with a source or a sink, and empty in any other.
 # 23: `cladesInWindow` — a genotype alive for longer than twice the window
 # was let go, then taken for a newborn when next seen and counted into its
 # parent's family: the count ran about 0.2% low, and depended on when the run
@@ -49,7 +51,7 @@ NO_PARENT = -1
 # pool was dropped in favour of a resurrection. That commit did not bump this,
 # so every cache built before it has been serving the old number ever since,
 # which is the exact failure the paragraph above describes.
-SERIES_VERSION = 23
+SERIES_VERSION = 24
 
 # At most this many iterations are analysed for a run's history.
 #
@@ -1005,6 +1007,15 @@ def frame_stats(frame: Dict[str, Any], previous: Dict[str, Any] | None = None,
         # the engine started recording it.
         "cutRiskBefore": cleanup.get("cutRiskBefore"),
         "redistributed": cleanup.get("redistributed"),
+        # A flow through the world: what came in at the source and what the
+        # sink took out in this phase, and whether the source passed to another
+        # node or was lost in its cleanup (1 or 0). Absent, and so empty, in a
+        # world without a source or a sink, and on a phase whose report lacks
+        # them (the sink takes nothing in reproduction).
+        "tokensIn": cleanup.get("tokensIn"),
+        "tokensOut": cleanup.get("tokensOut"),
+        "sourceMoved": int(cleanup["sourceMoved"]) if "sourceMoved" in cleanup else None,
+        "sourceLost": int(cleanup["sourceLost"]) if "sourceLost" in cleanup else None,
     }
 
 

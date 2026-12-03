@@ -26,6 +26,9 @@
   "inactive_window",
   "redistribution",
   "tokens_created_per_phase",
+  "source",
+  "sink",
+  "cull",
   "mutate_on_replication",
   "inherited_step",
   "incumbency",
@@ -130,8 +133,20 @@
    "glance": "who gets the tokens of the dead"
   },
   "tokens_created_per_phase": {
-   "meaning": "Tokens added to the world at every cleanup. 0 keeps the supply fixed.",
+   "meaning": "Tokens added to the world at every cleanup. 0 keeps the supply fixed. Under `source` = node they come in on the source node instead, at the start of every phase.",
    "glance": "new tokens per cleanup"
+  },
+  "source": {
+   "meaning": "Where new tokens come in: nowhere of their own (`off`), or on one node (`node`), the first founder's, whose agent is given the tokens of `tokens_created_per_phase` at the start of every phase. The source stays with its node and passes to the richest living neighbour when the node dies; with none it is lost.",
+   "glance": "tokens come in on one node"
+  },
+  "sink": {
+   "meaning": "Where tokens leave: nowhere (`off`), or a token from every agent that holds one in every game, after the game and before its cleanup (`agents`); an agent left with none starves.",
+   "glance": "every agent pays a token a game"
+  },
+  "cull": {
+   "meaning": "Whether a piece of the network cut off from the largest dies at every cleanup (`largest`, the rule since the simple engine) or lives on (`off`).",
+   "glance": "pieces cut off are removed"
   },
   "mutation_probability": {
    "meaning": "The probability that a brain changes when it is copied to a child, and again, for every brain, after every game.",

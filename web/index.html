@@ -272,6 +272,26 @@
             <label for="cfg_tokens_created_per_phase">Created per phase</label>
             <input type="number" id="cfg_tokens_created_per_phase" data-cfg="tokens_created_per_phase" min="0" step="1">
           </div>
+          <div class="field">
+            <label for="cfg_source">New tokens come in</label>
+            <select id="cfg_source" data-cfg="source">
+              <option value="off">Into the pool at every cleanup</option>
+              <option value="node">On one node, the source</option>
+            </select>
+            <small>On one node: the tokens created per phase go to the agent on the
+              source node at the start of every phase. The source starts on the
+              first founder's node and passes to the richest living neighbour
+              when its node dies; with none, it is lost.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_sink">Tokens leave</label>
+            <select id="cfg_sink" data-cfg="sink">
+              <option value="off">Never</option>
+              <option value="agents">A token from every agent in every game</option>
+            </select>
+            <small>After every game each agent that holds a token pays one, and
+              it leaves the world. An agent left with none starves.</small>
+          </div>
         </fieldset>
         <fieldset>
           <legend>Starting network</legend>
@@ -688,6 +708,16 @@
           <div class="field checkbox">
             <label><input type="checkbox" id="cfg_mend_on_death" data-cfg="mend_on_death"> Mend on death</label>
             <small>The neighbours of an agent that dies are joined where its death would have left them apart, so no death can split the world.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_cull">A piece cut off</label>
+            <select id="cfg_cull" data-cfg="cull">
+              <option value="largest">Dies: only the largest piece lives on</option>
+              <option value="off">Lives on</option>
+            </select>
+            <small>At the end of every phase a piece of the network that is cut
+              off from the largest piece dies with all its agents, or lives on
+              by itself.</small>
           </div>
         </fieldset>
         <fieldset>

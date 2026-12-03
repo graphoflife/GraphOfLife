@@ -363,6 +363,33 @@
     ],
     [
      {
+      "text": "`source`",
+      "href": "pages/settings.md#source"
+     },
+     "off",
+     "off",
+     "tokens come in on one node"
+    ],
+    [
+     {
+      "text": "`sink`",
+      "href": "pages/settings.md#sink"
+     },
+     "off",
+     "off",
+     "every agent pays a token a game"
+    ],
+    [
+     {
+      "text": "`cull`",
+      "href": "pages/settings.md#cull"
+     },
+     "largest",
+     "largest",
+     "pieces cut off are removed"
+    ],
+    [
+     {
       "text": "`mutate_on_replication`",
       "href": "pages/settings.md#mutate_on_replication"
      },

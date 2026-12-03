@@ -62,6 +62,9 @@ which it is.
 | `link_token` | `false` | every link holds one token, paid by its maker (no token, no link); a lapsing link gives it to one of its ends at random, a dead agent's link to the end that lives on, a handed link keeps it |
 | `link_upkeep` | `off` | a brain may pay a token an iteration to keep a link (its UPKEEP head, never its last token): `paid_or_used` keeps a link paid for or used, `paid_only` only one paid for |
 | `upkeep_to` | `end` | where upkeep goes: the link's other end, or the `estate` of the dead; needs `link_upkeep` |
+| `cull` | `largest` | whether a piece cut off from the largest is removed at every cleanup; `off` lets every piece live on, so none is ever culled |
+| `source` | `off` | `node`: the `tokens_created_per_phase` of each phase go to the agent on one node, the source, at the start of the phase, and not into the cleanup's pool; it starts on the first founder's node, stays with its node, and passes to the richest surviving neighbour when the node dies (a tie drawn at random), or is lost |
+| `sink` | `off` | `agents`: after every game, before its cleanup, every agent holding a token pays one out of the world; one left with none starves |
 
 The nine from `mutate_on_replication` to `min_child` were added together on
 2026-10-12 for Part V of the book, from the pilots in `research/oee/` (`LOG.md`

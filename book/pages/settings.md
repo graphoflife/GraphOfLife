@@ -63,6 +63,9 @@ Every setting, with its value in each baseline. A name leads to its entry.
 | [`inactive_window`](settings.md#inactive_window) | phase | phase | how long a connection may be unused |
 | [`redistribution`](settings.md#redistribution) | uniform | uniform | who gets the tokens of the dead |
 | [`tokens_created_per_phase`](settings.md#tokens_created_per_phase) | 0 | 0 | new tokens per cleanup |
+| [`source`](settings.md#source) | off | off | tokens come in on one node |
+| [`sink`](settings.md#sink) | off | off | every agent pays a token a game |
+| [`cull`](settings.md#cull) | largest | largest | pieces cut off are removed |
 | [`mutate_on_replication`](settings.md#mutate_on_replication) | off | on | brains change only when copied |
 | [`inherited_step`](settings.md#inherited_step) | off | off | each brain inherits how much it mutates |
 | [`incumbency`](settings.md#incumbency) | 1 | 1.5 | home advantage in the game |
@@ -108,7 +111,8 @@ The number of tokens in the world, *T*. Tokens are never made or destroyed,
 so all agents' tokens add up to *T* after every phase of every
 [iteration](one-iteration.md).
 Only [`tokens_created_per_phase`](#tokens_created_per_phase) above 0 could add
-tokens, and no run of this notebook uses it. Every living agent holds at least
+tokens, and only a [`sink`](#sink) could take them away; no run of this
+notebook uses either. Every living agent holds at least
 one token, so a world can never hold more than *T* agents.
 
 The pages on how the simulation works teach with *T* = 10,000. The study of
@@ -448,7 +452,64 @@ pool out as `uniform` does ([The estate of the dead](measuring-lives.md#the-esta
 
 Tokens added to the pool at every cleanup, and dealt out like the tokens of
 the dead. The value 0 keeps the supply fixed. No run of this notebook uses
-anything else.
+anything else. Under [`source`](#source) = node the same tokens come in on
+one node instead, at the start of every phase.
+
+### cull
+
+Whether a piece of the network cut off from the rest dies.
+
+- `largest`: at every [cleanup](one-iteration.md#cleanup) only the largest
+  connected piece lives on. Every smaller piece is removed, however rich its
+  agents are, and their tokens are shared out like the tokens of the dead.
+  This is the rule since the simple engine.
+- `off`: no piece is removed for being cut off. Each piece lives on, on its
+  own, and no agent is ever counted as culled.
+
+Added on 3 December 2026, for
+the plan *A source and a sink*, where a piece cut off from the
+source should run down by itself, with no cull. It needs no other setting.
+
+### source
+
+Where new tokens come in.
+
+- `off`: nowhere of their own. Tokens from
+  [`tokens_created_per_phase`](#tokens_created_per_phase) join the pool at
+  every cleanup, as they always did.
+- `node`: the world has one source, a [node](the-world.md#agents-and-tokens).
+  It starts on the first founder's node. At the start of every phase, before
+  any agent looks at anything, the agent on that node is given
+  `tokens_created_per_phase` tokens, which then do not join the pool. The
+  source stays with its node, whoever takes it in the game: a node keeps its
+  id. Only when the node itself dies does the source pass on, to the living
+  neighbour that holds the most tokens. A tie is drawn at random. A neighbour
+  that dies in the same cleanup does not count. With no such neighbour the
+  source is lost, and from then on no tokens come in. If the world empties
+  and one fresh agent is put in it, that agent's node is the source.
+
+Every frame of a world with a source says which node it is on. Every phase's
+statistics say how many tokens came in, and whether the source moved or was
+lost. A source with `tokens_created_per_phase` = 0 is allowed: it moves and
+can be lost like any other, but it brings nothing. Added on 3 December 2026,
+for the plan *A source and a sink*.
+
+### sink
+
+Where tokens leave.
+
+- `off`: nowhere. Nothing but [`tokens_created_per_phase`](#tokens_created_per_phase)
+  changes how many tokens a world holds.
+- `agents`: in every [game](one-iteration.md#phase-2-the-game), once the
+  game is over and before its cleanup, every agent that holds a token pays
+  one, and the token leaves the world. An agent left with none starves in
+  that cleanup, like any agent with no tokens. Reproduction has no payment.
+
+Every game's statistics say how many tokens were paid. With a source, a sink
+or new tokens, the tokens of a world are no longer a fixed sum. The world
+keeps books instead: what it holds is what it began with, plus what came in,
+less what went out. Added on 3 December 2026, for
+the plan *A source and a sink*. It needs no other setting.
 
 ## Rules added for open-ended evolution
 

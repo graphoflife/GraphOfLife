@@ -127,6 +127,16 @@ MECHANICS: Dict[str, Any] = {
     # keeps naming what it always named.
     "wealth_guard": "off",
 
+    # ---- a flow through the world (2026-12-03) -----------------------------------
+    #
+    # The plan of book/pages/a-source-and-a-sink.md: whether a piece cut off
+    # from the largest is removed, tokens that come in at one node, and a token
+    # every agent pays out of the world in every game. Each off here, so that
+    # `gol-1` keeps naming what it always named.
+    "cull": "largest",
+    "source": "off",
+    "sink": "off",
+
     # ---- stakes pooled by kin (2026-11-11) ---------------------------------------
     #
     # The pilots' pools (research/oee/pilots/proto.py, `pool`), in the engine so
@@ -342,6 +352,12 @@ class SimConfig:
     # What stands between a rich agent and another's node: nothing, a coalition
     # counted by heads, a limit on a stake, or tokens levelling across links.
     WEALTH_GUARDS: ClassVar[Tuple[str, ...]] = ("off", "heads", "limit", "level")
+    # Whether a piece cut off from the largest is removed at every cleanup.
+    CULLS: ClassVar[Tuple[str, ...]] = ("largest", "off")
+    # Where tokens come in: nowhere of their own, or on one node.
+    SOURCES: ClassVar[Tuple[str, ...]] = ("off", "node")
+    # Where tokens leave: nowhere, or a token from every agent in every game.
+    SINKS: ClassVar[Tuple[str, ...]] = ("off", "agents")
     # Whose stakes on a node count as one side's: nobody's, one genotype's, or
     # one family's.
     POOLS: ClassVar[Tuple[str, ...]] = ("off", "genotype", "family")
@@ -365,15 +381,21 @@ class SimConfig:
         "allocation": ALLOCATIONS,
         "revolt_tokens": REVOLT_TOKENS,
         "wealth_guard": WEALTH_GUARDS,
+        "cull": CULLS,
+        "source": SOURCES,
+        "sink": SINKS,
         "pool": POOLS,
         "link_upkeep": LINK_UPKEEPS,
         "upkeep_to": UPKEEP_TO,
     }
 
     # ---- Economy ----
-    # Total tokens in the world. Conserved unless tokens_created_per_phase > 0.
+    # Total tokens in the world. Conserved unless tokens_created_per_phase > 0,
+    # or a sink takes tokens out.
     total_tokens: int = 10_000
-    # Tokens injected at every cleanup. 0 keeps the economy closed.
+    # Tokens injected at every cleanup. 0 keeps the economy closed. Under
+    # source = node they come in on the source node instead, at the start of
+    # every phase.
     tokens_created_per_phase: int = 0
 
     # ---- Seed graph (Watts-Strogatz) ----
@@ -505,6 +527,27 @@ class SimConfig:
     #           if they differ by two or more.
     # Each needs the stakes placed all at once (allocation = full).
     wealth_guard: str = "off"
+
+    # A flow through the world (book/pages/a-source-and-a-sink.md). None has a
+    # number of its own; the inflow is tokens_created_per_phase.
+    #
+    # cull: `largest` (the rule since the simple engine) removes every piece of
+    # the network cut off from the largest at every cleanup; `off` lets the
+    # pieces live on, each on its own.
+    cull: str = "largest"
+    # source: `node` puts the world's one source on the first founder's node.
+    # At the start of every phase, before anyone looks, the agent on it is given
+    # tokens_created_per_phase tokens, which then do not join the cleanup's
+    # pool. The source stays with its node, whoever holds it. When the node is
+    # removed, the source passes to the living neighbour that holds the most
+    # tokens (a tie drawn at random); with none, it is lost and nothing comes
+    # in again. A source with tokens_created_per_phase = 0 is allowed: it
+    # moves and can be lost like any other, but brings nothing.
+    source: str = "off"
+    # sink: `agents` makes every agent holding a token pay one in every game,
+    # after the game and before its cleanup; the token leaves the world, and an
+    # agent left with none starves in that cleanup. No payment in reproduction.
+    sink: str = "off"
 
     # Stakes pooled by kin. `genotype`: every stake on a node by agents of one
     # genotype counts as one side's; `family`: by family, every genotype
@@ -1167,6 +1210,9 @@ class SimConfig:
         if self.wealth_guard != "off" and (self.allocation != "full" or self.proto):
             raise ValueError("wealth_guard is a rule of the game whose stakes are placed all at once: it needs "
                              "allocation = full and no prototype (proto)")
+        if (self.cull, self.source, self.sink) != ("largest", "off", "off") and self.proto:
+            raise ValueError("cull, source and sink are rules of the engine's cleanup; the prototype's world "
+                             "(proto) cleans up its own way")
         if self.contest == "lottery" and self.allow_revolutions:
             raise ValueError("contest = lottery draws a node's taker by chance, and a coalition belongs "
                              "to the largest-stake rule: it needs allow_revolutions off")

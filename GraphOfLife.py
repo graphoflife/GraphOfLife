@@ -83,6 +83,7 @@ PHASE 2 — BLOTTO (competition)
 CLEANUP (after both phases)
   1. Nodes at zero tokens starve and are removed.
   2. Only the largest connected component survives; splinter groups are culled.
+     Under `cull = off` every piece lives on.
   3. All tokens from the dead are pooled and shared out over the survivors —
      uniformly at random by default; `redistribution` names the other rules
      (by holdings, to the poorest, to this iteration's newborns or to their
@@ -92,6 +93,14 @@ CLEANUP (after both phases)
      it, and it comes back when the link goes.
   4. If the world empties completely, a single fresh agent is resurrected
      holding every token.
+
+A FLOW (off by default)
+  Under `source = node` the tokens_created_per_phase tokens of each phase come
+  in on one node, the source, at the start of the phase, and pass to the
+  richest living neighbour when that node dies. Under `sink = agents` every
+  agent with a token pays one out of the world after each game. The world then
+  keeps books: what it holds is what it began with, plus what came in, less
+  what went out.
 
 
 AGENT-CONTROLLED RANDOMNESS
@@ -1072,6 +1081,17 @@ class GraphOfLife:
         self._dues_of_mates: List[Tuple[int, int, int]] = []
         self._upkeep_pool = 0
         self._lapsed: List[Tuple[int, int]] = []
+        # The world's books. Its tokens are a fixed sum only while nothing comes
+        # in or goes out; with a source, a sink, tokens_created_per_phase or a
+        # resurrection they are not. So the world keeps what it held when it
+        # began (or was restored) and every token that has come in or gone out
+        # since, and what it holds is always the first, plus the second, less
+        # the third (`tokens_held`, `tokens_booked`).
+        self.tokens_start = 0
+        self.tokens_in = 0
+        self.tokens_out = 0
+        # Under source = node, the node tokens come in on, or None once it is lost.
+        self.source: Optional[int] = None
 
         if _empty:
             return
@@ -1099,6 +1119,10 @@ class GraphOfLife:
         self._settle_remainder()
         if cfg.link_token:
             self._pay_for_seed_links()
+        self.tokens_start = self.tokens_held()
+        # The source starts on the first founder's node: the lowest id.
+        if cfg.source == "node":
+            self.source = min(self.G.nodes())
 
     # ------------------------------------------------------------------------
     # Identity helpers
@@ -1114,6 +1138,19 @@ class GraphOfLife:
         """
         return (self.tokens, self.brains, self.messages,
                 self.parent_of, self.born_at)
+
+    def tokens_held(self) -> int:
+        """Every token in the world now: what the agents hold, and under link_token one on every link."""
+        return int(sum(self.tokens.values())) + (self.G.number_of_edges() if self.cfg.link_token else 0)
+
+    def tokens_booked(self) -> int:
+        """What the books say the world holds: what it began with, plus what came in, less what went out."""
+        return self.tokens_start + self.tokens_in - self.tokens_out
+
+    def _keeps_books(self) -> bool:
+        """Whether tokens may come in or go out in play, so that checkpoints carry the books."""
+        return (self.cfg.source != "off" or self.cfg.sink != "off"
+                or self.cfg.tokens_created_per_phase != 0)
 
     def _register_agent(self, aid: int, tokens: int, brain: Brain, parent: int,
                         born: int | None = None) -> None:
@@ -1681,6 +1718,7 @@ class GraphOfLife:
         # and show how much each agent gained or lost across it.
         nodes_before = self.G.number_of_nodes()
         tokens_before = dict(self.tokens)
+        came_in = self._feed_source()
         features = self._precompute_features()
         # Nothing here depends on what anyone said, so the features are
         # measured once and both passes read the same ones.
@@ -1804,6 +1842,8 @@ class GraphOfLife:
         self._note("repro.cleanup", lambda: {
             "removed": [int(u) for u in sorted(alive_before - set(self.G.nodes()))]},
             over=before)
+        if self.cfg.source == "node":
+            cleanup["tokensIn"] = came_in
 
         payload = None
         if record_decisions:
@@ -2150,6 +2190,7 @@ class GraphOfLife:
         tokens_before = dict(self.tokens)
         self.phase_count += 1
         self._lapsed = []
+        came_in = self._feed_source()
         features = self._precompute_features()
         self._message_prepass("game.messages", features)
         log_deg, neighs, q_tok, q_deg, log_tok, at_risk = features
@@ -2332,12 +2373,20 @@ class GraphOfLife:
         self._note("game.prune", lambda: {"cut": [[int(a), int(b)] for a, b in dead_edges]})
 
         self._deliver_messages(outbox)
+        # Under sink = agents, the game is over and every agent with a token
+        # pays one out of the world before the cleanup, which starves whoever it
+        # leaves with none.
+        paid_out = self._pay_sink() if self.cfg.sink == "agents" else 0
         before = self._snapshot() if self.on_step else None
         alive_before = set(self.G.nodes())
         cleanup = self._cleanup_and_redistribute()
         self._note("game.cleanup", lambda: {
             "removed": [int(u) for u in sorted(alive_before - set(self.G.nodes()))]},
             over=before)
+        if self.cfg.source == "node":
+            cleanup["tokensIn"] = came_in
+        if self.cfg.sink == "agents":
+            cleanup["tokensOut"] = paid_out
         if self.cfg.wealth_guard == "level":
             self._level()
 
@@ -2364,6 +2413,44 @@ class GraphOfLife:
             }
         return self._frame(phase=2, cleanup=cleanup, nodes_before=nodes_before,
                            tokens_before=tokens_before, decisions=decisions)
+
+    def _feed_source(self) -> int:
+        """
+        source = node: at the start of a phase, before anyone looks, the agent
+        on the source node is given tokens_created_per_phase tokens. Returns
+        how many came in: none without a source, or once it is lost.
+        """
+        if self.cfg.source != "node" or self.source is None:
+            return 0
+        amount = int(self.cfg.tokens_created_per_phase)
+        self.tokens[self.source] = self.tokens.get(self.source, 0) + amount
+        self.tokens_in += amount
+        return amount
+
+    def _pay_sink(self) -> int:
+        """
+        sink = agents: every agent holding a token pays one, and the token
+        leaves the world. Returns how many were paid.
+        """
+        paying = [u for u in sorted(self.G.nodes()) if self.tokens.get(u, 0) >= 1]
+        for u in paying:
+            self.tokens[u] -= 1
+        self.tokens_out += len(paying)
+        return len(paying)
+
+    def _heir_of_source(self, candidates: Dict[int, int]) -> Optional[int]:
+        """
+        Of the neighbours a dying source node leaves, with what each holds, the
+        one that holds most: the source passes to it. A tie is drawn at random
+        among the tied, taken in order of id. None when there is no one.
+        """
+        if not candidates:
+            return None
+        most = max(candidates.values())
+        tied = sorted(v for v, held in candidates.items() if held == most)
+        if len(tied) == 1:
+            return int(tied[0])
+        return int(tied[self.rng.randint(len(tied))])
 
     def _level(self) -> None:
         """
@@ -2509,7 +2596,8 @@ class GraphOfLife:
            old. Under mend_on_death each is removed on its own and its
            neighbourhood joined up again before the next, so none of these
            removals can split the graph.
-        2. Of what remains, only the largest connected component survives.
+        2. Of what remains, only the largest connected component survives
+           (under cull = off, every piece does).
         3. Every token held by the dead is pooled and shared out over the
            survivors by the rule `redistribution` names (`_share_out`), so
            the global count stays conserved.
@@ -2559,8 +2647,18 @@ class GraphOfLife:
         report["aged"] = len(aged)
         dying = starved + aged
 
-        global_pool = self.cfg.tokens_created_per_phase + bought + self._upkeep_pool
+        # Under source = node the new tokens came in on the source node at the
+        # start of the phase, so they do not also join the pool here.
+        created = 0 if self.cfg.source == "node" else int(self.cfg.tokens_created_per_phase)
+        self.tokens_in += created
+        global_pool = created + bought + self._upkeep_pool
         self._upkeep_pool = 0
+        # Under source = node, where the source stood when the cleanup began,
+        # and, if its node dies while deaths are mended one at a time, the
+        # neighbours it left and what each held then: it passes to one of them
+        # once the cull below has said which of them live on.
+        source_was = self.source
+        source_heirs: Optional[Dict[int, int]] = None
         # Each dead agent's estate, for the rule that leaves it to its children.
         estates: Dict[int, int] = {}
         # Under the local rule an estate flows to the nearest of the living
@@ -2582,20 +2680,28 @@ class GraphOfLife:
                     estates[u] = max(0, self.tokens.get(u, 0))
                     global_pool += estates[u]
                 pending.discard(u)
+                if u == self.source:
+                    source_heirs = {int(v): int(self.tokens.get(v, 0))
+                                    for v in self.G.neighbors(u) if v not in pending}
+                    self.source = None
                 self._remove_and_mend(u)
             dying = []
 
         G_active = self.G.copy()
         G_active.remove_nodes_from(dying)
 
+        # Under cull = off every piece lives on, so none is orphaned.
         orphaned: set[int] = set()
-        if G_active.number_of_nodes() > 0:
+        if G_active.number_of_nodes() > 0 and self.cfg.cull == "largest":
             components = sorted(nx.connected_components(G_active), key=len, reverse=True)
             for c in components[1:]:
                 orphaned.update(c)
 
         doomed = set(dying) | orphaned
         report["orphaned"] = len(orphaned)
+        if source_heirs is not None:
+            self.source = self._heir_of_source(
+                {v: held for v, held in source_heirs.items() if v not in orphaned})
 
         self._release_links(doomed)
         if local:
@@ -2606,6 +2712,12 @@ class GraphOfLife:
             for u in doomed:
                 estates[u] = max(0, self.tokens.get(u, 0))
                 global_pool += estates[u]
+
+        if self.source is not None and self.source in doomed:
+            # The source's node dies with the rest: it passes to the richest of
+            # its neighbours that live on, as they stand before it is removed.
+            self.source = self._heir_of_source(
+                {int(v): int(self.tokens.get(v, 0)) for v in self.G.neighbors(self.source) if v not in doomed})
 
         if doomed:
             # Their connections go first, so the upkeep record loses them with
@@ -2622,7 +2734,10 @@ class GraphOfLife:
         # dropped, and the resurrection below mints a whole world's worth
         # instead. It was reported all the same, which put a number on a chart
         # for tokens that went nowhere.
-        report["redistributed"] = given + self._share_out(global_pool, estates)
+        shared = self._share_out(global_pool, estates)
+        report["redistributed"] = given + shared
+        # A pool with nobody left to receive it leaves the world.
+        self.tokens_out += max(0, int(global_pool)) - shared
 
         if self.G.number_of_nodes() == 0:
             aid = self.next_agent_id
@@ -2638,7 +2753,15 @@ class GraphOfLife:
             self.edge_paid_at.clear()
             self._register_agent(aid, self.cfg.total_tokens,
                                  self._new_brain(), NO_PARENT)
+            self.tokens_in += int(self.cfg.total_tokens)
             report["resurrected"] = True
+            # The fresh agent's node is the source, whether or not one was lost.
+            if self.cfg.source == "node":
+                self.source = aid
+
+        if self.cfg.source == "node":
+            report["sourceMoved"] = self.source is not None and self.source != source_was
+            report["sourceLost"] = source_was is not None and self.source is None
 
         # Family tags are needed only while a genotype lives: a mutation reads
         # its brain's tag before it changes, and a mixture its parent's, both
@@ -2974,6 +3097,8 @@ class GraphOfLife:
                 "tokens": int(sum(self.tokens.values())),
             },
         }
+        if self.cfg.source == "node":
+            frame["source"] = None if self.source is None else int(self.source)
         if decisions is not None:
             frame["decisions"] = decisions
         return frame
@@ -3075,6 +3200,14 @@ class GraphOfLife:
             searching = sorted(self.scouts)
             blob["scout_from"] = np.array(searching, dtype=np.int64)
             blob["scout_at"] = np.array([self.scouts[u] for u in searching], dtype=np.int64)
+
+        # The books, and where the source stands (-1 once it is lost). Written
+        # only where tokens may come in or go out, so that every other world's
+        # checkpoint holds what it always held.
+        if self._keeps_books():
+            blob["books"] = np.array([self.tokens_start, self.tokens_in, self.tokens_out], dtype=np.int64)
+        if self.cfg.source == "node":
+            blob["source"] = np.array([-1 if self.source is None else self.source], dtype=np.int64)
 
         # Preserve the world's stream so a resumed run is not merely similar.
         state = self.rng.get_state()
@@ -3180,6 +3313,22 @@ class GraphOfLife:
                     else [world.iteration] * len(edge_list))
             for (a, b), when in zip(edge_list, paid):
                 world.edge_paid_at[world._edge_key(ids[a], ids[b])] = int(when)
+
+        # The books go on from the checkpoint's; one without them begins its
+        # books with what it holds.
+        if "books" in blob:
+            world.tokens_start, world.tokens_in, world.tokens_out = (int(x) for x in blob["books"].tolist())
+        else:
+            world.tokens_start = world.tokens_held()
+        # A checkpoint written without a source, played on under source = node,
+        # starts it on the lowest node id, as a new world starts it on its
+        # first founder's node.
+        if cfg.source == "node":
+            if "source" in blob:
+                kept = int(blob["source"][0])
+                world.source = kept if kept >= 0 else None
+            else:
+                world.source = min(world.G.nodes()) if world.G.number_of_nodes() else None
 
         scalars = blob["rng_scalars"].tolist()
         world.rng.set_state((

@@ -3511,5 +3511,307 @@ def test_a_run_and_its_checkpoint_both_say_which_algorithm_they_are():
     assert set(restored.G.nodes()) == set(world.G.nodes())
 
 
+# ---------------------------------------------------------------------------
+# A flow: no cull, a source and a sink
+# ---------------------------------------------------------------------------
+
+def _books_add_up(world, where=""):
+    assert world.tokens_held() == world.tokens_booked(), (
+        f"{where}: the world holds {world.tokens_held()} tokens, its books say {world.tokens_booked()} "
+        f"({world.tokens_start} + {world.tokens_in} in - {world.tokens_out} out)")
+
+
+def _rebook(world):
+    """After a test has set tokens by hand: the books begin again from what the world holds."""
+    world.tokens_start = world.tokens_held() - world.tokens_in + world.tokens_out
+
+
+def _one_phase_at_a_time(world, iterations, check):
+    """Step a world as `step` does, calling `check(world, frame)` after every phase."""
+    for _ in range(iterations):
+        check(world, world.reproduction_phase(record_decisions=False))
+        check(world, world.blotto_phase(record_decisions=False))
+        world.iteration += 1
+
+
+def _cut_off(world, piece):
+    """Remove every link between `piece` and the rest of the world."""
+    piece = set(piece)
+    world._drop_edges([(u, v) for u in piece for v in list(world.G.neighbors(u)) if v not in piece])
+
+
+def test_the_three_flow_settings_are_off_by_default_and_named_when_on():
+    bare = SimConfig()
+    assert (bare.cull, bare.source, bare.sink) == ("largest", "off", "off")
+    assert bare.strain_id() == "gol-1"
+    assert SimConfig(cull="off").strain_id() == "gol-1+cull=off"
+    assert SimConfig(source="node").strain_id() == "gol-1+source=node"
+    assert SimConfig(sink="agents").strain_id() == "gol-1+sink=agents"
+    assert (SimConfig(sink="agents", source="node", cull="off", tokens_created_per_phase=9).strain_id()
+            == "gol-1+cull=off+sink=agents+source=node+tokens_created_per_phase=9")
+    for setting in ("cull", "source", "sink"):
+        try:
+            small(**{setting: "no-such-rule"}).validate()
+        except ValueError as exc:
+            assert setting in str(exc)
+        else:
+            raise AssertionError(f"accepted {setting} = no-such-rule")
+    # A stored configuration from before these settings reads as the old rules.
+    stored = small().to_dict()
+    for setting in ("cull", "source", "sink"):
+        stored.pop(setting)
+    assert SimConfig.from_dict(stored).strain_id() == "gol-1"
+
+
+def test_without_the_cull_every_piece_lives_on():
+    import gol_series
+
+    for mended in (False, True):
+        world = new_world(small(cull="off", mend_on_death=mended))
+        nodes = sorted(world.G.nodes())
+        piece = nodes[:3]
+        world._drop_edges([(u, v) for u in piece for v in piece if u < v])
+        world._add_edge(piece[0], piece[1])
+        world._add_edge(piece[1], piece[2])
+        _cut_off(world, piece)
+        alone = nodes[3]
+        _cut_off(world, [alone])
+        assert nx.number_connected_components(world.G) == 3
+        before = sum(world.tokens.values())
+        report = world._cleanup_and_redistribute()
+        assert report["orphaned"] == 0 and report["starved"] == 0
+        assert set(nodes) == set(world.G.nodes()), "a piece cut off was removed"
+        assert nx.number_connected_components(world.G) == 3
+        assert sum(world.tokens.values()) == before
+        _books_add_up(world, "after the cleanup")
+
+        # The world plays on in pieces: no phase crashes, no frame drops a piece,
+        # and its statistics see every piece.
+        for _ in range(4):
+            for phase in (world.reproduction_phase, world.blotto_phase):
+                frame = phase(record_decisions=True)
+                assert frame["cleanup"]["orphaned"] == 0
+                assert set(frame["ids"]) == set(world.G.nodes())
+                row = gol_series.frame_stats(frame, heavy=True)
+                assert row["nodes"] == world.G.number_of_nodes()
+                assert row["components"] == nx.number_connected_components(world.G)
+                assert row["tokens"] == world.cfg.total_tokens
+                _books_add_up(world, "playing on in pieces")
+            world.iteration += 1
+
+        # The same cut under the cull removes the pieces.
+        culled = new_world(small(mend_on_death=mended))
+        _cut_off(culled, [alone])
+        assert culled._cleanup_and_redistribute()["orphaned"] == 1 and alone not in culled.G
+
+
+def test_the_source_feeds_its_node_at_the_start_of_every_phase_and_nowhere_else():
+    cfg = small(source="node", tokens_created_per_phase=7, cull="off")
+    world = new_world(cfg)
+    assert world.source == min(world.G.nodes()) == 0, "the source starts on the first founder's node"
+    looked = []
+    plain_features = world._precompute_features
+
+    def first_look():
+        # The first thing every phase does after the source is fed: what the agents see.
+        looked.append(dict(world.tokens))
+        return plain_features()
+
+    world._precompute_features = first_look
+    for _ in range(6):
+        for phase in (world.reproduction_phase, world.blotto_phase):
+            held = dict(world.tokens)
+            source = world.source
+            came_in = world.tokens_in
+            looked.clear()
+            frame = phase(record_decisions=False)
+            seen = looked[0]
+            changed = {u: seen[u] - held.get(u, 0) for u in seen if seen[u] != held.get(u, 0)}
+            # A source culled with a piece of the world, or with no neighbour to pass to, is lost.
+            fed = 0 if source is None else 7
+            assert changed == ({source: 7} if fed else {}), f"the tokens seen at the first look changed by {changed}"
+            assert frame["cleanup"]["tokensIn"] == fed and world.tokens_in == came_in + fed
+            assert frame["source"] == world.source
+            assert "tokensOut" not in frame["cleanup"], "no sink, no payment"
+            _books_add_up(world, f"phase {frame['phase']}")
+        world.iteration += 1
+
+    # Without a source the same tokens join the cleanup's pool instead, and the books count them too.
+    pooled = new_world(small(tokens_created_per_phase=7))
+    frame = pooled.reproduction_phase(record_decisions=False)
+    assert "source" not in frame and "tokensIn" not in frame["cleanup"]
+    assert frame["cleanup"]["redistributed"] >= 7 and pooled.tokens_in == 7
+    _books_add_up(pooled, "tokens created into the pool")
+
+
+def test_the_books_add_up_with_a_source_and_a_sink():
+    for label, rules in {
+        "a source and a sink": {},
+        "mended, links holding tokens": dict(mend_on_death=True, birth_links=2, link_token=True),
+        "no cull, a local estate": dict(cull="off", redistribution="local"),
+    }.items():
+        world = new_world(small(source="node", sink="agents", tokens_created_per_phase=30, seed=5, **rules))
+        _books_add_up(world, f"{label}: at the start")
+        came_in = paid_out = 0
+
+        def check(world, frame):
+            nonlocal came_in, paid_out
+            came_in += frame["cleanup"]["tokensIn"]
+            paid_out += frame["cleanup"].get("tokensOut", 0)
+            assert ("tokensOut" in frame["cleanup"]) == (frame["phase"] == 2)
+            assert min(frame["tokens"], default=1) >= 0
+            _books_add_up(world, f"{label}: iteration {frame['iteration']}, phase {frame['phase']}")
+
+        _one_phase_at_a_time(world, 50, check)
+        assert paid_out > 0 and came_in > 0
+        resurrections = world.tokens_in - came_in
+        assert resurrections % world.cfg.total_tokens == 0, f"{label}: tokens came in from nowhere"
+
+
+def test_the_source_passes_to_the_richest_neighbour_that_lives_on():
+    for mended in (False, True):
+        world = new_world(small(source="node", tokens_created_per_phase=5, max_age=50, mend_on_death=mended))
+        source = world.source
+        neighbours = sorted(world.G.neighbors(source))
+        assert len(neighbours) >= 3, "the test needs a source node with three neighbours"
+        world.iteration = 100
+        for u in world.G.nodes():
+            world.born_at[u] = 100
+        rich, richer_but_dying = neighbours[1], neighbours[2]
+        world.tokens[source] = 0                        # the source's node starves
+        world.tokens[rich] = 900
+        world.tokens[richer_but_dying] = 950
+        world.born_at[richer_but_dying] = 0             # and this one dies of age in the same cleanup
+        _rebook(world)
+        report = world._cleanup_and_redistribute()
+        assert source not in world.G and richer_but_dying not in world.G
+        assert world.source == rich, f"mended={mended}: the source went to {world.source}, not {rich}"
+        assert report["sourceMoved"] and not report["sourceLost"]
+        frame = world.blotto_phase(record_decisions=False)
+        assert frame["cleanup"]["tokensIn"] == 5
+        _books_add_up(world, "after the source moved")
+
+    # A tie is drawn among the tied, and only among them.
+    seen = set()
+    for seed in range(16):
+        world = new_world(small(source="node", tokens_created_per_phase=5, seed=seed))
+        source = world.source
+        neighbours = sorted(world.G.neighbors(source))
+        tied = neighbours[:2]
+        world.tokens[source] = 0
+        for v in neighbours:
+            world.tokens[v] = 500 if v in tied else 1
+        world._cleanup_and_redistribute()
+        assert world.source in tied, f"the source went to {world.source}, not one of {tied}"
+        seen.add(tied.index(world.source))
+    assert seen == {0, 1}, "a tie should be drawn, not settled by the order of ids"
+
+
+def test_a_source_with_no_neighbour_to_pass_to_is_lost_and_nothing_comes_in():
+    world = new_world(small(source="node", tokens_created_per_phase=5))
+    source = world.source
+    _cut_off(world, [source])                           # alone, it is culled with every token it holds
+    report = world._cleanup_and_redistribute()
+    assert source not in world.G and report["orphaned"] == 1
+    assert world.source is None and report["sourceLost"] and not report["sourceMoved"]
+    came_in = world.tokens_in
+    for _ in range(3):
+        for frame in world.step(record_decisions=False):
+            assert frame["source"] is None and frame["cleanup"]["tokensIn"] == 0
+            assert not frame["cleanup"]["sourceLost"], "a source can be lost only once"
+    assert world.tokens_in == came_in
+    _books_add_up(world, "with the source lost")
+
+    # An emptied world resurrected with one fresh agent has its source again, on that agent's node.
+    for u in list(world.G.nodes()):
+        world.tokens[u] = 0
+    _rebook(world)
+    report = world._cleanup_and_redistribute()
+    assert report["resurrected"] and world.source == next(iter(world.G.nodes()))
+    _books_add_up(world, "after a resurrection")
+
+
+def test_the_sink_takes_one_token_from_every_agent_in_the_game_only():
+    world = new_world(small(sink="agents", seed=9))
+    calls = []
+    plain_pay = world._pay_sink
+    plain_cleanup = world._cleanup_and_redistribute
+
+    def pay():
+        held = dict(world.tokens)
+        paid = plain_pay()
+        calls.append((held, dict(world.tokens), paid))
+        return paid
+
+    def cleanup():
+        # Nothing happens between the payment and the cleanup.
+        if calls and calls[-1] is not None:
+            assert dict(world.tokens) == calls[-1][1]
+        return plain_cleanup()
+
+    world._pay_sink, world._cleanup_and_redistribute = pay, cleanup
+    for _ in range(8):
+        calls.append(None)
+        frame = world.reproduction_phase(record_decisions=False)
+        assert calls[-1] is None and "tokensOut" not in frame["cleanup"], "reproduction has no payment"
+        frame = world.blotto_phase(record_decisions=False)
+        held, after, paid = calls[-1]
+        for u in held:
+            assert after[u] == held[u] - (1 if held[u] >= 1 else 0), f"agent {u} paid {held[u] - after[u]}"
+        assert paid == sum(1 for u in held if held[u] >= 1) == frame["cleanup"]["tokensOut"]
+        world.iteration += 1
+        _books_add_up(world, "under the sink")
+
+    # An agent the payment leaves with nothing starves in that cleanup.
+    poor = sorted(world.G.nodes())[0]
+    world.tokens[poor] = 1
+    plain_pay()
+    assert world.tokens[poor] == 0
+    report = plain_cleanup()
+    assert poor not in world.G and report["starved"] >= 1
+
+
+def test_a_world_with_a_source_and_a_sink_resumes_to_the_same_run():
+    import gol_run
+    import gol_store
+
+    cfg = small(source="node", sink="agents", tokens_created_per_phase=30, seed=62)
+    world = new_world(small(source="node", sink="agents", tokens_created_per_phase=30, seed=62, cull="off"))
+    _recorded(world, 5)
+    blob = {k: v.copy() for k, v in world.to_checkpoint().items()}
+    restored = GraphOfLife.from_checkpoint(blob, world.cfg)
+    assert restored.source == world.source is not None
+    assert ((restored.tokens_start, restored.tokens_in, restored.tokens_out)
+            == (world.tokens_start, world.tokens_in, world.tokens_out))
+    _books_add_up(restored, "restored")
+    assert _recorded(restored, 5) == _recorded(world, 5)
+
+    # A lost source stays lost.
+    lost = new_world(cfg)
+    _cut_off(lost, [lost.source])
+    lost._cleanup_and_redistribute()
+    assert lost.source is None and GraphOfLife.from_checkpoint(lost.to_checkpoint(), cfg).source is None
+
+    # A checkpoint from before the books and the source loads as it did: its
+    # books begin with what it holds, and the source starts on the lowest id.
+    old = {k: v for k, v in blob.items() if k not in ("books", "source")}
+    again = GraphOfLife.from_checkpoint(old, cfg)
+    assert again.source == min(again.G.nodes())
+    assert again.tokens_start == again.tokens_held() and again.tokens_in == again.tokens_out == 0
+    plain = GraphOfLife.from_checkpoint(new_world(small()).to_checkpoint(), small())
+    assert plain.source is None and "books" not in plain.to_checkpoint() and "source" not in plain.to_checkpoint()
+
+    # Stopped at iteration 6 and taken up again from disk, it records what a run left alone records.
+    cfg = small(source="node", sink="agents", tokens_created_per_phase=30, cull="off", seed=61, checkpoint_every=3)
+    with scratch_runs():
+        straight = gol_store.create_run("straight", cfg)["id"]
+        assert gol_run.advance(straight, until=10) == "stopped"
+        paused = gol_store.create_run("paused", cfg)["id"]
+        gol_run.advance(paused, until=6)
+        assert gol_store.load_meta(paused)["checkpoint_iteration"] == 6
+        gol_run.advance(paused, until=10)
+        assert _what_was_recorded(paused) == _what_was_recorded(straight)
+
+
 if __name__ == "__main__":
     sys.exit(runner.main(globals()))

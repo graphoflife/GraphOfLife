@@ -61,6 +61,12 @@ RULES = {
     "a coalition counted by heads": dict(wealth_guard="heads"),
     "a limit on a stake": dict(wealth_guard="limit"),
     "tokens level across links": dict(wealth_guard="level"),
+    "no cull": dict(cull="off"),
+    "no cull, link_token, local estate": dict(cull="off", link_token=True, redistribution="local"),
+    "a source and a sink": dict(source="node", sink="agents", tokens_created_per_phase=40),
+    "a source and a sink, mended, no cull, link_token": dict(source="node", sink="agents", tokens_created_per_phase=40,
+                                                             mend_on_death=True, birth_links=2, link_token=True,
+                                                             cull="off"),
     "genotype pools": dict(pool="genotype"),
     "family pools": dict(pool="family", tag_rate=0.2),
     "weakest first": dict(allocation="weakest_first"),
@@ -104,8 +110,11 @@ def test_what_each_new_rule_needs():
     _refused(dict(tag_rate=0.2), "pool")
     _refused(dict(pool="genotype", allocation="weakest_first"), "allocation")
     _refused(dict(allocation="weakest_first", proto={"came_from": True}), "proto")
+    _refused(dict(source="node", proto={"came_from": True}), "proto")
+    _refused(dict(cull="off", proto={"came_from": True}), "proto")
+    small(source="node").validate()                     # a source with no inflow is allowed
     for setting in ("hidden_activation", "contest", "link_upkeep", "upkeep_to", "allocation", "revolt_tokens", "pool",
-                    "wealth_guard"):
+                    "wealth_guard", "cull", "source", "sink"):
         _refused({setting: "no-such-rule"}, setting)
 
 
@@ -211,16 +220,21 @@ def test_tanh_hidden_units_are_tanh_and_pass_a_change_through_three_layers():
 # ---------------------------------------------------------------------------
 
 def test_every_new_rule_conserves_tokens_with_the_links_counted():
+    # A world with a source or a sink is open: its tokens are not a fixed sum,
+    # and its books must add up instead.
     for label, rule in RULES.items():
         cfg = small(seed=21, **rule)
         world = new_world(cfg)
         held_by_links = cfg.link_token
+        closed = cfg.source == "off" and cfg.sink == "off"
         for _ in range(15):
             for frame in world.step(record_decisions=False):
                 total = frame["summary"]["tokens"] + (frame["summary"]["edges"] if held_by_links else 0)
-                assert total == cfg.total_tokens, (
+                assert total == cfg.total_tokens or not closed, (
                     f"{label}: {total} tokens at iteration {frame['iteration']}, phase {frame['phase']}")
                 assert min(frame["tokens"], default=1) >= 0, f"{label}: an agent in debt"
+            assert world.tokens_held() == world.tokens_booked(), (
+                f"{label}: the world holds {world.tokens_held()} tokens, its books say {world.tokens_booked()}")
 
 
 def test_every_new_rule_keeps_the_frame_contract():
