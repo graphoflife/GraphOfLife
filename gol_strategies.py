@@ -502,6 +502,13 @@ def patch_of(world, size: float, rng: np.random.RandomState) -> List[int]:
     return order
 
 
+def _one_brain_a_node(world) -> None:
+    """A strategy is given to nodes one at a time: refused where the nodes of an island share a brain."""
+    if world.cfg.islands:
+        raise ValueError("a strategy is planted node by node: not in a world of agent islands, "
+                         "whose nodes share their island's brain")
+
+
 def plant(world, strategy: str, size: float, place: int) -> List[int]:
     """
     Give a patch of `world` the strategy, as Chapter 51 did: on seed `place`, an agent
@@ -510,6 +517,7 @@ def plant(world, strategy: str, size: float, place: int) -> List[int]:
     that same brain; the draw is made for every strategy, so a strategy and its control
     land on the same patch, and a mask differs from its control by its one decision.
     """
+    _one_brain_a_node(world)
     rng = np.random.RandomState(1000 + place)
     patch = patch_of(world, size, rng)
     resident = world.brains[patch[rng.randint(len(patch))]]
@@ -521,6 +529,7 @@ def plant(world, strategy: str, size: float, place: int) -> List[int]:
 
 def fill(world, strategy: str) -> None:
     """Every agent of `world` given the strategy."""
+    _one_brain_a_node(world)
     brain = brain_for(world.cfg, strategy, next(iter(world.brains.values())))
     for u in list(world.brains):
         world.brains[u] = brain.copy()

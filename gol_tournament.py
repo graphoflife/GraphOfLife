@@ -143,6 +143,9 @@ def contest(config: Dict[str, Any], state: Dict[str, np.ndarray], A: Dict[str, n
     from GraphOfLife import GraphOfLife
 
     cfg = SimConfig.from_dict(config)
+    if cfg.islands:
+        raise ValueError("a contest deals a brain to every node: not in a world of agent islands, "
+                         "whose nodes share their island's brain")
     cfg.mutation_probability = 0.0
     cfg.extinction_threshold = 0
     rng = np.random.RandomState(seed)
@@ -230,8 +233,9 @@ def assay(config: Dict[str, Any], state: Dict[str, np.ndarray], T: int, seed: in
     from GraphOfLife import GraphOfLife
 
     cfg = SimConfig.from_dict(config)
-    if cfg.mix_at_birth or cfg.pool != "off":
-        raise ValueError("an assay marks single lines: not in a world that mixes brains at birth or pools stakes")
+    if cfg.mix_at_birth or cfg.pool != "off" or cfg.islands:
+        raise ValueError("an assay marks single lines: not in a world that mixes brains at birth, pools stakes "
+                         "or has agent islands")
     if not (operator == "engine" or (isinstance(operator, int) and not isinstance(operator, bool) and operator >= 1)):
         raise ValueError(f"an assay's operator is \"engine\" or how many numbers to change, not {operator!r}")
     played = dataclasses.replace(cfg, mutation_probability=0.0, extinction_threshold=0)

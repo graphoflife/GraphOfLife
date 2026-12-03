@@ -294,6 +294,22 @@
           </div>
         </fieldset>
         <fieldset>
+          <legend>What an agent is</legend>
+          <div class="field checkbox">
+            <label><input type="checkbox" id="cfg_islands" data-cfg="islands"> Agent islands</label>
+            <small>An agent is an island: several nodes joined to one another,
+              with one brain. The brain decides for every node and also sees
+              its island's tokens, its nodes and how many foreign islands and
+              nodes it touches. Stakes inside an island only move tokens; a
+              node is contested where islands meet, and a node that is won
+              joins the winner's island. An island that falls apart splits:
+              the largest part keeps the brain, each other part gets a mutated
+              copy. A child whose brain changed at birth is a new island. It
+              changes the brain's inputs, so it cannot be altered later, and
+              it needs stakes placed all at once and no pools.</small>
+          </div>
+        </fieldset>
+        <fieldset>
           <legend>Starting network</legend>
           <small class='fieldset-note'>The seed fixes the starting graph <em>and</em> every random choice after it. Same seed and settings, same run. Left blank, one is drawn and written down.</small>
           <div class="field">
