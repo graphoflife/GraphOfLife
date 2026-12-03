@@ -128,7 +128,7 @@ Experiment 77 played two of the worlds on to iteration 45,000, to see
 whether the thin world grows dense again. It did not: its last window has
 4.4 links to an agent, where it had 10.0 before it thinned; refuted. It
 grew to about 4,850 agents and stayed a world of equals. The other world
-became a star, with 97% of its agents on one link. With that the
+became a star, with 99% of its agents on one link. With that the
 experiments on the head count are closed
 ([What the head count showed](#what-the-head-count-showed)).
 
@@ -2230,10 +2230,10 @@ The world with 30 numbers and seed 6301, in windows of 500 iterations:
 - **The other world became a star.** The world with 30 numbers and seed
   6302 was in a burst of births at 37,500. It did not come out of it.
   In every window from 40,000 on more than half its agents have one link. In
-  the window from 42,000 it has 7,134 agents with 2.1 links each, 97% of
-  them with one link, 1% of the nodes are won by a coalition, and one
-  agent holds 4,737 of the 40,000 tokens. Its run was still being played
-  when this was written, at iteration 42,880.
+  its last window, from 44,500, it has 6,915 agents with 2.0 links each,
+  99% of them with one link, almost no node is won by a coalition, and one
+  agent holds 5,860 of the 40,000 tokens. It was a star in each of its last
+  ten windows.
 
 **What this shows.** Under a head count these two worlds of equals did not
 go back to the dense state they came from. Both thinned. One thinned as an

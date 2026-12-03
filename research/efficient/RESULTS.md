@@ -121,8 +121,8 @@ under a head count adapt to the kind of world they live in.
 **Added after Experiment 77.** The thin world did not grow dense again.
 Played on from 37,500 to 45,000 it grew to about 4,850 agents and ended
 with 4.4 links to an agent (10.0 before it thinned), still a world of
-equals. The other world played on became a star (97% of its agents with
-one link, one agent holding 4,737 of 40,000 tokens). The head-count line
+equals. The other world played on became a star (99% of its agents with
+one link, one agent holding 5,860 of 40,000 tokens at the end). The head-count line
 (Experiments 66 to 77) is closed with it, at the author's choice of
 3 December 2026: the rule keeps the order alive, and the order adapts to
 how dense its world is and no further.
@@ -1005,10 +1005,9 @@ Two worlds of Experiment 73 played on under a head count from 37,500 to
   windows a world of equals; largest holding about 20 tokens from 39,500
   on; at most 16% of agents with one link.
 - The world with 30 numbers and seed 6302: in a burst at 37,500 (50% with
-  one link), a star in every window from 40,000; in the window from
-  42,000: 7,134 agents, 2.1 links, 97% with one link, 1% of nodes won by
-  a coalition, one agent holding 4,737 tokens. Still playing at 42,880
-  when this was written.
+  one link), a star in every window from 40,000; in its last window, from
+  44,500: 6,915 agents, 2.0 links, 99% with one link, almost no node won
+  by a coalition, one agent holding 5,860 tokens.
 - Not shown: where a world of equals with four links ends; whether the
   brains keep the thin-world gain in a dense world (it never became
   dense).
