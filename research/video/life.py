@@ -5,7 +5,9 @@ plays one iteration under a set of rules, and each stage of the video switches o
 Nothing here is the notebook's engine (GraphOfLife.py): it is the same idea with everything left out that the
 story can do without, so that every line can be shown on the screen.
 
-    python3 research/video/life.py <stage> [iterations] [seed]      plays a stage and prints what happens
+    python3 research/video/life.py <stage> [iterations] [seed] [pictures]
+plays a stage, prints what happens, and keeps the counts of every iteration and the pictures asked for (a list of
+iterations, "50,200") in research/video/out/stages/<stage>-s<seed>.json
 """
 import sys
 import numpy as np
@@ -166,16 +168,24 @@ class World:
         n = len(self.links)
         held = np.sort(np.array([self.tokens[u] for u in self.links], dtype=float))
         total = held.sum()
-        kinds = len({id(b) for b in self.brain.values()})
+        degrees = [len(s) for s in self.links.values()]
         gini = float((2 * np.arange(1, n + 1) - n - 1) @ held / (n * total)) if total else 0.0
-        return {"agents": n, "links": sum(len(s) for s in self.links.values()) / (2 * n) if n else 0,
-                "richest": held[-1] / total if total else 0, "gini": gini, "brains": kinds}
+        return {"agents": n, "links": sum(degrees) // 2, "most_links": max(degrees, default=0),
+                "richest": float(held[-1] / total) if total else 0.0, "gini": gini,
+                "brains": len({id(b) for b in self.brain.values()})}
+
+    def picture(self):
+        """Everything needed to draw the world as it stands."""
+        ids = sorted(self.links)
+        return {"agents": [int(u) for u in ids], "links": sorted((int(u), int(v)) for u in ids for v in self.links[u] if u < v),
+                "tokens": [int(self.tokens[u]) for u in ids],
+                "kinds": [[round(float(x), 3) for x in self.brain[u].kind] for u in ids]}
 
 
 STAGES = {
     "1-free": {},
     "2-tokens": {"tokens": True},
-    "3-game": {"tokens": True, "game": True},
+    "3-game": {"tokens": True, "game": True, "one_world": True},
     "4-cut": {"tokens": True, "game": True, "cut_unused": True, "one_world": True},
     "5-mutation": {"tokens": True, "game": True, "cut_unused": True, "one_world": True, "mutation": 0.05},
     "6-raffle": {"tokens": True, "game": True, "cut_unused": True, "one_world": True, "mutation": 0.05,
@@ -183,17 +193,36 @@ STAGES = {
 }
 
 
-if __name__ == "__main__":
-    stage = sys.argv[1]
-    iterations = int(sys.argv[2]) if len(sys.argv) > 2 else 100
-    seed = int(sys.argv[3]) if len(sys.argv) > 3 else 1
+def play(stage, iterations=100, seed=1, pictures=(), limit=1_000_000, say=print):
+    """Play a stage; return what was counted after every iteration, and the pictures asked for. A world that passes
+    a million agents or a million links is stopped: the next iteration would take this script hours."""
     world = World(agents=100, tokens=10_000, seed=seed)
+    counts, drawn = [dict(world.census(), t=0)], {}
     every = max(1, iterations // 20)
     for t in range(1, iterations + 1):
         world.step(STAGES[stage])
-        c = world.census()
-        if t % every == 0 or c["agents"] > 200_000 or c["agents"] < 3:
-            print(f"{t:6d}  agents {c['agents']:7d}  links/agent {c['links']:7.2f}  richest {c['richest']:.3f}  "
-                  f"gini {c['gini']:.2f}  brains {c['brains']:5d}", flush=True)
-        if c["agents"] > 200_000 or c["agents"] < 3:
+        c = dict(world.census(), t=t)
+        counts.append(c)
+        if t in pictures:
+            drawn[t] = world.picture()
+        over = c["agents"] > limit or c["links"] > limit or c["agents"] < 3
+        if t % every == 0 or over:
+            say(f"{t:6d}  agents {c['agents']:7d}  links {c['links']:8d}  most links {c['most_links']:6d}  "
+                f"richest {c['richest']:.3f}  gini {c['gini']:.2f}  brains {c['brains']:5d}", flush=True)
+        if over:
             break
+    return counts, drawn
+
+
+if __name__ == "__main__":
+    import json
+    import os
+    stage = sys.argv[1]
+    iterations = int(sys.argv[2]) if len(sys.argv) > 2 else 100
+    seed = int(sys.argv[3]) if len(sys.argv) > 3 else 1
+    pictures = [int(x) for x in sys.argv[4].split(",")] if len(sys.argv) > 4 else [iterations]
+    counts, drawn = play(stage, iterations, seed, pictures)
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "stages")
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, f"{stage}-s{seed}.json"), "w") as f:
+        json.dump({"stage": stage, "seed": seed, "counts": counts, "pictures": drawn}, f)

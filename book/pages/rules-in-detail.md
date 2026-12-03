@@ -1134,7 +1134,7 @@ the rounding.
 <!-- used how-a-brain-changes -->
 - [What this notebook is about](what-this-notebook-is-about.md#what-evolution-means-here)
 - [Where the search stands](where-the-search-stands.md#in-short)
-- [A video: Graph of Life, built step by step](the-video-script.md#5-pressure-selection-and-mutation)
+- [A video: Graph of Life, built step by step](the-video-script.md#in-short)
 - [The ideas this builds on](the-ideas-this-builds-on.md#open-ended-evolution-what-it-would-mean)
 - [How the drawn settings shape a world](how-the-drawn-settings-shape-a-world.md#in-short)
 - [Candidates for open-ended evolution](candidates-for-open-ended-evolution.md#in-short)

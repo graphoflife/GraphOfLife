@@ -137,6 +137,7 @@ Degree enters the [health bar](measuring-health.md#the-health-bar), the [even sp
 [what a brain sees](rules-in-detail.md#what-a-brain-sees).
 
 <!-- used degree -->
+- [A video: Graph of Life, built step by step](the-video-script.md#2-the-stage-is-the-problem)
 - [One iteration, step by step](one-iteration.md#phase-1-reproduction)
 - [Statistics: the tools of the notebook](statistics.md#distributions-on-loglog-axes)
 
@@ -315,6 +316,7 @@ at random, a brain may choose at most 8 links
 
 <!-- used stars-and-hubs -->
 - [Where the search stands](where-the-search-stands.md#worlds-fall-into-a-few-states-and-none-of-them-keeps-evolving)
+- [A video: Graph of Life, built step by step](the-video-script.md#7-links-must-be-scarce-too)
 - [Which worlds are healthy? Three orders](which-worlds-are-healthy.md#every-measure-a-score-from-0-to-1)
 - [Candidates for open-ended evolution](candidates-for-open-ended-evolution.md#in-short)
 - [Did evolution happen? Fourteen ways to find out](did-evolution-happen.md#11--roles-in-the-network)
