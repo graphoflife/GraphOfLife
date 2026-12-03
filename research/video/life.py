@@ -194,20 +194,19 @@ class World:
                 "kinds": [[round(float(x), 3) for x in self.brain[u].kind] for u in ids]}
 
 
+BASE = {"tokens": True, "game": True, "cut_unused": True, "one_world": True}
 STAGES = {
     "1-free": {},
     "2-tokens": {"tokens": True},
     "3-game": {"tokens": True, "game": True, "one_world": True},
-    "4-cut": {"tokens": True, "game": True, "cut_unused": True, "one_world": True},
-    "5-mutation": {"tokens": True, "game": True, "cut_unused": True, "one_world": True, "mutation": 0.05},
-    "5-mend": {"tokens": True, "game": True, "cut_unused": True, "one_world": True, "mutation": 0.05, "mend": True},
-    "5-drift": {"tokens": True, "game": True, "cut_unused": True, "one_world": True, "mutation": 0.05, "drift": 0.2},
-    "6-raffle-drift": {"tokens": True, "game": True, "cut_unused": True, "one_world": True, "mutation": 0.05,
-                       "drift": 0.2, "contest": "raffle"},
-    "7-both-ends": {"tokens": True, "game": True, "cut_unused": "both ends", "one_world": True, "mutation": 0.05,
-                    "drift": 0.2, "contest": "raffle"},
-    "6-raffle": {"tokens": True, "game": True, "cut_unused": True, "one_world": True, "mutation": 0.05,
-                 "contest": "raffle"},
+    "4-cut": BASE,
+    "5-mutation": {**BASE, "mutation": 0.05},
+    "6-raffle": {**BASE, "mutation": 0.05, "contest": "raffle"},
+    "7-drift": {**BASE, "mutation": 0.05, "contest": "raffle", "drift": 0.2},
+    "8-both-ends": {**BASE, "mutation": 0.05, "contest": "raffle", "drift": 0.2, "cut_unused": "both ends"},
+    # tried on the way, and not part of the story: neither cured the agent that grows rich
+    "tried-mend": {**BASE, "mutation": 0.05, "mend": True},
+    "tried-drift": {**BASE, "mutation": 0.05, "drift": 0.2},
 }
 
 

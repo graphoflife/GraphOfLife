@@ -1,22 +1,29 @@
-"""The look of the video, in one place: the colours of the app's Phosphor theme, the fonts, and the few moving
-parts every scene uses. A code panel whose lines are typed in and lit up, and a network that can stand as a ring
+"""The look of the video, in one place: its colours (a blue night with violet, pink, gold and mint), the fonts,
+and the few moving parts every scene uses. A code panel whose lines are typed in and lit up, and a network that can stand as a ring
 or as a world in three dimensions, turning.   Used by the scenes beside it (manim, in the project's .venv)."""
 import numpy as np
 import networkx as nx
 from manim import (BLACK, DOWN, LEFT, RIGHT, UP, Code, Dot, Line, ManimColor, Rectangle, SurroundingRectangle, Text,
                    ValueTracker, VGroup, config)
 
-STAGE = ManimColor("#000402")
-PANEL = ManimColor("#07130b")
-INK = ManimColor("#d4ffe0")
-SOFT = ManimColor("#7fb894")
-ACCENT = ManimColor("#3dff8f")
-WARN = ManimColor("#ff5a5a")
-GOLD = ManimColor("#ffd166")
-MONO = "DejaVu Sans Mono"
-SERIF = "DejaVu Serif"
+import palette
+
+STAGE, PANEL, INK, SOFT, ACCENT, BLUE, VIOLET, PINK, MINT, WARN, GOLD = (
+    ManimColor(getattr(palette, name)) for name in ("STAGE", "PANEL", "INK", "SOFT", "ACCENT", "BLUE", "VIOLET",
+                                                    "PINK", "MINT", "WARN", "GOLD"))
+PALETTE = [ACCENT, VIOLET, PINK, GOLD, MINT, BLUE]
+RAMPS, MONO, SERIF = palette.RAMPS, palette.MONO, palette.SERIF
 
 config.background_color = STAGE
+
+
+def ramp(values, name="ice", gamma=1.0):
+    """Numbers between 0 and 1 as colours along one of the RAMPS: an array of red, green, blue between 0 and 1."""
+    stops = np.array([ManimColor(c).to_rgb() for c in RAMPS[name]])
+    at = np.clip(values, 0, 1) ** gamma * (len(stops) - 1)
+    low = np.minimum(at.astype(int), len(stops) - 2)
+    part = (at - low)[..., None]
+    return stops[low] * (1 - part) + stops[low + 1] * part
 
 
 def title(words, size=54):

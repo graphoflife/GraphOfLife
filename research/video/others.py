@@ -39,10 +39,10 @@ def life(height=60, width=90, cells=GUN, at=(4, 4)):
         a = ((n == 3) | ((a == 1) & (n == 2))).astype(int)
 
 
-def ant(size=90):
-    """Yields the grid and the ant's place after every step."""
+def ant(size=90, start=None):
+    """Yields the grid and the ant's place after every step, until the ant walks off the grid."""
     a = np.zeros((size, size), dtype=int)
-    y = x = size // 2
+    y, x = start or (size // 2, size // 2)
     dy, dx = -1, 0
     while 0 <= y < size and 0 <= x < size:
         yield a, (y, x)
@@ -69,8 +69,9 @@ def spots(size=128, feed=0.026, kill=0.061, seed=1):
         u, v = u + spread(u) - uvv + feed * (1 - u), v + 0.5 * spread(v) + uvv - (feed + kill) * v
 
 
-def flock(birds=150, seed=1, sight=0.12, near=0.03, speed=0.006):
-    """Three rules: keep apart, fly the way the others fly, stay with them. Yields places and headings."""
+def flock(birds=220, seed=1, sight=0.06, near=0.02, speed=0.006):
+    """Three rules: keep apart, fly the way the others fly, stay with them (and a little chance, so that the
+    flocks take their time to find each other). Yields places and headings."""
     rng = np.random.default_rng(seed)
     place = rng.random((birds, 2))
     heading = rng.normal(size=(birds, 2))
@@ -86,7 +87,7 @@ def flock(birds=150, seed=1, sight=0.12, near=0.03, speed=0.006):
         together = (gap * seen[..., None]).sum(1) / count
         along = (heading[None] * seen[..., None]).sum(1) / count
         apart = -(gap * crowd[..., None]).sum(1)
-        heading = heading + 0.5 * together + 0.3 * along + 8.0 * apart
+        heading = heading + 1.5 * together + 0.04 * along + 10.0 * apart + 0.04 * rng.normal(size=(birds, 2))
         place = (place + speed * heading / np.linalg.norm(heading, axis=1, keepdims=True)) % 1
 
 

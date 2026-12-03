@@ -13,21 +13,19 @@ from manim.constants import RESAMPLING_ALGORITHMS
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import others                                                # noqa: E402
-from style import ACCENT, GOLD, INK, MONO, SERIF, SOFT, STAGE, WARN      # noqa: E402
+from style import ACCENT, GOLD, INK, MONO, PALETTE, SERIF, SOFT, STAGE, ramp      # noqa: E402
 
-DARK, LIGHT = np.array(STAGE.to_rgb()), np.array(ACCENT.to_rgb())
-HUES = np.array([c.to_rgb() for c in (ACCENT, GOLD, WARN, INK, SOFT)])
-
-
-def glow(values):
-    """Numbers between 0 and 1 as the theme's green on its black."""
-    v = np.clip(values, 0, 1)[..., None]
-    rgb = DARK * (1 - v) + LIGHT * v
-    return np.dstack([np.uint8(255 * rgb), np.full(values.shape, 255, dtype=np.uint8)])
+DARK = np.array(STAGE.to_rgb())
+HUES = np.array([c.to_rgb() for c in PALETTE])
 
 
-def tinted(rgb):
+def picture(rgb):
+    """Red, green and blue between 0 and 1 as the bytes a picture is made of."""
     return np.dstack([np.uint8(255 * np.clip(rgb, 0, 1)), np.full(rgb.shape[:2], 255, dtype=np.uint8)])
+
+
+def glow(values, name="ice", gamma=1.0):
+    return picture(ramp(values, name, gamma))
 
 
 class Card(Scene):
@@ -82,12 +80,15 @@ class A1Life(Card):
 
     def pictures(self):
         cells = others.life(height=54, width=54, at=(3, 3))
-        state = {"now": next(cells)}
+        first = next(cells)
+        state = {"now": first, "age": first.astype(float)}
 
         def draw(frame):
             if frame and frame % 3 == 0:                    # ten steps a second
                 state["now"] = next(cells)
-            return glow(state["now"].astype(float))
+                state["age"] = (state["age"] + 1) * state["now"]
+            # a newborn cell is bright; one that has lived long fades to a deep blue
+            return glow(np.where(state["now"] == 1, 1 / (1 + state["age"] / 6) * 0.65 + 0.35, 0), "ice")
         return draw
 
 
@@ -98,21 +99,27 @@ class A1Ant(Card):
     seconds = 18.0
 
     def pictures(self):
-        walk = others.ant(size=100)
-        state = {"now": next(walk)}
+        walk = others.ant(size=120, start=(42, 78))
+        state = {"now": next(walk), "steps": 0, "last": np.zeros((120, 120))}
 
         def draw(frame):
-            for _ in range(min(1 + frame * frame // 900, 40)):          # slowly at first, then fast
+            # slowly at first, then fast through the mess, then slower again to watch the road being built
+            pace = 14 if state["steps"] > 10_300 else min(1 + frame * frame // 400, 60)
+            for _ in range(pace):
                 state["now"] = next(walk, state["now"])
+            state["steps"] += pace
             grid, (y, x) = state["now"]
-            picture = glow(0.75 * grid.astype(float))
-            picture[y, x, :3] = np.uint8(255 * np.array(GOLD.to_rgb()))
-            return picture
+            state["last"] = np.where(grid == 1, np.where(state["last"] == 0, state["steps"], state["last"]), 0)
+            # a black cell is coloured by how long it has been black: the newest are brightest
+            newness = np.where(grid == 1, 0.35 + 0.65 * np.exp(-(state["steps"] - state["last"]) / 2500), 0)
+            shown = glow(newness, "ember")
+            shown[max(y - 1, 0):y + 2, max(x - 1, 0):x + 2, :3] = np.uint8(255 * np.array(GOLD.to_rgb()))
+            return shown
         return draw
 
 
 class A1Spots(Card):
-    name, by = "Reaction and diffusion", "Gray and Scott; the idea is Alan Turing's, 1952"
+    name, by = "Reaction and diffusion", "Gray and Scott, after Alan Turing (1952)"
     rule = "Two substances spread out,\nand one of them feeds\non the other."
     space = "lives on: a square grid"
 
@@ -121,13 +128,13 @@ class A1Spots(Card):
         state = {"now": next(field)}
 
         def draw(frame):
-            for _ in range(14):
+            for _ in range(8):
                 state["now"] = next(field)
-            return glow(state["now"] / 0.35)
+            return glow(state["now"] / 0.35, "aurora")
         return draw
 
 
-def trails(points, size=240, fade=0.86):
+def trails(points, size=200, fade=0.86):
     """Points on the unit square as dots that leave a fading trail: `points()` gives places and a colour each."""
     canvas = np.zeros((size, size, 3))
 
@@ -136,8 +143,9 @@ def trails(points, size=240, fade=0.86):
         place, colour = points()
         canvas *= fade
         at = np.minimum((place * size).astype(int), size - 1)
-        canvas[at[:, 1], at[:, 0]] = colour
-        return tinted(DARK + canvas * (1 - DARK))
+        for dy, dx in ((0, 0), (0, 1), (1, 0), (1, 1)):                 # each point two cells wide
+            canvas[np.minimum(at[:, 1] + dy, size - 1), np.minimum(at[:, 0] + dx, size - 1)] = colour
+        return picture(DARK + canvas * (1 - DARK))
     return draw
 
 
@@ -148,7 +156,14 @@ class A1Flock(Card):
 
     def pictures(self):
         birds = others.flock()
-        return trails(lambda: (next(birds)[0], LIGHT))
+
+        def points():
+            place, heading = next(birds)
+            # a bird's colour is the way it flies, so a flock is of one colour
+            turn = (np.arctan2(heading[:, 1], heading[:, 0]) / (2 * np.pi)) % 1 * len(HUES)
+            low, part = turn.astype(int) % len(HUES), (turn % 1)[:, None]
+            return place, HUES[low] * (1 - part) + HUES[(low + 1) % len(HUES)] * part
+        return trails(points)
 
 
 class A1Particles(Card):
@@ -171,11 +186,11 @@ class A1Lenia(Card):
     space = "lives on: a fine square grid"
 
     def pictures(self):
-        world = others.lenia(size=140, at=(10, 10))
+        world = others.lenia(size=96, at=(8, 8))
         state = {"now": next(world)}
 
         def draw(frame):
             if frame % 2 == 0:
                 state["now"] = next(world)
-            return glow(state["now"])
+            return glow(state["now"], "ember", gamma=0.6)
         return draw

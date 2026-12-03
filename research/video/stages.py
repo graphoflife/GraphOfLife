@@ -63,6 +63,9 @@ if __name__ == "__main__":
             print(f"   nothing changes from iteration {frozen}")
         if reign:
             print(f"   one agent held over half of all tokens for {reign} iterations in a row, from {since}")
+        hub = max(later, key=lambda c: c["most_links"])
+        print(f"   most links of one agent (from iteration 20): {hub['most_links']:,} at iteration {hub['t']}, "
+              f"among {hub['agents']:,} agents")
         low = min(later, key=lambda c: c["agents"])
         print(f"   fewest agents: {low['agents']:,} at iteration {low['t']}")
         for t, picture in d["pictures"].items():
