@@ -286,7 +286,8 @@ def trials(md: str, name: str, plan: Dict[str, Any]) -> str:
             return f"{number(values[0])} to {number(values[-1])}, every {number(steps.pop())}"
         return ", ".join(show(v) for v in values)
 
-    words = [("run", "worlds"), ("eras", "eras"), ("era", "at iteration"), ("strategy", "strategies"),
+    words = [("run", "worlds"), ("home", "as they were at iteration"), ("brains", "brains kept by"),
+             ("eras", "eras"), ("era", "at iteration"), ("strategy", "strategies"),
              ("size", "patches of"), ("place", "places"), ("background", "in a world of"),
              ("settle", "settled for"), ("rules", "with"), ("play_on", "played on when the strategy is gone"),
              ("operator", "mutations of"), ("mutants", "mutants"),
@@ -297,9 +298,14 @@ def trials(md: str, name: str, plan: Dict[str, Any]) -> str:
         count = sum(1 for f in found if f["set"] == label)
         if "a" in fields:
             fields["eras"] = sorted(set(fields.pop("a")) | set(fields.pop("b")))
-            fields.pop("home", None)                   # every pair is played on both its eras' worlds
+            homes = fields.pop("home", [])             # mostly every pair is played on both its eras' worlds
+            brains = sorted(set(fields.get("a_run", [])) | set(fields.get("b_run", [])))
+            if set(homes) - set(fields["eras"]):       # said where a set is played in the world of a third era
+                fields["home"] = homes
+            if "home" in fields or set(brains) - set(fields["run"]):   # and whose brains, where not the world's own
+                fields["brains"] = brains or fields["run"]
         said = "; ".join(word if key == "play_on" else
-                         f"{word} " + (", ".join(f"`{v}`" for v in fields[key]) if key == "run"
+                         f"{word} " + (", ".join(f"`{v}`" for v in fields[key]) if key in ("run", "brains")
                                        else " or ".join(f"{number(len(v))} brains" for v in fields[key]) if key == "line"
                                        else sizes(fields[key]) if key == "size"
                                        else span(fields[key]))

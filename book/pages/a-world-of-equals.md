@@ -2050,6 +2050,49 @@ each era's world was like).
 > To play these trials again: `python3 gol_lab.py run E75`.
 <!-- /runs -->
 
+### Is the gain a thin world's?
+
+<!-- experiment E76 -->
+
+Experiment 75 found the gain of the later brains in one kind of world.
+They won where the world was thin, and were level with the earlier brains
+where it was dense. That was read afterwards, from six worlds, and each
+of them was the own world of one of the two sides.
+
+Experiment 76 tests it in worlds that are neither side's own. The same
+two sides, the brains of 37,500 and of 30,000, play in two worlds from
+after this world thinned and in two from before. Beside them they play
+in three worlds of other runs, to see whether the gain leaves the world
+it was made in.
+
+<!-- thesis E76 -->
+> [!quote] The thesis of Experiment 76, written down before any of its runs existed
+> **The claim.** What the brains of the world with 30 numbers and seed 6301 gained after iteration 30,000 belongs to its thin worlds. Played in worlds of eras that are neither side's own, its brains of 37,500 beat those of 30,000 in the worlds from after the world thinned, and do not in the worlds from before.
+>
+> **Why it would be so.** In Experiment 75 the brains of 37,500 held 0.678 of the agents against those of 30,000 in their own world and 0.514 in the world of 30,000. Read afterwards with Experiment 74, the later brains of a pair won in each of the three worlds from 31,500 on, which have 2.7, 3.7 and 7.7 links to an agent (0.577 to 0.808, but for the last step, 37,500 against 34,500), and the two sides were level in the three worlds up to 30,000, which have 26.0, 15.0 and 9.9 links (0.488 to 0.554). The world grew threefold between 30,000 and 31,500, by children that lived, and that is when an agent first had few neighbours; the brains of 30,000, and their forebears for 7,500 iterations, did not live so. If the gain is a way to live with few neighbours, it shows in any thin world of this run and in no dense one, whoever's era that world is. It may be otherwise. The pattern was read afterwards, from six worlds. The gain may belong to the one world the later brains come from, as a fit to its very state: then it is smaller or gone in the worlds of 33,000 and 36,000, which they left 4,500 and 1,500 iterations before. And the worlds of 30,000 and 37,500 are close in links (9.9 and 7.7) and far apart in the result, so the links may not be what matters. Inside this run a thin world is also a late one, and the two cannot be told apart there; the worlds of other runs, reported beside, speak to that.
+>
+> **It holds if:** A contest plays 100 iterations in a kept world, under that run's rules, with the brains of iterations 37,500 and 30,000 of the run of Experiment 73 (30 numbers, seed 6301) dealt to its agents by coin. A coin is two contests with one deal, the two sides in swapped places; a score is the mean of its coins and its band two standard errors either side. Four worlds of the same world are played in, eight coins each, none of them played in by any contest before: after it thinned, the worlds of 33,000 (6,171 agents, 2.9 links to an agent) and of 36,000 (2,918 agents, 5.9 links), kept by the run of Experiment 73; before, the worlds of 24,000 (1,094 agents, 24.3 links) and of 28,500 (2,582 agents, 9.7 links), kept by the run of Experiment 71. The thesis holds if the share of the agents of the brains of 37,500 over the 16 coins of the two worlds after has a band that lies wholly above 0.5 and wholly above the band of the 16 coins of the two worlds before.
+>
+> **It fails if:** The band of the two worlds after includes 0.5 or lies below it, or the two bands overlap. Reported beside it, with no line drawn: each of the four worlds; the same brains in three worlds of other runs, eight coins each, which are the world with 30 numbers and seed 6302 at 33,500 (970 agents, 26.8 links, a world of equals) and at 37,500 (2,958 agents, 8.0 links, 44% of them with one link, in a burst of births), and the world with 50 numbers and seed 6302 at 37,500 (1,367 agents, 18.6 links, a world of equals); and the share of the tokens. Known before: the same pair held 0.514 in the world of 30,000 and 0.678 in the world of 37,500.
+<!-- /thesis -->
+
+*Planned; the result follows here when the contests are played.*
+
+<!-- runs E76 -->
+> [!info]- The trials behind this page
+> **112 trials**, contests: the world of one era, its agents given brains drawn by coin from two eras, every mutation off, and the later era's share of the agents counted at the end; each plays 100 iterations, from a world another run kept in its archive.
+>
+> - **37,500 against 30,000 in this world at 24,000** — 16 trials: worlds `B1-40000-142067-s7101-oncc8e47`; as they were at iteration 24,000; brains kept by `B1-40000-142067-s7301-on2e1434`; eras 30,000, 37,500; coins 7,601 to 7,608, every 1.
+> - **37,500 against 30,000 in this world at 28,500** — 16 trials: worlds `B1-40000-142067-s7101-oncc8e47`; as they were at iteration 28,500; brains kept by `B1-40000-142067-s7301-on2e1434`; eras 30,000, 37,500; coins 7,609 to 7,616, every 1.
+> - **37,500 against 30,000 in this world at 33,000** — 16 trials: worlds `B1-40000-142067-s7301-on2e1434`; as they were at iteration 33,000; brains kept by `B1-40000-142067-s7301-on2e1434`; eras 30,000, 37,500; coins 7,617 to 7,624, every 1.
+> - **37,500 against 30,000 in this world at 36,000** — 16 trials: worlds `B1-40000-142067-s7301-on2e1434`; as they were at iteration 36,000; brains kept by `B1-40000-142067-s7301-on2e1434`; eras 30,000, 37,500; coins 7,625 to 7,632, every 1.
+> - **37,500 against 30,000 in the world of 30 numbers and seed 6302 at 33,500** — 16 trials: worlds `B1-40000-142067-s7301-on27ebc1`; as they were at iteration 33,500; brains kept by `B1-40000-142067-s7301-on2e1434`; eras 30,000, 37,500; coins 7,633 to 7,640, every 1.
+> - **37,500 against 30,000 in the world of 30 numbers and seed 6302 at 37,500** — 16 trials: worlds `B1-40000-142067-s7301-on27ebc1`; brains kept by `B1-40000-142067-s7301-on2e1434`; eras 30,000, 37,500; coins 7,641 to 7,648, every 1.
+> - **37,500 against 30,000 in the world of 50 numbers and seed 6302 at 37,500** — 16 trials: worlds `B1-40000-eee3e3-s7301-onbbfeaa`; brains kept by `B1-40000-142067-s7301-on2e1434`; eras 30,000, 37,500; coins 7,649 to 7,656, every 1.
+>
+> To play these trials again: `python3 gol_lab.py run E76`.
+<!-- /runs -->
+
 ### A few who play otherwise
 
 <!-- experiment E62 -->
@@ -2132,6 +2175,7 @@ Experiments 69, 70 and 71 by `python3 research/efficient/E50/e69.py` (with
 `E70` or `E71` after it), the stars of Experiment 70 by `e70_star.py` and
 the turnover of brains in Experiment 71 by `e71_lines.py`; Experiment 72 by
 `python3 research/efficient/E50/e72.py`, Experiment 73 by `e73.py`,
-Experiment 74 by `e74.py` and Experiment 75 by `e75.py`. What the agents
+Experiment 74 by `e74.py`, Experiment 75 by `e75.py` and Experiment 76 by
+`e76.py`. What the agents
 of the world of equals do is read from the statistics of Experiment 53's
 runs by `python3 research/efficient/E50/e53.py`.
