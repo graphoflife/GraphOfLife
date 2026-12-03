@@ -46,6 +46,7 @@ const RunsView = {
     document.getElementById('newRun').addEventListener('click', () => this.openDialog());
     this.bindTools();
     this.helpify(this.form);
+    this.bindTabs();
     document.getElementById('simDialogClose').addEventListener('click', () => this.closeDialog());
     document.getElementById('simDialogCancel').addEventListener('click', () => this.closeDialog());
     document.getElementById('settingsDialogClose')
@@ -55,6 +56,7 @@ const RunsView = {
       input.addEventListener('input', () => {
         this.syncDependentFields();
         this.updateDerived();
+        this.countChanges();
       });
     }
     this.syncDependentFields();
@@ -203,6 +205,7 @@ const RunsView = {
     document.getElementById('runName').value = '';
     this.errorEl.textContent = '';
     this.errorEl.classList.remove('ok');
+    if (this.tabs) this.showTab(this.tabs[0]);
     this.dialog.showModal();
   },
 
@@ -441,12 +444,77 @@ const RunsView = {
     }
     this.syncDependentFields();
     this.updateDerived();
+    this.countChanges();
   },
 
   applyDefaults() {
     if (!this.defaults) return;
     this.fillForm(this.defaults.config);
+    // What the form holds when every setting is at its default: the tabs count
+    // their changed settings against it.
+    this.defaultValues = this.formValues();
+    this.countChanges();
     this.errorEl.textContent = '';
+  },
+
+  // The settings are in tabs, one for each part of a world's life. A tab is a
+  // button that shows its panel and hides the others; the arrow keys move along
+  // the row, as in any list of tabs.
+  bindTabs() {
+    this.tabs = [...this.form.querySelectorAll('.config-tab')];
+    this.tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => this.showTab(tab));
+      tab.addEventListener('keydown', e => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        const next = this.tabs[(i + step + this.tabs.length) % this.tabs.length];
+        this.showTab(next);
+        next.focus();
+      });
+    });
+    // A field that fails the browser's own check cannot be shown its message
+    // while its panel is hidden: open the tab it is on first. `invalid` does
+    // not bubble, so it is caught on the way down.
+    this.form.addEventListener('invalid', e => {
+      const panel = e.target.closest('.config-panel');
+      if (panel && panel.hidden) this.showTab(document.getElementById(panel.getAttribute('aria-labelledby')));
+    }, true);
+  },
+  showTab(tab) {
+    for (const other of this.tabs) {
+      const on = other === tab;
+      other.classList.toggle('active', on);
+      other.setAttribute('aria-selected', String(on));
+      other.tabIndex = on ? 0 : -1;
+      document.getElementById(other.getAttribute('aria-controls')).hidden = !on;
+    }
+    this.form.querySelector('.sim-dialog-body').scrollTop = 0;
+  },
+  formValues() {
+    const values = {};
+    for (const input of this.form.querySelectorAll('[data-cfg]')) {
+      values[input.dataset.cfg] = input.type === 'checkbox' ? input.checked : String(input.value).trim();
+    }
+    return values;
+  },
+  // On each tab, how many of its settings are not at their defaults. A setting
+  // that is switched off by another (greyed out) is not counted.
+  countChanges() {
+    if (!this.defaultValues || !this.tabs) return;
+    const now = this.formValues();
+    for (const tab of this.tabs) {
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      let changed = 0;
+      for (const input of panel.querySelectorAll('[data-cfg]')) {
+        if (!input.disabled && now[input.dataset.cfg] !== this.defaultValues[input.dataset.cfg]) changed += 1;
+      }
+      const badge = tab.querySelector('.config-tab-count');
+      badge.hidden = changed === 0;
+      badge.textContent = changed || '';
+      badge.title = changed === 1 ? '1 setting on this tab is not at its default'
+                                  : `${changed} settings on this tab are not at their defaults`;
+    }
   },
 
   /**

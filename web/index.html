@@ -169,8 +169,6 @@
   <div class="ex">
     <div class="ex-body">
       <div class="ex-stage">
-        <!-- The machine's digits behind the picture, as on the front page. -->
-        <canvas id="explainGlyphs" class="ex-glyphs" aria-hidden="true"></canvas>
         <canvas id="explainCanvas"></canvas>
       </div>
       <!-- The words and the script share one column: the explanation on top of
@@ -244,433 +242,519 @@
   </div>
 
   <form id="newRunForm" class="config-form">
+    <!-- The settings in tabs, one for each part of a world's life. A tab says how
+         many of its settings differ from the defaults, so a change made on a tab
+         that is not open is still in sight. -->
+    <div class="config-tabs" role="tablist" aria-label="Groups of settings">
+      <button type="button" class="config-tab active" role="tab" id="cfgTab_world" aria-controls="cfgPanel_world" aria-selected="true">World<span class="config-tab-count" hidden></span></button>
+      <button type="button" class="config-tab" role="tab" id="cfgTab_brain" aria-controls="cfgPanel_brain" aria-selected="false" tabindex="-1">Brain<span class="config-tab-count" hidden></span></button>
+      <button type="button" class="config-tab" role="tab" id="cfgTab_mutation" aria-controls="cfgPanel_mutation" aria-selected="false" tabindex="-1">Mutation<span class="config-tab-count" hidden></span></button>
+      <button type="button" class="config-tab" role="tab" id="cfgTab_births" aria-controls="cfgPanel_births" aria-selected="false" tabindex="-1">Births<span class="config-tab-count" hidden></span></button>
+      <button type="button" class="config-tab" role="tab" id="cfgTab_game" aria-controls="cfgPanel_game" aria-selected="false" tabindex="-1">Game<span class="config-tab-count" hidden></span></button>
+      <button type="button" class="config-tab" role="tab" id="cfgTab_links" aria-controls="cfgPanel_links" aria-selected="false" tabindex="-1">Links<span class="config-tab-count" hidden></span></button>
+      <button type="button" class="config-tab" role="tab" id="cfgTab_death" aria-controls="cfgPanel_death" aria-selected="false" tabindex="-1">Death<span class="config-tab-count" hidden></span></button>
+      <button type="button" class="config-tab" role="tab" id="cfgTab_record" aria-controls="cfgPanel_record" aria-selected="false" tabindex="-1">Recording<span class="config-tab-count" hidden></span></button>
+    </div>
     <div class="sim-dialog-body">
-    <div class="config-columns">
-      <div class="config-column">
+    <section class="config-panel" role="tabpanel" id="cfgPanel_world" aria-labelledby="cfgTab_world">
+      <p class="config-panel-note">How many tokens the world holds and the network it starts as.</p>
+      <div class="config-columns">
         <fieldset>
-          <legend>Simulation options</legend>
-        <div class="field">
-          <label for="cfg_total_tokens">Total tokens</label>
-          <input type="number" id="cfg_total_tokens" data-cfg="total_tokens" min="1" step="1">
-        </div>
-        <div class="field">
-          <label for="cfg_tokens_created_per_phase">Created per phase</label>
-          <input type="number" id="cfg_tokens_created_per_phase" data-cfg="tokens_created_per_phase" min="0" step="1">
-        </div>
-        <div class="field checkbox">
-          <label><input type="checkbox" id="cfg_exchange_messages" data-cfg="exchange_messages"> Exchange messages</label>
-          <small>A short vector to every neighbour and one to itself, delivered at the end of the phase so everyone reads the same generation. The one to itself is its only memory.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_message_amount">Message size</label>
-          <input type="number" id="cfg_message_amount" data-cfg="message_amount" min="0" step="1">
-        </div>
-        <div class="field checkbox">
-          <label><input type="checkbox" id="cfg_message_prepass" data-cfg="message_prepass"> Message pre-pass</label>
-          <small>An extra look at the start of each phase, for talking only, so the pass that acts reads messages written from the graph as it stands rather than from a phase ago. Costs a second forward pass per agent.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_random_input_amount">Noise inputs</label>
-          <input type="number" id="cfg_random_input_amount" data-cfg="random_input_amount" min="0" step="1">
-          <small>Numbers drawn fresh for every look, meaning nothing. Without them two agents seeing the same neighbourhood must act alike; with them, the same situation can be answered differently. What lets an agent gamble.</small>
-        </div>
-        <div class="field checkbox">
-          <label><input type="checkbox" id="cfg_allow_handover" data-cfg="allow_handover"> Allow handover</label>
-          <small>A parent may give one of its own connections to the newborn.</small>
-        </div>
-        <div class="field checkbox">
-          <label><input type="checkbox" id="cfg_allow_revolutions" data-cfg="allow_revolutions"> Allow revolutions</label>
-          <small>Off, a node goes to whoever staked most, ties at random. This and handover change the brain's outputs, so neither can be altered later.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_contest">A contested node goes to</label>
-          <select id="cfg_contest" data-cfg="contest">
-            <option value="largest">The largest stake</option>
-            <option value="lottery">A staker drawn by lottery</option>
-          </select>
-          <small>The lottery draws the taker with a chance in proportion to its
-            stake, so a small stake can win and the largest can lose. It needs
-            revolutions off.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_revolt_tokens">A revolutionary token counts for</label>
-          <select id="cfg_revolt_tokens" data-cfg="revolt_tokens">
-            <option value="both">The staker's claim and the coalition</option>
-            <option value="separate">The coalition alone</option>
-          </select>
-          <small>Both: a stake counts whole for its staker's claim to be the
-            largest, and its revolutionary part again for the coalition, so
-            flagging costs nothing. The coalition alone: a staker gives up its
-            own claim on every token it flags. It needs revolutions.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_wealth_guard">Against a rich agent's stake</label>
-          <select id="cfg_wealth_guard" data-cfg="wealth_guard">
-            <option value="off">Nothing: the largest stake rule alone</option>
-            <option value="heads">A coalition counted by heads</option>
-            <option value="limit">A limit on a stake</option>
-            <option value="level">Tokens level across links</option>
-          </select>
-          <small>By heads: each agent that flags a token on a node counts one
-            against the largest staker, whatever it holds. A limit: an agent
-            stakes on another's node at most what that node's agent holds, and
-            the rest stays at home. Levelling: after every game one token
-            passes across each link from the richer end to the poorer, if they
-            differ by two or more. Each needs stakes placed all at once.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_pool">Stakes are pooled by</label>
-          <select id="cfg_pool" data-cfg="pool">
-            <option value="off">Nobody: every staker alone</option>
-            <option value="genotype">Genotype: agents with one brain</option>
-            <option value="family">Family: one family tag</option>
-          </select>
-          <small>Pooled stakes count as one side's; the side with most takes
-            the node, and the owner keeps it if its side wins. A brain sees
-            whether a candidate is on its side. Family needs a tag rate above
-            0, and pooling needs the stakes placed all at once.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_allocation">Tokens are staked</label>
-          <select id="cfg_allocation" data-cfg="allocation">
-            <option value="full">All at once</option>
-            <option value="weakest_first">A token at a time, weakest first</option>
-            <option value="strongest_first">A token at a time, strongest first</option>
-          </select>
-          <small>All at once: every agent looks once and places all its tokens.
-            A token at a time, as the original engine played: in rounds, each
-            agent placing one token per round, after looking again at the game
-            as it stands (who has staked what on each neighbour so far). Weakest
-            first, everyone with a token left places one each round, so the
-            richest places its last ones alone. Strongest first, only the
-            agents with the most tokens left place one, so the richest starts
-            alone and everyone places a last token in the last round. Slower to
-            play, the more tokens the richest agent holds.</small>
-        </div>
-        <div class="field checkbox">
-          <label><input type="checkbox" id="cfg_allow_gifting" data-cfg="allow_gifting"> Allow gifting</label>
-          <small>An agent may hand tokens to a neighbour during reproduction, asking
-            nothing back, out of whatever reproduction left it. Tokens crossing a
-            connection also count as use of it, so a gift is the one way to
-            deliberately keep a link that would otherwise lapse — and an agent is
-            shown, for each neighbour, whether the link between them is about to.
-            Adds outputs and an input, so it cannot be altered later.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_prune_after">Unused links die</label>
-          <select id="cfg_prune_after" data-cfg="prune_after">
-            <option value="reproduction">After the reproduction phase</option>
-            <option value="blotto">After the game phase</option>
-            <option value="both">After both phases</option>
-          </select>
-          <small>When the accounting falls due. Settling up after reproduction is
-            what gives a gift somewhere to land: an agent sees a connection about
-            to lapse and can spend to save it in the same phase.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_inactive_window">A link counts as used within</label>
-          <select id="cfg_inactive_window" data-cfg="inactive_window">
-            <option value="iteration">The last whole iteration — both phases</option>
-            <option value="phase">The last phase only</option>
-          </select>
-          <small>How far back the accounting looks. Over a whole iteration a
-            connection that carried a game-phase bid is still in credit when
-            reproduction settles up. A newly made connection counts as used either
-            way, so a newborn's links are never cut before anyone can use them.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_redistribution">The estate of the dead goes</label>
-          <select id="cfg_redistribution" data-cfg="redistribution">
-            <option value="uniform">Evenly over the survivors</option>
-            <option value="by_tokens">Weighted by what each already holds</option>
-            <option value="poorest">To the poorest first, raised to one level</option>
-            <option value="newborns">To the children born this iteration</option>
-            <option value="parents">To this iteration's parents, once per child</option>
-            <option value="children">To the dead agent's own children</option>
-            <option value="local">To the nearest living agents, through the network</option>
-          </select>
-          <small>Evenly makes each cull a leveller. Weighted makes it the opposite —
-            the largest holders take most of what the dead leave, and every cull
-            concentrates rather than spreads. To the poorest fills the lowest
-            holdings first, like water on an uneven floor. To the newborns or to
-            their parents rewards having children; in an iteration without births
-            the estate is shared out evenly. To the dead agent's own children keeps
-            an estate in the family; one without a living child is shared out
-            evenly. To the nearest living agents lets each estate flow through the
-            network, step by step, to the living around the dead.</small>
-        </div>
-        <div class="field checkbox">
-          <label><input type="checkbox" id="cfg_random_decisions" data-cfg="random_decisions"> Random decisions</label>
-          <small>The control. Agents never read their inputs: every decision is
-            taken from noise instead. Everything else is unchanged, so running
-            this beside an ordinary simulation isolates one question &mdash;
-            whether attending to the world is doing anything at all. Any
-            measurement that looks the same here is not measuring evolution.</small>
-        </div>
+          <legend>Tokens</legend>
+          <div class="field">
+            <label for="cfg_total_tokens">Total tokens</label>
+            <input type="number" id="cfg_total_tokens" data-cfg="total_tokens" min="1" step="1">
+          </div>
+          <div class="field">
+            <label for="cfg_tokens_created_per_phase">Created per phase</label>
+            <input type="number" id="cfg_tokens_created_per_phase" data-cfg="tokens_created_per_phase" min="0" step="1">
+          </div>
         </fieldset>
-      </div>
-      <div class="config-column">
         <fieldset>
-          <legend>Seed graph</legend>
+          <legend>Starting network</legend>
           <small class='fieldset-note'>The seed fixes the starting graph <em>and</em> every random choice after it. Same seed and settings, same run. Left blank, one is drawn and written down.</small>
-        <div class="field">
-          <label for="cfg_n_nodes">Nodes <span class="hint">(0 = auto)</span></label>
-          <input type="number" id="cfg_n_nodes" data-cfg="n_nodes" min="0" step="1">
-        </div>
-        <div class="field">
-          <label for="cfg_k_neighbors">Neighbors k <span class="hint">(0 = auto)</span></label>
-          <input type="number" id="cfg_k_neighbors" data-cfg="k_neighbors" min="0" step="1">
-        </div>
-        <div class="field">
-          <label for="cfg_rewire_p">Shortcuts <span class="hint">(0 = plain ring)</span></label>
-          <input type="number" id="cfg_rewire_p" data-cfg="rewire_p" min="0" max="1" step="0.01">
-          <small>Chance that a starting link reaches somewhere far off rather than
-            to a neighbour. This shapes the graph the run begins on and nothing
-            after that.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_seed">Seed <span class="hint">(blank = random)</span></label>
-          <input type="number" id="cfg_seed" data-cfg="seed" step="1">
-        </div>
-        </fieldset>
-        <fieldset>
-          <legend>Run control</legend>
-        <div class="field">
-          <label for="cfg_extinction_threshold">Extinction below</label>
-          <input type="number" id="cfg_extinction_threshold" data-cfg="extinction_threshold" min="0" step="1">
-        </div>
-        <div class="field">
-          <label for="cfg_checkpoint_every">Checkpoint every</label>
-          <input type="number" id="cfg_checkpoint_every" data-cfg="checkpoint_every" min="0" step="1">
-        </div>
-        <div class="field">
-          <label for="cfg_archive_every">Keep a world every <span class="hint">(0 = never)</span></label>
-          <input type="number" id="cfg_archive_every" data-cfg="archive_every" min="0" step="1">
-          <small>A whole world kept every this many iterations, beside the run, for comparing the brains of different moments.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_export_every">Record every</label>
-          <input type="number" id="cfg_export_every" data-cfg="export_every" min="1" step="1">
-        </div>
-        <div class="field checkbox">
-          <label><input type="checkbox" id="cfg_export_decisions" data-cfg="export_decisions"> Record decisions</label>
-        </div>
+          <div class="field">
+            <label for="cfg_n_nodes">Nodes <span class="hint">(0 = auto)</span></label>
+            <input type="number" id="cfg_n_nodes" data-cfg="n_nodes" min="0" step="1">
+          </div>
+          <div class="field">
+            <label for="cfg_k_neighbors">Neighbors k <span class="hint">(0 = auto)</span></label>
+            <input type="number" id="cfg_k_neighbors" data-cfg="k_neighbors" min="0" step="1">
+          </div>
+          <div class="field">
+            <label for="cfg_rewire_p">Shortcuts <span class="hint">(0 = plain ring)</span></label>
+            <input type="number" id="cfg_rewire_p" data-cfg="rewire_p" min="0" max="1" step="0.01">
+            <small>Chance that a starting link reaches somewhere far off rather than
+              to a neighbour. This shapes the graph the run begins on and nothing
+              after that.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_seed">Seed <span class="hint">(blank = random)</span></label>
+            <input type="number" id="cfg_seed" data-cfg="seed" step="1">
+          </div>
         </fieldset>
       </div>
-      <div class="config-column">
+    </section>
+    <section class="config-panel" role="tabpanel" id="cfgPanel_brain" aria-labelledby="cfgTab_brain" hidden>
+      <p class="config-panel-note">What decides for an agent: the brain's shape, and what it sees and says.</p>
+      <div class="config-columns">
         <fieldset>
-          <legend>Brain</legend>
+          <legend>Shape</legend>
           <small class='fieldset-note'>Choosing a kind fills in the layers and mutation rate it wants: binary units carry a bit each, so they need wider layers and a gentler rate.</small>
-        <div class="field">
-          <label for="cfg_brain_kind">Kind</label>
-          <select id="cfg_brain_kind" data-cfg="brain_kind">
-            <option value="float">Float — 64-bit weights</option>
-            <option value="float16">Float16 — quarter the memory</option>
-            <option value="binary">Binary — weights of -1, 0, +1</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="cfg_brain_bits">Bits per input <span class="hint">(binary only)</span></label>
-          <input type="number" id="cfg_brain_bits" data-cfg="brain_bits" min="2" max="64" step="1">
-        </div>
-        <div class="field">
-          <label for="cfg_hidden_layers">Hidden layers</label>
-          <input type="text" id="cfg_hidden_layers" data-cfg="hidden_layers" placeholder="50, 45, 40">
-        </div>
-        <div class="field">
-          <label for="cfg_hidden_activation">Hidden units' curve</label>
-          <select id="cfg_hidden_activation" data-cfg="hidden_activation">
-            <option value="sigmoid">Sigmoid (0 to 1)</option>
-            <option value="tanh">Tanh (−1 to 1, centred on zero)</option>
-          </select>
-          <small>A sigmoid passes on at most a quarter of a change, so a brain of
-            several layers barely responds to what it sees; tanh lets a change
-            through deep brains. Float brains only.</small>
-        </div>
+          <div class="field">
+            <label for="cfg_brain_kind">Kind</label>
+            <select id="cfg_brain_kind" data-cfg="brain_kind">
+              <option value="float">Float — 64-bit weights</option>
+              <option value="float16">Float16 — quarter the memory</option>
+              <option value="binary">Binary — weights of -1, 0, +1</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cfg_brain_bits">Bits per input <span class="hint">(binary only)</span></label>
+            <input type="number" id="cfg_brain_bits" data-cfg="brain_bits" min="2" max="64" step="1">
+          </div>
+          <div class="field">
+            <label for="cfg_hidden_layers">Hidden layers</label>
+            <input type="text" id="cfg_hidden_layers" data-cfg="hidden_layers" placeholder="50, 45, 40">
+          </div>
+          <div class="field">
+            <label for="cfg_hidden_activation">Hidden units' curve</label>
+            <select id="cfg_hidden_activation" data-cfg="hidden_activation">
+              <option value="sigmoid">Sigmoid (0 to 1)</option>
+              <option value="tanh">Tanh (−1 to 1, centred on zero)</option>
+            </select>
+            <small>A sigmoid passes on at most a quarter of a change, so a brain of
+              several layers barely responds to what it sees; tanh lets a change
+              through deep brains. Float brains only.</small>
+          </div>
         </fieldset>
         <fieldset>
-          <legend>Mutation</legend>
-        <div class="field">
-          <label for="cfg_mutation_probability">Probability</label>
-          <input type="number" id="cfg_mutation_probability" data-cfg="mutation_probability" min="0" max="1" step="0.01">
-        </div>
-        <div class="field">
-          <label for="cfg_mutation_noise_std">Noise std</label>
-          <input type="number" id="cfg_mutation_noise_std" data-cfg="mutation_noise_std" min="0" step="0.01">
-        </div>
-        <div class="field">
-          <label for="cfg_mutation_sparsity">Sparsity</label>
-          <input type="number" id="cfg_mutation_sparsity" data-cfg="mutation_sparsity" min="0" max="1" step="0.01">
-        </div>
-        <div class="field">
-          <label for="cfg_mutation_numbers">Numbers changed</label>
-          <input type="number" id="cfg_mutation_numbers" data-cfg="mutation_numbers" min="0" step="1">
-          <small>A mutation changes exactly this many of a brain's numbers and redraws nothing. 0: the share above.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_tag_rate">New family</label>
-          <input type="number" id="cfg_tag_rate" data-cfg="tag_rate" min="0" max="1" step="0.01">
-          <small>Under family pools: the chance that a brain which mutates starts a family of its own.</small>
-        </div>
-        <div class="field checkbox">
-          <label><input type="checkbox" id="cfg_mutate_on_replication" data-cfg="mutate_on_replication"> Only when copied</label>
-          <small>A brain changes only when it is copied — into a child, or into a node its owner won — and never after the game where it sits.</small>
-        </div>
-        <div class="field checkbox">
-          <label><input type="checkbox" id="cfg_inherited_step" data-cfg="inherited_step"> Each brain inherits its step</label>
-          <small>Every brain carries how many of its numbers a mutation changes; a copy keeps it, and a mutation first doubles or halves it.</small>
-        </div>
+          <legend>What a brain sees and says</legend>
+          <div class="field checkbox">
+            <label><input type="checkbox" id="cfg_exchange_messages" data-cfg="exchange_messages"> Exchange messages</label>
+            <small>A short vector to every neighbour and one to itself, delivered at the end of the phase so everyone reads the same generation. The one to itself is its only memory.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_message_amount">Message size</label>
+            <input type="number" id="cfg_message_amount" data-cfg="message_amount" min="0" step="1">
+          </div>
+          <div class="field checkbox">
+            <label><input type="checkbox" id="cfg_message_prepass" data-cfg="message_prepass"> Message pre-pass</label>
+            <small>An extra look at the start of each phase, for talking only, so the pass that acts reads messages written from the graph as it stands rather than from a phase ago. Costs a second forward pass per agent.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_self_message">What an agent writes to itself</label>
+            <select id="cfg_self_message" data-cfg="self_message">
+              <option value="own">What its own column says</option>
+              <option value="largest">The largest of what it writes to anyone</option>
+            </select>
+            <small>Every neighbour reads what an agent wrote to itself. The largest of
+              what it writes to anyone lets a mark one column makes — a stranger
+              next door — reach every neighbour a phase later.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_random_input_amount">Noise inputs</label>
+            <input type="number" id="cfg_random_input_amount" data-cfg="random_input_amount" min="0" step="1">
+            <small>Numbers drawn fresh for every look, meaning nothing. Without them two agents seeing the same neighbourhood must act alike; with them, the same situation can be answered differently. What lets an agent gamble.</small>
+          </div>
         </fieldset>
         <fieldset>
-          <legend>Open-ended evolution</legend>
-          <small class='fieldset-note'>The rules added for open-ended evolution (the notebook's topic <em>Changing the rules</em>). All off by default; each answers one way a world fell apart once its brains could see.</small>
-        <div class="field">
-          <label for="cfg_incumbency">Home advantage <span class="hint">(1 = none)</span></label>
-          <input type="number" id="cfg_incumbency" data-cfg="incumbency" min="0.1" step="0.1">
-          <small>How many times over an agent's stake on its own node counts when the game decides who takes it.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_birth_links">Links at birth <span class="hint">(0 = chosen)</span></label>
-          <input type="number" id="cfg_birth_links" data-cfg="birth_links" min="0" step="1">
-          <small>A newborn joins its parent and this many of the parent's neighbours, at random, so every birth closes triangles.</small>
-        </div>
-        <div class="field checkbox">
-          <label><input type="checkbox" id="cfg_mend_on_death" data-cfg="mend_on_death"> Mend on death</label>
-          <small>The neighbours of an agent that dies are joined where its death would have left them apart, so no death can split the world.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_prune_needs">Unused links need <span class="hint">(shared neighbours, 0 = none)</span></label>
-          <input type="number" id="cfg_prune_needs" data-cfg="prune_needs" min="0" step="1">
-          <small>An unused link lapses only if its two ends share this many neighbours, so pruning cuts only what is redundant.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_valence">Valence <span class="hint">(0 = no limit)</span></label>
-          <input type="number" id="cfg_valence" data-cfg="valence" min="0" step="1">
-          <small>The most links a brain may choose to hold. An agent at its limit is crowded and has no children.</small>
-        </div>
-        <div class="field checkbox">
-          <label><input type="checkbox" id="cfg_link_token" data-cfg="link_token"> Every link holds a token</label>
-          <small>Whoever makes a link pays one token for it, and gets it back when
-            the link lapses; a dead agent's links give theirs to the agents they
-            joined. The links can never outnumber the tokens.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_link_upkeep">Upkeep of links</label>
-          <select id="cfg_link_upkeep" data-cfg="link_upkeep">
-            <option value="off">None: only use keeps a link</option>
-            <option value="paid_or_used">Paid for or used</option>
-            <option value="paid_only">Paid for only</option>
-          </select>
-          <small>Each brain decides, every iteration, which links to pay a token
-            to keep, never its last token. A link stays if either end pays.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_upkeep_to">Upkeep goes</label>
-          <select id="cfg_upkeep_to" data-cfg="upkeep_to">
-            <option value="end">To the link's other end</option>
-            <option value="estate">Into the estate of the dead</option>
-          </select>
-          <small>Into the estate, it is shared out with the tokens of the dead by
-            the world's rule for them. Needs upkeep.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_keep_home">Kept at home <span class="hint">(share, 0 = none)</span></label>
-          <input type="number" id="cfg_keep_home" data-cfg="keep_home" min="0" max="1" step="0.05">
-          <small>At least this share of an agent's tokens — and never less than one — stays on its own node, and a parent keeps one, so nobody can stake or breed itself to death.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_max_age">Longest life <span class="hint">(0 = none)</span></label>
-          <input type="number" id="cfg_max_age" data-cfg="max_age" min="0" step="1">
-        </div>
-        <div class="field checkbox">
-          <label><input type="checkbox" id="cfg_buy_life" data-cfg="buy_life"> Buy a longer life</label>
-          <small>An agent that has reached the longest life may live on by paying one
-            token an iteration into the estate of the dead — never its last token,
-            so one that has a single token left dies.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_min_child">Smallest child</label>
-          <input type="number" id="cfg_min_child" data-cfg="min_child" min="1" step="1">
-        </div>
-        <div class="field">
-          <label for="cfg_child_floor">A child starts with at least</label>
-          <select id="cfg_child_floor" data-cfg="child_floor">
-            <option value="fixed">The smallest child</option>
-            <option value="neighbours">What its parent's neighbours hold (the median)</option>
-          </select>
-          <small>A child never poorer than the agents it is born among: a world grows only as
-            rich as it is, rather than filling with agents of a token or two.</small>
-        </div>
-        <div class="field checkbox">
-          <label><input type="checkbox" id="cfg_mix_at_birth" data-cfg="mix_at_birth"> Mix brains at birth</label>
-          <small>A newborn's brain is its parent's mixed with a random neighbour's, each hidden unit whole from one or the other, before it mutates.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_mix_mates">The mate is</label>
-          <select id="cfg_mix_mates" data-cfg="mix_mates">
-            <option value="any">Any neighbour</option>
-            <option value="parents">Only a neighbour with a living child</option>
-          </select>
-          <small>Only a parent may be a mate: an agent that never breeds then spreads
-            nothing of its brain through other agents' children. With no such
-            neighbour the newborn's brain is a copy.</small>
-        </div>
-        <div class="field checkbox">
-          <label><input type="checkbox" id="cfg_mate_pays" data-cfg="mate_pays"> The mate pays too</label>
-          <small>Once every birth is made, the mate gives the child as many tokens
-            as the parent did, as far as it can and never its last. Needs mixing.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_self_message">What an agent writes to itself</label>
-          <select id="cfg_self_message" data-cfg="self_message">
-            <option value="own">What its own column says</option>
-            <option value="largest">The largest of what it writes to anyone</option>
-          </select>
-          <small>Every neighbour reads what an agent wrote to itself. The largest of
-            what it writes to anyone lets a mark one column makes — a stranger
-            next door — reach every neighbour a phase later.</small>
-        </div>
+          <legend>Without brains</legend>
+          <div class="field checkbox">
+            <label><input type="checkbox" id="cfg_random_decisions" data-cfg="random_decisions"> Random decisions</label>
+            <small>The control. Agents never read their inputs: every decision is
+              taken from noise instead. Everything else is unchanged, so running
+              this beside an ordinary simulation isolates one question &mdash;
+              whether attending to the world is doing anything at all. Any
+              measurement that looks the same here is not measuring evolution.</small>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+    <section class="config-panel" role="tabpanel" id="cfgPanel_mutation" aria-labelledby="cfgTab_mutation" hidden>
+      <p class="config-panel-note">How a brain changes when it is copied.</p>
+      <div class="config-columns">
+        <fieldset>
+          <legend>How often and how much</legend>
+          <div class="field">
+            <label for="cfg_mutation_probability">Probability</label>
+            <input type="number" id="cfg_mutation_probability" data-cfg="mutation_probability" min="0" max="1" step="0.01">
+          </div>
+          <div class="field">
+            <label for="cfg_mutation_noise_std">Noise std</label>
+            <input type="number" id="cfg_mutation_noise_std" data-cfg="mutation_noise_std" min="0" step="0.01">
+          </div>
+          <div class="field">
+            <label for="cfg_mutation_sparsity">Sparsity</label>
+            <input type="number" id="cfg_mutation_sparsity" data-cfg="mutation_sparsity" min="0" max="1" step="0.01">
+          </div>
+          <div class="field">
+            <label for="cfg_mutation_numbers">Numbers changed</label>
+            <input type="number" id="cfg_mutation_numbers" data-cfg="mutation_numbers" min="0" step="1">
+            <small>A mutation changes exactly this many of a brain's numbers and redraws nothing. 0: the share above.</small>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>When, and what is inherited</legend>
+          <div class="field checkbox">
+            <label><input type="checkbox" id="cfg_mutate_on_replication" data-cfg="mutate_on_replication"> Only when copied</label>
+            <small>A brain changes only when it is copied — into a child, or into a node its owner won — and never after the game where it sits.</small>
+          </div>
+          <div class="field checkbox">
+            <label><input type="checkbox" id="cfg_inherited_step" data-cfg="inherited_step"> Each brain inherits its step</label>
+            <small>Every brain carries how many of its numbers a mutation changes; a copy keeps it, and a mutation first doubles or halves it.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_tag_rate">New family</label>
+            <input type="number" id="cfg_tag_rate" data-cfg="tag_rate" min="0" max="1" step="0.01">
+            <small>Under family pools: the chance that a brain which mutates starts a family of its own.</small>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+    <section class="config-panel" role="tabpanel" id="cfgPanel_births" aria-labelledby="cfgTab_births" hidden>
+      <p class="config-panel-note">The first phase of an iteration: what a child gets, and whose brain.</p>
+      <div class="config-columns">
+        <fieldset>
+          <legend>A child</legend>
+          <div class="field">
+            <label for="cfg_min_child">Smallest child</label>
+            <input type="number" id="cfg_min_child" data-cfg="min_child" min="1" step="1">
+          </div>
+          <div class="field">
+            <label for="cfg_child_floor">A child starts with at least</label>
+            <select id="cfg_child_floor" data-cfg="child_floor">
+              <option value="fixed">The smallest child</option>
+              <option value="neighbours">What its parent's neighbours hold (the median)</option>
+            </select>
+            <small>A child never poorer than the agents it is born among: a world grows only as
+              rich as it is, rather than filling with agents of a token or two.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_birth_links">Links at birth <span class="hint">(0 = chosen)</span></label>
+            <input type="number" id="cfg_birth_links" data-cfg="birth_links" min="0" step="1">
+            <small>A newborn joins its parent and this many of the parent's neighbours, at random, so every birth closes triangles.</small>
+          </div>
+          <div class="field checkbox">
+            <label><input type="checkbox" id="cfg_allow_handover" data-cfg="allow_handover"> Allow handover</label>
+            <small>A parent may give one of its own connections to the newborn.</small>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Brains mixed at birth</legend>
+          <div class="field checkbox">
+            <label><input type="checkbox" id="cfg_mix_at_birth" data-cfg="mix_at_birth"> Mix brains at birth</label>
+            <small>A newborn's brain is its parent's mixed with a random neighbour's, each hidden unit whole from one or the other, before it mutates.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_mix_mates">The mate is</label>
+            <select id="cfg_mix_mates" data-cfg="mix_mates">
+              <option value="any">Any neighbour</option>
+              <option value="parents">Only a neighbour with a living child</option>
+            </select>
+            <small>Only a parent may be a mate: an agent that never breeds then spreads
+              nothing of its brain through other agents' children. With no such
+              neighbour the newborn's brain is a copy.</small>
+          </div>
+          <div class="field checkbox">
+            <label><input type="checkbox" id="cfg_mate_pays" data-cfg="mate_pays"> The mate pays too</label>
+            <small>Once every birth is made, the mate gives the child as many tokens
+              as the parent did, as far as it can and never its last. Needs mixing.</small>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Gifts</legend>
+          <div class="field checkbox">
+            <label><input type="checkbox" id="cfg_allow_gifting" data-cfg="allow_gifting"> Allow gifting</label>
+            <small>An agent may hand tokens to a neighbour during reproduction, asking
+              nothing back, out of whatever reproduction left it. Tokens crossing a
+              connection also count as use of it, so a gift is the one way to
+              deliberately keep a link that would otherwise lapse — and an agent is
+              shown, for each neighbour, whether the link between them is about to.
+              Adds outputs and an input, so it cannot be altered later.</small>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+    <section class="config-panel" role="tabpanel" id="cfgPanel_game" aria-labelledby="cfgTab_game" hidden>
+      <p class="config-panel-note">The second phase: how agents stake their tokens, and who takes a node.</p>
+      <div class="config-columns">
+        <fieldset>
+          <legend>Staking</legend>
+          <div class="field">
+            <label for="cfg_allocation">Tokens are staked</label>
+            <select id="cfg_allocation" data-cfg="allocation">
+              <option value="full">All at once</option>
+              <option value="weakest_first">A token at a time, weakest first</option>
+              <option value="strongest_first">A token at a time, strongest first</option>
+            </select>
+            <small>All at once: every agent looks once and places all its tokens.
+              A token at a time, as the original engine played: in rounds, each
+              agent placing one token per round, after looking again at the game
+              as it stands (who has staked what on each neighbour so far). Weakest
+              first, everyone with a token left places one each round, so the
+              richest places its last ones alone. Strongest first, only the
+              agents with the most tokens left place one, so the richest starts
+              alone and everyone places a last token in the last round. Slower to
+              play, the more tokens the richest agent holds.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_keep_home">Kept at home <span class="hint">(share, 0 = none)</span></label>
+            <input type="number" id="cfg_keep_home" data-cfg="keep_home" min="0" max="1" step="0.05">
+            <small>At least this share of an agent's tokens — and never less than one — stays on its own node, and a parent keeps one, so nobody can stake or breed itself to death.</small>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Who takes a node</legend>
+          <div class="field">
+            <label for="cfg_contest">A contested node goes to</label>
+            <select id="cfg_contest" data-cfg="contest">
+              <option value="largest">The largest stake</option>
+              <option value="lottery">A staker drawn by lottery</option>
+            </select>
+            <small>The lottery draws the taker with a chance in proportion to its
+              stake, so a small stake can win and the largest can lose. It needs
+              revolutions off.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_incumbency">Home advantage <span class="hint">(1 = none)</span></label>
+            <input type="number" id="cfg_incumbency" data-cfg="incumbency" min="0.1" step="0.1">
+            <small>How many times over an agent's stake on its own node counts when the game decides who takes it.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_pool">Stakes are pooled by</label>
+            <select id="cfg_pool" data-cfg="pool">
+              <option value="off">Nobody: every staker alone</option>
+              <option value="genotype">Genotype: agents with one brain</option>
+              <option value="family">Family: one family tag</option>
+            </select>
+            <small>Pooled stakes count as one side's; the side with most takes
+              the node, and the owner keeps it if its side wins. A brain sees
+              whether a candidate is on its side. Family needs a tag rate above
+              0, and pooling needs the stakes placed all at once.</small>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Coalitions</legend>
+          <div class="field checkbox">
+            <label><input type="checkbox" id="cfg_allow_revolutions" data-cfg="allow_revolutions"> Allow revolutions</label>
+            <small>Off, a node goes to whoever staked most, ties at random. This and handover change the brain's outputs, so neither can be altered later.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_revolt_tokens">A revolutionary token counts for</label>
+            <select id="cfg_revolt_tokens" data-cfg="revolt_tokens">
+              <option value="both">The staker's claim and the coalition</option>
+              <option value="separate">The coalition alone</option>
+            </select>
+            <small>Both: a stake counts whole for its staker's claim to be the
+              largest, and its revolutionary part again for the coalition, so
+              flagging costs nothing. The coalition alone: a staker gives up its
+              own claim on every token it flags. It needs revolutions.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_wealth_guard">Against a rich agent's stake</label>
+            <select id="cfg_wealth_guard" data-cfg="wealth_guard">
+              <option value="off">Nothing: the largest stake rule alone</option>
+              <option value="heads">A coalition counted by heads</option>
+              <option value="limit">A limit on a stake</option>
+              <option value="level">Tokens level across links</option>
+            </select>
+            <small>By heads: each agent that flags a token on a node counts one
+              against the largest staker, whatever it holds. A limit: an agent
+              stakes on another's node at most what that node's agent holds, and
+              the rest stays at home. Levelling: after every game one token
+              passes across each link from the richer end to the poorer, if they
+              differ by two or more. Each needs stakes placed all at once.</small>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+    <section class="config-panel" role="tabpanel" id="cfgPanel_links" aria-labelledby="cfgTab_links" hidden>
+      <p class="config-panel-note">Which links are cut, what a link costs, and links beyond the neighbourhood.</p>
+      <div class="config-columns">
+        <fieldset>
+          <legend>Links that are cut</legend>
+          <div class="field">
+            <label for="cfg_prune_after">Unused links die</label>
+            <select id="cfg_prune_after" data-cfg="prune_after">
+              <option value="reproduction">After the reproduction phase</option>
+              <option value="blotto">After the game phase</option>
+              <option value="both">After both phases</option>
+            </select>
+            <small>When the accounting falls due. Settling up after reproduction is
+              what gives a gift somewhere to land: an agent sees a connection about
+              to lapse and can spend to save it in the same phase.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_inactive_window">A link counts as used within</label>
+            <select id="cfg_inactive_window" data-cfg="inactive_window">
+              <option value="iteration">The last whole iteration — both phases</option>
+              <option value="phase">The last phase only</option>
+            </select>
+            <small>How far back the accounting looks. Over a whole iteration a
+              connection that carried a game-phase bid is still in credit when
+              reproduction settles up. A newly made connection counts as used either
+              way, so a newborn's links are never cut before anyone can use them.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_prune_needs">Unused links need <span class="hint">(shared neighbours, 0 = none)</span></label>
+            <input type="number" id="cfg_prune_needs" data-cfg="prune_needs" min="0" step="1">
+            <small>An unused link lapses only if its two ends share this many neighbours, so pruning cuts only what is redundant.</small>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>What a link costs</legend>
+          <div class="field">
+            <label for="cfg_valence">Valence <span class="hint">(0 = no limit)</span></label>
+            <input type="number" id="cfg_valence" data-cfg="valence" min="0" step="1">
+            <small>The most links a brain may choose to hold. An agent at its limit is crowded and has no children.</small>
+          </div>
+          <div class="field checkbox">
+            <label><input type="checkbox" id="cfg_link_token" data-cfg="link_token"> Every link holds a token</label>
+            <small>Whoever makes a link pays one token for it, and gets it back when
+              the link lapses; a dead agent's links give theirs to the agents they
+              joined. The links can never outnumber the tokens.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_link_upkeep">Upkeep of links</label>
+            <select id="cfg_link_upkeep" data-cfg="link_upkeep">
+              <option value="off">None: only use keeps a link</option>
+              <option value="paid_or_used">Paid for or used</option>
+              <option value="paid_only">Paid for only</option>
+            </select>
+            <small>Each brain decides, every iteration, which links to pay a token
+              to keep, never its last token. A link stays if either end pays.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_upkeep_to">Upkeep goes</label>
+            <select id="cfg_upkeep_to" data-cfg="upkeep_to">
+              <option value="end">To the link's other end</option>
+              <option value="estate">Into the estate of the dead</option>
+            </select>
+            <small>Into the estate, it is shared out with the tokens of the dead by
+              the world's rule for them. Needs upkeep.</small>
+          </div>
         </fieldset>
         <fieldset>
           <legend>Links to strangers</legend>
           <small class='fieldset-note'>Off by default. An agent reaches beyond its neighbours — paying a token a step, to the agent it enters, unless it reaches for free — and proposes a link where it arrives.</small>
-        <div class="field">
-          <label for="cfg_link_search">Search</label>
-          <select id="cfg_link_search" data-cfg="link_search">
-            <option value="off">Off: links only to the neighbourhood</option>
-            <option value="jump">Jump: as many steps as tokens spent, at once</option>
-            <option value="walk">Walk: a scout one step further each iteration</option>
-            <option value="reach">Reach: as far as its tokens, free</option>
-          </select>
-          <small>A jump goes as far as the agent pays in one iteration and proposes where it ends. A scout goes one step on in every iteration the agent pays for, and the agent proposes wherever it stands when it wants to; then the scout comes home. A reach is a jump that costs nothing: as many steps as the agent's tokens would pay for, so the rich reach further.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_link_steering">Each step goes</label>
-          <select id="cfg_link_steering" data-cfg="link_steering">
-            <option value="random">To a neighbour drawn at random</option>
-            <option value="looking">Where the searcher would most like a link</option>
-          </select>
-          <small>Looking: the searcher's brain sees every neighbour of where it stands and steps to the one it would most like a link with.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_link_consent">A link needs</label>
-          <select id="cfg_link_consent" data-cfg="link_consent">
-            <option value="mutual">Both: the stranger has to agree</option>
-            <option value="forced">Only the one who proposes</option>
-          </select>
-          <small>Either way, nobody at its valence gets a new link.</small>
-        </div>
-        <div class="field">
-          <label for="cfg_proto">The pilots' rules</label>
-          <input id="cfg_proto" data-cfg="proto" type="text" readonly placeholder="none">
-          <small>Rules first played in the pilots' prototype — a lottery for nodes, an input that
-            tells where a brain came from, family tags, brains that grow, a mate that pays.
-            Only the lab's experiments set them; a run made here has none, or those of the run
-            it copies.</small>
-        </div>
+          <div class="field">
+            <label for="cfg_link_search">Search</label>
+            <select id="cfg_link_search" data-cfg="link_search">
+              <option value="off">Off: links only to the neighbourhood</option>
+              <option value="jump">Jump: as many steps as tokens spent, at once</option>
+              <option value="walk">Walk: a scout one step further each iteration</option>
+              <option value="reach">Reach: as far as its tokens, free</option>
+            </select>
+            <small>A jump goes as far as the agent pays in one iteration and proposes where it ends. A scout goes one step on in every iteration the agent pays for, and the agent proposes wherever it stands when it wants to; then the scout comes home. A reach is a jump that costs nothing: as many steps as the agent's tokens would pay for, so the rich reach further.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_link_steering">Each step goes</label>
+            <select id="cfg_link_steering" data-cfg="link_steering">
+              <option value="random">To a neighbour drawn at random</option>
+              <option value="looking">Where the searcher would most like a link</option>
+            </select>
+            <small>Looking: the searcher's brain sees every neighbour of where it stands and steps to the one it would most like a link with.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_link_consent">A link needs</label>
+            <select id="cfg_link_consent" data-cfg="link_consent">
+              <option value="mutual">Both: the stranger has to agree</option>
+              <option value="forced">Only the one who proposes</option>
+            </select>
+            <small>Either way, nobody at its valence gets a new link.</small>
+          </div>
         </fieldset>
       </div>
-    </div>
+    </section>
+    <section class="config-panel" role="tabpanel" id="cfgPanel_death" aria-labelledby="cfgTab_death" hidden>
+      <p class="config-panel-note">Who dies at the end of a phase, and where the tokens of the dead go.</p>
+      <div class="config-columns">
+        <fieldset>
+          <legend>Who dies</legend>
+          <div class="field">
+            <label for="cfg_max_age">Longest life <span class="hint">(0 = none)</span></label>
+            <input type="number" id="cfg_max_age" data-cfg="max_age" min="0" step="1">
+          </div>
+          <div class="field checkbox">
+            <label><input type="checkbox" id="cfg_buy_life" data-cfg="buy_life"> Buy a longer life</label>
+            <small>An agent that has reached the longest life may live on by paying one
+              token an iteration into the estate of the dead — never its last token,
+              so one that has a single token left dies.</small>
+          </div>
+          <div class="field checkbox">
+            <label><input type="checkbox" id="cfg_mend_on_death" data-cfg="mend_on_death"> Mend on death</label>
+            <small>The neighbours of an agent that dies are joined where its death would have left them apart, so no death can split the world.</small>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>The tokens of the dead</legend>
+          <div class="field">
+            <label for="cfg_redistribution">The estate of the dead goes</label>
+            <select id="cfg_redistribution" data-cfg="redistribution">
+              <option value="uniform">Evenly over the survivors</option>
+              <option value="by_tokens">Weighted by what each already holds</option>
+              <option value="poorest">To the poorest first, raised to one level</option>
+              <option value="newborns">To the children born this iteration</option>
+              <option value="parents">To this iteration's parents, once per child</option>
+              <option value="children">To the dead agent's own children</option>
+              <option value="local">To the nearest living agents, through the network</option>
+            </select>
+            <small>Evenly makes each cull a leveller. Weighted makes it the opposite —
+              the largest holders take most of what the dead leave, and every cull
+              concentrates rather than spreads. To the poorest fills the lowest
+              holdings first, like water on an uneven floor. To the newborns or to
+              their parents rewards having children; in an iteration without births
+              the estate is shared out evenly. To the dead agent's own children keeps
+              an estate in the family; one without a living child is shared out
+              evenly. To the nearest living agents lets each estate flow through the
+              network, step by step, to the living around the dead.</small>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+    <section class="config-panel" role="tabpanel" id="cfgPanel_record" aria-labelledby="cfgTab_record" hidden>
+      <p class="config-panel-note">What a run writes down and when it ends. None of it changes what the world does.</p>
+      <div class="config-columns">
+        <fieldset>
+          <legend>What is kept</legend>
+          <div class="field">
+            <label for="cfg_checkpoint_every">Checkpoint every</label>
+            <input type="number" id="cfg_checkpoint_every" data-cfg="checkpoint_every" min="0" step="1">
+          </div>
+          <div class="field">
+            <label for="cfg_archive_every">Keep a world every <span class="hint">(0 = never)</span></label>
+            <input type="number" id="cfg_archive_every" data-cfg="archive_every" min="0" step="1">
+            <small>A whole world kept every this many iterations, beside the run, for comparing the brains of different moments.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_export_every">Record every</label>
+            <input type="number" id="cfg_export_every" data-cfg="export_every" min="1" step="1">
+          </div>
+          <div class="field checkbox">
+            <label><input type="checkbox" id="cfg_export_decisions" data-cfg="export_decisions"> Record decisions</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>When a run ends</legend>
+          <div class="field">
+            <label for="cfg_extinction_threshold">Extinction below</label>
+            <input type="number" id="cfg_extinction_threshold" data-cfg="extinction_threshold" min="0" step="1">
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Rules of the prototype</legend>
+          <div class="field">
+            <label for="cfg_proto">The pilots' rules</label>
+            <input id="cfg_proto" data-cfg="proto" type="text" readonly placeholder="none">
+            <small>Rules first played in the pilots' prototype — a lottery for nodes, an input that
+              tells where a brain came from, family tags, brains that grow, a mate that pays.
+              Only the lab's experiments set them; a run made here has none, or those of the run
+              it copies.</small>
+          </div>
+        </fieldset>
+      </div>
+    </section>
 
     <p class="derived" id="derivedInfo"></p>
     </div>

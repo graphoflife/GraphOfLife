@@ -1206,6 +1206,7 @@ details.control-group[open] > summary h3 { color: var(--text-soft); }
 @media (max-width: 1080px) {
   .config-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sim-dialog .sim-dialog-body { padding: 12px 14px; }
+  .config-tabs { padding: 6px 14px 0; }
 }
 @media (max-width: 1000px) {
   .viewer-layout { grid-template-columns: 1fr !important; }
@@ -2798,6 +2799,58 @@ details.md-callout:not([open]) > summary { margin: 0 !important; }
 .name-in-head { flex: 1 1 auto; max-width: 340px; }
 
 .sim-dialog .config-form { margin: 0; }
+
+/* The settings of a new run, in tabs: one for each part of a world's life, so
+   that a setting is looked for where it acts and not in a list of sixty. The
+   row of tabs stays put while a panel scrolls. */
+.config-tabs {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 8px 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+.config-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: var(--radius) var(--radius) 0 0;
+  color: var(--muted);
+  padding: 7px 13px 6px;
+  cursor: pointer;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.config-tab:hover { color: var(--text); background: rgba(var(--mist-rgb), 0.05); }
+.config-tab.active {
+  color: var(--text-strong);
+  font-weight: 600;
+  background: rgba(var(--accent-rgb), 0.07);
+  border-bottom-color: rgb(var(--accent-rgb));
+}
+/* How many settings on the tab are not at their defaults. */
+.config-tab-count {
+  min-width: 16px;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: rgba(var(--accent-rgb), 0.2);
+  color: var(--text-strong);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+}
+.config-tab-count[hidden] { display: none; }
+.config-panel[hidden] { display: none; }
+.config-panel-note { margin: 0 0 2px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+/* One height for every tab, so the dialog does not jump when the tab changes. */
+.sim-dialog #newRunForm .sim-dialog-body { height: min(560px, calc(100vh - 220px)); }
+.sim-dialog #newRunForm .derived { margin-top: 12px; }
 .sim-dialog .sim-dialog-body { padding: 14px 18px; }
 
 /* Tightened inside the dialog only. The same fields laid out at reading
@@ -3446,11 +3499,8 @@ html:has(.home-stage.is-full) { overflow: hidden; }
 }
 
 .ex-stage { position: relative; overflow: hidden; background: var(--stage); }
-/* The machine's digits under the picture, and the picture over them, drawn
-   on a clear canvas (stepview.js). */
-#explainCanvas,
-.ex-glyphs { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.ex-glyphs { pointer-events: none; }
+/* The picture, drawn on a clear canvas (stepview.js). */
+#explainCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* A decoded title (glyphwall.js's Decoder) wraps between its words, never
    inside one. */
 .decoded-word { display: inline-block; white-space: nowrap; }
@@ -3777,6 +3827,34 @@ html:has(.home-stage.is-full) { overflow: hidden; }
   .ex { padding: 10px; }
   .ex-stage { min-height: 56vw; }
   .ex-code { max-height: 360px; }
+  /* The way through is a bar at the foot of the screen: under the thumb, two
+     buttons wide enough to hit, and in one place whatever the step. At the
+     foot of the words it moved up and down with their length, so the next
+     press was never where the last one had been. */
+  .ex-foot-row,
+  .ex-note.bare .ex-foot-row {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    margin: 0;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    gap: 12px;
+    background: var(--panel);
+    border-top: 1px solid var(--border-strong);
+    box-shadow: 0 -8px 24px rgba(var(--stage-rgb), 0.6);
+  }
+  .ex-nav { flex: 1 1 auto; gap: 10px; }
+  .ex-nav button { flex: 1 1 0; width: auto; height: 50px; border-radius: 8px; }
+  .ex-nav svg { width: 16px; height: 16px; }
+  /* Room for the bar, so the script's last lines are not under it. */
+  #view-explain { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+
+  /* New simulation: the tabs in one row that slides sideways. */
+  .config-tabs { flex-wrap: nowrap; overflow-x: auto; padding: 6px 10px 0; scrollbar-width: none; }
+  .config-tabs::-webkit-scrollbar { display: none; }
+  .config-tab { padding: 9px 12px 8px; }
 
   /* Viewer: the canvas a square-ish window, the play bar in two rows. */
   .canvas-wrap { height: min(78vw, 520px); }
