@@ -308,6 +308,17 @@ they are born in.
   birth phase ends (s3090: 6%; s3054: 16%). There the births say little
   about how long the standing agents live.
 - The two readings agree in rank (a rank correlation of 0.66).
+- **An old agent is an old place, not an old brain.** An agent's age is its
+  node's, and a node taken in the game keeps its age and gets its taker's
+  brain. In the 14 worlds with a median age of ten or more, 49% to 90% of
+  the nodes have another brain after every game (the median over all 82
+  worlds is 51%). The eight worlds in which fewer than 20% of the nodes are
+  taken all have a median age of 0 to 2. So no world of round 3 lets a
+  brain keep a body for long: where the places last the brains are swapped,
+  and where they are not swapped the agents die at once.
+- Experiment 45, which found that round 3's brains stop getting better by
+  iteration 500, played 14 worlds with a median age of 1 to 1.5 among its
+  17; the three older ones (s3080, s3018, s3093) are 8 to 15.5.
 
 ### A9. The same readings on round 3's long-lived worlds (added)
 

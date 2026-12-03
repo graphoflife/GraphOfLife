@@ -112,7 +112,10 @@ No world has passed any part of the test of open-ended evolution
 - **Lives are short.** In 54 of round 3's 82 living worlds the [median](statistics.md#many-worlds-at-once-the-median-bands-the-settled-life-and-the-spread "The middle value: half of the numbers lie below it and half above.")
   agent is at most two iterations old; 14 worlds have a median age of ten
   iterations or more (`research/efficient/RESULTS.md`, card A8, read from
-  the recorded ages on 3 December 2026).
+  the recorded ages on 3 December 2026). And an old agent is an old place,
+  not an old brain: in those 14 worlds 49% to 90% of the nodes get another
+  brain in every game. No world of round 3 lets a brain keep a body for
+  long.
 - **Nothing in one game rewards a body of several agents.** Under the
   lottery every way of staking returns the same on average, and where the
   largest stake wins, a team is worth less than one agent as rich as the
@@ -247,8 +250,9 @@ contact, and rules made local.
 
 - Ten of the fourteen tests of
   [Did evolution happen?](did-evolution-happen.md) were never run.
-- Fourteen worlds of round 3 whose agents are ten iterations old or more
-  by the median, where most others are one or two, were never studied.
+- Whether the brains of round 3's fourteen worlds of old agents get better
+  was never tested: Experiment 45 played 14 worlds of one-iteration lives
+  among its 17.
 - Five plans were written and never played:
   [A source and a sink](a-source-and-a-sink.md),
   [Local rules only](local-rules-only.md),
