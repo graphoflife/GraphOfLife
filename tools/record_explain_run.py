@@ -11,18 +11,18 @@ leaves switched off; this turns it on and writes down what comes back.
 
     python3 tools/record_explain_run.py
 
-The window was not picked by hand. Every mechanic has to appear at least once
-or the Explanation would be describing something the reader cannot see, and the
-world has to stay small enough to follow one agent through it. A search over
-seeds and starting points settled on seed 1 from iteration 96, which runs
-between 19 and 49 agents after its games (68 at most, between a phase's births
-and its cull) and contains, across ten iterations, 48 births, 38 handovers,
-147 revolutions, 222 conquests, 37 pruned links and 6 starvations. Its first
-iteration also loses a piece to the largest-component rule, which is the one
-thing hardest to catch by chance. Searched again on 2026-10-09, when the
-recording no longer held the stages the engine had come to show (the messages
-written before each look, gifts and pruning after reproduction) and the old
-window had grown to hundreds of agents.
+The window was not picked by hand. Its first iteration is the one a reader
+sees first, so that is the one searched for: every mechanic has to show in it
+plainly, and above all the two cleanups, which in most iterations remove only
+an agent or two. A search over 40 seeds and every starting point settled, on
+2026-12-03, on seed 7 from iteration 35, in a world of 1,000 tokens that starts
+with 80 agents. In that iteration 110 agents have 32 children, hand 71 links
+over, lose 10 agents to starvation and 2 to the largest-piece rule after
+reproduction, take 74 nodes in the game (41 of them by revolt), cut 21 unused
+links, and lose 7 more agents to starvation and 19 to the largest-piece rule.
+The ten iterations kept hold between 80 and 142 agents. The world before was
+half as large (seed 1 from iteration 96, 500 tokens), and its first cleanup
+removed two agents, which is too few to see.
 
 Nothing here belongs to the Explanation in particular. What comes out is a list
 of stages, each a graph plus a bag of marks naming who did what, which is the
@@ -45,11 +45,11 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HERE, "web", "data", "explain-run.json")
 
 # Chosen by tools/record_explain_run.py --search; see the note above.
-SEED = 1
-SKIP = 95             # iterations computed and thrown away
+SEED = 7
+SKIP = 34             # iterations computed and thrown away
 KEEP = 10
-TOKENS = 500
-AGENTS = 40
+TOKENS = 1000
+AGENTS = 80
 
 
 def config(seed: int) -> SimConfig:
@@ -94,44 +94,52 @@ def record(seed: int, skip: int, keep: int, out: str) -> None:
 
 
 def search(first: int, last: int) -> None:
-    """Look for a window where every mechanic fires and the world stays small."""
-    needed = ("births", "handovers", "revolutions", "conquests", "pruned", "starved")
+    """Look for a window whose first iteration shows every mechanic plainly, in a world that stays followable."""
+    found = []
     for seed in range(first, last + 1):
         world = new_world(config(seed))
         rows = []
-        for i in range(150):
+        for i in range(140):
             repro, game = world.step(record_decisions=True)
             d1 = repro.get("decisions") or {}
             d2 = game.get("decisions") or {}
             winners = d2.get("winners") or []
+            births = d1.get("births") or []
             rows.append({
-                "it": i + 1, "agents": game["summary"]["nodes"],
-                "births": len(d1.get("births") or []),
-                "handovers": sum(len(b.get("handed_over") or [])
-                                 for b in (d1.get("births") or [])),
+                "it": i + 1, "before": repro["nodes_before"], "most": repro["nodes_before"] + len(births),
+                "agents": game["summary"]["nodes"], "births": len(births),
+                "handovers": sum(len(b.get("handed_over") or []) for b in births),
+                "repro_starved": repro["cleanup"]["starved"], "repro_stranded": repro["cleanup"]["orphaned"],
+                "game_starved": game["cleanup"]["starved"], "game_stranded": game["cleanup"]["orphaned"],
                 "revolutions": sum(1 for x in winners if x.get("revolt", 0) > 0),
                 "conquests": sum(1 for x in winners if x["winner"] != x["node"]),
                 "pruned": len(d2.get("pruned_edges") or []),
-                "starved": repro["cleanup"]["starved"] + game["cleanup"]["starved"],
-                "orphaned": repro["cleanup"]["orphaned"] + game["cleanup"]["orphaned"],
             })
             if game["summary"]["nodes"] < 8:
                 break
 
-        for start in range(49, max(50, len(rows) - 10)):
-            window = rows[start:start + 10]
-            if len(window) < 10:
+        for start in range(20, len(rows) - KEEP):
+            window = rows[start:start + KEEP]
+            f = window[0]
+            sizes = [r["agents"] for r in window] + [r["most"] for r in window]
+            if not 85 <= f["before"] <= 135 or max(sizes) > 230 or min(r["agents"] for r in window) < 35:
                 continue
-            if window[0]["orphaned"] == 0:
+            after_repro = f["repro_starved"] + f["repro_stranded"]
+            after_game = f["game_starved"] + f["game_stranded"]
+            # A cleanup that takes a third of the world is a collapse, not an example.
+            if after_repro > 0.3 * f["most"] or after_game > 0.35 * f["most"]:
                 continue
-            if any(sum(r[k] for r in window) == 0 for k in needed):
-                continue
-            sizes = [r["agents"] for r in window]
-            if min(sizes) < 14 or max(sizes) > 55:
-                continue
-            totals = {k: sum(r[k] for r in window) for k in needed}
-            print(f"  seed {seed:2d} from {window[0]['it']:4d}  "
-                  f"{min(sizes)}-{max(sizes)} agents  {totals}", flush=True)
+            # How plainly the first iteration shows each mechanic, by the one it shows least.
+            score = min(f["births"] / 15, f["handovers"] / 8, after_repro / 12, after_game / 15, f["conquests"] / 25,
+                        f["revolutions"] / 6, f["pruned"] / 10, (f["repro_stranded"] + f["game_stranded"]) / 4)
+            found.append((score, seed, f, min(sizes), max(sizes)))
+    found.sort(key=lambda entry: -entry[0])
+    for score, seed, f, low, high in found[:25]:
+        print(f"  {score:.2f}  seed {seed:2d} from {f['it']:3d}: {f['before']} agents, {f['births']} births, "
+              f"{f['handovers']} handed over, after reproduction {f['repro_starved']} starved and "
+              f"{f['repro_stranded']} stranded, {f['conquests']} nodes taken ({f['revolutions']} by revolt), "
+              f"{f['pruned']} links cut, after the game {f['game_starved']} starved and {f['game_stranded']} "
+              f"stranded; {low}-{high} agents over the window", flush=True)
 
 
 def main() -> None:

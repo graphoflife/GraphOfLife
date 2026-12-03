@@ -6,9 +6,9 @@
  * with everything else dimmed. The whole script is on the page, so it can be
  * copied and run.
  *
- * The run is real and was chosen, not staged: seed 5 from iteration 129, picked
- * by searching for a window where every mechanic fires at least once and the
- * world stays small enough to follow one agent through it. Nothing in the
+ * The run is real and was chosen, not staged: seed 7 from iteration 35, picked
+ * by searching for a window whose first iteration shows every mechanic plainly
+ * (tools/record_explain_run.py). Nothing in the
  * pictures is drawn for effect — each stage is a snapshot the engine handed
  * over while it was running.
  *

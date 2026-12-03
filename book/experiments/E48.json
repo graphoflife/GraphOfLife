@@ -31,6 +31,7 @@
   },
   "seeds": "4801",
   "iterations": 100000,
+  "workers": 3,
   "record": {
    "heavy_every": 25,
    "checkpoint_every": 100,

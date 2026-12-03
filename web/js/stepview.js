@@ -79,6 +79,9 @@ const StepView = {
   // the same frame reads as a scene change rather than as a hundred arrivals.
   CONQUEST: { travel: 1.7, stagger: 1.3, fade: 0.55 },
 
+  // How long the mutation takes to pass over every brain, in seconds.
+  MUTATION: 1.3,
+
   // How long a step holds its opening picture before the thing it is about
   // happens: births appear, the dead depart. Long enough to see what changed.
   LINGER: 2.0,
@@ -1153,7 +1156,9 @@ const StepView = {
       return;
     }
     const ids = view.stage.ids;
-    const done = Math.min(ids.length, Math.floor(view.since / 0.0275));
+    // One sweep over every brain in the same time whatever the world's size:
+    // at a fixed pace an agent, a world twice as large took twice as long.
+    const done = Math.min(ids.length, Math.floor(view.since / this.MUTATION * ids.length));
     if (view._mutated && view._mutated.size === done) return;
 
     view._mutated = new Map();
