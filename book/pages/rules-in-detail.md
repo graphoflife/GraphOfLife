@@ -836,6 +836,7 @@ of the messages' variety.
 - [How far does a difference travel?](how-far-does-a-difference-travel.md#in-short)
 - [A world as a Wolfram model: rewrites, light cones and curvature](a-world-as-a-wolfram-model.md#past-light-cones)
 - [Measuring evolution: genotypes, eras and the open-ended test](measuring-evolution.md#a-contest-step-by-step)
+- [The simplest world, and one setting that may end it](the-simplest-world.md#in-short)
 - [Can a strategy written by hand beat evolution?](strategies-written-by-hand.md#the-invasion-test)
 - [What a brain can compute](what-a-brain-can-compute.md#where-to-go-next)
 - [Other contests: a lottery, and alliances](another-game.md#stakes-counted-by-genotype)
@@ -999,6 +1000,7 @@ with and without them was the same world in every measure
 - [Does evolution keep going?](how-to-tell-a-world-that-keeps-evolving.md#what-the-probes-say-about-why)
 - [Does a smaller step restart evolution?](does-a-smaller-step-restart-evolution.md#what-experiment-53-found)
 - [A world of equals](a-world-of-equals.md#what-the-world-of-equals-is)
+- [The simplest world, and one setting that may end it](the-simplest-world.md#in-short)
 - [Other contests: a lottery, and alliances](another-game.md#the-contest-worlds)
 - [How runs are made, recorded and costed](runs-and-records.md#the-statistics-file)
 

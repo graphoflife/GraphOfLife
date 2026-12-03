@@ -756,6 +756,23 @@
       "summary": "The three runs of Experiment 46 whose stakes are pooled by family lived where the control died out. Read from their frames: within 1,000 iterations one family holds 98 agents in 100 or more, and from then on a game moves under 2.5% of the nodes to another brain (38% to 70% without pools). The agents grow hundreds of iterations old and nearly every child is gone in the phase it is born in. They are worlds at peace, not bodies that compete. Experiment 78, planned: their later brains against their earlier ones; its thesis says they do not get better."
     },
     {
+      "id": "the-simplest-world",
+      "title": "The simplest world, and one setting that may end it",
+      "file": "pages/the-simplest-world.md",
+      "topics": [
+        "rules",
+        "wealth",
+        "evolution"
+      ],
+      "kind": "experiment",
+      "experiments": [
+        "E79"
+      ],
+      "status": "ready",
+      "added": "2026-12-03",
+      "summary": "A search for one clear example: a world with as few rules as the engine allows, and one simple setting that, changed alone, lets the rich take it apart every time. Tried first: who takes a node in the game, its highest bidder or the winner of a raffle weighted by the stakes. Experiment 79, planned: both, with two brains and three seeds each, and beside them a raffle in which the rich inherit the tokens of the dead."
+    },
+    {
       "id": "a-source-and-a-sink",
       "title": "A source and a sink",
       "file": "pages/a-source-and-a-sink.md",

@@ -145,6 +145,7 @@ view shows how the pages hang together.
 
 #### Changing the rules
 
+- [The simplest world, and one setting that may end it](pages/the-simplest-world.md)
 - [Rules without numbers](pages/rules-without-numbers.md)
 
 #### Strategies written by hand

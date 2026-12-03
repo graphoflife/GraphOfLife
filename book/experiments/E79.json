@@ -1,0 +1,110 @@
+{
+ "id": "E79",
+ "title": "The simplest world: a raffle or the highest bidder? One setting changed, and whether the rich then end the world",
+ "thesis": {
+  "claim": "In the simplest world the engine can play, who takes a node decides whether the world lasts. Where a node goes to its highest bidder the rich take the world apart and it dies out; where a node is raffled among its stakers, each with a chance in proportion to its stake, the world lives.",
+  "why": "Read from round 3 before this plan was written: the three worlds that died as kingdoms, with one agent holding 15% to 85% of all tokens, all gave a node to its largest staker; of the 20 worlds with that rule and no coalitions 6 died, of the 55 raffle worlds 5; and the raffle worlds that lived kept their wealth spread, their richest agent holding 0.6% of the tokens by the median. Under the highest bidder a rich agent wins every node it stakes most on, takes what was staked there, and is richer for the next game. Under a raffle a stake of one token in ten wins one time in ten, so a pile is a bet and not a certainty, and in the exact game every way of staking then returns the same tokens on average. It may be otherwise. Those worlds of round 3 differed in every other setting too, drawn at random, so the rule was never changed alone. B1 without coalitions, which is the highest bidder with nothing else changed, was more even than B1 with them and did not die of its rich. And a world stripped of messages, handed-over links and coalitions has not been played: it may die under either rule, or live under both.",
+  "confirm": "The simplest world is B1 at 10,000 tokens with its messages, its handing over of links and its coalitions switched off, and a brain changed only when it is copied. It is played with two brains: B1's own (five layers, the sigmoid curve) and a small brain that sees (three layers of 16, the tanh curve). Each is played three times with a raffle and three times with the highest bidder, seeds 7901 to 7903, for 3,000 iterations. A world has collapsed if it dies out before iteration 3,000 (20 agents or fewer). The thesis holds if at least five of the six worlds of the highest bidder collapse and at most one of the six raffle worlds does.",
+  "refute": "Fewer than five of the six worlds of the highest bidder collapse, or two or more of the raffle worlds do. Reported beside it, with no line drawn: each brain alone; for every world its agents, its links to an agent, the share of all tokens its richest agent holds, the Gini coefficient of its tokens and the share of its agents with one link, over its last 500 iterations or the 500 before it died; and a third way of playing, three seeds for each brain: a raffle in which the tokens of the dead are shared out in proportion to what a survivor already holds, so that the rich inherit."
+ },
+ "runs": {
+  "baseline": "B1",
+  "world": {
+   "total_tokens": 10000
+  },
+  "seeds": "7901..7903",
+  "iterations": 3000,
+  "record": {
+   "heavy_every": 25,
+   "checkpoint_every": 100,
+   "archive_every": 500
+  },
+  "workers": 2,
+  "conditions": [
+   {
+    "name": "B1's brain, a raffle",
+    "set": {
+     "exchange_messages": false,
+     "message_prepass": false,
+     "allow_handover": false,
+     "allow_revolutions": false,
+     "mutate_on_replication": true,
+     "contest": "lottery"
+    }
+   },
+   {
+    "name": "B1's brain, the highest bidder",
+    "set": {
+     "exchange_messages": false,
+     "message_prepass": false,
+     "allow_handover": false,
+     "allow_revolutions": false,
+     "mutate_on_replication": true
+    }
+   },
+   {
+    "name": "B1's brain, a raffle, and the rich inherit",
+    "set": {
+     "exchange_messages": false,
+     "message_prepass": false,
+     "allow_handover": false,
+     "allow_revolutions": false,
+     "mutate_on_replication": true,
+     "contest": "lottery",
+     "redistribution": "by_tokens"
+    }
+   },
+   {
+    "name": "a small brain that sees, a raffle",
+    "set": {
+     "exchange_messages": false,
+     "message_prepass": false,
+     "allow_handover": false,
+     "allow_revolutions": false,
+     "mutate_on_replication": true,
+     "hidden_layers": [
+      16,
+      16,
+      16
+     ],
+     "hidden_activation": "tanh",
+     "contest": "lottery"
+    }
+   },
+   {
+    "name": "a small brain that sees, the highest bidder",
+    "set": {
+     "exchange_messages": false,
+     "message_prepass": false,
+     "allow_handover": false,
+     "allow_revolutions": false,
+     "mutate_on_replication": true,
+     "hidden_layers": [
+      16,
+      16,
+      16
+     ],
+     "hidden_activation": "tanh"
+    }
+   },
+   {
+    "name": "a small brain that sees, a raffle, and the rich inherit",
+    "set": {
+     "exchange_messages": false,
+     "message_prepass": false,
+     "allow_handover": false,
+     "allow_revolutions": false,
+     "mutate_on_replication": true,
+     "hidden_layers": [
+      16,
+      16,
+      16
+     ],
+     "hidden_activation": "tanh",
+     "contest": "lottery",
+     "redistribution": "by_tokens"
+    }
+   }
+  ]
+ }
+}
