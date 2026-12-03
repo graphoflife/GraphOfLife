@@ -2157,6 +2157,43 @@ The numbers are made by `python3 research/efficient/E50/e76.py` (with
 > To play these trials again: `python3 gol_lab.py run E76`.
 <!-- /runs -->
 
+### Does the thin world grow dense again?
+
+<!-- experiment E77 -->
+
+Experiments 75 and 76 found brains that had gained a way to live in a
+thin world. Whether a world keeps such a gain can only be seen when the
+world has changed again. At iteration 37,500 this world had 7.7 links to
+an agent and was growing denser, but it was not yet as dense as before
+it thinned.
+
+Experiment 77 plays it on for another 7,500 iterations and asks where it
+goes. Beside it the world with 30 numbers and seed 6302 is played on
+too. That world was in a burst of births when its run ended.
+
+<!-- thesis E77 -->
+> [!quote] The thesis of Experiment 77, written down before any of its runs existed
+> **The claim.** Played on for another 7,500 iterations under a head count, the world with 30 numbers and seed 6301 grows dense again: in its last 500 iterations an agent has more links than in the 500 iterations before the world thinned.
+>
+> **Why it would be so.** This world had 10.0 links to an agent in the 500 iterations before iteration 30,000. Then it grew threefold by children that lived and thinned to 2.7 links. Since iteration 31,500 its agents have died away and its links have grown in every stretch of 750 iterations, from 2.7 to 7.7 to an agent, and its last window of Experiment 73 was a world of equals again, with 7.5 links. The other three worlds of that experiment are dense when they are at rest, with 19 to 48 links. So the thin time looks like a passing state, and the dense world of equals like the state these rules fall into. It matters for what comes after: Experiments 75 and 76 showed that the brains of this world gained a way to live in a thin world, and only a world that is dense again can show whether they keep it there. It may be otherwise. It was at 10 links to an agent that this world began to grow last time, and it may do so again before it is denser than that. And the world with 30 numbers and seed 6302 was in a burst of births when its run ended, so a world of this kind can leave the dense state at any time.
+>
+> **It holds if:** The run of Experiment 73 with 30 numbers and seed 6301 is played on once from its world kept at iteration 37,500, with its own settings, the head count on and the seed 7701, to iteration 45,000. A run is read in windows of 500 iterations, by the mean over a window of the links to an agent. The thesis holds if the world's last window, from 44,500, has more links to an agent than the window from 29,500 of the run of Experiment 71, which has 10.0.
+>
+> **It fails if:** The last window has no more links to an agent than that window, or the run ends as extinct before iteration 45,000. Reported beside it, with no line drawn: the world's 15 windows, each with its agents, links, share of agents with one link, largest holding, births, and whether it is a world of equals by Experiment 63's measure (fewer than 0.01 births per agent and iteration, and at least nine nodes in ten won by a coalition) or a star (more than half the agents with one link, by the median); and the same for the world with 30 numbers and seed 6302, played on alike from its world kept at 37,500, where it had 2,958 agents, 44% of them with one link, in a burst of births.
+<!-- /thesis -->
+
+*Planned; the result follows here when the runs are played.*
+
+<!-- runs E77 -->
+> [!info]- The runs behind this page
+> **2 runs.** Every condition below is run once for every seed (7701), played on or again from a kept world of its own to iteration 45,000 — or until its world dies out. Every setting is B1's unless the condition changes it.
+>
+> - **30 numbers, the world of seed 6301, played on again** — the settings of world 58 of [Experiment 40](a-screen-of-random-worlds.md#the-worlds-of-round-3) (seed 3058), as drawn but with `mutation_numbers` = 30, `wealth_guard` = heads, `n_nodes` = 800; 40,000 tokens; played on from `B1-40000-142067-s7301-on2e1434` at iteration 37,500. Run `B1-40000-142067-s7701-onb04152`.
+> - **30 numbers, the world of seed 6302, played on again** — the settings of world 58 of [Experiment 40](a-screen-of-random-worlds.md#the-worlds-of-round-3) (seed 3058), as drawn but with `mutation_numbers` = 30, `wealth_guard` = heads, `n_nodes` = 800; 40,000 tokens; played on from `B1-40000-142067-s7301-on27ebc1` at iteration 37,500. Run `B1-40000-142067-s7701-onc14594`.
+>
+> To make these runs again: `python3 gol_lab.py run E77`.
+<!-- /runs -->
+
 ### A few who play otherwise
 
 <!-- experiment E62 -->
@@ -2239,7 +2276,7 @@ Experiments 69, 70 and 71 by `python3 research/efficient/E50/e69.py` (with
 `E70` or `E71` after it), the stars of Experiment 70 by `e70_star.py` and
 the turnover of brains in Experiment 71 by `e71_lines.py`; Experiment 72 by
 `python3 research/efficient/E50/e72.py`, Experiment 73 by `e73.py`,
-Experiment 74 by `e74.py`, Experiment 75 by `e75.py` and Experiment 76 by
-`e76.py`. What the agents
+Experiment 74 by `e74.py`, Experiment 75 by `e75.py`, Experiment 76 by
+`e76.py` and Experiment 77 by `e77.py`. What the agents
 of the world of equals do is read from the statistics of Experiment 53's
 runs by `python3 research/efficient/E50/e53.py`.
