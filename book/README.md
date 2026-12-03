@@ -61,6 +61,7 @@ view shows how the pages hang together.
 
 - [What this notebook is about](pages/what-this-notebook-is-about.md)
 - [Where the search stands](pages/where-the-search-stands.md)
+- [A video: Graph of Life, built step by step](pages/the-video-script.md)
 - [How this notebook is written](pages/how-this-notebook-is-written.md)
 - [The ideas this builds on](pages/the-ideas-this-builds-on.md)
 

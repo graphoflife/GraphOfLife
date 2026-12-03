@@ -121,6 +121,19 @@
       "summary": "A look back over the whole notebook on 3 December 2026: what was looked at, how its 61 judged theses fared (20 confirmed, 33 refuted, 8 undecided), and what holds across all of it. Every world gains early and then stops; the game is not used up, the search is; small mutations give an order that stands still, a rule against wealth keeps it alive without evolution, and pooled stakes give peace under one family. No change of settings lifted the plateau, so the next steps change how a world is built."
     },
     {
+      "id": "the-video-script",
+      "title": "A video: Graph of Life, built step by step",
+      "file": "pages/the-video-script.md",
+      "topics": [
+        "start",
+        "simulation"
+      ],
+      "kind": "explanation",
+      "status": "written",
+      "added": "2026-12-03",
+      "summary": "The script of a video that explains Graph of Life from nothing: the goal, then the code a few lines at a time, with a picture of what each line does. Laid out for the author, who speaks it: the time each sentence starts, what is on the screen, and the words. The prologue, about five minutes, is written and rendered; the chapters after it are outlined."
+    },
+    {
       "id": "how-this-notebook-is-written",
       "title": "How this notebook is written",
       "file": "pages/how-this-notebook-is-written.md",
