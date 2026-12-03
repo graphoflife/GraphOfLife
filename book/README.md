@@ -7,15 +7,18 @@ Open-ended evolution is evolution that keeps producing new things without end,
 and [What would count as open-ended evolution](pages/measuring-evolution.md#what-would-count-as-open-ended-evolution)
 writes the test down.
 
-- **What it asks now.** In every world played so far, evolution levels off.
-  Why? The candidates are drift, valleys that need a crowd to cross, a fixed
-  space of strategies, and a closed, zero-sum [game](pages/one-iteration.md#phase-2-the-game "The second phase of an iteration: every agent stakes all its tokens on its own node and its neighbours', and every node goes to someone.").
+- **What it asks now.** In every world played so far, evolution levels off,
+  and no change of [settings](pages/settings.md "One number or switch of a run's rules, fixed before it starts.") has lifted the plateau
+  ([Where the search stands](pages/where-the-search-stands.md)). So since
+  3 December 2026 the notebook changes how a world is built, and reads what
+  it recorded and never looked at: stakes pooled by family, an open economy,
+  the tests never run, and rules made local.
 - **How worlds are chosen.** By how they evolve, against null models; health
   only filters ([the health filter](pages/measuring-health.md#from-11-november-2026-health-as-a-filter)).
-- **When it changes course.** If the experiment on why evolution levels off
-  finds no arm that delays or lifts the plateau, the next step changes how a
-  world is built, with an open economy or [brains](pages/the-brain.md "The neural network each agent decides with: inputs about itself and its neighbours, outputs that become its decisions.") that can grow, and not its
-  [settings](pages/settings.md "One number or switch of a run's rules, fixed before it starts.").
+- **When it changed course.** The rule was: if no change of settings delays
+  or lifts the plateau, the next step changes how a world is built, with an
+  open economy or [brains](pages/the-brain.md "The neural network each agent decides with: inputs about itself and its neighbours, outputs that become its decisions.") that can grow. The experiment that was to decide it
+  could not be judged; the experiments since decided it in effect.
 - **A second aim.** Whether such rules grow a space of their own, with
   particles in it, is a separate track with its own question, in its own
   part.
@@ -27,6 +30,8 @@ pages on [how the simulation works](#how-the-simulation-works).
 
 - [What this notebook is about](pages/what-this-notebook-is-about.md): the
   question, why it is asked, and how to read and check a page.
+- [Where the search stands](pages/where-the-search-stands.md): everything
+  looked at so far, what holds across it, and what is asked next.
 - [Candidates for open-ended evolution](pages/candidates-for-open-ended-evolution.md):
   the worlds of round 3 that might keep evolving.
 - [Glossary](pages/glossary.md): every term in one line.
@@ -55,6 +60,7 @@ view shows how the pages hang together.
 #### Start here
 
 - [What this notebook is about](pages/what-this-notebook-is-about.md)
+- [Where the search stands](pages/where-the-search-stands.md)
 - [How this notebook is written](pages/how-this-notebook-is-written.md)
 - [The ideas this builds on](pages/the-ideas-this-builds-on.md)
 

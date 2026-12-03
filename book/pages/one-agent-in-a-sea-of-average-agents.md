@@ -91,6 +91,6 @@ has to be built first and what it would cost, is in the notebook's history:
 
 **Also about:** [Space and dimension](../README.md#space-and-dimension).
 
-> [!info]- Pages that link here (2)
-> [Physical inspiration](physical-inspiration.md) · [Brains replaced by their average](brains-replaced-by-their-average.md)
+> [!info]- Pages that link here (3)
+> [Where the search stands](where-the-search-stands.md) · [Physical inspiration](physical-inspiration.md) · [Brains replaced by their average](brains-replaced-by-their-average.md)
 <!-- /turns -->

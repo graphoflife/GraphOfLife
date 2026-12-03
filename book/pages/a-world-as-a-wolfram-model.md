@@ -469,6 +469,6 @@ hypergraphs, was not used.
 
 **Also about:** [Methods and statistics](../README.md#methods-and-statistics).
 
-> [!info]- Pages that link here (1)
-> [Glossary](glossary.md)
+> [!info]- Pages that link here (2)
+> [Where the search stands](where-the-search-stands.md) · [Glossary](glossary.md)
 <!-- /turns -->

@@ -124,6 +124,14 @@ two dense worlds of other runs 0.408 and 0.425. So the brains gained a
 way to live in a thin world, which holds in any thin world played in and
 may cost them in a dense one.
 
+Experiment 77 played two of the worlds on to iteration 45,000, to see
+whether the thin world grows dense again. It did not: its last window has
+4.4 links to an agent, where it had 10.0 before it thinned; refuted. It
+grew to about 4,850 agents and stayed a world of equals. The other world
+became a star, with 97% of its agents on one link. With that the
+experiments on the head count are closed
+([What the head count showed](#what-the-head-count-showed)).
+
 Taken together: the world of equals is a state these rules fall into when
 copies are faithful enough. With a step of 10 or 20 numbers it lasts. With
 larger steps it wears away, and a world that loses it, or never finds it,
@@ -2182,7 +2190,66 @@ too. That world was in a burst of births when its run ended.
 > **It fails if:** The last window has no more links to an agent than that window, or the run ends as extinct before iteration 45,000. Reported beside it, with no line drawn: the world's 15 windows, each with its agents, links, share of agents with one link, largest holding, births, and whether it is a world of equals by Experiment 63's measure (fewer than 0.01 births per agent and iteration, and at least nine nodes in ten won by a coalition) or a star (more than half the agents with one link, by the median); and the same for the world with 30 numbers and seed 6302, played on alike from its world kept at 37,500, where it had 2,958 agents, 44% of them with one link, in a burst of births.
 <!-- /thesis -->
 
-*Planned; the result follows here when the runs are played.*
+**The thesis is refuted.** The world with 30 numbers and seed 6301 did not
+grow dense again. In its last window, from iteration 44,500, an agent had
+4.4 links, where it had 10.0 in the window before the world thinned. The
+run reached iteration 45,000 on 3 December 2026.
+
+The world with 30 numbers and seed 6301, in windows of 500 iterations:
+
+| from iteration | agents | links to an agent | agents with one link | largest holding | births per agent and iteration | nodes won by a coalition |
+|---|---|---|---|---|---|---|
+| 37,500 | 2,192 | 8.0 | 10% | 280 | 0.004 | 91% |
+| 38,000 | 2,195 | 8.8 | 8% | 286 | 0.002 | 92% |
+| 38,500 | 2,571 | 8.2 | 8% | 497 | 0.003 | 90% |
+| 39,000 | 3,538 | 6.2 | 16% | 389 | 0.007 | 84% |
+| 39,500 | 3,747 | 5.9 | 9% | 24 | 0.005 | 91% |
+| 40,000 | 3,998 | 5.5 | 5% | 21 | 0.001 | 95% |
+| 40,500 | 4,008 | 5.7 | 2% | 20 | 0.000 | 98% |
+| 41,000 | 4,046 | 5.7 | 2% | 19 | 0.001 | 98% |
+| 41,500 | 4,493 | 4.9 | 9% | 26 | 0.005 | 92% |
+| 42,000 | 4,772 | 4.5 | 4% | 20 | 0.007 | 95% |
+| 42,500 | 4,852 | 4.5 | 2% | 18 | 0.003 | 98% |
+| 43,000 | 4,851 | 4.6 | 1% | 20 | 0.002 | 99% |
+| 43,500 | 4,895 | 4.6 | 3% | 21 | 0.001 | 98% |
+| 44,000 | 4,960 | 4.4 | 5% | 19 | 0.001 | 95% |
+| 44,500 | 4,845 | 4.4 | 4% | 27 | 0.001 | 95% |
+
+- **The world grew, and each time it grew it thinned.** It went from 2,192
+  agents to about 4,850 in two steps, around iterations 39,000 and 41,500,
+  by children that lived: births never reached 0.01 per agent and
+  iteration. Its links fell from 8.8 to 5.5 to an agent in the first step
+  and to 4.4 in the second, and did not come back between them.
+- **It stayed a world of equals.** 14 of its 15 windows are one by
+  Experiment 63's measure; the one that is not, from 39,000, had 84% of
+  its nodes won by a coalition. From iteration 39,500 on the largest
+  holding is about 20 tokens, where an agent holds 8 to 11 tokens on
+  average.
+- **It is not a star.** At most 16% of its agents had one link in any
+  window, and 4% in the last.
+- **The other world became a star.** The world with 30 numbers and seed
+  6302 was in a burst of births at 37,500. It did not come out of it.
+  In every window from 40,000 on more than half its agents have one link. In
+  the window from 42,000 it has 7,134 agents with 2.1 links each, 97% of
+  them with one link, 1% of the nodes are won by a coalition, and one
+  agent holds 4,737 of the 40,000 tokens. Its run was still being played
+  when this was written, at iteration 42,880.
+
+**What this shows.** Under a head count these two worlds of equals did not
+go back to the dense state they came from. Both thinned. One thinned as an
+order: more agents, fewer links, even tokens, almost no births. The other
+left the order and became a star, the state five of nine worlds were in
+when the order never formed under this rule (Experiment 70). It is the
+first world of equals under a head count that became one. So what
+Experiment 73 left open is answered for these two: the thinning goes on.
+
+**What it does not show.** Two worlds were played on, with one seed each.
+It does not show where the world with 4.4 links ends, whether as it is, or
+thinner still. And it does not show whether the brains keep what they
+gained in a thin world, which was the reason to ask: the world never
+became dense again, so that cannot be asked of it.
+
+The numbers are made by `python3 research/efficient/E50/e77.py`.
 
 <!-- runs E77 -->
 > [!info]- The runs behind this page
@@ -2193,6 +2260,35 @@ too. That world was in a burst of births when its run ended.
 >
 > To make these runs again: `python3 gol_lab.py run E77`.
 <!-- /runs -->
+
+### What the head count showed
+
+Experiments 66 to 77 asked one thing: can a rule that wealth cannot break
+keep the order of equals, and does the order then evolve? The line is
+closed with Experiment 77, at the author's choice of 3 December 2026.
+
+- **The rule is a guard.** With a coalition counted by heads no hoarding
+  line swept a world in 30 tries, where all 30 did without it (Experiment
+  68). None of four worlds of equals died in 7,500 iterations, where two
+  of them had died without the rule (Experiment 71).
+- **It mostly keeps the order from forming where it is not.** Two of nine
+  worlds found the order under the rule, seven of nine without it. Five
+  of the nine became stars (Experiment 70).
+- **Under it the order is less still.** It has bursts of births, and they
+  ended in the order again (Experiment 73).
+- **It does not make the brains better.** Over four worlds the later
+  brains held 0.484 against the earlier (Experiment 72), and a brain does
+  not fit its own world's state better than another's (Experiment 74).
+  One world's brains gained a way to live in a thin world, and that gain
+  stopped too (Experiments 75 and 76).
+- **The worlds thin.** Three of four lost more than half their links to an
+  agent in 15,000 iterations (Experiment 73). Played on, one went on
+  thinning as a world of equals and one became a star (Experiment 77).
+
+So a head count keeps the order alive, and the order under it adapts to
+how dense its world is and no further. Left open: where a thin world of
+equals ends, what the later brains do differently, and whether any rule
+gives an order that still changes.
 
 ### A few who play otherwise
 

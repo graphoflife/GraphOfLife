@@ -201,7 +201,7 @@ and the page that changed it. Nothing is quietly deleted.
 <!-- turns -->
 ---
 
-← [What this notebook is about](what-this-notebook-is-about.md) · [Start here](../README.md#start-here) · [The ideas this builds on](the-ideas-this-builds-on.md) →
+← [Where the search stands](where-the-search-stands.md) · [Start here](../README.md#start-here) · [The ideas this builds on](the-ideas-this-builds-on.md) →
 
 **Also about:** [Methods and statistics](../README.md#methods-and-statistics).
 

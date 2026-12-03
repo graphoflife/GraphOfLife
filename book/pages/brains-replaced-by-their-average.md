@@ -496,6 +496,6 @@ and May, R. M. (1992), Evolutionary games and spatial chaos.
 
 ← [Do the brains matter?](do-the-brains-matter.md) · [Brains: what they are, and whether they matter](../README.md#brains-what-they-are-and-whether-they-matter) · [How big should a brain be?](how-big-should-a-brain-be.md) →
 
-> [!info]- Pages that link here (2)
-> [Do the brains matter?](do-the-brains-matter.md) · [One agent in a sea of average agents](one-agent-in-a-sea-of-average-agents.md)
+> [!info]- Pages that link here (3)
+> [Where the search stands](where-the-search-stands.md) · [Do the brains matter?](do-the-brains-matter.md) · [One agent in a sea of average agents](one-agent-in-a-sea-of-average-agents.md)
 <!-- /turns -->

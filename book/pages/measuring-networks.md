@@ -314,6 +314,7 @@ at random, a brain may choose at most 8 links
 ### Where it is used
 
 <!-- used stars-and-hubs -->
+- [Where the search stands](where-the-search-stands.md#worlds-fall-into-a-few-states-and-none-of-them-keeps-evolving)
 - [Which worlds are healthy? Three orders](which-worlds-are-healthy.md#every-measure-a-score-from-0-to-1)
 - [Candidates for open-ended evolution](candidates-for-open-ended-evolution.md#in-short)
 - [Did evolution happen? Fourteen ways to find out](did-evolution-happen.md#11--roles-in-the-network)

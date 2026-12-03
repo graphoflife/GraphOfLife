@@ -11,7 +11,14 @@
 
 ## In short
 
-Experiment 48 is planned and ready to run: nothing of it has been played. It
+Experiment 48 is being played and is not judged yet. It was started on
+22 November 2026, stopped on 23 November and started again on 26 November.
+On 3 December its three runs stood at iterations 67,903 (s4003), 90,000
+(s4002) and 80,000 (s4008) of 100,000. So far the later brains are level
+with those of 5,000 iterations before: 0.504 (0.384 to 0.624) over the 16
+checks played from iteration 55,000 on, the ones its thesis reads, and
+0.507 (0.399 to 0.615) over the 27 checks before. All three worlds beat
+their [founders](rules-in-detail.md#the-starting-ring "One of the agents a world starts with, each holding the same tokens, on a ring with a few shortcuts.") by iteration 5,000. The plan follows as it was written. It
 plays the rules of the three worlds the evolution rank puts first, s4003 of
 Experiment 42 and s4002 and s4008 of Experiment 41, in fresh worlds of 10,000
 [tokens](the-world.md#agents-and-tokens "The one thing of value in a world: every agent holds a whole number of them, and their total never changes.") for 100,000 iterations each. While a run goes on, it stops every 5,000
@@ -52,7 +59,7 @@ The seconds are the lab's cost model for each world's own kind of run
 - **Fresh worlds, not continued.** A world of round 3 played on would keep
   round 3's recording, 30,000 tokens and a whole world every 250 iterations:
   over 100 GB a world. Each run starts anew with [seed](rules-in-detail.md#seeds-and-the-random-stream "The number that fixes every random choice of a run: the same settings and the same seed make the same world.") 4801, at a third of
-  round 3's size and with as many [founders](rules-in-detail.md#the-starting-ring "One of the agents a world starts with, each holding the same tokens, on a ring with a few shortcuts.") per token as round 3 gave it.
+  round 3's size and with as many founders per token as round 3 gave it.
 - **Can they live at 10,000 tokens?** Nobody knows: none of the three has
   been played at that size. s3058 lived at 30,000 tokens in round 3 and died
   at 10,000 in all three control runs of Experiment 46
@@ -199,6 +206,19 @@ are in `research/Plans.md`.
 
 ## How our view changed
 
+- **26 November 2026: played on.** The author started Experiment 48 again
+  from the Research Notebook tab, and its three runs went on from where they
+  had stopped. The frames up to the stop had been deleted on 25 November to
+  free the disk; the kept worlds, the statistics and the checkpoints stayed.
+  On 3 December 2026 the runs stood at 67,903, 90,000 and 80,000
+  iterations. The readout so far, each check one unit and the band two
+  standard errors either side: against the brains of 5,000 iterations
+  before, 0.507 (0.399 to 0.615) over the 27 checks from 10,000 to 50,000
+  and 0.504 (0.384 to 0.624) over the 16 checks from 55,000 on; against the
+  brains of iteration 5,000, 0.459 (0.362 to 0.556) and 0.473 (0.313 to
+  0.632); against those of 50,000, 0.553 (0.398 to 0.708) over 13 checks.
+  The thesis is judged when the runs have ended. The reading is made by
+  `python3 research/efficient/meta/e48_now.py`.
 - **23 November 2026: stopped.** The author stopped Experiment 48 at 17,193
   (s4003), 27,509 (s4002) and 18,301 (s4008) iterations and ruled that no
   experiment may take longer than a day. Its thesis reads the checks from
@@ -293,6 +313,6 @@ are in `research/Plans.md`.
 
 **Also about:** [Does evolution keep going?](../README.md#does-evolution-keep-going).
 
-> [!info]- Pages that link here (9)
-> [What this notebook is about](what-this-notebook-is-about.md) · [Did the brains get better? Round 3's eras against each other](round-3-eras-against-each-other.md) · [Brains replaced by their average](brains-replaced-by-their-average.md) · [Every era against three](every-era-against-three.md) · [Why does evolution level off?](why-does-evolution-level-off.md) · [Are mutants as fit as their parents?](are-mutants-as-fit-as-their-parents.md) · [Every simulation: what was run, and what was measured](every-simulation.md) · [B1: the network, size and scaling](b1-the-network-size-and-scaling.md) · [Building B2, and the search for a healthy, rich world](building-b2-and-the-search-for-a-healthy-rich-world.md)
+> [!info]- Pages that link here (10)
+> [What this notebook is about](what-this-notebook-is-about.md) · [Where the search stands](where-the-search-stands.md) · [Did the brains get better? Round 3's eras against each other](round-3-eras-against-each-other.md) · [Brains replaced by their average](brains-replaced-by-their-average.md) · [Every era against three](every-era-against-three.md) · [Why does evolution level off?](why-does-evolution-level-off.md) · [Are mutants as fit as their parents?](are-mutants-as-fit-as-their-parents.md) · [Every simulation: what was run, and what was measured](every-simulation.md) · [B1: the network, size and scaling](b1-the-network-size-and-scaling.md) · [Building B2, and the search for a healthy, rich world](building-b2-and-the-search-for-a-healthy-rich-world.md)
 <!-- /turns -->

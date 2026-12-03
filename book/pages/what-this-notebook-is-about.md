@@ -17,7 +17,8 @@ So far evolution levels off in every world played, so the notebook now asks
 why. Worlds are chosen by how they evolve, against what chance alone would
 do; health only filters ([the health filter](measuring-health.md#from-11-november-2026-health-as-a-filter)). If
 no change of settings lifts the plateau, the next step changes how a world is
-built. A second aim, whether such rules grow a space with particles in it, is
+built. By 3 December 2026 none had, and the next steps do
+([Where the search stands](where-the-search-stands.md)). A second aim, whether such rules grow a space with particles in it, is
 a track of its own.
 
 ## The question
@@ -48,7 +49,7 @@ parts:
 4. they stay worlds in which much can happen.
 
 A hundred thousand iterations is a length the notebook can play: three of
-round 3's worlds would take about 115 worker-hours
+round 3's worlds take about 650 worker-hours
 ([A hundred thousand iterations](a-hundred-thousand-iterations.md)).
 
 ## What it asks now: why does evolution level off?
@@ -96,6 +97,16 @@ If the experiment on why evolution levels off finds no arm that delays or
 lifts the plateau, the notebook stops turning settings. It changes how a world
 is built instead: an open economy ([A source and a sink](a-source-and-a-sink.md)),
 or brains that can grow ([How big should a brain be?](how-big-should-a-brain-be.md)).
+
+That rule has in effect come due. The experiment it names, Experiment 46,
+could not be judged: its control runs died out
+([Why does evolution level off?](why-does-evolution-level-off.md)). But the
+experiments since then turned every setting within reach: the size of a
+mutation, a step that brains inherit, a rule that wealth cannot break, more
+tokens and more time. Each moved the plateau and none lifted it. On
+3 December 2026 the author chose what comes next: stakes pooled by family,
+an open economy, a reading of what was recorded and never looked at, and the
+second aim ([Where the search stands](where-the-search-stands.md#what-is-asked-next)).
 
 ## The second aim: space and particles
 
@@ -203,6 +214,8 @@ says how experiments are run.
 
 ## Where to go next
 
+- [Where the search stands](where-the-search-stands.md): everything looked at
+  so far, what holds across it, and what is asked next.
 - [Candidates for open-ended evolution](candidates-for-open-ended-evolution.md):
   the worlds of round 3 that might keep evolving.
 - [What would count as open-ended evolution](measuring-evolution.md#what-would-count-as-open-ended-evolution):
@@ -214,6 +227,11 @@ says how experiments are run.
 
 ## How our view changed
 
+- **3 December 2026.** After a look back over the whole notebook, the rule
+  for changing course is taken as come due, and the page says what is asked
+  next ([Where the search stands](where-the-search-stands.md)). The cost of
+  three worlds of 100,000 iterations is corrected from about 115
+  worker-hours to the about 650 of Experiment 48's plan.
 - **8 October 2026.** This page was first written as the notebook's opening.
   It asked what the world does, and whether it, or a version of it with
   changed rules, can keep inventing without end. It called much of the
@@ -231,8 +249,8 @@ says how experiments are run.
 <!-- turns -->
 ---
 
-← [Welcome](../README.md) · [Start here](../README.md#start-here) · [How this notebook is written](how-this-notebook-is-written.md) →
+← [Welcome](../README.md) · [Start here](../README.md#start-here) · [Where the search stands](where-the-search-stands.md) →
 
-> [!info]- Pages that link here (13)
-> [Welcome](../README.md) · [How this notebook is written](how-this-notebook-is-written.md) · [The ideas this builds on](the-ideas-this-builds-on.md) · [Candidates for open-ended evolution](candidates-for-open-ended-evolution.md) · [Did evolution happen? Fourteen ways to find out](did-evolution-happen.md) · [The rules in detail](rules-in-detail.md) · [Physical inspiration](physical-inspiration.md) · [Particles: patterns that outlast what carries them](particles.md) · [How fast should brains change?](how-fast-should-brains-change.md) · [Measuring health: criteria, the health bar and diversity](measuring-health.md) · [What B1 is, and what stood in its way](what-the-baseline-world-is.md) · [B1: the network, size and scaling](b1-the-network-size-and-scaling.md) · [B1: brains, lineages and messages](b1-brains-lineages-and-messages.md)
+> [!info]- Pages that link here (14)
+> [Welcome](../README.md) · [Where the search stands](where-the-search-stands.md) · [How this notebook is written](how-this-notebook-is-written.md) · [The ideas this builds on](the-ideas-this-builds-on.md) · [Candidates for open-ended evolution](candidates-for-open-ended-evolution.md) · [Did evolution happen? Fourteen ways to find out](did-evolution-happen.md) · [The rules in detail](rules-in-detail.md) · [Physical inspiration](physical-inspiration.md) · [Particles: patterns that outlast what carries them](particles.md) · [How fast should brains change?](how-fast-should-brains-change.md) · [Measuring health: criteria, the health bar and diversity](measuring-health.md) · [What B1 is, and what stood in its way](what-the-baseline-world-is.md) · [B1: the network, size and scaling](b1-the-network-size-and-scaling.md) · [B1: brains, lineages and messages](b1-brains-lineages-and-messages.md)
 <!-- /turns -->

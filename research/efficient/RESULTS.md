@@ -118,6 +118,26 @@ before, 0.684 in a thin world of another run. In dense worlds of other
 runs the later brains did worse (0.408, 0.425; read afterwards). Brains
 under a head count adapt to the kind of world they live in.
 
+**Added after Experiment 77.** The thin world did not grow dense again.
+Played on from 37,500 to 45,000 it grew to about 4,850 agents and ended
+with 4.4 links to an agent (10.0 before it thinned), still a world of
+equals. The other world played on became a star (97% of its agents with
+one link, one agent holding 4,737 of 40,000 tokens). The head-count line
+(Experiments 66 to 77) is closed with it, at the author's choice of
+3 December 2026: the rule keeps the order alive, and the order adapts to
+how dense its world is and no further.
+
+**Added on 3 December 2026: stakes pooled by family, read.** The three
+runs of Experiment 46 with pools, the one arm in which every run lived,
+read from their frames (`research/efficient/pools/pools.py`): within 1,000
+iterations one family holds 98 agents in 100 or more, and from 2,000 on a
+game moves under 2.5% of the nodes to another brain (38% to 70% in the
+control). The agents are hundreds of iterations old; 83 in 100 children or
+more are gone in the phase they are born in. They are worlds at peace
+under one family, not bodies that compete. Experiment 78 (planned) plays
+their later brains against their earlier ones. A look back over the whole
+notebook is on the page Where the search stands.
+
 **So there are two kinds of world, and neither is open-ended.** With large
 steps: churn, where nothing that is found is kept. With small steps: an
 order that keeps itself and then stands still. And the step itself, left to
@@ -944,3 +964,24 @@ third era's world, or another run's, says `a_run` and `b_run`.
   thin world of another run; what the later brains do; whether the gain
   is kept when the world grows dense again.
 
+### Experiment 77: does the thin world grow dense again? (refuted)
+
+Two worlds of Experiment 73 played on under a head count from 37,500 to
+45,000, seed 7701. Read by `python3 research/efficient/E50/e77.py`.
+
+- Thesis: the last window (from 44,500) of the world with 30 numbers and
+  seed 6301 has more links to an agent than its window from 29,500
+  (10.02). It has 4.37: refuted.
+- That world: 2,192 agents with 8.0 links at 37,500; grew in two steps
+  (around 39,000 and 41,500) to about 4,850; links 8.8, then 5.5, then
+  4.4. Births never reached 0.01 per agent and iteration. 14 of 15
+  windows a world of equals; largest holding about 20 tokens from 39,500
+  on; at most 16% of agents with one link.
+- The world with 30 numbers and seed 6302: in a burst at 37,500 (50% with
+  one link), a star in every window from 40,000; in the window from
+  42,000: 7,134 agents, 2.1 links, 97% with one link, 1% of nodes won by
+  a coalition, one agent holding 4,737 tokens. Still playing at 42,880
+  when this was written.
+- Not shown: where a world of equals with four links ends; whether the
+  brains keep the thin-world gain in a dense world (it never became
+  dense).

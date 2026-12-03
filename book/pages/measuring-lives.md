@@ -230,6 +230,7 @@ them had 12 to 23.
 ### Where it is used (the estate of the dead)
 
 <!-- used the-estate-of-the-dead -->
+- [Where the search stands](where-the-search-stands.md#the-rules-decide-more-than-the-brains)
 - [A screen of random worlds](a-screen-of-random-worlds.md#why-draw-worlds-at-random)
 - [How the drawn settings shape a world](how-the-drawn-settings-shape-a-world.md#in-short)
 - [Candidates for open-ended evolution](candidates-for-open-ended-evolution.md#the-shortlist)
@@ -372,6 +373,7 @@ Archive ([Lives and ages](measures-of-the-archived-studies.md#lives-and-ages)).
 ### Where it is used (age)
 
 <!-- used age-lifetime-and-survival-curves -->
+- [Where the search stands](where-the-search-stands.md#how-the-theses-fared)
 - [The ideas this builds on](the-ideas-this-builds-on.md#measuring)
 - [Did the brains get better? Round 3's eras against each other](round-3-eras-against-each-other.md#why-play-eras-against-each-other)
 - [The world: tokens, agents and a network](the-world.md#agents-and-tokens)

@@ -513,6 +513,6 @@ settingseffects` draws this page.
 
 **Also about:** [Changing the rules](../README.md#changing-the-rules).
 
-> [!info]- Pages that link here (7)
-> [A screen of random worlds](a-screen-of-random-worlds.md) · [Which worlds are healthy? Three orders](which-worlds-are-healthy.md) · [Candidates for open-ended evolution](candidates-for-open-ended-evolution.md) · [What keeps wealth spread?](what-keeps-wealth-spread.md) · [How big should a brain be?](how-big-should-a-brain-be.md) · [Statistics: the tools of the notebook](statistics.md) · [Measures, atlases and assembly (side studies)](measures-atlases-and-assembly.md)
+> [!info]- Pages that link here (8)
+> [Where the search stands](where-the-search-stands.md) · [A screen of random worlds](a-screen-of-random-worlds.md) · [Which worlds are healthy? Three orders](which-worlds-are-healthy.md) · [Candidates for open-ended evolution](candidates-for-open-ended-evolution.md) · [What keeps wealth spread?](what-keeps-wealth-spread.md) · [How big should a brain be?](how-big-should-a-brain-be.md) · [Statistics: the tools of the notebook](statistics.md) · [Measures, atlases and assembly (side studies)](measures-atlases-and-assembly.md)
 <!-- /turns -->

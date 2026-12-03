@@ -985,6 +985,7 @@ with and without them was the same world in every measure
 ### Where it is used (how a coalition takes a node)
 
 <!-- used how-a-coalition-takes-a-node -->
+- [Where the search stands](where-the-search-stands.md#wealth-breaks-the-order-and-the-rule-that-stops-wealth-freezes-it)
 - [How the drawn settings shape a world](how-the-drawn-settings-shape-a-world.md#fewer-mechanisms-worse-worlds)
 - [Candidates for open-ended evolution](candidates-for-open-ended-evolution.md#what-a-worlds-rules-make-possible)
 - [A hundred thousand iterations](a-hundred-thousand-iterations.md#why-a-long-run-and-why-these-worlds)
@@ -1130,6 +1131,7 @@ the rounding.
 
 <!-- used how-a-brain-changes -->
 - [What this notebook is about](what-this-notebook-is-about.md#what-evolution-means-here)
+- [Where the search stands](where-the-search-stands.md#in-short)
 - [The ideas this builds on](the-ideas-this-builds-on.md#open-ended-evolution-what-it-would-mean)
 - [How the drawn settings shape a world](how-the-drawn-settings-shape-a-world.md#in-short)
 - [Candidates for open-ended evolution](candidates-for-open-ended-evolution.md#in-short)
