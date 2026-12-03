@@ -90,9 +90,17 @@ class World:
             self.play(rules)
         if rules.get("tokens"):
             for u in [u for u in self.tokens if self.tokens[u] == 0]:
+                bereft = sorted(self.links[u])
                 self.remove(u)
+                if rules.get("mend"):                       # the neighbours of the dead close the gap
+                    for v, w in zip(bereft, bereft[1:]):
+                        self.link(v, w)
         if rules.get("one_world"):
             self.keep_the_largest_piece()
+        if rules.get("drift"):                              # no brain stays as it is for ever
+            for u in self.brain:
+                if self.rng.random() < rules["drift"]:
+                    self.brain[u] = self.brain[u].copy(self.rng, rules["mutation"])
 
     def reproduce(self, rules):
         for u in list(self.links):
@@ -124,7 +132,7 @@ class World:
             for v, stake in zip(candidates, self.split(self.tokens[u], says[:, STAKE])):
                 if stake:
                     stakes[v].append((stake, u))
-                    used.add(frozenset((u, v)))
+                    used.add((u, v))
         winners = {}
         for v, placed in stakes.items():
             self.tokens[v] = sum(stake for stake, _ in placed)
@@ -139,9 +147,13 @@ class World:
                   for v, u in winners.items()}
         self.brain.update(brains)
         self.taken = sum(u != v for v, u in winners.items())
-        if rules.get("cut_unused"):
+        if rules.get("cut_unused") == "both ends":          # a link lives only if both its ends staked across it
             for u in self.links:
-                for v in [v for v in self.links[u] if frozenset((u, v)) not in used]:
+                for v in [v for v in self.links[u] if (u, v) not in used or (v, u) not in used]:
+                    self.unlink(u, v)
+        elif rules.get("cut_unused"):                       # a link lives only if a token was staked across it
+            for u in self.links:
+                for v in [v for v in self.links[u] if (u, v) not in used and (v, u) not in used]:
                     self.unlink(u, v)
 
     def keep_the_largest_piece(self):
@@ -188,6 +200,12 @@ STAGES = {
     "3-game": {"tokens": True, "game": True, "one_world": True},
     "4-cut": {"tokens": True, "game": True, "cut_unused": True, "one_world": True},
     "5-mutation": {"tokens": True, "game": True, "cut_unused": True, "one_world": True, "mutation": 0.05},
+    "5-mend": {"tokens": True, "game": True, "cut_unused": True, "one_world": True, "mutation": 0.05, "mend": True},
+    "5-drift": {"tokens": True, "game": True, "cut_unused": True, "one_world": True, "mutation": 0.05, "drift": 0.2},
+    "6-raffle-drift": {"tokens": True, "game": True, "cut_unused": True, "one_world": True, "mutation": 0.05,
+                       "drift": 0.2, "contest": "raffle"},
+    "7-both-ends": {"tokens": True, "game": True, "cut_unused": "both ends", "one_world": True, "mutation": 0.05,
+                    "drift": 0.2, "contest": "raffle"},
     "6-raffle": {"tokens": True, "game": True, "cut_unused": True, "one_world": True, "mutation": 0.05,
                  "contest": "raffle"},
 }
