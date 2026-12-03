@@ -3,7 +3,7 @@ and a little network whose agents can have children, lose links, send tokens and
 import os
 import sys
 import numpy as np
-from manim import (DOWN, LEFT, RIGHT, UP, Dot, FadeIn, FadeOut, ImageMobject, Line, Scene, Text, VGroup)
+from manim import (DOWN, LEFT, RIGHT, UP, Dot, FadeIn, FadeOut, ImageMobject, Line, Rectangle, Scene, Text, VGroup)
 from manim.constants import RESAMPLING_ALGORITHMS
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -47,6 +47,9 @@ def lines(*texts, size=30, colour=INK, font=SERIF, gap=0.22):
     out = VGroup()
     for line in texts:
         line = (line,) if isinstance(line, str) else line
+        if not line[0]:                                      # an empty line: a little room
+            out.add(Rectangle(width=0.1, height=0.12, stroke_width=0, fill_opacity=0))
+            continue
         out.add(Text(line[0], font=font, font_size=line[2] if len(line) > 2 else size,
                      color=line[1] if len(line) > 1 else colour))
     return out.arrange(DOWN, aligned_edge=LEFT, buff=gap)

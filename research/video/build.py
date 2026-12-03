@@ -56,7 +56,7 @@ def join():
         json.dump(timeline, f, indent=1)
     whole = os.path.join(OUT, "graph-of-life.mp4")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i",
-                    os.path.join(OUT, "scenes", "list.txt"), "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+                    os.path.join(OUT, "scenes", "list.txt"), "-c:v", "libx264", "-preset", "medium", "-crf", "23",
                     "-pix_fmt", "yuv420p", "-r", "30", whole], check=True)
     print(f"{whole}: {length(whole) / 60:.1f} minutes")
 

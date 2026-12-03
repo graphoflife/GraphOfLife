@@ -119,7 +119,10 @@ class CodeScene(Beats):
         self.panel = None
 
     def code(self, key, run_time=1.0):
-        panel = code_panel(SNIPPETS[key], width=7.3).move_to([-3.1, -0.15, 0])
+        panel = code_panel(SNIPPETS[key], width=7.3)
+        if panel.width < 6.2:                                # a short piece: larger letters
+            panel.scale(min(1.3, 6.2 / panel.width))
+        panel.move_to([-3.1, -0.15, 0])
         if self.panel is None:
             self.act(FadeIn(panel), run_time=run_time)
         else:

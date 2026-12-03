@@ -17,21 +17,21 @@ real run of that script.
 The first cut is made: twelve acts, about twenty minutes, without sound.
 The author speaks the narration over it; this page is the script, with the
 time at which each sentence starts. The build went like this: the world
-exploded, then froze, then drowned in links, then fell to a single brain;
-with mutation it lived in booms and busts round one rich agent; a raffle
-and brains that keep changing cured that and gave a hub of links; and a
+exploded, then froze, then drowned in links, then fell to a single [brain](the-brain.md "The neural network each agent decides with: inputs about itself and its neighbours, outputs that become its decisions.");
+with [mutation](rules-in-detail.md#how-a-brain-changes "A random change to a brain, made with a set probability when it is copied, and in B1 also after every game: a changed brain is a new genotype.") it lived in booms and busts round one rich [agent](the-world.md#agents-and-tokens "One member of a world: it lives on a node of the network, holds tokens and has a brain that takes all its decisions."); a raffle
+and brains that keep changing cured that and gave a [hub](measuring-networks.md#stars-and-hubs "An agent joined to far more agents than most; a star is a world held together by a single hub.") of links; and a
 link that needs both its ends gave the first world that lived fifteen
-hundred iterations with its tokens and links spread out.
+hundred iterations with its [tokens](the-world.md#agents-and-tokens "The one thing of value in a world: every agent holds a whole number of them, and their total never changes.") and links spread out.
 
 Three things are not as tidy as the video's story:
 
 - The order is a reconstruction. The algorithm was not found in this
   order, and the last act says so.
-- The last world is one run. A second run with another seed also lived
+- The last world is one run. A second run with another [seed](rules-in-detail.md#seeds-and-the-random-stream "The number that fixes every random choice of a run: the same settings and the same seed make the same world.") also lived
   1,500 iterations, but for a while one agent had 1,579 links in a world
   of 1,837 agents, and one agent held up to 45% of the tokens, before that
   hub fell apart again.
-- The last rule (a link needs both its ends) is new. The notebook's engine
+- The last rule (a link needs both its ends) is new. The notebook's [engine](runs-and-records.md#the-lab-the-engine-and-pilots "The program that runs an experiment's plan as runs, each on a frozen copy of the engine, the code that plays a world.")
   does not have it.
 
 ## How to read the script
@@ -53,7 +53,7 @@ Three things are not as tidy as the video's story:
 | 0:00 | A grid of cells, some lit. They flicker, and small shapes fly out of a larger one. | This is a grid of cells. Each cell is on or off, and one small rule says what it will be a moment later. |
 | 0:11 | The shapes keep coming, one every thirty steps. | Nobody put these little gliders in. No line of the program says: build a gun that shoots them. They are just what the rule does. |
 | 0:22 | The title: Graph of Life. Inventing an artificial life. | This video is about inventing a rule like that yourself. And about how many times it goes wrong on the way. |
-| 0:31 | The Game of Life, John Conway, 1970, with its rule and its space. | The Game of Life, by John Conway, 1970. A dead cell with three live neighbours is born. A live cell with two or three stays alive. That is all, and you can build a computer inside it. |
+| 0:31 | The Game of Life, John Conway, 1970, with its rule and its space. | The Game of Life, by John Conway, 1970. A dead cell with three live [neighbours](the-world.md#the-network "An agent joined to another by a connection.") is born. A live cell with two or three stays alive. That is all, and you can build a computer inside it. |
 | 0:47 | Langton's ant makes a mess, and then a road. | Langton's ant. On a white cell it turns right, on a black cell left, flips the cell and steps on. For ten thousand steps it makes a mess. And then it starts to build a road, and nobody has proved that it always must. |
 | 1:06 | Spots that grow and divide in two. | Two substances that spread, and one feeds on the other. Alan Turing proposed in 1952 that animals get their patterns like this. With the right two numbers, the spots divide like cells. |
 | 1:22 | Coloured streaks gather into flocks. | Craig Reynolds's boids. Every bird follows three rules about its nearest neighbours. No bird knows that there is a flock. |
@@ -63,21 +63,21 @@ Three things are not as tidy as the video's story:
 | 2:19 | Two short quotations: Aristotle, and Philip Anderson, 1972. | Aristotle said that the whole is something besides its parts. The physicist Philip Anderson needed three words: more is different. |
 | 2:30 | Tierra, Tom Ray, 1991: programs that copy themselves, with mistakes. | In 1991 Tom Ray went a step further. His programs copied themselves, with mistakes, in a block of computer memory. Parasites evolved, and then hosts that were immune to them. Evolution, in a computer. |
 | 2:46 | And then: nothing new. | And then it ran out. That is the open problem. Life on Earth has been inventing for four billion years. No program has yet been shown to do the same. |
-| 3:00 | All six algorithms run side by side. | So look at them once more, side by side. What do they have in common? |
-| 3:08 | A grid is drawn over each of them. | Each lives in a space that was there before anything was alive. A grid of cells. A flat plane. The programmer drew it, and nothing that lives there can change it. |
-| 3:21 | The pictures fade. The grids stay, as points joined to their neighbours. | But a grid is a special case of something more general. Take the cells as points, and join each one to its neighbours. |
-| 3:31 | The points come loose from their rows, and the six nets flow into one. | Nothing says the points must sit in rows. This is a network, a graph. Who is whose neighbour is all the space there is. |
-| 3:42 | The question. | What if an artificial life could be defined in this more general kind of space? |
+| 2:59 | All six algorithms run side by side. | So look at them once more, side by side. What do they have in common? |
+| 3:07 | A grid is drawn over each of them. | Each lives in a space that was there before anything was alive. A grid of cells. A flat plane. The programmer drew it, and nothing that lives there can change it. |
+| 3:20 | The pictures fade. The grids stay, as points joined to their neighbours. | But a grid is a special case of something more general. Take the cells as points, and join each one to its neighbours. |
+| 3:30 | The points come loose from their rows, and the six nets flow into one. | Nothing says the points must sit in rows. This is a network, a graph. Who is whose neighbour is all the space there is. |
+| 3:41 | The question. | What if an artificial life could be defined in this more general kind of space? |
 
-### Act 2: Why not simply a grid? (from 3:50)
+### Act 2: Why not simply a grid? (from 3:49)
 
 | time | on the screen | you say |
 |---|---|---|
-| 3:50 | A grid; one cell lights up. | Why bother? Because a grid is a poor kind of space. In the Game of Life nothing travels faster than one cell in one step. |
-| 4:01 | The light spreads, step by step, as a growing square. | But a step along the diagonal counts as one step too. So after ten steps a signal has reached a square, not a circle. |
-| 4:13 | A circle is drawn inside the square. | Along the diagonal it gets forty percent further. This world has favoured directions. |
+| 3:49 | A grid; one cell lights up. | Why bother? Because a grid is a poor kind of space. In the Game of Life nothing travels faster than one cell in one step. |
+| 4:00 | The light spreads, step by step, as a growing square. | But a step along the diagonal counts as one step too. So after ten steps a signal has reached a square, not a circle. |
+| 4:12 | A circle is drawn inside the square. | Along the diagonal it gets forty percent further. This world has favoured directions. |
 | 4:22 | A square grid of arrows; then a grid of hexagons. | That is not only ugly. In 1973 physicists built a gas from particles hopping on a square grid. It flowed wrongly: its whirls came out square. |
-| 4:35 | 1986: hexagons. In three dimensions: a grid in four. | It took a grid of hexagons to repair that. And in three dimensions no regular grid is good enough at all. The repair needed a grid in four. |
+| 4:35 | 1986: hexagons. In three [dimensions](measuring-space.md#three-ways-to-measure-a-networks-dimension "How fast the number of agents within a distance grows with the distance: as its square in a plane, its cube in space."): a grid in four. | It took a grid of hexagons to repair that. And in three dimensions no regular grid is good enough at all. The repair needed a grid in four. |
 | 4:47 | Lenia's creature, and the ring of cells one cell reads. | Lenia finds another way out. It keeps the grid but makes it fine, and lets every cell read a round neighbourhood, thirteen cells out. |
 | 4:59 | 8 cells beside 528 cells. | Its creatures really do move the same in every direction, or very nearly. The price: every cell now reads five hundred and twenty-eight others, where the Game of Life reads eight. |
 | 5:12 | Still flat. Still fixed. Still given. | And the space is still flat, still fixed, and still given. |
@@ -127,27 +127,27 @@ Three things are not as tidy as the video's story:
 | 10:18 | Code: the highest stake wins the node. Tokens fly, and a colour is copied. | Then every node goes to whoever placed most on it. The winner's brain is copied into that node. And the node keeps every token placed there, the losers' too. |
 | 10:35 | A token is health and ammunition. | So a token is two things at once. It is your life: with none, you are dead. And it is your ammunition: to take a neighbour's place, you must move tokens off your own. The game is an old one, Colonel Blotto, and it has no best move. |
 | 10:56 | Code: only the largest piece lives; its tokens come back. | One more thing. If a piece of the network is cut off, I follow the larger piece, and deal the lost piece's tokens out among the living. The world stays one world, with ten thousand tokens. |
-| 11:11 | Agents die. Colours vanish. | Run it. Now agents die, and brains with them. Of the hundred I started with, thirty-eight are left after seven steps. |
-| 11:27 | The picture fills with links. | But look at the links. Every child adds some, and nothing ever takes one away. |
-| 11:37 | After 31 steps: 1,232,477 links among 4,053 agents. | A hundred and twenty thousand links after fourteen steps. One point two million after thirty-one. The tokens keep the agents down. Nothing keeps the links down. |
+| 11:10 | Agents die. Colours vanish. | Run it. Now agents die, and brains with them. Of the hundred I started with, thirty-eight are left after seven steps. |
+| 11:26 | The picture fills with links. | But look at the links. Every child adds some, and nothing ever takes one away. |
+| 11:36 | After 31 steps: 1,232,477 links among 4,053 agents. | A hundred and twenty thousand links after fourteen steps. One point two million after thirty-one. The tokens keep the agents down. Nothing keeps the links down. |
 
-### Act 7: Links must be scarce too (from 11:48)
-
-| time | on the screen | you say |
-|---|---|---|
-| 11:48 | Code: a link across which no token was staked is cut. | Links have to be scarce too. But I do not want a number, like 'at most ten links each'. So: a link has to be used. If no token was placed across it in a game, it is cut. |
-| 12:04 | 10,000 tokens: at most 10,000 links. | That ties the links to the tokens. A link in use needs at least one token, so ten thousand tokens can never hold more than ten thousand links. And the brain no longer decides about cutting. Its stakes do. |
-| 12:21 | A sparse network with a shape, changing. | Run it. For the first time this looks like something. Few links, a shape, and things moving. |
-| 12:35 | Fewer and fewer colours. From step 99: one. | But watch the colours. Every colour is a brain. Six are left after ten steps, three after twenty. And at step ninety-nine, a single brain owns every node. |
-| 12:50 | 202 agents round a single rich one. | Its world shrinks to two hundred agents hanging on one rich one, a star, and stays like that. |
-| 13:04 | What is missing? Nothing new can appear. | There is selection now. But nothing to select from. Brains are only ever copied, so their number can only fall. |
-
-### Act 8: Variation (from 13:13)
+### Act 7: Links must be scarce too (from 11:47)
 
 | time | on the screen | you say |
 |---|---|---|
-| 13:13 | Code: a copy of a brain, every number changed a little. | The fix is the oldest one there is. Copying makes mistakes. Whenever a brain is copied, to a child or into a node it has won, every one of its numbers is changed a tiny bit. |
-| 13:28 | A colour is copied, a shade off each time. | I also give every brain a colour that drifts along with it, so relatives look alike. |
+| 11:47 | Code: a link across which no token was staked is cut. | Links have to be scarce too. But I do not want a number, like 'at most ten links each'. So: a link has to be used. If no token was placed across it in a game, it is cut. |
+| 12:03 | 10,000 tokens: at most 10,000 links. | That ties the links to the tokens. A link in use needs at least one token, so ten thousand tokens can never hold more than ten thousand links. And the brain no longer decides about cutting. Its stakes do. |
+| 12:20 | A sparse network with a shape, changing. | Run it. For the first time this looks like something. Few links, a shape, and things moving. |
+| 12:34 | Fewer and fewer colours. From step 99: one. | But watch the colours. Every colour is a brain. Six are left after ten steps, three after twenty. And at step ninety-nine, a single brain owns every node. |
+| 12:49 | 202 agents round a single rich one. | Its world shrinks to two hundred agents hanging on one rich one, a star, and stays like that. |
+| 13:03 | What is missing? Nothing new can appear. | There is selection now. But nothing to select from. Brains are only ever copied, so their number can only fall. |
+
+### Act 8: Variation (from 13:12)
+
+| time | on the screen | you say |
+|---|---|---|
+| 13:12 | Code: a copy of a brain, every number changed a little. | The fix is the oldest one there is. Copying makes mistakes. Whenever a brain is copied, to a child or into a node it has won, every one of its numbers is changed a tiny bit. |
+| 13:27 | A colour is copied, a shade off each time. | I also give every brain a colour that drifts along with it, so relatives look alike. |
 | 13:37 | New colours keep appearing. | Run it. It does not settle any more. New colours keep appearing. |
 | 13:53 | The world swells and collapses. At step 260: 17 agents. | But it lives dangerously. Twelve hundred agents, then a hundred, and at step two hundred and sixty, seventeen. One agent held more than two thirds of all the tokens. |
 | 14:12 | It recovers. | It recovers, this time. But a world that falls to seventeen agents is one bad step away from its end. |
@@ -180,10 +180,10 @@ Three things are not as tidy as the video's story:
 
 | time | on the screen | you say |
 |---|---|---|
-| 18:11 | The world alone, turning slowly. | So is this a space? Start at one agent, and count how many others you can reach in one step, in two, in three. |
-| 18:23 | Rings of colour spread from one agent, one ring of neighbours a step. | On a line that number grows like the distance. On a sheet, like its square. Here it grows roughly like its third power. In that sense this world has about three dimensions, and nobody put them in. |
+| 18:11 | Is this a space? | So is this a space? Start at one agent, and count how many others you can reach in one step, in two, in three. |
+| 18:23 | News spreads from one agent: one ring of neighbours a step. | On a line that number grows like the distance. On a sheet, like its square. Here it grows roughly like its third power. In that sense this world has about three dimensions, and nobody put them in. |
 | 18:39 | One link in one step, and no faster. | And it has a speed limit. An agent sees only its neighbours and reaches only its neighbours. So news, or a token, moves one link in one step, and no faster. |
-| 18:55 | The front is not a square. It is the shape of the world. | On the grid that limit was a square. Here it has the shape of the world itself. |
+| 18:55 | The front has the shape of the world. | On the grid that limit was a square. Here it has the shape of the world itself. |
 
 ### Act 12: What was found, and what was not (from 19:05)
 

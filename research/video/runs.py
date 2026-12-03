@@ -86,8 +86,8 @@ def paint(c, name, t, frames, counts, reaches, extra):
         if wave > 0:
             step = int(min(np.floor(wave), order[-1][0]))
             reached = next(count_ for s, count_ in order if s == step)
-            screen.words(c, f"step {step}", 64, 640, 30, palette.GOLD, palette.MONO)
-            screen.words(c, f"{reached:,} of {len(far):,} agents reached", 64, 676, 22, palette.SOFT, palette.MONO)
+            screen.words(c, f"step {step}", 64, 130, 30, palette.GOLD, palette.MONO)
+            screen.words(c, f"{reached:,} of {len(far):,} agents reached", 64, 166, 22, palette.SOFT, palette.MONO)
     else:
         screen.world(c, frames[i], frames[j], u, yaw=TURN * t, scale=scale, size=270)
         fresh = float(np.clip((t - 1.0) / 1.5, 0, 1))
@@ -106,7 +106,7 @@ def paint(c, name, t, frames, counts, reaches, extra):
         screen.chart(c, [x[key] for x in counts[:last + 1]], min(at, last), log=log, label=label, span=last,
                      colour=palette.PINK if key in ("most_links", "richest") else palette.ACCENT)
     screen.words(c, heading, 48, 58, 30, palette.INK)
-    screen.caption(c, beats[k][1] if "portrait" not in spec else beats[k][1], x=430 if "portrait" not in spec else 800,
+    screen.caption(c, beats[k][1] if "portrait" not in spec else beats[k][1], x=430 if "portrait" not in spec else 640,
                    alpha=screen.fade(t, start + 0.3, start + beats[k][0] - 0.2), y=690)
     dark = 1 - screen.fade(t, 0, total, 0.5)
     if dark > 0:

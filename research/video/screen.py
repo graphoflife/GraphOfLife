@@ -12,6 +12,7 @@ from palette import rgb
 
 W, H, FPS = 1280, 720, 30
 DEPTH = 3.4                                  # how far the camera stands from a world of reach 1
+MOST_LINES = 30_000                          # no picture needs more lines than this
 
 
 class Movie:
@@ -113,22 +114,30 @@ def world(c, a, b=None, u=0.0, centre=(430, 366), size=300, yaw=0.0, scale=None,
     c.set_line_width(0.8)
     for links, part in ((links_a, 1 - u if b is not None else 1.0), (links_b, u)):
         if len(links) and part > 0.02:
+            if len(links) > MOST_LINES:                                   # a hairball: every k-th link shows it
+                links = links[::int(np.ceil(len(links) / MOST_LINES))]
             thin = float(np.clip(0.9 * n / len(links), 0.07, 0.42))        # many links: each one fainter
             c.set_source_rgba(*rgb(palette.ACCENT), thin * part * alpha)
-            for (i, j) in links:
-                c.move_to(px[i], py[i])
-                c.line_to(px[j], py[j])
+            for x1, y1, x2, y2 in zip(px[links[:, 0]].tolist(), py[links[:, 0]].tolist(),
+                                      px[links[:, 1]].tolist(), py[links[:, 1]].tolist()):
+                c.move_to(x1, y1)
+                c.line_to(x2, y2)
             c.stroke()
     colours = kind_colours(kinds)
     shade = np.clip(0.5 + 0.5 * (depth + 1) / 2, 0.35, 1.0)
     radius = dot * (1.3 + 0.55 * np.sqrt(np.maximum(tokens, 0))) * near * np.sqrt(present)
     radius *= min(1.0, 9.0 / np.sqrt(n / 60 + 1) + 0.35)                    # a crowded world: smaller dots
-    for i in np.argsort(depth):
+    order = np.argsort(depth)
+    tint = (colours * shade[:, None])[order].tolist()
+    see = (alpha * (0.35 + 0.65 * present))[order].tolist()
+    full = 2 * np.pi
+    for i, x, y, r, (red, green, blue), a in zip(order.tolist(), px[order].tolist(), py[order].tolist(),
+                                                 np.maximum(radius, 0.7)[order].tolist(), tint, see):
         if lit is not None and i in lit:
             c.set_source_rgba(*rgb(lit[i]), alpha)
         else:
-            c.set_source_rgba(*(colours[i] * shade[i]), alpha * (0.35 + 0.65 * present[i]))
-        c.arc(px[i], py[i], max(radius[i], 0.7), 0, 2 * np.pi)
+            c.set_source_rgba(red, green, blue, a)
+        c.arc(x, y, r, 0, full)
         c.fill()
     c.restore()
     return px, py

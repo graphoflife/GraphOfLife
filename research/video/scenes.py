@@ -148,7 +148,7 @@ class A1Together(Beats):
         self.act(*[Create(grid, lag_ratio=0.05) for grid in grids], run_time=3.0)
         self.act(FadeIn(names), run_time=1.0)
         told = Text("drawn by the programmer, before anything was alive", font=SERIF, font_size=26, color=INK)
-        told.move_to([0, 0.02, 0]).add_background_rectangle(color=STAGE, opacity=0.85, buff=0.12)
+        told.move_to([0, 3.5, 0])
         self.act(FadeIn(told), run_time=1.0)
         self.rest(1)
         still(screens)
@@ -170,8 +170,14 @@ class A1Together(Beats):
         self.act(FadeOut(told), *[FadeOut(screen) for screen in screens], FadeOut(grids), FadeOut(names),
                  *[FadeIn(link) for link in links.values()], *[FadeIn(dot) for dot in dots.values()], run_time=2.5)
         self.rest(2)
-        gone = [edge for edge in graph.edges if rng.random() < 0.28]
-        graph.remove_edges_from(gone)
+        gone = []
+        for edge in list(graph.edges):                           # some links go, but no point is left alone
+            if rng.random() < 0.3:
+                graph.remove_edge(*edge)
+                if nx.has_path(graph, *edge):
+                    gone.append(edge)
+                else:
+                    graph.add_edge(*edge)
         for p in range(6):                                       # the six nets are joined to their neighbours
             for q in (p + 1, p + 3):
                 if q < 6 and (q % 3 != 0 or q == p + 3):
@@ -289,7 +295,7 @@ class A2Gas(Beats):
         self.act(*[Create(arrow) for arrow in six], FadeIn(beside[0]), run_time=1.5)
         self.act(Create(round_), FadeIn(beside[1]), run_time=1.5)
         three = Text("in three dimensions: no regular grid is enough. It took a grid in four.", font=SERIF,
-                     font_size=26, color=INK).move_to([0, 3.0, 0])
+                     font_size=26, color=INK).move_to([0, 2.5, 0])
         self.wait(1.5)
         self.used += 1.5
         self.act(FadeIn(three), run_time=1.5)
@@ -309,11 +315,11 @@ class A2Lenia(Beats):
     def construct(self):
         head = Text("Why not simply a grid?", font=SERIF, font_size=30, color=INK).to_corner(UP + LEFT, buff=0.45)
         self.add(head)
-        creature = running(act1.A1Lenia.pictures(None), 4.6).move_to([-3.9, -0.1, 0])
-        name = Text("Lenia", font=SERIF, font_size=30, color=SOFT).next_to(creature, DOWN, buff=0.25)
+        creature = running(act1.A1Lenia.pictures(None), 3.3).move_to([-4.4, 0.6, 0])
+        name = Text("Lenia", font=MONO, font_size=22, color=SOFT).next_to(creature, DOWN, buff=0.3)
         weight, count = kernel(13, 31)
-        ring = running(lambda frame: glow(0.06 + 0.94 * weight, "ember", 0.7), 3.3).move_to([3.9, 0.6, 0])
-        reads = Text(f"one cell reads {count} cells", font=MONO, font_size=24, color=GOLD)
+        ring = running(lambda frame: glow(0.06 + 0.94 * weight, "ember", 0.7), 3.3).move_to([4.4, 0.6, 0])
+        reads = Text(f"Lenia: one cell reads {count}", font=MONO, font_size=22, color=GOLD)
         reads.next_to(ring, DOWN, buff=0.3)
         self.act(FadeIn(creature), FadeIn(name), run_time=1.2)
         self.wait(3.5)
@@ -323,9 +329,8 @@ class A2Lenia(Beats):
         eight = np.full((31, 31), 0.0)
         eight[14:17, 14:17] = 1.0
         eight[15, 15] = 0.0
-        small = running(lambda frame: glow(0.06 + 0.94 * eight, "ice"), 3.3).move_to([0.2, 0.6, 0])
-        was = Text("the Game of Life: 8 cells", font=MONO, font_size=24, color=ACCENT).next_to(small, DOWN, buff=0.3)
-        self.act(creature.animate.scale(0.55).move_to([-5.0, 0.6, 0]), FadeOut(name), run_time=1.5)
+        small = running(lambda frame: glow(0.06 + 0.94 * eight, "ice"), 3.3).move_to([0.0, 0.6, 0])
+        was = Text("Game of Life: 8", font=MONO, font_size=22, color=ACCENT).next_to(small, DOWN, buff=0.3)
         self.act(FadeIn(small), FadeIn(was), run_time=1.5)
         self.rest(1)
         three = VGroup(*[Text(word, font=SERIF, font_size=36, color=INK)
@@ -374,13 +379,13 @@ class A3Families(Beats):
         head = Text("Who draws the network?", font=SERIF, font_size=30, color=INK).to_corner(UP + LEFT, buff=0.45)
         self.add(head)
         columns = [-5.25, -1.75, 1.75, 5.25]
-        titles = ["1  It is fixed.", "2  Chance draws it.", "3  A law from outside.", "4  Those who live on it."]
+        titles = ["1  It is fixed", "2  Chance draws it", "3  A law rewrites it", "4  Its inhabitants"]
         notes = [("a cellular automaton", "on a given network"), ("random networks,", "1959 and 1999"),
                  ("Wolfram Physics", "Project, 2020"), ("a slime mould;", "Tero and others, 2010")]
         rng = np.random.default_rng(3)
 
         def frame(k):
-            title = Text(titles[k], font=MONO, font_size=20, color=ACCENT).move_to([columns[k], 2.45, 0])
+            title = Text(titles[k], font=MONO, font_size=17, color=ACCENT).move_to([columns[k], 2.45, 0])
             note = lines(*notes[k], size=20, colour=SOFT, gap=0.12)
             note.arrange(DOWN, buff=0.12).move_to([columns[k], -2.2, 0])
             return title, note
@@ -456,8 +461,8 @@ class A3Families(Beats):
         self.act(FadeIn(note), run_time=0.8)
         self.rest(3)
         plan = lines(("A creature on every node,", INK), ("with the pen in its hand.", GOLD), size=36)
-        plan.arrange(DOWN, buff=0.25).move_to([0, -3.15, 0])
-        veil = Rectangle(width=15, height=1.8, fill_color=STAGE, fill_opacity=0.9, stroke_width=0).move_to(plan)
+        plan.arrange(DOWN, buff=0.2).scale(0.9).move_to([0, -3.3, 0])
+        veil = Rectangle(width=15, height=1.3, fill_color=STAGE, fill_opacity=0.9, stroke_width=0).move_to(plan)
         self.act(FadeIn(veil), FadeIn(plan, lag_ratio=0.4), run_time=2.5)
         self.close()
 
@@ -500,7 +505,7 @@ class A12(Beats):
         self.rest(2)
         true = lines(("the rules were not found in this order", SOFT),
                      ("the real search was longer, with many more dead ends", SOFT), ("", SOFT, 12),
-                     ("every run you saw is a real run of the code you saw", INK, 34), size=28)
+                     ("every run you saw is a real run of the code you saw", INK, 32), size=28)
         true.arrange(DOWN, buff=0.3)
         self.act(FadeOut(wall), run_time=0.8)
         self.act(FadeIn(true[:2], lag_ratio=0.5), run_time=3.0)

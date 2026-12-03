@@ -317,16 +317,16 @@ SCENES = [
     ]),
     # ---------------------------------------------------------------- act 11
     ("R11", "run", "11", [
-        (12, "The world alone, turning slowly.",
+        (12, "Is this a space?",
          "So is this a space? Start at one agent, and count how many others you can reach in one step, in two, "
          "in three."),
-        (16, "Rings of colour spread from one agent, one ring of neighbours a step.",
+        (16, "News spreads from one agent: one ring of neighbours a step.",
          "On a line that number grows like the distance. On a sheet, like its square. Here it grows roughly "
          "like its third power. In that sense this world has about three dimensions, and nobody put them in."),
         (16, "One link in one step, and no faster.",
          "And it has a speed limit. An agent sees only its neighbours and reaches only its neighbours. So news, "
          "or a token, moves one link in one step, and no faster."),
-        (10, "The front is not a square. It is the shape of the world.",
+        (10, "The front has the shape of the world.",
          "On the grid that limit was a square. Here it has the shape of the world itself."),
     ]),
     # ---------------------------------------------------------------- act 12
