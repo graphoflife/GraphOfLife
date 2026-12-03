@@ -105,6 +105,12 @@ eras the home era's brains held 0.543 (0.493 to 0.592), where it did not
 thing stands out, read afterwards: in the world that grew thin and came
 back (30 numbers, seed 6301) the later brains won all 16 coins.
 
+**Added after Experiment 75.** In that world the brains do get better
+under a head count: those of 37,500 held 0.596 (0.545 to 0.648) against
+those of 30,000, a pair no contest had played. But the gain is in the
+later world only (0.678; 0.514 in the earlier one), it was made while the
+world was thin (30,000 to 34,500), and nothing more was gained after.
+
 **So there are two kinds of world, and neither is open-ended.** With large
 steps: churn, where nothing that is found is kept. With small steps: an
 order that keeps itself and then stands still. And the step itself, left to
@@ -873,3 +879,34 @@ each, four in each era's world.
   later brains won 17 of 24 coins.
 - Not shown: that this one world's brains get better. It was picked
   because it stood out, as the world of Experiment 72 was.
+
+### Experiment 75: do the brains of one world get better? (confirmed)
+
+Plan `book/experiments/E75.json`; reader `E50/e75.py` (with `tokens`,
+with `worlds`); 128 contests of 100 iterations in the world with 30
+numbers and seed 6301, played 2 and 3 December 2026 in 7.8 hours (the
+lab shared with Experiment 48). Five pairs of eras, each in both its
+eras' worlds.
+
+- Thesis: the brains of 37,500 against those of 30,000, 16 coins, band
+  wholly above a half. It is 0.596 (0.545 to 0.648), 13 of 16: confirmed.
+- In the earlier era's world 0.514 (0.477 to 0.551), in the later one's
+  0.678 (0.630 to 0.727), 8 of 8.
+- 37,500 against 26,000: 0.641 (0.541 to 0.742); 0.488 in the world of
+  26,000, 0.794 in the world of 37,500. Against 22,500: 0.621 (0.550 to
+  0.693); 0.514 and 0.729. All 24 coins in the world of 37,500 above a
+  half; 11 of 24 in the earlier worlds.
+- 34,500 against 31,500: 0.660 (0.647 to 0.674), 8 of 8; 0.673 and 0.648.
+- 37,500 against 34,500: 0.475 (0.420 to 0.530), 1 of 8; no gain.
+- Tokens: 0.600 (0.545 to 0.656) for the thesis's pair.
+- Read afterwards (`e75.py worlds`): links to an agent 26.0, 15.0, 9.9 at
+  22,500, 26,000, 30,000 and 2.7, 3.7, 7.7 at 31,500, 34,500, 37,500. In
+  the three thin worlds the later brains of a pair won (0.577 to 0.808,
+  with Experiment 74's two pairs), but for the last step; in the three
+  dense ones the sides were level (0.488 to 0.554).
+- Not shown: brains that go on getting better (flat after 34,500); a
+  skill for any thin world (every world played in is this world's own,
+  and the thin ones are the latest); what the later brains do.
+- A fault found in the reader: the saved file kept one entry for "in the
+  world of 37,500" where three pairs have one; the keys now name the pair.
+

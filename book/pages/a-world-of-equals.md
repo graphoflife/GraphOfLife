@@ -106,7 +106,15 @@ brain does better in the world of its own [era](measuring-evolution.md#eras-cont
 changed. Over four such changes the home era's brains held 0.543 of the
 agents (0.493 to 0.592), the same as where the world had not changed;
 refuted. Read afterwards, the later brains of one world won all its 16
-coins; that is not yet tested.
+coins.
+
+Experiment 75 tested that world on a pair no contest had played. Its
+brains of 37,500 held 0.596 of the agents against those of 30,000 (0.545
+to 0.648, 16 coins); confirmed. The gain shows only in the later world
+(0.678) and not in the earlier one (0.514). It was made while the world
+was thin, with fewer than four links to an agent, and it pays in the
+thin worlds only. Over the last 3,000 iterations there is no further
+gain.
 
 Taken together: the world of equals is a state these rules fall into when
 copies are faithful enough. With a step of 10 or 20 numbers it lasts. With
@@ -1953,7 +1961,81 @@ get better, the longer steps should show more.
 > **It fails if:** That band includes 0.5 or lies wholly below it: the two steps of Experiment 74 do not add up to a gain over 7,500 iterations. Known before: this world's pairs of Experiments 72 and 74, whose later brains held 0.520 (30,000 against 26,000), 0.588 (26,000 against 22,500), 0.562 (30,000 against 22,500), 0.681 (31,500 against 30,000) and 0.597 (37,500 against 31,500). Reported beside it, with no line drawn: 37,500 against 26,000 and against 22,500, 16 coins each, the earlier brains from the run of Experiment 71, which should be the larger gains if gains add up; 34,500 against 31,500 and 37,500 against 34,500, eight coins each; each pair in each of its two worlds; and the share of the tokens.
 <!-- /thesis -->
 
-*Planned; the result follows here when the contests are played.*
+**The thesis is confirmed.** Over 16 coins the brains of 37,500 held
+0.596 (0.545 to 0.648) of the agents against those of 30,000, 13 coins
+above a half and 3 below. The 128 contests were played on 2 and 3
+December 2026, in 7.8 hours.
+
+The share of the later era's brains, with its band:
+
+| the later brains against the earlier | all coins | in the earlier era's world | in the later era's world |
+|---|---|---|---|
+| **37,500 against 30,000, 16 coins** | **0.596 (0.545 to 0.648)** | 0.514 (0.477 to 0.551) | 0.678 (0.630 to 0.727) |
+| 37,500 against 26,000, 16 coins | 0.641 (0.541 to 0.742) | 0.488 (0.389 to 0.588) | 0.794 (0.711 to 0.877) |
+| 37,500 against 22,500, 16 coins | 0.621 (0.550 to 0.693) | 0.514 (0.426 to 0.602) | 0.729 (0.696 to 0.761) |
+| 34,500 against 31,500, 8 coins | 0.660 (0.647 to 0.674) | 0.673 (0.660 to 0.685) | 0.648 (0.631 to 0.665) |
+| 37,500 against 34,500, 8 coins | 0.475 (0.420 to 0.530) | 0.471 (0.444 to 0.498) | 0.478 (0.364 to 0.593) |
+
+- **The gain shows in the later world only.** Against the brains of
+  30,000, of 26,000 and of 22,500, the brains of 37,500 won all 24 coins
+  played in their own world. In the earlier era's world the two sides were
+  level: 0.514, 0.488 and 0.514, 11 of 24 coins above a half.
+- **Longer steps show more in the later world, not over all coins.** In
+  the world of 37,500 the later brains held 0.678 against those of 30,000,
+  0.794 against those of 26,000 and 0.729 against those of 22,500. Over
+  all coins the three bands overlap.
+- **One step is a gain in both worlds.** The brains of 34,500 won all
+  eight coins against those of 31,500, 0.673 in the earlier world and
+  0.648 in their own.
+- **The last step is no gain.** The brains of 37,500 held 0.475 against
+  those of 34,500, one coin of eight above a half.
+- **The share of the tokens reads the same**: 0.600 (0.545 to 0.656) for
+  the thesis's pair, 12 coins of 16 above a half.
+
+**The gain shows where the world is thin.** Read afterwards. This is what
+each era's world was like when its contests began:
+
+| the world of | agents | links to an agent | agents with one link | largest holding |
+|---|---|---|---|---|
+| 22,500 | 1,006 | 26.0 | 0.0% | 65 |
+| 26,000 | 1,715 | 15.0 | 0.4% | 71 |
+| 30,000 | 2,470 | 9.9 | 1.4% | 38 |
+| 31,500 | 7,275 | 2.7 | 34.2% | 16 |
+| 34,500 | 4,675 | 3.7 | 18.6% | 53 |
+| 37,500 | 2,521 | 7.7 | 6.7% | 95 |
+
+From 22,500 to 30,000 this world had nine links to an agent or more. Then
+it grew threefold in 1,500 iterations and thinned to under three links
+an agent, and it has not been as dense since. In the three worlds
+from 31,500 on, the later brains of a pair won, here and in Experiment
+74: 0.808 and 0.617 in the world of 31,500, 0.673 and 0.648 in the world
+of 34,500, and 0.577 to 0.794 in the world of 37,500. The one pair that
+did not is the last step. In the three worlds up to 30,000 the two sides
+were level or nearly so: 0.514, 0.488, 0.514, and 0.554 for the brains of
+31,500 against those of 30,000. So what the brains gained after 30,000
+pays in a thin world and is worth nothing in a dense one. The worlds
+differ in more than their links, though: the holdings at 37,500 are more
+uneven than at 30,000.
+
+**What this shows.** In this world the brains did get better under a
+head count, and a thesis written first said so of a pair no contest had
+played. It is the first gain of later brains over earlier ones on this
+page that held when it was tested. The gain was made between 30,000 and
+34,500, while the world was thin and grew by children that lived. It is
+a gain in one kind of world. In the dense worlds from before, the later
+brains do no better than the earlier ones, and no worse.
+
+**What it does not show.** It is one world of four, picked because it
+stood out. It does not show brains that go on getting better: over the
+last 3,000 iterations there is no gain. It does not show a skill that
+holds in any thin world. Every world played in here is this world's own,
+at one time or another, and the three thin ones are also the three
+latest. And it does not show what the later brains do that the earlier
+ones do not.
+
+The numbers are made by `python3 research/efficient/E50/e75.py` (with
+`tokens` after it for the share of the tokens, with `worlds` for what
+each era's world was like).
 
 <!-- runs E75 -->
 > [!info]- The trials behind this page
