@@ -38,6 +38,28 @@ const Explain = {
   },
 
   /**
+   * The same emblem, large, behind the picture. The one that was there pops
+   * out and the new one pops in; a step without an emblem leaves the stage
+   * bare. Drawn in the theme's own light, so it shows on every palette.
+   */
+  bigEmblem(name, { again = false } = {}) {
+    const stage = document.getElementById('explainEmblem');
+    if (!stage || (name === this._bigEmblem && !again)) return;
+    this._bigEmblem = name;
+    for (const old of stage.querySelectorAll('.ex-emblem-mark:not(.out)')) {
+      old.classList.add('out');
+      old.addEventListener('animationend', () => old.remove(), { once: true });
+      // A tab in the background runs no animation: do not leave marks piling up.
+      setTimeout(() => old.remove(), 1200);
+    }
+    if (!name) return;
+    const mark = document.createElement('div');
+    mark.className = 'ex-emblem-mark';
+    mark.style.backgroundImage = Emblems.url(name, { ink: Ink.of('accent'), width: 1.1 });
+    stage.appendChild(mark);
+  },
+
+  /**
    * What the whole project is after, in a sentence, read before the first
    * step's own words and only there. It stood on the front page until the
    * front page became a picture alone.
@@ -67,111 +89,91 @@ const Explain = {
       stage: 'repro.observe', solo: true, effect: 'brains bare',
       code: ['class Brain:', 'w += mask * np.random.randn'],
       text: `A node is one agent. It holds tokens and a small neural network.
-        <p>The network is never trained. It is made at random, copied when the
-        agent reproduces or conquers, and jittered slightly on every copy. That
-        is the only way behaviour changes.</p>
-        <p>Inputs go in one column per thing observed; outputs come back the
-        same way.</p>`
+        <p>The network is never trained. It is made at random, copied at a birth
+        or a conquest, and changed a little by mutation.</p>`
     },
     {
       title: 'A Network of Individuals', intro: true,
       stage: 'repro.observe', effect: 'brains arrive',
       code: ['# ---- the starting graph ----', 'self.next_id = AGENTS'],
-      text: `Agents are joined in a ring to their nearest few, then a fifth of
-        the links are redrawn at random. Short paths, still mostly local.
-        <p>A fixed pile of tokens is then shared out. That total never changes
-        again: every rule after this only moves tokens between agents.</p>`
+      text: `Agents start in a ring, each linked to its nearest few; a fifth of the
+        links are redrawn at random.
+        <p>A fixed pile of tokens is shared out. The total never changes: every
+        rule only moves tokens.</p>`
     },
     {
       title: 'Start of Simulation Loop', intro: true,
       stage: 'repro.observe', effect: 'brains',
       code: ['    def step(self) -> None:', '        self.game()'],
-      text: `One iteration is two phases: reproduction, then the game. Each ends
-        by removing the dead.
-        <p>Everything below repeats. The number beside each step is the
-        iteration of the recorded run being shown.</p>`
+      text: `One iteration is two phases: reproduction, then the game. Each ends by
+        removing the dead.
+        <p>The steps below repeat.</p>`
     },
 
     {
       title: 'Observation — Reproduction Phase', emblem: 'eye',
       stage: 'repro.observe', effect: 'eyes',
       code: ['    def observe(self, u: int', 'return self.brains[u].forward(x)'],
-      text: `Each agent reads its whole neighbourhood in one pass: its own
-        tokens and degree, each neighbour's, and last phase's messages. Both
-        counts are logged, so what carries is the order of magnitude. It reads
-        itself too — that is how it knows what it holds.
-        <p>The same pass decides what to say: a short vector to every
-        neighbour and one to itself, delivered at the end of the phase so
-        everyone reads the same generation.</p>`
+      text: `Each agent reads itself and every neighbour: tokens, links and the last
+        messages.
+        <p>From this one look its brain decides everything it does in the
+        phase, and what it tells each neighbour.</p>`
     },
     {
       title: 'Reproduction and Handover', emblem: 'heart',
       stage: 'repro.born', effect: 'brains inherit',
       code: ['# ---- how much of me goes into a child ----', 'self.unlink(parent, v)'],
-      text: `An agent spends a share of its tokens on a child. The child starts
-        with exactly that; no tokens are created.
-        <p>The child inherits a mutated copy of the brain and is linked to
-        whom the parent chooses — the parent itself included, which is a choice
-        like any other. The parent may also <b>hand over</b> a link: once
-        everyone has had their children, it drops that connection and the child
-        takes its place.</p>
-        <p>Newborns and the links they arrive on are green. What the child was
-        given crosses the link it came down.</p>`
+      text: `An agent may spend part of its tokens on a child. The child gets exactly
+        those tokens, a mutated copy of the brain, and links to the agents the
+        parent chooses.
+        <p>The parent may also <b>hand over</b> one of its own links to the
+        child.</p>
+        <p>Newborns and their links are green.</p>`
     },
     {
       title: 'Elimination', emblem: 'skull',
       stage: 'repro.cleanup', effect: 'brains',
       code: ['    def cleanup(self) -> None:', 'self.tokens[random.choice(survivors)] += 1'],
-      text: `Two removals, in order, after every phase.
-        <p>First, agents holding no tokens. Then, of what remains, everything
-        outside the largest connected piece — a group linked through a single
-        agent comes adrift when that agent starves.</p>
-        <p>Tokens held by the dead are redistributed at random over the
-        survivors.</p>`
+      text: `After each phase the dead are removed: first every agent with no tokens,
+        then every piece cut off from the largest one.
+        <p>Their tokens go to random survivors.</p>`
     },
     {
       title: 'Observation — Game Phase', emblem: 'eye',
       stage: 'game.observe', effect: 'eyes',
       code: ['    def game(self) -> None:', 'y = self.observe(u, targets)'],
-      text: `The second phase begins with the same single pass, messages and
-        all.
-        <p>The graph has changed since the first: children have been born,
-        links have moved, the starved are gone. What an agent writes now is
-        what its neighbours read in the next reproduction phase.</p>`
+      text: `The game starts with the same look.
+        <p>The network has changed since the first one: children were born, and
+        the dead are gone.</p>`
     },
     {
       title: 'Colonel Blotto Game', emblem: 'swords', emblemAfter: 'flag',
       stage: 'game.stake', effect: 'brains stakes conquer',
       code: [['# ---- everyone stakes at once ----', 'self.unlink(a, b)'],
              ['def resolve(staked: dict', '    return hegemon']],
-      text: `Every agent stakes its whole pile across itself and its
-        neighbours, spread by score or all on one node. A node's new balance is
-        everything staked on it; nothing is destroyed.
-        <p>Its largest staker is the <b>hegemon</b>. Against it, every staker
-        that flagged part of its stake as revolt, sorted weakest first: at the
-        first rung where the class below outweighs everyone above it plus the
-        hegemon, the node goes to that rung's strongest staker instead. Ties
-        there are drawn at random; nothing else is.</p>
-        <p>The winner's brain is copied into the node — the only selection step
-        in the algorithm. Links that carried nothing are cut.</p>`
+      text: `Every agent stakes all its tokens on itself and its neighbours. A node
+        keeps everything staked on it.
+        <p>The largest staker, the <b>hegemon</b>, takes the node, unless
+        smaller stakers who marked their stake as revolt together outweigh it;
+        then one of them takes it.</p>
+        <p>The winner's brain is copied into the node. Links that carried no
+        tokens are cut.</p>`
     },
     {
       title: 'Elimination', emblem: 'skull',
       stage: 'game.cleanup', effect: 'brains',
       code: ['    def cleanup(self) -> None:', 'self.tokens[random.choice(survivors)] += 1'],
-      text: `The same two removals, because cleanup runs after both phases.
-        <p>Cutting the unused links is what usually strands an agent: one whose
-        every connection went unused is left attached to nothing.</p>`
+      text: `The same two removals.
+        <p>Cut links are what usually strand an agent: with no link left it is
+        outside the largest piece.</p>`
     },
     {
       title: 'Mutation', emblem: 'dna',
       stage: 'game.mutate', effect: 'brains mutate',
       code: ['# ---- everyone mutates ----', 'brain.mutate()'],
-      text: `Every surviving brain is jittered — not only newborns, not only
-        winners. Every agent, every iteration.
-        <p>It happens after the cleanup, so brains about to be removed are not
-        jittered first. This is the only source of variation.</p>
-        <p>The loop then returns to the reproduction observation.</p>`
+      text: `Every surviving brain is changed a little, in every iteration. It is the
+        only source of variation.
+        <p>Then the loop starts again.</p>`
     }
   ]
 };
@@ -195,6 +197,8 @@ Object.assign(Explain, {
       if (e.key === 'ArrowRight') { this.go(1); e.preventDefault(); }
     });
 
+    // Another palette, another light: draw the emblem on the stage again in it.
+    window.addEventListener('themechange', () => this.bigEmblem(this._bigEmblem, { again: true }));
     const query = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     this.calm = !!(query && query.matches);
     query?.addEventListener?.('change', event => { this.calm = event.matches; });
@@ -477,6 +481,7 @@ Object.assign(Explain, {
     Decoder.decode(this.textEl.querySelector('.ex-title'));
     this.noteEl.style.backgroundImage = this.emblem(step.emblem);
     this._shownEmblem = step.emblem;
+    this.bigEmblem(step.emblem);
     // Only the emblem needs the room it takes; a step without one gets its
     // full width back — padding and the footer's pull against it together,
     // which is why it is a class and not a style set here.
@@ -543,6 +548,7 @@ Object.assign(Explain, {
       if (want !== this._shownEmblem) {
         this._shownEmblem = want;
         this.noteEl.style.backgroundImage = this.emblem(want);
+        this.bigEmblem(want);
       }
     }
   }

@@ -30,16 +30,21 @@ const StepView = {
                           'white', 'mutated', 'hot', 'shade', 'halo']) {
         this._ink[name] = Ink.of(`ex${name[0].toUpperCase()}${name.slice(1)}`);
       }
-      // The machine's own light, for what passes over the picture: the scan
-      // that reads a new step in, and the pulses that run along the links.
+      // The machine's own light, for the pulses that run along the links.
       this._ink.scan = Ink.of('accent');
     }
     return this._ink;
   },
 
-  /** How long the scan takes to cross the stage when a step is opened, in seconds. */
-  SCAN: 0.95,
   _ink: null,
+
+  // The world is laid out in three dimensions and turns slowly about its
+  // upright axis, so that what is behind comes round to the front: radians a
+  // second, about one turn in a minute and a half. `DEPTH` is how far away the
+  // eye stands, in radii of the world: near enough that the front is larger
+  // than the back, far enough that nothing bulges.
+  SPIN: 0.07,
+  DEPTH: 3.4,
 
   // How fast a value closes the gap to its target, per second. Low enough to
   // read as motion, high enough not to feel like lag.
@@ -87,8 +92,9 @@ const StepView = {
       effects: new Set(),
       // What is actually on screen, as opposed to where the layout says things
       // are. Everything in here chases the layout rather than jumping to it.
-      shown: new Map(),          // id -> {x, y, alpha, r}
-      camera: null,              // {scale, x, y}, eased
+      shown: new Map(),          // id -> {x, y, z, alpha, r}
+      camera: null,              // {scale, x, y, z}, eased
+      yaw: 0,                    // how far the world has turned, in radians
       since: 0,                  // seconds since this stage was adopted
       motes: []
     };
@@ -102,7 +108,7 @@ const StepView = {
       charge: 128, linkStrength: 0.11, linkDistance: 58,
       centerStrength: 0.02, angularStrength: 0.2, damping: 0.84, theta: 1.2
     });
-    view.layout.dimensions = 2;
+    view.layout.dimensions = 3;
     return view;
   },
 
@@ -223,11 +229,12 @@ const StepView = {
       if (!node) {
         // Somewhere sensible to arrive from: beside whoever it came from, or
         // where it already is if the layout has an opinion.
-        node = { x: target.x, y: target.y, alpha: 0, r: 1 };
+        node = { x: target.x, y: target.y, z: target.z || 0, alpha: 0, r: 1 };
         view.shown.set(id, node);
       }
       node.x = close(node.x, target.x, this.EASE.position);
       node.y = close(node.y, target.y, this.EASE.position);
+      node.z = close(node.z, target.z || 0, this.EASE.position);
       node.alpha = close(node.alpha, 1, this.EASE.alpha);
       node.r = close(node.r, size.get(id), this.EASE.position);
     }
@@ -267,30 +274,6 @@ const StepView = {
     this._conquest(view, role);
     this._nodes(ctx, view, place, role, time, dt);
     this._effect(ctx, view, place, role, time, w, h);
-    this._sweep(ctx, view, w, h);
-  },
-
-  /**
-   * A new step, read in: a line of the machine's light runs down the stage
-   * once, with a soft wake above it, the way a screen redraws. Over in under
-   * a second, and not drawn at all for a reader who asked for less motion.
-   */
-  _sweep(ctx, view, w, h) {
-    if (view.calm || view.since >= this.SCAN) return;
-    const t = view.since / this.SCAN;
-    const y = h * t * t * (3 - 2 * t);
-    const fade = Math.min(1, (1 - t) * 3);
-    const wake = Math.min(90, h * 0.18);
-    ctx.save();
-    const glow = ctx.createLinearGradient(0, y - wake, 0, y);
-    glow.addColorStop(0, Ink.alpha(this.ink.scan, 0));
-    glow.addColorStop(1, Ink.alpha(this.ink.scan, (0.16 * fade).toFixed(3)));
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, y - wake, w, wake);
-    ctx.globalAlpha = 0.65 * fade;
-    ctx.fillStyle = this.ink.scan;
-    ctx.fillRect(0, y - 1, w, 1.5);
-    ctx.restore();
   },
 
   /**
@@ -301,19 +284,25 @@ const StepView = {
    * instead of flicking to a new one.
    */
   _camera(view, w, h, dt) {
-    // Each agent is framed by what is drawn on it, not by where its centre is:
-    // its ring of tokens reaches well past the disc, and framing the centres
-    // put the outermost agent's ring half off the edge. Reserving the largest
-    // possible ring as a flat margin instead was worse — on a graph of poor
-    // agents it threw away a third of the canvas.
-    let loX = Infinity, hiX = -Infinity, loY = Infinity, hiY = -Infinity;
+    // The middle of what is on screen, and how far it reaches from there: to
+    // the side, measured round the upright axis so that the frame holds
+    // through a whole turn, and up and down. Each agent is framed by what is
+    // drawn on it, not by where its centre is: its ring of tokens reaches
+    // well past the disc.
+    let n = 0, cx = 0, cy = 0, cz = 0;
+    for (const node of view.shown.values()) {
+      if (node.alpha < 0.05) continue;
+      cx += node.x; cy += node.y; cz += node.z || 0; n++;
+    }
+    if (!n) return () => null;
+    cx /= n; cy /= n; cz /= n;
+    let side = 0, tall = 0;
     for (const node of view.shown.values()) {
       if (node.alpha < 0.05) continue;
       const reach = node.r * (this.NODE.orbit + this.NODE.dot);
-      loX = Math.min(loX, node.x - reach); hiX = Math.max(hiX, node.x + reach);
-      loY = Math.min(loY, node.y - reach); hiY = Math.max(hiY, node.y + reach);
+      side = Math.max(side, Math.hypot(node.x - cx, (node.z || 0) - cz) + reach);
+      tall = Math.max(tall, Math.abs(node.y - cy) + reach);
     }
-    if (!Number.isFinite(loX)) return () => null;
 
     const pad = 22;
     // Spans are floored at something real and the scale is capped, because a
@@ -321,31 +310,42 @@ const StepView = {
     // a magnification of thousands, which put the one thing on screen somewhere
     // off it, and left the camera so far out of position that easing back for
     // the next step took seconds.
+    side = Math.max(20, side); tall = Math.max(20, tall);
+    // What stands nearest is drawn larger by this much at the most; the scale
+    // leaves room for it.
+    const near = this.DEPTH / (this.DEPTH - 1);
     const want = {
-      scale: Math.min((w - pad * 2) / Math.max(40, hiX - loX),
-                      (h - pad * 2) / Math.max(40, hiY - loY),
-                      4),
-      x: (loX + hiX) / 2,
-      y: (loY + hiY) / 2
+      scale: Math.min((w - pad * 2) / (2 * side * near), (h - pad * 2) / (2 * tall * near), 4),
+      x: cx, y: cy, z: cz, side
     };
     if (!view.camera) view.camera = { ...want };
     const k = Math.min(1, this.EASE.camera * dt);
-    view.camera.scale += (want.scale - view.camera.scale) * k;
-    view.camera.x += (want.x - view.camera.x) * k;
-    view.camera.y += (want.y - view.camera.y) * k;
+    for (const key of ['scale', 'x', 'y', 'z', 'side']) {
+      view.camera[key] += (want[key] - (view.camera[key] || 0)) * k;
+    }
+    // The slow turn. A reader who asked for less motion gets a world that
+    // stands still.
+    if (!view.calm) view.yaw = (view.yaw || 0) + this.SPIN * dt;
 
     const cam = view.camera;
+    const cos = Math.cos(view.yaw || 0), sin = Math.sin(view.yaw || 0);
+    const far = this.DEPTH * cam.side;
     return (id) => {
       const node = view.shown.get(id);
       if (!node) return null;
-      return { x: w / 2 + (node.x - cam.x) * cam.scale,
-               y: h / 2 + (node.y - cam.y) * cam.scale,
-               // Straight through the camera. It used to be held at its layout
-               // size once the view got close, so zooming in grew the
-               // distances between agents and left the agents themselves
-               // behind — the same graph looked like a different one.
-               r: Math.max(2, node.r * cam.scale),
-               alpha: node.alpha };
+      // Turned about the upright axis through the middle, then seen from in
+      // front: what is nearer is larger, and further from the middle.
+      const dx = node.x - cam.x, dz = (node.z || 0) - cam.z;
+      const x = dx * cos - dz * sin;
+      const depth = dx * sin + dz * cos;          // towards the eye is positive
+      const grow = far / Math.max(far * 0.4, far - depth);
+      return { x: w / 2 + x * cam.scale * grow,
+               y: h / 2 + (node.y - cam.y) * cam.scale * grow,
+               // Straight through the camera, so that zooming in grows the
+               // agents with the distances between them.
+               r: Math.max(2, node.r * cam.scale * grow),
+               alpha: node.alpha,
+               depth };
     };
   },
 
@@ -388,6 +388,13 @@ const StepView = {
       let colour = this.ink.edge, width = 2;
 
       let alpha = Math.min(p.alpha, q.alpha);
+      // A link at the back is fainter than one at the front, which is most of
+      // what tells the eye which way the world is turning.
+      const side = view.camera ? view.camera.side : 0;
+      if (side > 0) {
+        const front = Math.max(0, Math.min(1, ((p.depth + q.depth) / 2 / side + 1) / 2));
+        alpha *= 0.55 + 0.45 * front;
+      }
 
       if (role.handed.has(k) || role.childLink.has(k)) {
         colour = this.ink.good;
@@ -441,9 +448,11 @@ const StepView = {
   },
 
   _nodes(ctx, view, place, role, time, dt) {
-    view.stage.ids.forEach((id, i) => {
-      const p = place(id);
-      if (!p) return;
+    // From the back to the front, so that a nearer agent covers a further one.
+    const order = view.stage.ids.map((id, i) => ({ id, i, p: place(id) }))
+      .filter(entry => entry.p)
+      .sort((a, b) => a.p.depth - b.p.depth);
+    order.forEach(({ id, i, p }) => {
 
       let colour = this.ink.node;
       if (role.born.has(id)) colour = this.ink.good;
