@@ -20,6 +20,7 @@
   "revolt_tokens",
   "wealth_guard",
   "pool",
+  "islands",
   "allow_gifting",
   "random_decisions",
   "prune_after",
@@ -279,6 +280,10 @@
   "pool": {
    "meaning": "Whose stakes on a node count as one side's: nobody's (`off`), one genotype's (`genotype`) or one family's (`family`, by family tag). The side with most takes the node, and a brain sees whether a candidate is on its side.",
    "glance": "stakes pooled by kin"
+  },
+  "islands": {
+   "meaning": "Whether an agent is an island: a set of nodes joined to one another that share one brain. The brain decides for every node and also sees its island's tokens and nodes and how many foreign islands and nodes it touches. Stakes inside an island only move tokens; a node is contested where islands meet, and a node that is won joins the winner's island. An island that falls apart splits, and every part but the largest gets a mutated copy of the brain. A child whose brain changed at birth is a new island.",
+   "glance": "an agent is an island of nodes"
   },
   "tag_rate": {
    "meaning": "Under pool = family, the chance that a brain which mutates starts a family of its own; else it stays in its parent's.",
