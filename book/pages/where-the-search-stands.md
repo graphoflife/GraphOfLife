@@ -109,8 +109,10 @@ No world has passed any part of the test of open-ended evolution
 - **A line's success is mostly its place.** The same agents played again
   with their brains swapped: the place counts for far more than the brain
   (Experiment 52, the same page).
-- **Lives are short.** In round 3's 82 living worlds the [median](statistics.md#many-worlds-at-once-the-median-bands-the-settled-life-and-the-spread "The middle value: half of the numbers lie below it and half above.") agent
-  lives 1.7 iterations (`research/efficient/RESULTS.md`, card A8).
+- **Lives are short.** In 54 of round 3's 82 living worlds the [median](statistics.md#many-worlds-at-once-the-median-bands-the-settled-life-and-the-spread "The middle value: half of the numbers lie below it and half above.")
+  agent is at most two iterations old; 14 worlds have a median age of ten
+  iterations or more (`research/efficient/RESULTS.md`, card A8, read from
+  the recorded ages on 3 December 2026).
 - **Nothing in one game rewards a body of several agents.** Under the
   lottery every way of staking returns the same on average, and where the
   largest stake wins, a team is worth less than one agent as rich as the
@@ -245,8 +247,8 @@ contact, and rules made local.
 
 - Ten of the fourteen tests of
   [Did evolution happen?](did-evolution-happen.md) were never run.
-- Four worlds of round 3 whose agents live ten iterations or more, where
-  nearly all others live one or two, were never studied.
+- Fourteen worlds of round 3 whose agents are ten iterations old or more
+  by the median, where most others are one or two, were never studied.
 - Five plans were written and never played:
   [A source and a sink](a-source-and-a-sink.md),
   [Local rules only](local-rules-only.md),
