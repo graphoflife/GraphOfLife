@@ -1,11 +1,98 @@
 {
- "the two worlds after it thinned": null,
- "the two worlds before": null,
- "in this world at 33,000": null,
- "in this world at 36,000": null,
- "in this world at 24,000": null,
- "in this world at 28,500": null,
- "in the world of 30 numbers and seed 6302 at 33,500": null,
- "in the world of 30 numbers and seed 6302 at 37,500": null,
- "in the world of 50 numbers and seed 6302 at 37,500": null
+ "the two worlds after it thinned": {
+  "coins": 16,
+  "score": 0.7523696474841386,
+  "low": 0.710521278932367,
+  "high": 0.7942180160359101,
+  "won": 16,
+  "lost": 0
+ },
+ "the two worlds before": {
+  "coins": 16,
+  "score": 0.5048498327286861,
+  "low": 0.4579841738583932,
+  "high": 0.551715491598979,
+  "won": 8,
+  "lost": 8
+ },
+ "in this world at 33,000": {
+  "coins": 8,
+  "score": 0.82441643698504,
+  "low": 0.8124464058485278,
+  "high": 0.8363864681215522,
+  "won": 8,
+  "lost": 0
+ },
+ "in this world at 36,000": {
+  "coins": 8,
+  "score": 0.6803228579832372,
+  "low": 0.6425081065600424,
+  "high": 0.718137609406432,
+  "won": 8,
+  "lost": 0
+ },
+ "in this world at 24,000": {
+  "coins": 8,
+  "score": 0.5490496581822482,
+  "low": 0.47319110031015366,
+  "high": 0.6249082160543427,
+  "won": 6,
+  "lost": 2
+ },
+ "in this world at 28,500": {
+  "coins": 8,
+  "score": 0.46065000727512406,
+  "low": 0.4228893753525219,
+  "high": 0.4984106391977262,
+  "won": 2,
+  "lost": 6
+ },
+ "in the world of 30 numbers and seed 6302 at 33,500": {
+  "coins": 8,
+  "score": 0.4083841463578154,
+  "low": 0.3119541052906281,
+  "high": 0.5048141874250027,
+  "won": 2,
+  "lost": 6
+ },
+ "in the world of 30 numbers and seed 6302 at 37,500": {
+  "coins": 8,
+  "score": 0.6842607875626605,
+  "low": 0.6574361948479263,
+  "high": 0.7110853802773948,
+  "won": 8,
+  "lost": 0
+ },
+ "in the world of 50 numbers and seed 6302 at 37,500": {
+  "coins": 8,
+  "score": 0.425066480719187,
+  "low": 0.3649230653225618,
+  "high": 0.4852098961158122,
+  "won": 1,
+  "lost": 7
+ },
+ "the three thin worlds (2.9, 5.9 and 8.0 links)": {
+  "coins": 24,
+  "score": 0.7296666941769793,
+  "low": 0.6978279546558436,
+  "high": 0.761505433698115,
+  "won": 24,
+  "lost": 0
+ },
+ "the four dense worlds (9.7 to 26.8 links)": {
+  "coins": 32,
+  "score": 0.4607875731335937,
+  "low": 0.421857952374809,
+  "high": 0.4997171938923784,
+  "won": 11,
+  "lost": 21
+ },
+ "the two dense worlds of other runs": {
+  "coins": 16,
+  "score": 0.41672531353850123,
+  "low": 0.36165914630609425,
+  "high": 0.4717914807709082,
+  "won": 3,
+  "lost": 13
+ }
 }

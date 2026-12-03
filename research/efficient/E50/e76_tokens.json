@@ -1,0 +1,98 @@
+{
+ "the two worlds after it thinned": {
+  "coins": 16,
+  "score": 0.7367097732757558,
+  "low": 0.6851962871514929,
+  "high": 0.7882232594000187,
+  "won": 16,
+  "lost": 0
+ },
+ "the two worlds before": {
+  "coins": 16,
+  "score": 0.5022073208804896,
+  "low": 0.45450995469305167,
+  "high": 0.5499046870679275,
+  "won": 8,
+  "lost": 8
+ },
+ "in this world at 33,000": {
+  "coins": 8,
+  "score": 0.8259944399805117,
+  "low": 0.8129524182943269,
+  "high": 0.8390364616666965,
+  "won": 8,
+  "lost": 0
+ },
+ "in this world at 36,000": {
+  "coins": 8,
+  "score": 0.6474251065709999,
+  "low": 0.6016859336070799,
+  "high": 0.69316427953492,
+  "won": 8,
+  "lost": 0
+ },
+ "in this world at 24,000": {
+  "coins": 8,
+  "score": 0.5481629425244885,
+  "low": 0.47181676601106276,
+  "high": 0.6245091190379142,
+  "won": 6,
+  "lost": 2
+ },
+ "in this world at 28,500": {
+  "coins": 8,
+  "score": 0.45625169923649067,
+  "low": 0.41742122837085066,
+  "high": 0.4950821701021307,
+  "won": 2,
+  "lost": 6
+ },
+ "in the world of 30 numbers and seed 6302 at 33,500": {
+  "coins": 8,
+  "score": 0.4072404444962242,
+  "low": 0.3105219626645891,
+  "high": 0.5039589263278593,
+  "won": 2,
+  "lost": 6
+ },
+ "in the world of 30 numbers and seed 6302 at 37,500": {
+  "coins": 8,
+  "score": 0.6497782154621863,
+  "low": 0.620115122075211,
+  "high": 0.6794413088491615,
+  "won": 8,
+  "lost": 0
+ },
+ "in the world of 50 numbers and seed 6302 at 37,500": {
+  "coins": 8,
+  "score": 0.42331082471391523,
+  "low": 0.36323133953088543,
+  "high": 0.48339030989694504,
+  "won": 1,
+  "lost": 7
+ },
+ "the three thin worlds (2.9, 5.9 and 8.0 links)": {
+  "coins": 24,
+  "score": 0.7077325873378993,
+  "low": 0.6685524521274957,
+  "high": 0.746912722548303,
+  "won": 24,
+  "lost": 0
+ },
+ "the four dense worlds (9.7 to 26.8 links)": {
+  "coins": 32,
+  "score": 0.4587414777427796,
+  "low": 0.41962376728450174,
+  "high": 0.4978591882010575,
+  "won": 11,
+  "lost": 21
+ },
+ "the two dense worlds of other runs": {
+  "coins": 16,
+  "score": 0.4152756346050697,
+  "low": 0.3601199219621645,
+  "high": 0.4704313472479749,
+  "won": 3,
+  "lost": 13
+ }
+}

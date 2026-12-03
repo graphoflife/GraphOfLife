@@ -111,6 +111,13 @@ those of 30,000, a pair no contest had played. But the gain is in the
 later world only (0.678; 0.514 in the earlier one), it was made while the
 world was thin (30,000 to 34,500), and nothing more was gained after.
 
+**Added after Experiment 76.** The gain is a way to live in a thin
+world. The same two sides, in worlds that are neither's own: 0.752 (0.711
+to 0.794) in two worlds from after the thinning, 0.505 in two from
+before, 0.684 in a thin world of another run. In dense worlds of other
+runs the later brains did worse (0.408, 0.425; read afterwards). Brains
+under a head count adapt to the kind of world they live in.
+
 **So there are two kinds of world, and neither is open-ended.** With large
 steps: churn, where nothing that is found is kept. With small steps: an
 order that keeps itself and then stands still. And the step itself, left to
@@ -909,4 +916,31 @@ eras' worlds.
   and the thin ones are the latest); what the later brains do.
 - A fault found in the reader: the saved file kept one entry for "in the
   world of 37,500" where three pairs have one; the keys now name the pair.
+
+### Experiment 76: is the gain a thin world's? (confirmed)
+
+Plan `book/experiments/E76.json`; reader `E50/e76.py` (with `tokens`);
+112 contests of 100 iterations, played 3 December 2026 in 5.5 hours (the
+lab shared with Experiment 48). The brains of 37,500 against those of
+30,000 of the run of Experiment 73 (30 numbers, seed 6301), eight coins
+in each of seven worlds that are neither side's own. A contest in a
+third era's world, or another run's, says `a_run` and `b_run`.
+
+- Thesis: the band of the two worlds after the thinning (33,000, 36,000)
+  lies wholly above a half and above the band of the two before (24,000,
+  28,500). After 0.752 (0.711 to 0.794), 16 of 16; before 0.505 (0.458
+  to 0.552), 8 of 16: confirmed.
+- Each world: 33,000 (2.9 links) 0.824; 36,000 (5.9) 0.680; 24,000 (24.3)
+  0.549; 28,500 (9.7) 0.461 (0.423 to 0.498).
+- Other runs: 30 numbers seed 6302 at 37,500 (8.0 links, a burst of
+  births) 0.684, 8 of 8; at 33,500 (26.8 links) 0.408 (0.312 to 0.505);
+  50 numbers seed 6302 at 37,500 (18.6 links) 0.425 (0.365 to 0.485).
+- Read afterwards: the three thin worlds 0.730 (0.698 to 0.762), 24 of
+  24; the four dense ones 0.461 (0.422 to 0.500), 11 of 32; the two dense
+  ones of other runs 0.417 (0.362 to 0.472).
+- Tokens: 0.737 after, 0.502 before.
+- Not shown: a price in dense worlds (read afterwards, band ends at a
+  half; Experiment 75's three dense worlds were level); more than one
+  thin world of another run; what the later brains do; whether the gain
+  is kept when the world grows dense again.
 

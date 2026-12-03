@@ -116,6 +116,14 @@ was thin, with fewer than four links to an agent, and it pays in the
 thin worlds only. Over the last 3,000 iterations there is no further
 gain.
 
+Experiment 76 played the same two sides in worlds that are neither's own.
+In two worlds from after the thinning the later brains held 0.752 of the
+agents (0.711 to 0.794, 16 coins), in two from before 0.505 (0.458 to
+0.552); confirmed. In a thin world of another run they held 0.684, and in
+two dense worlds of other runs 0.408 and 0.425. So the brains gained a
+way to live in a thin world, which holds in any thin world played in and
+may cost them in a dense one.
+
 Taken together: the world of equals is a state these rules fall into when
 copies are faithful enough. With a step of 10 or 20 numbers it lasts. With
 larger steps it wears away, and a world that loses it, or never finds it,
@@ -2076,7 +2084,63 @@ it was made in.
 > **It fails if:** The band of the two worlds after includes 0.5 or lies below it, or the two bands overlap. Reported beside it, with no line drawn: each of the four worlds; the same brains in three worlds of other runs, eight coins each, which are the world with 30 numbers and seed 6302 at 33,500 (970 agents, 26.8 links, a world of equals) and at 37,500 (2,958 agents, 8.0 links, 44% of them with one link, in a burst of births), and the world with 50 numbers and seed 6302 at 37,500 (1,367 agents, 18.6 links, a world of equals); and the share of the tokens. Known before: the same pair held 0.514 in the world of 30,000 and 0.678 in the world of 37,500.
 <!-- /thesis -->
 
-*Planned; the result follows here when the contests are played.*
+**The thesis is confirmed.** In the two worlds from after the thinning
+the brains of 37,500 held 0.752 (0.711 to 0.794) of the agents against
+those of 30,000, all 16 coins above a half. In the two worlds from before
+they held 0.505 (0.458 to 0.552), 8 coins of 16. The 112 contests were
+played on 3 December 2026, in 5.5 hours.
+
+The share of the brains of 37,500, with its band:
+
+| played in | agents | links to an agent | share of the later brains | coins above a half |
+|---|---|---|---|---|
+| this world at 33,000 | 6,171 | 2.9 | 0.824 (0.812 to 0.836) | 8 of 8 |
+| this world at 36,000 | 2,918 | 5.9 | 0.680 (0.643 to 0.718) | 8 of 8 |
+| **the two after, 16 coins** | | | **0.752 (0.711 to 0.794)** | **16 of 16** |
+| this world at 24,000 | 1,094 | 24.3 | 0.549 (0.473 to 0.625) | 6 of 8 |
+| this world at 28,500 | 2,582 | 9.7 | 0.461 (0.423 to 0.498) | 2 of 8 |
+| **the two before, 16 coins** | | | **0.505 (0.458 to 0.552)** | **8 of 16** |
+| 30 numbers, seed 6302, at 37,500 | 2,958 | 8.0 | 0.684 (0.657 to 0.711) | 8 of 8 |
+| 30 numbers, seed 6302, at 33,500 | 970 | 26.8 | 0.408 (0.312 to 0.505) | 2 of 8 |
+| 50 numbers, seed 6302, at 37,500 | 1,367 | 18.6 | 0.425 (0.365 to 0.485) | 1 of 8 |
+
+- **The gain is not tied to the later brains' own world.** It is as large
+  in the world of 36,000 (0.680) as it was in their own (0.678), and
+  larger in the world of 33,000 (0.824), the thinnest of the four and the
+  one furthest from their own.
+- **The gain leaves the world it was made in.** In the world with 30
+  numbers and seed 6302 at 37,500, which is another run and was in a
+  burst of births with 8.0 links to an agent, the later brains held 0.684
+  and won all eight coins. So thin and late are told apart: that world is
+  thin, and it is not a later state of the world these brains come from.
+- **In dense worlds the later brains may do worse.** Read afterwards. In
+  the two dense worlds of other runs they held 0.408 and 0.425, 3 coins of
+  16 above a half, and 0.461 in this world at 28,500. Over the four dense
+  worlds of this experiment they held 0.461 (0.422 to 0.500), 11 coins of
+  32. Experiment 75 had them level in three dense worlds (0.488 to 0.514).
+- **The share of the tokens reads the same**: 0.737 (0.685 to 0.788) in
+  the two worlds after and 0.502 (0.455 to 0.550) in the two before.
+
+**What this shows.** What these brains gained while their world was thin
+is a way to live in a thin world. It shows in every thin world this pair
+was played in, three of them here, one from another run, and their own
+world in Experiment 75, and in no dense one. The three thin worlds of this experiment give 0.730
+(0.698 to 0.762), 24 coins of 24. So the brains of a world under a head
+count do adapt, and to the kind of world they live in, not to its very
+state.
+
+**What it does not show.** It does not show brains that get better in
+every world. The gain is a fit to one kind of world, and it may have a
+price in the other kind: that was read afterwards, and the band of the
+four dense worlds ends at a half. One thin world of another run was
+played in, and it was in a burst of births, with more one-link agents
+(44%) than this world ever had. What the later brains do differently is
+still not read. And whether a world keeps what its brains gained when it
+grows dense again is open: at 37,500 this world had 7.7 links to an
+agent and was still growing denser.
+
+The numbers are made by `python3 research/efficient/E50/e76.py` (with
+`tokens` after it for the share of the tokens).
 
 <!-- runs E76 -->
 > [!info]- The trials behind this page

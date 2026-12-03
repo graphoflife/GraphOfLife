@@ -39,4 +39,8 @@ if __name__ == "__main__":
               + " and " + ("lies above the band before" if after["low"] > before["high"] else "does not lie above the band before"))
     for home in AFTER + BEFORE + OTHER:
         show(f"      in {home}", (home,))
+    print("read afterwards: the worlds by their links, whoever's they are")
+    show("  the three thin worlds (2.9, 5.9 and 8.0 links)", AFTER + OTHER[1:2])
+    show("  the four dense worlds (9.7 to 26.8 links)", BEFORE + OTHER[:1] + OTHER[2:])
+    show("  the two dense worlds of other runs", OTHER[:1] + OTHER[2:])
     json.dump(out, open(os.path.join(HERE, "e76.json" if what == "share" else "e76_tokens.json"), "w"), indent=1)
