@@ -108,8 +108,14 @@ const StepView = {
       // reached past its neighbours' centres, so the picture looked crowded
       // wherever anyone was wealthy. The distance is set from the widest ring
       // two neighbours can have between them.
-      charge: 128, linkStrength: 0.11, linkDistance: 58,
-      centerStrength: 0.02, angularStrength: 0.2, damping: 0.84, theta: 1.2
+      //
+      // In three dimensions the same agents have a whole depth to spread
+      // into, and seen from the side they fill a far smaller part of the
+      // picture: so they are held closer than they were on a plane, and a
+      // stray agent is pulled in harder, or one adrift at the edge sets the
+      // frame for everyone.
+      charge: 60, linkStrength: 0.11, linkDistance: 40,
+      centerStrength: 0.06, angularStrength: 0.2, damping: 0.84, theta: 1.2
     });
     view.layout.dimensions = 3;
     return view;
