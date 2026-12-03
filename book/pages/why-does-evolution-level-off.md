@@ -209,7 +209,11 @@ The family-pool runs differ from the rest in every reading:
   iteration, against 0.22 in the control.
 
 They are worlds of many poor agents with short lives, whose network almost
-never breaks. Why pooling does that, these runs can only suggest. Under family
+never breaks. *(Note of 3 December 2026: the short lives are wrong. Read
+from the [frames](runs-and-records.md#what-a-run-records "A whole world as a run records it after one phase: every agent, its tokens and connections."), the deaths are nearly all children that are gone in the
+phase they are born in; the agents that stand are hundreds of iterations
+old, and one family holds every agent, so that a game moves almost no node:
+[Stakes pooled by family](stakes-pooled-by-family.md).)* Why pooling does that, these runs can only suggest. Under family
 pools a stake on a relative's node counts for the owner's side, so a stake
 defends kin. A link that carries a stake is not cut, and a network whose links
 are not cut does not break. That reading is not tested here.
@@ -280,7 +284,7 @@ The figures of what the runs did read nothing but each run's statistics,
 `python3 book_figures.py leveloff` draws them; the recipe folded under each
 gives every step.
 
-On 22 November 2026 one run lost part of its [frames](runs-and-records.md#what-a-run-records "A whole world as a run records it after one phase: every agent, its tokens and connections."). The external drive
+On 22 November 2026 one run lost part of its frames. The external drive
 dropped out while 17 of these runs were being moved to it. The copy of
 `B1-10000-4819e3-s4602` (stakes pooled by family, seed 4602) had been checked,
 but against what was still in memory, and its original removed. Its frames
@@ -321,6 +325,6 @@ viewer cannot show that run past iteration 13,384.
 
 **Also about:** [Changing the rules](../README.md#changing-the-rules).
 
-> [!info]- Pages that link here (6)
-> [Did the brains get better? Round 3's eras against each other](round-3-eras-against-each-other.md) · [A hundred thousand iterations](a-hundred-thousand-iterations.md) · [Are mutants as fit as their parents?](are-mutants-as-fit-as-their-parents.md) · [Does a smaller step restart evolution?](does-a-smaller-step-restart-evolution.md) · [A world of equals](a-world-of-equals.md) · [Every simulation: what was run, and what was measured](every-simulation.md)
+> [!info]- Pages that link here (7)
+> [Did the brains get better? Round 3's eras against each other](round-3-eras-against-each-other.md) · [A hundred thousand iterations](a-hundred-thousand-iterations.md) · [Are mutants as fit as their parents?](are-mutants-as-fit-as-their-parents.md) · [Does a smaller step restart evolution?](does-a-smaller-step-restart-evolution.md) · [A world of equals](a-world-of-equals.md) · [Stakes pooled by family](stakes-pooled-by-family.md) · [Every simulation: what was run, and what was measured](every-simulation.md)
 <!-- /turns -->

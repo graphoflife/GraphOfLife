@@ -331,7 +331,7 @@ under *A source and a sink*.
 <!-- turns -->
 ---
 
-← [A world of equals](a-world-of-equals.md) · [Does evolution keep going?](../README.md#does-evolution-keep-going)
+← [Stakes pooled by family](stakes-pooled-by-family.md) · [Does evolution keep going?](../README.md#does-evolution-keep-going)
 
 **Also about:** [Space and dimension](../README.md#space-and-dimension), [Changing the rules](../README.md#changing-the-rules).
 

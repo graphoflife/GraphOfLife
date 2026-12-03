@@ -241,6 +241,7 @@ Every page with a box *The runs behind this page* reads the lab's runs.
 - [Are mutants as fit as their parents?](are-mutants-as-fit-as-their-parents.md#the-assay)
 - [Does a smaller step restart evolution?](does-a-smaller-step-restart-evolution.md#the-world-that-is-played-on)
 - [A world of equals](a-world-of-equals.md#in-short)
+- [Stakes pooled by family](stakes-pooled-by-family.md#the-agents-grow-old-and-nearly-every-child-is-gone-at-once)
 - [Can a strategy written by hand beat evolution?](strategies-written-by-hand.md#what-we-expected-of-a-crowd)
 - [What a brain can compute](what-a-brain-can-compute.md#the-check)
 - [Other contests: a lottery, and alliances](another-game.md#in-short)
