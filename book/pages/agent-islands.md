@@ -16,7 +16,22 @@ The author's fear came with the idea: it may not take long until the whole
 world is one large island, and then nothing can happen any more. This page
 asks whether that is so, and which rule prevents it. The [engine](runs-and-records.md#the-lab-the-engine-and-pilots "The program that runs an experiment's plan as runs, each on a frozen copy of the engine, the code that plays a world.") can play
 islands since 4 December 2026 ([`islands`](settings.md#islands)).
-Experiment 80 is planned, and nothing of it is played yet.
+
+Experiment 80 played 48 worlds of islands for 1,000 [iterations](one-iteration.md "One step of a world's time: a phase of reproduction, then a phase of the game.") each, and
+was read on 4 December 2026.
+
+- **The thesis fails by its own line.** It said one island takes the world
+  under nearly every rule. One island took 16 of the 36 worlds where nodes
+  do not leave their island; the thesis asked for 27.
+- **Its exception held.** Where a node whose copy of the brain changed
+  leaves its island, no island grew: 0 of 12 worlds were taken. But those
+  are hardly worlds of islands. Their islands hold one or two nodes.
+- **How stakes are counted decides it.** Where an island's stakes on a node
+  count together, 14 of 18 worlds were taken. Where each stake counts
+  alone, 2 of 18.
+- **The fear came true in three ways.** Some worlds stopped: nobody was
+  born any more. Some became one island with one brain that never changed
+  again. And three became one island and then died in a single iteration.
 
 ## What an island is
 
@@ -59,7 +74,7 @@ would be the same world as `mutation` = split.
 <!-- experiment E80 -->
 
 176 worlds are too many to play each for long enough. Experiment 80 plays
-48 of them, each for 1,000 [iterations](one-iteration.md "One step of a world's time: a phase of reproduction, then a phase of the game."). They are chosen so that the choice
+48 of them, each for 1,000 iterations. They are chosen so that the choice
 is fair to every switch: every value of a switch is played about equally
 often, and meets every value of every other switch about equally often.
 
@@ -94,7 +109,164 @@ Why 1,000 iterations: where stakes were pooled by family, one family held
 > **It fails if:** Fewer than 27 of the 36 worlds where nodes do not leave are taken, or more than 3 of the 12 where they leave. Reported beside it, with no line drawn: for every value of every switch, the share of its worlds that are taken, the size of the largest island and the number of islands over the last 200 iterations; the iteration at which the largest island first held half the nodes; how many worlds died out; and, against the two worlds without islands, each world's agents, links to an agent and the share of all tokens its richest agent holds.
 <!-- /thesis -->
 
-*Planned; the result follows here when the runs are played.*
+## What happened
+
+A world is taken if its largest island holds more than half of all nodes,
+averaged over its last 200 iterations.
+
+| worlds | taken | the thesis asked for |
+|---|---|---|
+| the 36 where nodes do not leave their island | 16 | 27 or more |
+| the 12 where nodes leave (`mutation` = node) | 0 | 3 or fewer |
+
+**The thesis fails by its own line**, in its first half. Its second half
+held.
+
+**Where nodes leave, there are no islands to speak of.** In those 12
+worlds the largest island held between 0.4% and 0.9% of the nodes, which
+is 8 to 10 nodes. The middle world of the twelve has 1.2 nodes to an
+island. The thesis had named this as a way it could be wrong: "a world
+where nodes leave may be no world of islands at all, only single nodes."
+So the one rule that stopped a large island did it by ending islands.
+
+### Stakes decide it
+
+Among the 36 worlds where nodes do not leave:
+
+| `stakes` | taken | largest island, on average | islands, on average |
+|---|---|---|---|
+| summed: an island's stakes on a node count together | 14 of 18 | 73% of nodes | 56 |
+| alone: each stake counts for itself | 2 of 18 | 16% of nodes | 716 |
+
+Taken worlds for every pair of `stakes` and `mutation`, all 48 worlds:
+
+| `stakes` | `mutation` = island | births | split | node |
+|---|---|---|---|---|
+| summed | 5 of 5 | 3 of 6 | 6 of 7 | 0 of 6 |
+| alone | 0 of 7 | 0 of 5 | 2 of 6 | 0 of 6 |
+
+- **Summed stakes: taken, or stopped.** The four worlds with summed stakes
+  that were not taken are all worlds that stopped (see below). Their
+  largest islands held 14% to 29% of the nodes.
+- **Stakes alone: small islands.** Fourteen of those 18 worlds lived and
+  were not taken. In none of them did the largest island hold more than
+  5.9% of the nodes. The two that were taken both change brains only at
+  splits. The other two died out.
+
+The other switches made much less difference among the 36 worlds:
+
+| switch | taken, value by value |
+|---|---|
+| `births` | joined 6 of 11, mutant 6 of 13, always 4 of 12 |
+| `tokens` | node 8 of 18, island 8 of 18 |
+| `keeps` | nodes 7 of 18, tokens 9 of 18 |
+| `split` | changed 6 of 18, chance 10 of 18 |
+| `mutation` | island 5 of 12, births 3 of 11, split 8 of 13 |
+
+An island that stakes all its tokens as one pile (`tokens` = island) was
+taken no more often. But such worlds hold more agents: 2,660 on average
+against 1,350.
+
+### When
+
+In 12 of the 16 taken worlds the largest island first held half the nodes
+within the first 41 iterations. In the other four it was at iterations
+106, 210, 316 and 850. So a world that is not taken after 1,000 iterations
+may still be taken later.
+
+### Three ways in which nothing happens any more
+
+The author's fear was that nothing can happen once one island holds the
+world. Three things were seen. They are not the same thing.
+
+**1. The world stops.** Of the 44 worlds that lived, 10 had fewer than one
+birth an iteration over their last 200 iterations, and 4 of them had none
+at all. Five of the ten are taken.
+The other five are not: their largest islands hold 6% to 29% of the nodes.
+So a world can stop without one island taking it. All ten change brains
+only at births or only at splits (`mutation` = births or split). No world
+whose brains change after a game stopped. Why they stop is not read here.
+
+**2. One island, one brain, for good.** Three worlds were one island with
+one brain at every one of their last 200 iterations (seeds 8002, 8008 and
+8027). Their largest island first held half the nodes at iterations 21, 8
+and 7. All three change brains only at splits, and an island that holds
+everything has nobody to split it. These worlds do not stand still: they
+have 1,600 to 2,200 births an iteration. But there is one brain, and the
+rules give it no way to change.
+
+**3. The world ends at once.** Under `mutation` = island, an island's brain
+changes for all its nodes at once. Three such worlds became one island
+with one brain and then died in a single iteration:
+
+| seed | agents before | agents one iteration later |
+|---|---|---|
+| 8013 | 7,633 | 2 |
+| 8017 | 4,465 | 24 |
+| 8030 | 6,545 | 1 |
+
+What the brain did in that iteration is not read here. That one change of
+one brain can end a world of one island follows from the rule; that it was
+such a change is my reading, not a measurement. A fourth world died too
+(seed 8045), but it never began: it had 25 agents after its first
+iteration and 17 after its second.
+
+> [!note] A note on the line, 4 December 2026
+> The world of seed 8017 was one island when it died, but it is not counted
+> as taken. It lived 32 iterations, and over those its largest island held
+> 46% of the nodes on average. The line was fixed before the runs, so the
+> count stays at 16. With that world it would be 17, and the thesis would
+> fail all the same.
+
+### Beside worlds without islands
+
+The middle world of each kind ([medians](statistics.md#many-worlds-at-once-the-median-bands-the-settled-life-and-the-spread "The middle value: half of the numbers lie below it and half above.") over the last 200 iterations):
+
+| kind of world | worlds | agents | links to an agent | richest agent's share of tokens | nodes to an island |
+|---|---|---|---|---|---|
+| taken | 16 | 2,283 | 3.0 | 0.8% | 176 |
+| not taken, nodes do not leave | 20 | 1,161 | 2.8 | 4.5% | 1.6 |
+| nodes leave | 12 | 1,175 | 3.4 | 5.9% | 1.2 |
+| no islands (two worlds) | 2 | 925 and 1,220 | 2.5 and 3.2 | 6.1% and 9.6% | |
+
+A world that is not taken looks like a world without islands: about as
+many agents, about as many links, and islands of one or two nodes. The
+middle taken world holds about twice as many agents, and its richest agent
+holds a much smaller share. That is the middle world only: in one taken
+world the richest agent holds 20% of all tokens.
+
+### What this does not show
+
+- **One world for each combination.** No two worlds differ in one switch
+  alone, and every world has its own seed. The difference between summed
+  stakes and stakes alone (14 against 2) is large. The differences of the
+  other switches are a few worlds, and this experiment cannot tell them
+  from chance.
+- **Only 1,000 iterations.** One world was taken as late as iteration 850.
+- **Why worlds stop**, and what the one brain did when a world of one
+  island died.
+- **Whether any of these worlds evolves.** Nothing here measures whether
+  brains get better.
+- **A world of several large islands that lasts.** No combination gave
+  one for certain. The nearest is the world of seed 8014 (a changed child
+  is an island, everything else as it comes): its largest island holds 61%
+  of the nodes, it has 163 islands, and it still has 297 births an
+  iteration.
+
+### What could be asked next
+
+These are proposals, not plans.
+
+- **Nodes that leave more rarely.** Nodes that leave are the one rule that
+  takes from an island in proportion to its size, and at [B1](b1-and-b2.md "The first baseline: the algorithm exactly as a new run is offered it.")'s chance of
+  [mutation](rules-in-detail.md#how-a-brain-changes "A random change to a brain, made with a set probability when it is copied, and in B1 also after every game: a changed brain is a new genotype.") it leaves no islands at all. The chance of mutation is one of
+  the few numbers a world may set. A smaller chance may give islands that
+  are neither single nodes nor the whole world.
+- **Stakes alone, played longer.** Two of 18 such worlds were taken, both
+  where brains change only at splits. Whether the others are taken later
+  is not known.
+- **Look at the world of seed 8014** in the Viewer, to see whether its 163
+  islands are rivals or leftovers.
 
 <!-- runs E80 -->
 > [!info]- The runs behind this page
@@ -153,17 +325,19 @@ Why 1,000 iterations: where stakes were pooled by family, one family held
 > To make these runs again: `python3 gol_lab.py run E80`, or ▶ in the Research Notebook tab of a computer running `gol_server.py`. Each run writes its settings, seed and engine version beside its frames, in `GraphOfLifeRuns/<run>/meta.json` and `provenance.json`.
 <!-- /runs -->
 
-## How it will be read
+## How it was read
 
 - **Taken or not.** For every world: the share of all nodes in its largest
-  island, averaged over its last 200 iterations. Above one half, the world
-  is taken. The thesis is judged by counting taken worlds.
+  island, averaged over its last 200 iterations (the last 200 before it
+  died out, if it did). Above one half, the world is taken. The thesis is
+  judged by counting taken worlds.
 - **Each switch.** For every value of every switch: how many of its worlds
   are taken, how large the largest island is and how many islands there
-  are. This is reported with no line drawn.
+  are. No line was drawn for these.
 - **When.** The iteration at which the largest island first held half the
   nodes.
-- **Whether it is still a world.** How many worlds died out, and each
+- **Whether it is still a world.** How many worlds died out, how many
+  births a world still has and how many different brains, and each
   world's agents, links and richest agent beside the two worlds without
   islands.
 
@@ -185,4 +359,6 @@ the number of islands and the size of the largest one over time.
 The plan is `book/experiments/E80.json`. It is written by
 `research/islands/design.py`, which chooses the 48 combinations and counts
 how often the values meet. The count of 176 playable combinations is that
-script's too.
+script's too. The result is read by `python3 research/islands/e80.py`,
+which reads the runs' statistics and writes `e80.json` beside it. Every
+number of the result is in that file.

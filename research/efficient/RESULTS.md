@@ -1034,3 +1034,38 @@ brain changed only when copied; two brains, three seeds (7901 to 7903),
 - Not shown: more than three seeds a cell; why B1's brain dies less often;
   life after 3,000.
 
+### Experiment 80: does one island take the world? (refuted by its line; the exception held)
+
+B1 at 10,000 tokens with agent islands, 48 of the 176 combinations of
+their six switches (chosen by `research/islands/design.py`), a seed each
+(8001 to 8048), 1,000 iterations; two worlds without islands (8049, 8050).
+Read by `python3 research/islands/e80.py`. Page: `agent-islands.md`.
+
+- Thesis: taken (largest island over half the nodes, last 200 iterations)
+  in at least 27 of the 36 worlds where nodes do not leave and at most 3
+  of the 12 where they leave. Taken: 16 of 36 and 0 of 12.
+- Where nodes leave: largest island 0.4% to 0.9% of nodes, 1.2 nodes to an
+  island in the middle world. No islands to speak of.
+- Stakes decide (among the 36): summed 14 of 18 taken, alone 2 of 18. The
+  four summed worlds not taken all stopped. Stakes alone: largest island
+  at most 5.9% in the 14 that lived untaken.
+- Other switches: births 6 of 11, 6 of 13, 4 of 12; tokens 8 and 8 of 18;
+  keeps 7 and 9; split 6 and 10; mutation island 5 of 12, births 3 of 11,
+  split 8 of 13.
+- Half the nodes first held within 41 iterations in 12 of the 16 taken
+  worlds; the others at 106, 210, 316, 850.
+- Stopped: 10 of the 44 that lived had fewer than one birth an iteration
+  (4 none), 5 of them taken; all with mutation = births or split.
+- One island with one brain through the last 200 iterations: seeds 8002,
+  8008, 8027 (all mutation = split), with 1,600 to 2,200 births an
+  iteration.
+- Died as one island with one brain, in one iteration (mutation = island):
+  8013 from 7,633 agents to 2, 8017 from 4,465 to 24, 8030 from 6,545 to
+  1. Seed 8045 never began. Seed 8017 is not counted as taken (46% over
+  its 32 iterations).
+- Middle worlds: taken 2,283 agents, richest 0.8%, 176 nodes to an island;
+  not taken 1,161, 4.5%, 1.6; nodes leave 1,175, 5.9%, 1.2; no islands
+  925 and 1,220 agents.
+- Not shown: more than one world a combination; life after 1,000; why
+  worlds stop; what the brain did when a world died; whether any of these
+  worlds evolves.
