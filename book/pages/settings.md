@@ -393,8 +393,10 @@ What an [agent](the-world.md#agents-and-tokens) is.
   to one another and share one brain. A node that is not a node of an island
   is a **foreign** node to it.
 
-The idea is the author's, of 3 December 2026. This is a first version. What
-it does, step by step:
+The idea is the author's, of 3 December 2026. On 4 December the author
+answered eight open questions about it, and asked for most answers to be
+switches, so that the combinations can be played against each other. What
+every world of islands does:
 
 - **The start.** The founders are taken in a random order. A founder that is
   in no island yet starts one, together with those of its neighbours that are
@@ -403,43 +405,89 @@ it does, step by step:
   one new brain.
 - **What the brain sees.** The brain is asked once for every node of its
   island, with one column for the node and one for each neighbour, as a brain
-  is asked for its one node without islands. It sees five things more. For
-  every candidate: is this another node of my island? And for the island as
-  a whole: how many tokens it holds, how many nodes it has, how many foreign
-  islands it touches, and how many foreign nodes it touches.
-- **The game.** Every node still stakes its tokens on itself and on its
-  neighbours, as its island's brain decides. The stakes of one island on a
-  node count as one offer, whichever of its nodes they come from. If only a
-  node's own island staked on it, there is no contest: the tokens have moved
-  inside the island, at no risk. Any other node is contested by the islands
-  that staked on it, by the world's own rule ([`contest`](#contest),
-  [`allow_revolutions`](#allow_revolutions), [`incumbency`](#incumbency)),
-  with islands in the place of single stakers. The node joins the island that
-  wins it and keeps every token staked on it. A node that no one stakes on
-  starves, as always.
-- **A birth.** A child's brain is its parent's, copied and changed with the
-  usual chance ([`mutation_probability`](#mutation_probability)). If the copy
-  did not change, the child is a new node of its parent's island. If it
-  changed, the child is a new island of one node.
+  is asked for its one node without islands. It sees nine things more. For
+  every candidate: is this another node of my island? For its own island:
+  how many tokens it holds, how many nodes it has, how many foreign islands
+  it touches, and how many foreign nodes it touches. And the same four
+  numbers of the island each candidate belongs to, so a brain can tell a
+  giant neighbour from a single node.
+- **The game.** If only a node's own island staked on it, there is no
+  contest: the tokens have moved inside the island, at no risk. Any other
+  node is contested by the world's own rule ([`contest`](#contest),
+  [`allow_revolutions`](#allow_revolutions), [`incumbency`](#incumbency)).
+  The node joins the island that wins it and keeps every token staked on it.
+  A node that no one stakes on starves, as always.
 - **A split.** After every [cleanup](one-iteration.md#cleanup) the engine
   looks at every island. An island is in one piece while each of its nodes
   can be reached from every other through its own nodes. A link that was cut,
   a node that died or a node that another island won can leave it in several
-  parts. The part with the most nodes stays the island and keeps the brain.
-  Between parts with equally many nodes it is the one that holds more tokens,
-  and between those a draw. Every other part becomes an island of its own,
-  with a copy of the brain that is changed as a child's is.
-- **Mutation.** After a game every island's brain may change once, where
-  without islands every node's brain may change. Under
-  [`mutate_on_replication`](#mutate_on_replication) no brain changes after a
-  game, and a node that is won is not a copy: it joins the island as it is.
-  Then brains change only at births and at splits.
+  parts. One part stays the island and keeps the brain. Every other part
+  becomes an island of its own, with a copy of the brain.
+
+A plan writes `"islands": true` for the first value of every switch below,
+or a table of the switches that differ, for example
+`"islands": {"stakes": "alone", "tokens": "island"}`. A switch at its first
+value is left out, so that one world has one name.
+
+| switch | values | what it decides |
+|---|---|---|
+| `births` | **joined**, mutant, always | what a child is |
+| `stakes` | **summed**, alone | how an island's stakes on one node count |
+| `tokens` | **node**, island | whose tokens a node stakes |
+| `keeps` | **nodes**, tokens | which part of a split island keeps the brain |
+| `split` | **changed**, chance | how the copy of a part that leaves is changed |
+| `mutation` | **island**, node, births, split | when brains change |
+
+- **`births`.** *joined*: a child is a new node of its parent's island and
+  holds the island's brain. A child that no link joins to the island is split
+  off at the cleanup, like any part that is cut off. *mutant*: the child's
+  brain is its parent's, copied and changed with the usual chance
+  ([`mutation_probability`](#mutation_probability)). If the copy did not
+  change, the child is a new node of the island. If it changed, the child is
+  a new island of one node. *always*: every child is a new island of one
+  node, whether its copy changed or not.
+- **`stakes`.** *summed*: the stakes of one island on a node count as one
+  offer, whichever of its nodes they come from. *alone*: every node's stake
+  counts for itself, as in a world without islands, and the node goes to the
+  island of the node that wins it. A large island then cannot win a node by
+  many small stakes.
+- **`tokens`.** *node*: every node stakes the tokens it holds, on itself and
+  on its neighbours. *island*: the island stakes all its tokens as one pile.
+  The pile is shared among all the choices of all its nodes by the scores the
+  brain gave them. So a node's share is the sum of its scores above zero
+  among those of the whole island, whatever the node held itself, and tokens
+  go in one game from anywhere in an island to any node it touches. A node
+  that goes all-in puts its share on its best choice. What a node must keep
+  at home ([`keep_home`](#keep_home)) stays with that node.
+- **`keeps`.** *nodes*: the part with the most nodes keeps the brain; between
+  parts with equally many nodes the one that holds more tokens. *tokens*: the
+  part that holds the most tokens keeps it; between equals the one with more
+  nodes. Between parts equal in both it is a draw.
+- **`split`.** *changed*: the copy a part takes with it is changed for
+  certain, with the world's usual size of a change. *chance*: it is changed
+  with the chance a child's brain has, so most parts leave with the same
+  brain in a second island.
+- **`mutation`.** *island*: brains may change at births, and after a game
+  every island's one brain may change once. *node*: brains may change at
+  births, and after a game every node's copy of its island's brain may
+  change. A node whose copy changed leaves and is a new island of one node;
+  what that cuts in two is split. *births*: brains change at births and at
+  splits only. *split*: a brain changes only when a part splits off.
+
+Three combinations are refused. `births` = joined with `mutation` = births
+is the same world as `mutation` = split, so only that name is taken. `births`
+= joined cannot go with [`mix_at_birth`](#mix_at_birth), because a child
+takes its island's brain and nothing is mixed. And
+[`mutate_on_replication`](#mutate_on_replication) must be off: under islands
+a node that is won is no copy, and when brains change is the `mutation`
+switch.
 
 Every [frame](runs-and-records.md#what-a-run-records) of such a world says
 which island each node belongs to. Every phase's statistics say how many
 islands there are, what share of the nodes and of the tokens the island with
 the most nodes holds, and how many islands split off. A reproduction phase
-also says how many children became islands.
+also says how many children became islands, and a game under `mutation` =
+node says how many nodes left their island.
 
 Everything else works node by node, as before: links and their cutting,
 [messages](the-brain.md), gifts, handover, starving, the cull and the tokens
@@ -447,18 +495,22 @@ of the dead. Two settings do not go with islands and are refused: stakes
 placed a token at a time ([`allocation`](#allocation) other than full), and
 [`pool`](#pool), because an island is a pool already. Contests between the
 brains of two moments of a world, assays and planted strategies give a brain
-to every node, so they refuse a world of islands for now.
+to every node, so they refuse a world of islands for now. The form for a new
+run has only the switch for islands with every first value; a table of
+switches is written in a plan.
 
-Three things are known and not solved. First, pooled stakes are the rule
+Three things are known and not solved. First, summed stakes are the rule
 under which one family took a whole world
 ([Stakes pooled by family](stakes-pooled-by-family.md)), and one island may
-do the same. Second, under [`cull`](#cull) = largest a part of the last
-island that is cut off is cut off from the world too. It dies and does not
-become an island, so once one island holds the world only a child whose brain
-changed can start a second. Third, every node of an island knows the
-island's four numbers at once, however far away the other nodes are. That
-breaks the rule that news travels one link a phase. No run of this notebook
-uses the setting yet.
+do the same; whether stakes counted alone prevent it is not yet played.
+Second, under [`cull`](#cull) = largest a part of the last island that is
+cut off is cut off from the world too. It dies and does not become an
+island, so once one island holds the world only a child that is an island of
+its own, or a node that leaves, can start a second. Third, every node of an
+island knows the island's four numbers at once, however far away the other
+nodes are. That breaks the rule that news travels one link a phase. The
+author chose to keep it for the first experiments and to try local knowledge
+later. No run of this notebook uses the setting yet.
 
 ### allow_gifting
 

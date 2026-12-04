@@ -71,8 +71,14 @@ RULES = {
     "islands, coalitions by heads, home advantage": dict(islands=True, wealth_guard="heads", incumbency=1.5),
     "islands, lottery, tokens level": dict(islands=True, contest="lottery", allow_revolutions=False,
                                            wealth_guard="level"),
-    "islands, replication only, mended, link_token": dict(islands=True, mutate_on_replication=True,
-                                                          mend_on_death=True, birth_links=2, link_token=True),
+    "islands, changed at splits only, mended, link_token": dict(islands={"mutation": "split"},
+                                                                mend_on_death=True, birth_links=2, link_token=True),
+    "islands, stakes alone, one pile, tokens keep": dict(islands={"stakes": "alone", "tokens": "island",
+                                                                  "keeps": "tokens"}),
+    "islands, mutant births, nodes leave, split by chance": dict(islands={"births": "mutant", "mutation": "node",
+                                                                          "split": "chance"}),
+    "islands, every child an island, one pile, home kept": dict(islands={"births": "always", "tokens": "island",
+                                                                         "mutation": "births"}, keep_home=0.2),
     "islands, no cull, local estate, strangers": dict(islands=True, cull="off", redistribution="local",
                                                       link_search="walk"),
     "genotype pools": dict(pool="genotype"),
@@ -102,8 +108,12 @@ def test_every_new_rule_is_off_by_default_and_named_when_on():
         for key, value in rule.items():
             if key not in gol_config.MECHANICS or value == gol_config.MECHANICS[key]:
                 continue
-            spelt = key if value is True else f"{key}={str(value).lower() if isinstance(value, bool) else value}"
-            assert f"+{spelt}" in name, f"{label}: {spelt} is missing from {name}"
+            if isinstance(value, dict):                 # islands with switches: itself, then each switch
+                parts = [key] + [f"{key}.{k}={v}" for k, v in value.items()]
+            else:
+                parts = [key if value is True else f"{key}={str(value).lower() if isinstance(value, bool) else value}"]
+            for spelt in parts:
+                assert f"+{spelt}" in name, f"{label}: {spelt} is missing from {name}"
 
 
 def test_what_each_new_rule_needs():

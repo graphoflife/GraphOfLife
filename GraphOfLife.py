@@ -106,14 +106,15 @@ AGENT ISLANDS (off by default)
   Under `islands` an agent is not one node but an island: a set of nodes
   joined to one another that share one brain. The brain is still asked once
   for every node, and sees besides whether a candidate is its own island's
-  node and what its whole island holds and touches. In the game the stakes of
-  one island on a node count as one offer; a node staked on by its own island
-  alone is not contested, and its tokens only move. A node that another island
-  wins joins that island. A child whose copied brain did not change is a new
-  node of its parent's island, and one whose brain changed is a new island.
-  After every cleanup an island that is no longer in one piece splits: the
-  largest part keeps the brain and each other part becomes an island with a
-  mutated copy. After a game every island's brain mutates once.
+  node, what its whole island holds and touches, and the same of the island
+  of each candidate. A node staked on by its own island alone is not
+  contested, and its tokens only move. A node that another island wins joins
+  that island. After every cleanup an island that is no longer in one piece
+  splits: one part keeps the brain and each other part becomes an island with
+  a copy. The run chooses the rest by switches (gol_config.ISLAND_SWITCHES):
+  what a child is, whether an island's stakes on a node are summed, whether an
+  island stakes all its tokens as one pile, which part keeps the brain, how a
+  part's copy is changed, and when brains change.
 
 
 AGENT-CONTROLLED RANDOMNESS
@@ -306,6 +307,30 @@ def _apportion(weights: np.ndarray, total: int) -> np.ndarray:
         for idx in np.argsort(-(raw - alloc))[:leftover]:
             alloc[idx] += 1
     return alloc
+
+
+def _apportion_as_one(asked: List[Tuple[np.ndarray, bool, int]]) -> List[np.ndarray]:
+    """
+    Stake the tokens of several nodes as one pile (islands, `tokens` = island).
+
+    Each node brings its scores, its doctrine and the tokens it may stake. The
+    pile is shared among all the choices of all the nodes by their scores, so
+    a node's share of it is the sum of its scores above nothing among those of
+    every node, whatever it held itself. A node that spreads lays its share
+    out by its scores; one that goes all-in puts its share on its best choice.
+    If no score is above nothing the pile is shared evenly among all the
+    choices. Returns each node's stakes, in the order of its choices.
+    """
+    weights = []
+    for scores, spread, _ in asked:
+        w = np.maximum(0.0, scores)
+        if not spread:
+            share = float(w.sum())
+            w = np.zeros(len(scores))
+            w[int(np.argmax(scores))] = share
+        weights.append(w)
+    alloc = _apportion(np.concatenate(weights), int(sum(stake for _, _, stake in asked)))
+    return np.split(alloc, np.cumsum([len(w) for w in weights])[:-1])
 
 
 def bridge_splits(ids, adj) -> List[Tuple[int, int, int]]:
@@ -640,15 +665,16 @@ class Brain:
         return all(np.array_equal(x, y) for x, y in zip(self.weights + self.biases,
                                                          other.weights + other.biases))
 
-    def mutate(self, brain_id: int, rng: np.random.RandomState) -> bool:
+    def mutate(self, brain_id: int, rng: np.random.RandomState, certain: bool = False) -> bool:
         """
         Sparse Gaussian perturbation, plus an occasional structural reset.
 
         Returns True if the genome actually changed, in which case it has taken
-        on `brain_id` as a new identity.
+        on `brain_id` as a new identity. `certain` leaves out the draw of
+        mutation_probability: the brain is changed whatever the chance is.
         """
         cfg = self.cfg
-        if rng.random() > cfg.mutation_probability:
+        if not certain and rng.random() > cfg.mutation_probability:
             return False
 
         if cfg.inherited_step:
@@ -928,7 +954,7 @@ class BinaryBrain(Brain):
             a = (z > 0).astype(np.int32)
         return a.astype(np.float64)
 
-    def mutate(self, brain_id: int, rng: np.random.RandomState) -> bool:
+    def mutate(self, brain_id: int, rng: np.random.RandomState, certain: bool = False) -> bool:
         """
         A weight steps to a neighbouring value rather than being redrawn.
 
@@ -946,7 +972,7 @@ class BinaryBrain(Brain):
         of a jitter that cannot push a value past its range.
         """
         cfg = self.cfg
-        if rng.random() > cfg.mutation_probability:
+        if not certain and rng.random() > cfg.mutation_probability:
             return False
 
         fraction = float(np.clip(cfg.mutation_sparsity, 0.0, 1.0))
@@ -1282,29 +1308,39 @@ class GraphOfLife:
                     float(np.log1p(len(nodes_near.get(i, ())))))
                 for i in size}
 
-    def _island_of_child(self, child: int, parent: int, brain: Brain) -> Brain:
+    def _child_of_island(self, child: int, parent: int, candidates: List[int]) -> Brain:
         """
-        Which island a newborn belongs to, and the brain it then holds.
+        Which island a newborn belongs to, and the brain it then holds (the
+        switch `births`).
 
-        Its brain is its parent's, copied and mutated (or mixed) as at any
-        birth. If that left it the parent's genotype, the child is a new node
-        of the parent's island and shares the island's brain. If it changed,
-        the child is another creature: a new island of one node.
+        joined: it is a new node of its parent's island and holds the island's
+        brain. If it is not linked to the island, the cleanup splits it off
+        like any other part. mutant: its brain is its parent's, copied and
+        mutated (or mixed) as at any birth; if that left it the parent's
+        genotype it is a node of the island, and else a new island of one
+        node. always: a new island of one node, whatever its copy is. Under
+        `mutation` = split no copy is changed at a birth.
         """
-        own = self.brains[parent]
-        if brain.brain_id == own.brain_id:
-            self.island_of[child] = self.island_of[parent]
-            return own
-        self.island_of[child] = self._new_island()
-        self._islands_born += 1
-        return brain
+        births, own = self.cfg.island("births"), self.brains[parent]
+        if births != "joined":
+            brain = self._inherit(parent, candidates)
+            if self.cfg.island("mutation") != "split":
+                self._mutate_brain(brain)
+            if births == "always" or brain.brain_id != own.brain_id:
+                self.island_of[child] = self._new_island()
+                self._islands_born += 1
+                return brain
+        self.island_of[child] = self.island_of[parent]
+        return own
 
     def _island_winner(self, v: int, offers: Dict[int, int],
                        revolts: Dict[int, int]) -> Tuple[int, float, bool, int]:
         """
         Who takes node `v` under islands, given every stake placed on it.
 
-        The stakes of one island's nodes count as one offer, and so do the
+        Under `stakes` = alone every node's stake counts for itself, as in a
+        world without islands, and v goes to the island of the node that wins
+        it. Else the stakes of one island's nodes count as one offer, and so do the
         tokens they flag as revolutionary. If only v's own island staked on
         it there is no contest: the tokens have moved inside the island. Else
         the islands contest the node by the world's own rule, with the islands
@@ -1319,6 +1355,16 @@ class GraphOfLife:
         """
         of = self.island_of
         own = of[v]
+        if self.cfg.island("stakes") == "alone":
+            # Each node's stake for itself, as in a world without islands; the
+            # node goes to the island of the node that wins it.
+            if self.cfg.contest == "lottery":
+                winner, most, by_revolt = self._lottery(self._weighed(v, offers))
+            else:
+                winner, most, by_revolt = self._resolve_winner(
+                    self._weighed(v, self._claims(offers, revolts)), revolts, self.rng,
+                    heads=self.cfg.wealth_guard == "heads")
+            return (v if of[winner] == own else winner), most, by_revolt, of[winner]
         stakes: Dict[int, float] = {}
         lead: Dict[int, int] = {}
         for u in sorted(offers):
@@ -1343,19 +1389,21 @@ class GraphOfLife:
                 claims, flagged, self.rng, heads=self.cfg.wealth_guard == "heads")
         return (v if island == own else lead[island]), most, by_revolt, island
 
-    def _settle_islands(self, report: Dict[str, Any]) -> None:
+    def _settle_islands(self) -> int:
         """
         After a cleanup, split every island that is no longer in one piece.
 
         An island is in one piece while each of its nodes can be reached from
         every other through its own nodes. Lost links, dead nodes and nodes
-        another island took can leave it in several parts. The part with most
-        nodes stays the island and keeps the brain; between parts of equal
-        size the one holding most tokens, and between those a draw. Every
-        other part becomes an island of its own, with a copy of the brain
-        that is mutated as a child's is at birth.
+        another island took can leave it in several parts. One part stays the
+        island and keeps the brain: under `keeps` = nodes the one with most
+        nodes, between equals the one holding most tokens; under `keeps` =
+        tokens the other way round; and between parts equal in both, a draw.
+        Every other part becomes an island of its own, with a copy of the
+        brain that is changed for certain, or (`split` = chance) with the
+        chance a child's brain has.
 
-        Writes into the phase's report how many islands were made this way.
+        Returns how many islands were made this way.
         """
         of = self.island_of
         adj = self.G.adj
@@ -1384,6 +1432,8 @@ class GraphOfLife:
             if len(parts) < 2:
                 continue
             weight = [(len(part), sum(int(self.tokens.get(u, 0)) for u in part)) for part in parts]
+            if self.cfg.island("keeps") == "tokens":
+                weight = [(held, size) for size, held in weight]
             best = max(weight)
             tied = [k for k, w in enumerate(weight) if w == best]
             keeps = tied[self.rng.randint(len(tied))] if len(tied) > 1 else tied[0]
@@ -1392,13 +1442,37 @@ class GraphOfLife:
                 if k == keeps:
                     continue
                 copy = self._copy_brain(brain)
-                self._mutate_brain(copy)
+                self._mutate_brain(copy, certain=self.cfg.island("split") == "changed")
                 fresh = self._new_island()
                 for u in part:
                     of[u] = fresh
                     self.brains[u] = copy
                 made += 1
-        report["islandSplits"] = made
+        return made
+
+    def _secede(self) -> int:
+        """
+        `mutation` = node: after a game every node's copy of its island's
+        brain may change, with the world's chance of it. A node whose copy
+        changed leaves: it is a new island of one node, with that copy. An
+        island of one node changes where it is. Returns how many nodes left.
+        """
+        left = 0
+        members = self.islands()
+        for island in sorted(members):
+            nodes = members[island]
+            brain = self.brains[nodes[0]]
+            if len(nodes) == 1:
+                self._mutate_brain(brain)
+                continue
+            for u in nodes:
+                copy = self._copy_brain(brain)
+                self._mutate_brain(copy)
+                if copy.brain_id != brain.brain_id:
+                    self.island_of[u] = self._new_island()
+                    self.brains[u] = copy
+                    left += 1
+        return left
 
     # ------------------------------------------------------------------------
     # Edge upkeep
@@ -1662,9 +1736,11 @@ class GraphOfLife:
                 self.tag_of[child.brain_id] = self.family(brain.brain_id)
         return child
 
-    def _mutate_brain(self, brain: Brain) -> None:
+    def _mutate_brain(self, brain: Brain, certain: bool = False) -> None:
+        """Change a brain with the world's chance of it, or for `certain`; a changed brain is a new genotype."""
         old = brain.brain_id
-        if brain.mutate(self.next_brain_id, self.rng):
+        if (brain.mutate(self.next_brain_id, self.rng, certain=True) if certain
+                else brain.mutate(self.next_brain_id, self.rng)):
             self.next_brain_id += 1
             if self.cfg.pool == "family":
                 fresh = self.rng.random_sample() < self.cfg.tag_rate
@@ -1761,8 +1837,10 @@ class GraphOfLife:
             # Another node of the observer's own island, and the island as a whole.
             mine = self.island_of[u]
             X[rows["same_island"]] = [v != u and self.island_of[v] == mine for v in candidates]
-            for name, value in zip(ISLAND_VIEW, self._island_view[mine]):
-                X[rows[name]] = value
+            theirs = np.array([self._island_view[self.island_of[v]] for v in candidates])
+            for k, name in enumerate(ISLAND_VIEW):
+                X[rows[name]] = self._island_view[mine][k]
+                X[rows["its_" + name]] = theirs[:, k]
 
         # Tokens and degree, the observer's then the candidate's, then the six
         # quantiles of each over their neighbourhoods.
@@ -2078,7 +2156,7 @@ class GraphOfLife:
         if self.cfg.source == "node":
             cleanup["tokensIn"] = came_in
         if self.cfg.islands:
-            self._settle_islands(cleanup)
+            cleanup["islandSplits"] = self._settle_islands()
             cleanup["islandsBorn"] = self._islands_born
 
         payload = None
@@ -2138,13 +2216,13 @@ class GraphOfLife:
 
         # The child inherits a mutated copy, or a mutated mixture; the parent
         # pays the full price.
-        child_brain = self._inherit(parent, candidates)
-        self._mutate_brain(child_brain)
+        if self.cfg.islands:
+            child_brain = self._child_of_island(child_id, parent, candidates)
+        else:
+            child_brain = self._inherit(parent, candidates)
+            self._mutate_brain(child_brain)
         # Under islands the child is a new node of its parent's island if its
         # brain came out unchanged, and a new island if it did not.
-        if self.cfg.islands:
-            child_brain = self._island_of_child(child_id, parent, child_brain)
-
         self._register_agent(child_id, child_tokens, child_brain, int(parent))
         self.tokens[parent] = parent_tokens - child_tokens
         if self.cfg.mate_pays and self._mate_of_birth is not None:
@@ -2459,35 +2537,9 @@ class GraphOfLife:
             alloc_records = stake_in_rounds(self, features, outbox, allocations_to, revolution_to,
                                             incoming_totals, edge_flow, record_decisions)
         else:
-            for u in sorted(self.G.nodes()):
-                targets = [u] + list(neighs[u])
-                Y = self._observe(u, targets, log_deg, q_tok, q_deg, log_tok, at_risk)
-                # Written even by an agent with nothing to stake: it is still there,
-                # its neighbours can still see it, and it still has something to say.
-                self._emit_messages(u, targets, Y, outbox)
-
-                tokens_u = int(self.tokens.get(u, 0))
-                if tokens_u <= 0:
-                    continue
-
-                scores = np.asarray(Y[self.heads["BLOTTO"], :], dtype=float)
-                mode = np.mean(Y[self.heads["BLOTTO_MODE"], :], axis=1)
-
-                # Under keep_home part of the tokens is not the agent's to stake: it
-                # stays on its own node whatever the brain says, at least one token,
-                # and only the rest is placed. That is what makes starving oneself
-                # impossible.
-                share = self.cfg.keep_home
-                kept = max(1, int(np.ceil(share * tokens_u))) if share > 0 else 0
-                stake = tokens_u - kept
-
-                # The agent picks its own doctrine: spread by score, or all-in.
-                spread = bool(mode[0] > mode[1])
-                if spread:
-                    alloc = _apportion(scores, stake)
-                else:
-                    alloc = np.zeros(len(targets), dtype=int)
-                    alloc[int(np.argmax(scores))] = stake
+            def place(u: int, targets: List[int], Y: np.ndarray, alloc: np.ndarray, kept: int, spread: bool,
+                      tokens_u: int) -> None:
+                """Put a node's stakes on the board, with what it keeps at home, and note them."""
                 if self.cfg.wealth_guard == "limit":
                     # On another's node at most what its agent holds; what is over stays at home.
                     held = np.array([self.tokens.get(v, 0) for v in targets[1:]], dtype=int)
@@ -2543,6 +2595,51 @@ class GraphOfLife:
                     if revolts_allowed:
                         record["revolt"] = rev_amounts
                     alloc_records.append(record)
+
+            # Under islands with `tokens` = island a node does not stake what it
+            # holds: its island stakes all its tokens as one pile.
+            as_one = bool(self.cfg.islands) and self.cfg.island("tokens") == "island"
+            asked: Dict[int, List[Tuple[Any, ...]]] = {}
+            for u in sorted(self.G.nodes()):
+                targets = [u] + list(neighs[u])
+                Y = self._observe(u, targets, log_deg, q_tok, q_deg, log_tok, at_risk)
+                # Written even by an agent with nothing to stake: it is still there,
+                # its neighbours can still see it, and it still has something to say.
+                self._emit_messages(u, targets, Y, outbox)
+
+                tokens_u = int(self.tokens.get(u, 0))
+                if tokens_u <= 0:
+                    continue
+
+                scores = np.asarray(Y[self.heads["BLOTTO"], :], dtype=float)
+                mode = np.mean(Y[self.heads["BLOTTO_MODE"], :], axis=1)
+
+                # Under keep_home part of the tokens is not the agent's to stake: it
+                # stays on its own node whatever the brain says, at least one token,
+                # and only the rest is placed. That is what makes starving oneself
+                # impossible.
+                share = self.cfg.keep_home
+                kept = max(1, int(np.ceil(share * tokens_u))) if share > 0 else 0
+                stake = tokens_u - kept
+
+                # The agent picks its own doctrine: spread by score, or all-in.
+                spread = bool(mode[0] > mode[1])
+                if as_one:
+                    # Staked with the island's other nodes, once every node has been asked.
+                    asked.setdefault(self.island_of[u], []).append(
+                        (u, targets, Y, scores, spread, kept, stake, tokens_u))
+                    continue
+                if spread:
+                    alloc = _apportion(scores, stake)
+                else:
+                    alloc = np.zeros(len(targets), dtype=int)
+                    alloc[int(np.argmax(scores))] = stake
+                place(u, targets, Y, alloc, kept, spread, tokens_u)
+            for island in sorted(asked):
+                rows = asked[island]
+                shares = _apportion_as_one([(scores, spread, stake) for _, _, _, scores, spread, _, stake, _ in rows])
+                for (u, targets, Y, _, spread, kept, _, tokens_u), alloc in zip(rows, shares):
+                    place(u, targets, Y, alloc, kept, spread, tokens_u)
 
         # --- 3. Resolve every contested node ---------------------------------
         new_tokens = dict(self.tokens)
@@ -2656,7 +2753,7 @@ class GraphOfLife:
         if self.cfg.sink == "agents":
             cleanup["tokensOut"] = paid_out
         if self.cfg.islands:
-            self._settle_islands(cleanup)
+            cleanup["islandSplits"] = self._settle_islands()
         if self.cfg.wealth_guard == "level":
             self._level()
 
@@ -2667,10 +2764,20 @@ class GraphOfLife:
         # longer jittered on their way out the door. Under
         # mutate_on_replication nothing happens here: a brain has changed
         # already, if at all, where it was copied.
-        if not self.cfg.mutate_on_replication:
-            # Under islands the nodes of an island hold one brain between
-            # them, and it mutates once: an island is one creature.
-            for brain in (self._island_brains() if islands else self.brains.values()):
+        if islands:
+            # When the brains of islands change is their switch `mutation`. An
+            # island is one creature: its one brain may change once. Or every
+            # node's copy may change, and a node whose copy changed leaves; what
+            # that cuts in two is split as after the cleanup.
+            when = self.cfg.island("mutation")
+            if when == "island":
+                for brain in self._island_brains():
+                    self._mutate_brain(brain)
+            elif when == "node":
+                cleanup["islandsLeft"] = self._secede()
+                cleanup["islandSplits"] += self._settle_islands()
+        elif not self.cfg.mutate_on_replication:
+            for brain in self.brains.values():
                 self._mutate_brain(brain)
         self._note("game.mutate")
 

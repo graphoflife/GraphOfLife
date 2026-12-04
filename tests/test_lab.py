@@ -193,6 +193,25 @@ def test_the_pilots_rules_name_runs_and_strains_of_their_own():
         refused(lambda: gol_plan.experiment_runs("E92"), "lottery")
 
 
+def test_the_switches_of_islands_name_runs_and_strains_of_their_own():
+    """
+    Islands with one of their switches set make another world than islands
+    without, so another run and another strain; and a switch the engine does
+    not know, or one spelt at the value islands play unasked, is refused.
+    """
+    with lab(plan("E91", [{"name": "a", "set": {"islands": True}},
+                          {"name": "b", "set": {"islands": {"stakes": "alone", "tokens": "island"}}},
+                          {"name": "c"}], seeds="1")):
+        a, b, c = sorted(gol_plan.experiment_runs("E91"), key=lambda s: s.condition)
+        assert len({a.run_id, b.run_id, c.run_id}) == 3
+        assert SimConfig.from_dict(a.config).strain_id().endswith("+islands")
+        assert SimConfig.from_dict(b.config).strain_id().endswith("+islands+islands.stakes=alone+islands.tokens=island")
+        assert SimConfig.from_dict(c.config).islands is False
+    for wrong in ({"stakes": "summed"}, {"stakes": "pooled"}, {}):
+        with lab(plan("E92", [{"name": "a", "set": {"islands": wrong}}])):
+            refused(lambda: gol_plan.experiment_runs("E92"), "islands")
+
+
 def test_a_baseline_names_every_mechanic_and_parameter():
     """
     A baseline that left a setting out would inherit whatever the code's

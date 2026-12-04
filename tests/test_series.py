@@ -139,7 +139,7 @@ def test_every_statistic_has_a_name_a_section_and_a_meaning():
 #: kept under the version, and the version is bumped by hand — its own comment
 #: records a time it was not. Change what a row holds and this digest moves;
 #: the test then asks for the version to move with it.
-SERIES_ROW_PIN = (25, "547318e9ce16")
+SERIES_ROW_PIN = (26, "5a77e8b7fde2")
 
 
 def test_the_series_version_moves_with_what_a_row_holds():

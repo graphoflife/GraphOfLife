@@ -35,8 +35,8 @@ import networkx as nx
 import numpy as np
 
 import gol_series
-from gol_config import SimConfig
-from GraphOfLife import GraphOfLife, make_brain, new_world
+from gol_config import ISLAND_SWITCHES, ISLAND_VIEW, SimConfig
+from GraphOfLife import GraphOfLife, _apportion_as_one, make_brain, new_world
 from GraphOfLife import _choose_binary as G_choose_binary
 from worlds import adjacency, advanced_run, scratch_runs, small, unrecorded_run, write_frames
 
@@ -3872,12 +3872,28 @@ def test_islands_are_off_by_default_and_named_when_on():
     bare = SimConfig()
     assert bare.islands is False and bare.strain_id() == "gol-1"
     assert SimConfig(islands=True).strain_id() == "gol-1+islands"
+    # A table names the switches that differ from what islands play unasked, and only those.
+    table = SimConfig(islands={"stakes": "alone", "keeps": "tokens"})
+    table.validate()
+    assert table.strain_id() == "gol-1+islands+islands.keeps=tokens+islands.stakes=alone"
+    assert (table.island("stakes"), table.island("births")) == ("alone", "joined")
+    assert all(SimConfig(islands=True).island(name) == values[0] for name, values in ISLAND_SWITCHES.items())
+    for wrong in ({}, {"stakes": "summed"}, {"stakes": "pooled"}, {"speed": "fast"}, "on", 1,
+                  {"mutation": "births"}):               # with joined births that is mutation = split
+        try:
+            SimConfig(islands=wrong).validate()
+        except ValueError as exc:
+            assert "islands" in str(exc), str(exc)
+        else:
+            raise AssertionError(f"islands accepted as {wrong!r}")
+    SimConfig(islands={"births": "mutant", "mutation": "births"}).validate()
     # A stored configuration from before the setting reads as the old rules.
     stored = small().to_dict()
     stored.pop("islands")
     assert SimConfig.from_dict(stored).islands is False
     # It needs the stakes placed all at once, no pools and no prototype.
-    for rules in (dict(allocation="weakest_first"), dict(pool="genotype"), dict(proto={"came_from": True})):
+    for rules in (dict(allocation="weakest_first"), dict(pool="genotype"), dict(proto={"came_from": True}),
+                  dict(mutate_on_replication=True)):
         try:
             small(islands=True, **rules).validate()
         except ValueError as exc:
@@ -3885,26 +3901,25 @@ def test_islands_are_off_by_default_and_named_when_on():
         else:
             raise AssertionError(f"islands accepted with {rules}")
 
-    # A brain sees five things more and decides nothing more.
+    # A brain sees nine things more and decides nothing more.
     plain, seeing = small(), small(islands=True)
-    assert seeing.n_inputs() == plain.n_inputs() + 5 and seeing.n_outputs() == plain.n_outputs()
+    assert seeing.n_inputs() == plain.n_inputs() + 9 and seeing.n_outputs() == plain.n_outputs()
     assert seeing.flag_inputs() == plain.flag_inputs() + 1
     lay = seeing.input_layout()
     assert lay["same_island"][2] == "flag"
-    assert [lay[name][2] for name in ("island_tokens", "island_nodes", "island_foreign_islands",
-                                      "island_foreign_nodes")] == ["magnitude"] * 4
-    assert not set(lay) - set(plain.input_layout()) - {"same_island", "island_tokens", "island_nodes",
-                                                        "island_foreign_islands", "island_foreign_nodes"}
+    view = list(ISLAND_VIEW) + ["its_" + name for name in ISLAND_VIEW]
+    assert [lay[name][2] for name in view] == ["magnitude"] * 8
+    assert not set(lay) - set(plain.input_layout()) - {"same_island", *view}
     seeing.input_kinds()                                   # each kind is still one run of rows
     binary = small(islands=True, brain_kind="binary", hidden_layers=[24, 16])
-    assert binary.binary_rows() == small(brain_kind="binary", hidden_layers=[24, 16]).binary_rows() + 1 + 4 * 16
+    assert binary.binary_rows() == small(brain_kind="binary", hidden_layers=[24, 16]).binary_rows() + 1 + 8 * 16
 
     # Without islands a world has none: no island ids in its frames, a brain a node.
     world = new_world(plain)
     frames = world.step(record_decisions=True)
     assert not world.island_of and all("island_ids" not in f for f in frames)
     assert all("island" not in w for w in frames[1]["decisions"]["winners"])
-    assert all("islandSplits" not in f["cleanup"] and "islandsBorn" not in f["cleanup"] for f in frames)
+    assert all(not {"islandSplits", "islandsBorn", "islandsLeft"} & set(f["cleanup"]) for f in frames)
     assert len({id(b) for b in world.brains.values()}) == world.G.number_of_nodes()
     assert "islands" not in world.to_checkpoint()
 
@@ -3951,6 +3966,12 @@ def test_an_island_brain_sees_its_island_and_which_candidates_are_its_own():
     for name, value in (("island_tokens", 7 + 11 + 2), ("island_nodes", 3),
                         ("island_foreign_islands", 3), ("island_foreign_nodes", 3)):
         assert np.allclose(X[rows[name]], np.log1p(value)), f"{name} is not log(1 + {value})"
+
+    # Of each candidate's island it reads the same four: its own for itself and node 2, and the
+    # islands of one node that hold 0 and 6, each touching one foreign island and one foreign node.
+    for name, values in (("its_island_tokens", [20, 5, 20, 1]), ("its_island_nodes", [3, 1, 3, 1]),
+                         ("its_island_foreign_islands", [3, 1, 3, 1]), ("its_island_foreign_nodes", [3, 1, 3, 1])):
+        assert np.allclose(X[rows[name]], np.log1p(values)), f"{name} is not log(1 + {values})"
 
     # Every node of the island reads the same four numbers, wherever it is.
     far = world._inputs(3, [3] + neighs[3], log_deg, q_tok, q_deg, log_tok, at_risk)
@@ -4097,9 +4118,7 @@ def test_an_island_that_falls_apart_splits_and_the_largest_part_keeps_the_brain(
     brain = world.brains[0]
     was = brain.brain_id
     world._drop_edges([(1, 2)])
-    report = {}
-    world._settle_islands(report)
-    assert report == {"islandSplits": 1}
+    assert world._settle_islands() == 1
     assert [world.island_of[u] for u in (2, 3, 4)] == [whole] * 3, "the larger part lost its island"
     assert all(world.brains[u] is brain for u in (2, 3, 4)) and brain.brain_id == was, "the larger part's brain changed"
     fresh = world.island_of[0]
@@ -4109,18 +4128,37 @@ def test_an_island_that_falls_apart_splits_and_the_largest_part_keeps_the_brain(
     _one_brain_an_island(world, "after the split")
 
     # Nothing more to split: settling again changes nothing.
-    world._settle_islands(report)
-    assert report == {"islandSplits": 0} and world.island_of[0] == fresh
+    assert world._settle_islands() == 0 and world.island_of[0] == fresh
 
     # Equal in nodes, the part that holds more tokens keeps the brain.
-    world, (whole,) = _hand_world(nx.path_graph(4), {0: 3, 1: 3, 2: 4, 3: 3}, [[0, 1, 2, 3]], cull="off")
-    brain = world.brains[0]
-    world._drop_edges([(1, 2)])
-    world._settle_islands({})
-    assert world.island_of[2] == world.island_of[3] == whole and world.brains[3] is brain
-    assert world.island_of[0] == world.island_of[1] != whole
-    # With no mutation the part that left holds the same genotype, but a brain and an island of its own.
-    assert world.brains[0].brain_id == brain.brain_id and world.brains[0] is not brain
+    # The part that leaves takes a copy that is changed for certain, whatever the chance of mutation;
+    # under split = chance it is changed as a child's is, and where nothing mutates it is the same genotype.
+    for split, changed in (("changed", True), ("chance", False)):
+        world, (whole,) = _hand_world(nx.path_graph(4), {0: 3, 1: 3, 2: 4, 3: 3}, [[0, 1, 2, 3]], cull="off",
+                                      islands=True if split == "changed" else {"split": split})
+        brain = world.brains[0]
+        world._drop_edges([(1, 2)])
+        assert world._settle_islands() == 1
+        assert world.island_of[2] == world.island_of[3] == whole and world.brains[3] is brain
+        assert world.island_of[0] == world.island_of[1] != whole
+        assert world.brains[0] is not brain, "the part that left holds the island's own brain"
+        assert (world.brains[0].brain_id != brain.brain_id) == changed, f"split = {split}"
+
+    # keeps = tokens: the part that holds most keeps the brain, however few its nodes.
+    for keeps, stays in (("nodes", 3), ("tokens", 0)):
+        world, (whole,) = _hand_world(nx.path_graph(4), {0: 9, 1: 2, 2: 2, 3: 2}, [[0, 1, 2, 3]], cull="off",
+                                      islands=True if keeps == "nodes" else {"keeps": keeps})
+        brain = world.brains[0]
+        world._drop_edges([(0, 1)])
+        assert world._settle_islands() == 1
+        assert world.island_of[stays] == whole and world.brains[stays] is brain, f"keeps = {keeps}"
+        assert world.island_of[3 - stays] != whole and world.brains[3 - stays] is not brain
+    # Equal in tokens under keeps = tokens, the part with more nodes keeps it.
+    world, (whole,) = _hand_world(nx.path_graph(3), {0: 4, 1: 2, 2: 2}, [[0, 1, 2]], cull="off",
+                                  islands={"keeps": "tokens"})
+    world._drop_edges([(0, 1)])
+    world._settle_islands()
+    assert world.island_of[1] == world.island_of[2] == whole != world.island_of[0]
 
     # More than two parts: only the largest keeps the brain, and each other part is an island of its own.
     star = nx.Graph([(0, 1), (0, 2), (0, 3), (3, 4), (2, 5), (5, 6), (6, 7)])
@@ -4128,9 +4166,7 @@ def test_an_island_that_falls_apart_splits_and_the_largest_part_keeps_the_brain(
                                   mutation_probability=1.0, cull="off")
     brain = world.brains[0]
     world._drop_edges([(0, 2), (0, 3)])                      # {0, 1}, {3, 4} and {2, 5, 6, 7}
-    report = {}
-    world._settle_islands(report)
-    assert report["islandSplits"] == 2
+    assert world._settle_islands() == 2
     assert {world.island_of[u] for u in (2, 5, 6, 7)} == {whole} and world.brains[7] is brain
     assert world.island_of[0] == world.island_of[1] and world.island_of[3] == world.island_of[4]
     assert len({whole, world.island_of[0], world.island_of[3]}) == 3
@@ -4143,7 +4179,7 @@ def test_an_island_that_falls_apart_splits_and_the_largest_part_keeps_the_brain(
         world, (whole,) = _hand_world(nx.path_graph(4), {u: 3 for u in range(4)}, [[0, 1, 2, 3]],
                                       cull="off", seed=seed)
         world._drop_edges([(1, 2)])
-        world._settle_islands({})
+        world._settle_islands()
         halves = (world.island_of[0], world.island_of[3])
         assert world.island_of[1] == halves[0] and world.island_of[2] == halves[1]
         assert sorted(h == whole for h in halves) == [False, True]
@@ -4155,9 +4191,7 @@ def test_an_island_splits_when_a_foreign_node_is_all_that_joins_its_parts():
     #   0 - 1 - 2 - 3 - 4, all one island but node 2, which another island holds.
     world, (outer, inner) = _hand_world(nx.path_graph(5), {0: 4, 1: 4, 2: 4, 3: 4, 4: 5},
                                         [[0, 1, 3, 4], [2]], cull="off")
-    report = {}
-    world._settle_islands(report)
-    assert nx.is_connected(world.G) and report["islandSplits"] == 1
+    assert world._settle_islands() == 1 and nx.is_connected(world.G)
     assert world.island_of[3] == world.island_of[4] == outer, "the part with more tokens lost the island"
     assert world.island_of[0] == world.island_of[1] not in (outer, inner)
     assert world.island_of[2] == inner
@@ -4185,25 +4219,38 @@ def test_a_part_of_the_last_island_that_is_cut_off_dies_with_the_cull_and_lives_
     for cull, islands_after, nodes_after in (("largest", 1, 3), ("off", 2, 5)):
         world, (whole,) = _hand_world(nx.path_graph(5), {u: 5 for u in range(5)}, [[0, 1, 2, 3, 4]], cull=cull)
         world._drop_edges([(1, 2)])
-        report = world._cleanup_and_redistribute()
-        world._settle_islands(report)
+        world._cleanup_and_redistribute()
+        made = world._settle_islands()
         assert world.G.number_of_nodes() == nodes_after and len(world.islands()) == islands_after, (
             f"cull = {cull}: {world.G.number_of_nodes()} nodes in {len(world.islands())} islands")
-        assert report["islandSplits"] == islands_after - 1
+        assert made == islands_after - 1
         assert sum(world.tokens.values()) == 25
         _one_brain_an_island(world, f"cull = {cull}")
 
 
-def test_a_child_whose_brain_did_not_change_is_a_node_of_its_parents_island_and_one_whose_did_is_an_island():
-    for chance, joins in ((0.0, True), (1.0, False)):
-        world = new_world(small(islands=True, mutation_probability=chance, seed=6))
+def test_what_a_child_of_an_island_is_follows_the_births_the_run_names():
+    def birth(chance, **switches):
+        world = new_world(small(islands=switches or True, mutation_probability=chance, seed=6))
         parent = sorted(world.G.nodes())[0]
-        home, brain = world.island_of[parent], world.brains[parent]
         candidates = [parent] + sorted(world.G.neighbors(parent))
         Y = world.rng.standard_normal((world.output_rows, len(candidates)))
-        islands_before = world.next_island_id
-        child, _ = world._spawn_child(parent, world.tokens[parent], 7, candidates, Y)
+        before = (world.island_of[parent], world.brains[parent], world.next_island_id, world.next_brain_id)
+        child, links = world._spawn_child(parent, world.tokens[parent], 7, candidates, Y)
         assert world.tokens[child] == 7 and world.parent_of[child] == parent
+        _one_brain_an_island(world, f"a birth at mutation chance {chance} under {switches}")
+        return (world, child) + before
+
+    # joined, which islands play unasked: a node of its parent's island with the island's brain,
+    # whatever the chance of mutation, and no genotype is made. (A child that no link joins to the
+    # island is split off at the cleanup, like any part of an island that is cut off.)
+    for chance in (0.0, 1.0):
+        world, child, home, brain, islands_before, brains_before = birth(chance)
+        assert world.island_of[child] == home and world.brains[child] is brain
+        assert (world._islands_born, world.next_island_id, world.next_brain_id) == (0, islands_before, brains_before)
+
+    # mutant: unchanged it is a node of the island, changed it is a new island of one node.
+    for chance, joins in ((0.0, True), (1.0, False)):
+        world, child, home, brain, islands_before, _ = birth(chance, births="mutant")
         if joins:
             assert world.island_of[child] == home and world.brains[child] is brain
             assert world._islands_born == 0 and world.next_island_id == islands_before
@@ -4211,15 +4258,25 @@ def test_a_child_whose_brain_did_not_change_is_a_node_of_its_parents_island_and_
             assert world.island_of[child] == islands_before != home, "a changed child did not found an island"
             assert world.brains[child] is not brain and world.brains[child].parent_brain_id == brain.brain_id
             assert world._islands_born == 1
-        _one_brain_an_island(world, f"a birth at mutation chance {chance}")
+    # ... and under mutation = split no copy changes at a birth, so every child joins.
+    world, child, home, brain, _, brains_before = birth(1.0, births="mutant", mutation="split")
+    assert world.island_of[child] == home and world.brains[child] is brain and world.next_brain_id == brains_before
+
+    # always: a new island of one node, with a brain of its own even where it is the same genotype.
+    for chance in (0.0, 1.0):
+        world, child, home, brain, islands_before, _ = birth(chance, births="always")
+        assert world.island_of[child] == islands_before != home and world._islands_born == 1
+        assert world.brains[child] is not brain
+        assert (world.brains[child].brain_id == brain.brain_id) == (chance == 0.0)
 
     # A whole reproduction phase says how many children became islands, and a game does not.
-    world = new_world(small(islands=True, mutation_probability=1.0, seed=6))
+    world = new_world(small(islands={"births": "mutant"}, mutation_probability=1.0, seed=6))
     first, second = world.step(record_decisions=True)
     assert first["cleanup"]["islandsBorn"] == len(first["decisions"]["births"]) > 0
     assert "islandsBorn" not in second["cleanup"] and "islandSplits" in second["cleanup"]
-    quiet = new_world(small(islands=True, mutation_probability=0.0, seed=6))
-    assert quiet.step(record_decisions=True)[0]["cleanup"]["islandsBorn"] == 0
+    quiet = new_world(small(islands=True, mutation_probability=1.0, seed=6))
+    first = quiet.step(record_decisions=True)[0]
+    assert first["cleanup"]["islandsBorn"] == 0 and len(first["decisions"]["births"]) > 0
 
 
 def test_after_a_game_every_island_mutates_once_and_its_nodes_still_share_one_brain():
@@ -4238,14 +4295,118 @@ def test_after_a_game_every_island_mutates_once_and_its_nodes_still_share_one_br
         assert len(set(ids)) == len(ids), "two islands hold one genotype after every brain changed"
         assert len(set(frame["brain_ids"])) == len(set(frame["island_ids"]))
 
-    # Under mutate_on_replication no brain changes after a game, and a won node is no copy:
+    # Under mutation = births or split no brain changes after a game, and a won node is no copy:
     # with no part splitting off, a game makes no genotype at all.
-    world, _ = _hand_world(nx.path_graph(5), {0: 10, 1: 4, 2: 6, 3: 4, 4: 3}, [[0, 1, 2], [3, 4]],
-                           allow_revolutions=False, mutation_probability=1.0, mutate_on_replication=True)
-    _stake_as(world, {0: {0: 1, 1: 1}, 1: {1: 1, 2: 1}, 2: {2: 1, 3: 2}, 3: {3: 1, 4: 1}, 4: {4: 1}})
-    made = world.next_brain_id
-    frame = world.blotto_phase(record_decisions=False)
-    assert frame["island_ids"][3] == frame["island_ids"][0] and world.next_brain_id == made
+    for switches in ({"mutation": "split"}, {"mutation": "births", "births": "mutant"}):
+        world, _ = _hand_world(nx.path_graph(5), {0: 10, 1: 4, 2: 6, 3: 4, 4: 3}, [[0, 1, 2], [3, 4]],
+                               allow_revolutions=False, mutation_probability=1.0, islands=switches)
+        _stake_as(world, {0: {0: 1, 1: 1}, 1: {1: 1, 2: 1}, 2: {2: 1, 3: 2}, 3: {3: 1, 4: 1}, 4: {4: 1}})
+        made = world.next_brain_id
+        frame = world.blotto_phase(record_decisions=False)
+        assert frame["island_ids"][3] == frame["island_ids"][0] and world.next_brain_id == made, switches
+        assert "islandsLeft" not in frame["cleanup"]
+
+    # Under mutation = split a whole iteration makes a genotype for every part that split off, and no other.
+    world = new_world(small(islands={"mutation": "split"}, mutation_probability=1.0, seed=12))
+    for _ in range(6):
+        made = world.next_brain_id
+        frames = world.step(record_decisions=False)
+        assert world.next_brain_id - made == sum(f["cleanup"]["islandSplits"] for f in frames)
+
+
+def test_under_mutation_by_node_a_node_whose_copy_changed_leaves_its_island():
+    # Every copy changes: every node of an island of five leaves, each with a genotype of its own.
+    world, (whole,) = _hand_world(nx.path_graph(5), {u: 3 for u in range(5)}, [[0, 1, 2, 3, 4]],
+                                  mutation_probability=1.0, islands={"mutation": "node"})
+    was = world.brains[0].brain_id
+    assert world._secede() == 5
+    assert len(set(world.island_of.values())) == 5 and whole not in world.island_of.values()
+    assert len({world.brains[u].brain_id for u in range(5)}) == 5
+    assert all(world.brains[u].parent_brain_id == was for u in range(5))
+    # An island of one node changes where it is; and where nothing mutates nobody leaves.
+    islands = dict(world.island_of)
+    assert world._secede() == 0 and world.island_of == islands
+    assert all(world.brains[u].brain_id != was and world.brains[u].parent_brain_id != was for u in range(5))
+    world, _ = _hand_world(nx.path_graph(5), {u: 3 for u in range(5)}, [[0, 1, 2, 3, 4]],
+                           islands={"mutation": "node"})
+    brain = world.brains[0]
+    assert world._secede() == 0 and all(world.brains[u] is brain for u in range(5))
+
+    # In play a game says how many left, and what a leaver cut in two is split as after the cleanup.
+    world = new_world(small(islands={"mutation": "node"}, mutation_probability=0.3, seed=12))
+    left = 0
+    for _ in range(6):
+        world.reproduction_phase(record_decisions=False)
+        frame = world.blotto_phase(record_decisions=False)
+        world.iteration += 1
+        left += frame["cleanup"]["islandsLeft"]
+        _one_brain_an_island(world, "after nodes left")
+        assert all(_in_one_piece(world, nodes) for nodes in world.islands().values())
+        assert gol_series.frame_stats(frame, heavy=False)["islandsLeft"] == frame["cleanup"]["islandsLeft"]
+    assert left > 0, "six games at a chance of 0.3 and no node left its island"
+    assert sum(world.tokens.values()) == world.cfg.total_tokens
+
+
+def test_stakes_alone_decide_a_node_between_nodes_and_summed_between_islands():
+    #   0 - 1, and both joined to 2: the island {0, 1} stakes 4 and 4 on node 2, which stakes 5 on itself.
+    for stakes, taker in (("summed", "theirs"), ("alone", "its own")):
+        world, (pair, single) = _hand_world(nx.complete_graph(3), {0: 5, 1: 5, 2: 5}, [[0, 1], [2]],
+                                            allow_revolutions=False,
+                                            islands=True if stakes == "summed" else {"stakes": stakes})
+        _stake_as(world, {0: {0: 1, 2: 4}, 1: {1: 1, 2: 4}, 2: {2: 1}})
+        frame = world.blotto_phase(record_decisions=True)
+        assert frame["tokens"] == [1, 1, 13]
+        won = {w["node"]: w for w in frame["decisions"]["winners"]}[2]
+        if stakes == "summed":
+            assert world.island_of[2] == pair and world.brains[2] is world.brains[0], "8 together did not beat 5"
+            assert won["island"] == pair and won["amount"] == 8
+        else:
+            assert world.island_of[2] == single and world.brains[2] is not world.brains[0], "4 alone beat 5"
+            assert won["island"] == single and won["winner"] == 2 and won["amount"] == 5
+        _one_brain_an_island(world, f"stakes = {stakes}: node 2 is {taker}")
+
+    # Alone, a node that another node of its own island outbids stays where it is: nothing was contested.
+    world, (pair, single) = _hand_world(nx.complete_graph(3), {0: 9, 1: 2, 2: 5}, [[0, 1], [2]],
+                                        allow_revolutions=False, islands={"stakes": "alone"})
+    _stake_as(world, {0: {0: 1, 1: 8}, 1: {1: 1}, 2: {2: 4, 1: 1}})
+    frame = world.blotto_phase(record_decisions=True)
+    assert world.island_of[1] == pair and frame["tokens"] == [1, 11, 4]
+    assert {w["node"]: w["winner"] for w in frame["decisions"]["winners"]}[1] == 1
+
+
+def test_an_island_that_stakes_its_tokens_as_one_pile_moves_them_anywhere_it_reaches():
+    #   0 - 1 - 2: the island {0, 1} holds 9 and 1, and only its poor node 1 touches node 2, which holds 5.
+    aims = {0: {0: 1}, 1: {1: 1, 2: 8}, 2: {2: 1}}
+    world, (pair, single) = _hand_world(nx.path_graph(3), {0: 9, 1: 1, 2: 5}, [[0, 1], [2]],
+                                        allow_revolutions=False, cull="off")
+    _stake_as(world, aims)
+    frame = world.blotto_phase(record_decisions=True)
+    assert world.island_of[2] == single, "a node staked more than it held"
+
+    world, (pair, single) = _hand_world(nx.path_graph(3), {0: 9, 1: 1, 2: 5}, [[0, 1], [2]],
+                                        allow_revolutions=False, islands={"tokens": "island"})
+    _stake_as(world, aims)
+    frame = world.blotto_phase(record_decisions=True)
+    # The pile of 10 is shared by the scores of both nodes: 1 on node 0, 1 on node 1, 8 on node 2.
+    placed = {a["agent"]: a for a in frame["decisions"]["allocations"]}
+    assert placed[1]["tokens"] == 1 and placed[1]["alloc"] == [1, 0, 8] and placed[0]["alloc"] == [1, 0]
+    assert frame["tokens"] == [1, 1, 13] and world.island_of[2] == pair
+    assert sum(frame["tokens"]) == 15
+    _one_brain_an_island(world, "after the pile was staked")
+
+    # The sharing itself: a node's share is its scores above nothing among every node's; one that
+    # goes all-in puts its share on its best choice; and with no score above nothing all is even.
+    shares = _apportion_as_one([(np.array([1.0, 3.0]), True, 4), (np.array([2.0, -1.0, 2.0]), False, 6)])
+    assert [share.tolist() for share in shares] == [[1, 4], [5, 0, 0]]
+    shares = _apportion_as_one([(np.zeros(2), True, 3), (np.array([-1.0]), False, 1)])
+    assert sum(int(share.sum()) for share in shares) == 4 and min(int(x) for share in shares for x in share) >= 1
+
+    # In play a world of such islands keeps its tokens.
+    world = new_world(small(islands={"tokens": "island"}, seed=9))
+    for _ in range(8):
+        world.step(record_decisions=False)
+        assert sum(world.tokens.values()) == world.cfg.total_tokens
+        _one_brain_an_island(world, "piles in play")
 
 
 def test_a_world_of_islands_conserves_its_tokens_and_keeps_one_brain_an_island():
@@ -4301,7 +4462,7 @@ def test_a_world_of_islands_is_the_same_world_for_the_same_seed_and_from_a_check
 
 
 def test_the_statistics_of_a_world_of_islands_count_its_islands():
-    world = new_world(small(islands=True, seed=4))
+    world = new_world(small(islands={"births": "mutant"}, seed=4))
     seen = Counter()
 
     def check(world, frame):
@@ -4314,18 +4475,18 @@ def test_the_statistics_of_a_world_of_islands_count_its_islands():
         assert row["largestIslandTokenShare"] == max(held) / sum(frame["tokens"])
         assert row["islandSplits"] == frame["cleanup"]["islandSplits"]
         assert row["islandsBorn"] == frame["cleanup"].get("islandsBorn")
-        assert (row["islandsBorn"] is None) == (frame["phase"] == 2)
+        assert (row["islandsBorn"] is None) == (frame["phase"] == 2) and row["islandsLeft"] is None
         seen["splits"] += row["islandSplits"]
         seen["born"] += row["islandsBorn"] or 0
 
     _one_phase_at_a_time(world, 5, check)
     assert seen["splits"] and seen["born"], f"five iterations without a split or a child island: {dict(seen)}"
-    # A world whose agents are single nodes leaves all five empty.
+    # A world whose agents are single nodes leaves all six empty.
     plain = new_world(small(seed=4))
     for frame in plain.step(record_decisions=True):
         row = gol_series.frame_stats(frame, heavy=False)
         assert [row[key] for key in ("islands", "largestIslandShare", "largestIslandTokenShare",
-                                     "islandSplits", "islandsBorn")] == [None] * 5
+                                     "islandSplits", "islandsBorn", "islandsLeft")] == [None] * 6
 
 
 def test_what_deals_a_brain_to_every_node_refuses_a_world_of_islands():

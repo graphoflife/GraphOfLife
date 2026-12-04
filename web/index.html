@@ -300,13 +300,16 @@
             <small>An agent is an island: several nodes joined to one another,
               with one brain. The brain decides for every node and also sees
               its island's tokens, its nodes and how many foreign islands and
-              nodes it touches. Stakes inside an island only move tokens; a
-              node is contested where islands meet, and a node that is won
-              joins the winner's island. An island that falls apart splits:
-              the largest part keeps the brain, each other part gets a mutated
-              copy. A child whose brain changed at birth is a new island. It
-              changes the brain's inputs, so it cannot be altered later, and
-              it needs stakes placed all at once and no pools.</small>
+              nodes it touches, and the same of each neighbour's island.
+              Stakes inside an island only move tokens; a node is contested
+              where islands meet, and a node that is won joins the winner's
+              island. An island that falls apart splits: one part keeps the
+              brain, each other part gets a changed copy. A child is a new
+              node of its parent's island. Other rules for births, stakes,
+              tokens, splits and mutation are switches a plan can set (see
+              the settings page); a run copied from such a plan keeps them.
+              It changes the brain's inputs, so it cannot be altered later,
+              and it needs stakes placed all at once and no pools.</small>
           </div>
         </fieldset>
         <fieldset>

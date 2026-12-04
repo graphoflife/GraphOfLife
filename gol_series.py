@@ -36,6 +36,8 @@ NO_PARENT = -1
 # row at once, which is how the power-law statistics came to be computed and
 # then dropped on the way out.
 #
+# 26: `islandsLeft`, the nodes that left their island after a game because
+# their copy of its brain changed (islands with `mutation` = node).
 # 25: agent islands — `islands`, `largestIslandShare`, `largestIslandTokenShare`,
 # `islandSplits` and `islandsBorn`, from a frame's `island_ids` and its cleanup
 # report, and empty in a world whose agents are not islands.
@@ -54,7 +56,7 @@ NO_PARENT = -1
 # pool was dropped in favour of a resurrection. That commit did not bump this,
 # so every cache built before it has been serving the old number ever since,
 # which is the exact failure the paragraph above describes.
-SERIES_VERSION = 25
+SERIES_VERSION = 26
 
 # At most this many iterations are analysed for a run's history.
 #
@@ -1041,13 +1043,16 @@ def frame_stats(frame: Dict[str, Any], previous: Dict[str, Any] | None = None,
         # Agent islands: how many islands the world holds after the phase, the
         # share of its nodes and of its tokens in the island with most nodes,
         # how many islands the phase made by splitting one that fell apart,
-        # and (reproduction only) how many children became islands of their
-        # own. Absent, and so empty, in a world whose agents are not islands.
+        # (reproduction only) how many children became islands of their own,
+        # and (a game under `mutation` = node only) how many nodes left their
+        # island with a changed copy of its brain. Absent, and so empty, in a
+        # world whose agents are not islands.
         "islands": islands,
         "largestIslandShare": largest_island,
         "largestIslandTokenShare": largest_island_tokens,
         "islandSplits": cleanup.get("islandSplits"),
         "islandsBorn": cleanup.get("islandsBorn"),
+        "islandsLeft": cleanup.get("islandsLeft"),
     }
 
 

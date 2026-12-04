@@ -292,6 +292,7 @@ Object.assign(Viewer, {
     }
     if (s.islandSplits !== null && s.islandSplits !== undefined) cells.islandSplits = formatNumber(s.islandSplits);
     if (s.islandsBorn !== null && s.islandsBorn !== undefined) cells.islandsBorn = formatNumber(s.islandsBorn);
+    if (s.islandsLeft !== null && s.islandsLeft !== undefined) cells.islandsLeft = formatNumber(s.islandsLeft);
 
     // Counts of agents also read as a share of those who entered the phase.
     for (const key of RunStats.POPULATION_COUNTS) {

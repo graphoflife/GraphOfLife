@@ -199,6 +199,19 @@ BOARD: Tuple[str, ...] = (
 ISLAND_VIEW: Tuple[str, ...] = (
     "island_tokens", "island_nodes", "island_foreign_islands", "island_foreign_nodes")
 
+# The rules of a world of islands that a run may choose (the author's answers
+# of 2026-12-04, each asked for as a setting). `islands: true` plays the first
+# value of each; a table names only the switches that differ, so one world has
+# one name. What each does is told at the field, SimConfig.islands.
+ISLAND_SWITCHES: Dict[str, Tuple[str, ...]] = {
+    "births": ("joined", "mutant", "always"),
+    "stakes": ("summed", "alone"),
+    "tokens": ("node", "island"),
+    "keeps": ("nodes", "tokens"),
+    "split": ("changed", "chance"),
+    "mutation": ("island", "node", "births", "split"),
+}
+
 # The pilots' rules a run may switch on in `proto`, each with the values it may
 # take. A switch at its default is left out rather than spelt, so one world has
 # one name. What each does is told at the field, SimConfig.proto.
@@ -584,31 +597,54 @@ class SimConfig:
     #                yet in an island founds one with those of its neighbours
     #                that are in none. Each island starts with one new brain.
     #   the brain    is asked once for every node of its island, as a brain is
-    #                asked for its one node today. It sees five things more:
-    #                whether a candidate is a node of its own island, and its
-    #                island's tokens, its nodes, and how many foreign islands
-    #                and foreign nodes the island touches.
-    #   the game     the stakes of one island on a node count as one offer. A
-    #                node staked on by its own island alone is not contested:
+    #                asked for its one node today. It sees more: whether a
+    #                candidate is a node of its own island; its own island's
+    #                tokens, its nodes, and how many foreign islands and foreign
+    #                nodes the island touches; and the same four of the island
+    #                each candidate belongs to.
+    #   the game     a node staked on by its own island alone is not contested:
     #                the tokens only move. Any other node goes to an island by
     #                the world's rule for a contest (largest stake, coalition,
     #                lottery), joins that island and keeps every token staked
     #                on it. A node no one stakes on starves, as always.
-    #   a birth      the child's brain is its parent's, copied and mutated as
-    #                always. Unchanged, the child is a new node of the parent's
-    #                island; changed, it is a new island of one node.
     #   a split      after every cleanup an island whose nodes are no longer
-    #                joined through its own nodes falls into its parts. The
-    #                part with most nodes keeps the brain (most tokens between
-    #                equals, then a draw); every other part becomes an island
-    #                with a copy of the brain, mutated as a child's is.
-    #   mutation     after a game every island's brain mutates once, not every
-    #                node's (under mutate_on_replication no brain does, and a
-    #                won node is no copy: it joins the island as it is).
+    #                joined through its own nodes falls into its parts. One
+    #                part keeps the brain; every other part becomes an island
+    #                with a copy of it.
     #
-    # It needs the stakes placed all at once (allocation = full) and no pools
-    # (pool = off): an island is a pool already.
-    islands: bool = False
+    # Off, on (true), or a table of the switches that differ from the first
+    # value of each (ISLAND_SWITCHES):
+    #
+    #   births       what a child is. `joined`: a new node of its parent's
+    #                island, holding the island's brain; one that is not linked
+    #                to the island is split off at the cleanup like any other
+    #                part. `mutant`: its brain is copied and mutated as at any
+    #                birth; unchanged it is a node of the island, changed it is
+    #                a new island of one node. `always`: a new island of one
+    #                node, whether its copied brain changed or not.
+    #   stakes       how an island's stakes on one node count. `summed`: as one
+    #                offer. `alone`: each node's stake for itself, and the node
+    #                goes to the island of the node that wins it.
+    #   tokens       whose tokens a node stakes. `node`: its own. `island`: the
+    #                island stakes all its tokens as one pile, shared among all
+    #                the choices of all its nodes by their scores, so that
+    #                tokens go from anywhere in an island to anywhere it reaches.
+    #   keeps        which part of a split island keeps the brain: the one with
+    #                most `nodes` (most tokens between equals), or the one with
+    #                most `tokens` (most nodes between equals); then a draw.
+    #   split        the copy a part takes with it: `changed` for certain, or
+    #                changed with the `chance` a child's brain has.
+    #   mutation     when brains change besides. `island`: at births, and after
+    #                a game every island's brain may change once. `node`: at
+    #                births, and after a game every node's copy may change; a
+    #                node whose copy changed leaves as a new island of one node.
+    #                `births`: at births only. `split`: never; a brain changes
+    #                only when a part splits off.
+    #
+    # It needs the stakes placed all at once (allocation = full), no pools
+    # (pool = off: an island is a pool already), and mutate_on_replication off
+    # (when brains change is the `mutation` switch).
+    islands: Any = False
 
     # The control. With this on, an agent never reads its inputs: the numbers
     # its brain would have produced are replaced with noise, and every decision
@@ -972,10 +1008,12 @@ class SimConfig:
             ("own_degree_quantiles", 6, "magnitude"), ("its_degree_quantiles", 6, "magnitude"),
         ]
         # Under islands, what the observer's whole island is: its tokens, its
-        # nodes, and how many foreign islands and foreign nodes it touches.
-        # The same in every column, like the observer's own tokens.
+        # nodes, and how many foreign islands and foreign nodes it touches (the
+        # same in every column, like the observer's own tokens); then the same
+        # four of the island each candidate is a node of.
         if self.islands:
             blocks += [(name, 1, "magnitude") for name in ISLAND_VIEW]
+            blocks += [("its_" + name, 1, "magnitude") for name in ISLAND_VIEW]
         # The game as it stands, read before each token under a step allocation (BOARD).
         if self.allocation != "full":
             blocks.append(("board", len(BOARD), "magnitude"))
@@ -1164,6 +1202,11 @@ class SimConfig:
                 named.extend(f"proto.{k}" if v is True else f"proto.{k}={_spell(v)}"
                              for k, v in sorted(value.items()))
                 continue
+            if name == "islands" and isinstance(value, dict):
+                # Islands, and then each of their switches that is not at its first value.
+                named.append("islands")
+                named.extend(f"islands.{k}={_spell(v)}" for k, v in sorted(value.items()))
+                continue
             named.append(name if value is True else f"{name}={_spell(value)}")
         return f"gol-{SPEC}" + "".join(f"+{part}" for part in named)
 
@@ -1259,9 +1302,7 @@ class SimConfig:
         if self.pool != "off" and self.proto:
             raise ValueError("pool is the engine's pools and the prototype (proto) has its own: a world "
                              "takes one")
-        if self.islands and (self.allocation != "full" or self.pool != "off" or self.proto):
-            raise ValueError("islands pools the stakes of an island's nodes, placed all at once: it needs "
-                             "allocation = full, pool = off and no prototype (proto)")
+        self._validate_islands()
         if self.revolt_tokens != "both" and not self.allow_revolutions:
             raise ValueError("revolt_tokens says what a revolutionary token counts for: it needs "
                              "allow_revolutions")
@@ -1319,6 +1360,45 @@ class SimConfig:
         if self.valence == 1:
             raise ValueError("valence 1 would let no agent choose a second link; use 0 for no limit")
         self._validate_proto()
+
+    def island(self, switch: str) -> str:
+        """What a switch of a world of islands is set to (ISLAND_SWITCHES): its first value unless the run names another."""
+        return self.islands.get(switch, ISLAND_SWITCHES[switch][0]) if isinstance(self.islands, dict) \
+            else ISLAND_SWITCHES[switch][0]
+
+    def _validate_islands(self) -> None:
+        """Islands are off, on, or on with switches that differ; and they need the rules they are built on."""
+        islands = self.islands
+        if islands is False:
+            return
+        if isinstance(islands, dict):
+            if not islands:
+                raise ValueError("islands: a table names the switches that differ; with none, write true")
+            unknown = sorted(set(islands) - set(ISLAND_SWITCHES))
+            if unknown:
+                raise ValueError(f"islands: {', '.join(unknown)} is none of its switches "
+                                 f"({', '.join(ISLAND_SWITCHES)})")
+            for name, value in islands.items():
+                allowed = ISLAND_SWITCHES[name]
+                if value not in allowed:
+                    raise ValueError(f"islands.{name} may be {' or '.join(allowed)}; got {value!r}")
+                if value == allowed[0]:
+                    raise ValueError(f"islands.{name} = {value} is what islands play unasked: leave it out, "
+                                     f"so that one world has one name")
+        elif islands is not True:
+            raise ValueError("islands is false, true, or a table of its switches")
+        if self.allocation != "full" or self.pool != "off" or self.proto:
+            raise ValueError("islands decides a node between islands, with the stakes placed all at once: it "
+                             "needs allocation = full, pool = off and no prototype (proto)")
+        if self.mutate_on_replication:
+            raise ValueError("under islands a won node is no copy, and when brains change is islands.mutation "
+                             "(births: at births and splits only): it needs mutate_on_replication off")
+        if self.island("births") == "joined" and self.island("mutation") == "births":
+            raise ValueError("islands.births = joined changes no brain at a birth, so islands.mutation = births "
+                             "is the world of islands.mutation = split: name that one")
+        if self.island("births") == "joined" and self.mix_at_birth:
+            raise ValueError("islands.births = joined gives a child its island's brain: mix_at_birth has "
+                             "nothing to mix (islands.births = mutant or always)")
 
     def _validate_proto(self) -> None:
         """The pilots' rules: known ones, each at a value it may take, and what each needs."""

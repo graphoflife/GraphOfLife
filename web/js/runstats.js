@@ -58,6 +58,7 @@ const RunStats = {
       largestIslandTokenShare: 'Largest island, tokens',
       islandSplits: 'Islands split off',
       islandsBorn: 'Islands born',
+      islandsLeft: 'Nodes that left their island',
       cutRiskBefore: 'Worst cut, pre-cull',
       distinctBrains: 'Distinct brains',
       brainDiversity: 'Brain diversity',
@@ -167,7 +168,8 @@ const RunStats = {
     largestIslandShare: 'islands',
     largestIslandTokenShare: 'islands',
     islandSplits: 'islands',
-    islandsBorn: 'islands'
+    islandsBorn: 'islands',
+    islandsLeft: 'islands'
   },
 
   /** Whether a run of these settings can have measured a statistic. Unknown settings count as on. */
@@ -280,8 +282,9 @@ const RunStats = {
     islands: 'How many agent islands the world holds after this phase (islands). An island is a set of nodes joined to one another that share one brain: it is the agent. One island means one agent holds the whole world. Empty in a world whose agents are single nodes.',
     largestIslandShare: 'The share of all nodes that belong to the island with the most nodes. Near 1, one agent holds almost the whole world and little is left to contest. Empty in a world whose agents are single nodes.',
     largestIslandTokenShare: 'The share of all tokens the agents hold that sits on the nodes of the island with the most nodes (between islands of equal size, the one that holds most). Empty in a world whose agents are single nodes.',
-    islandSplits: 'How many new islands this phase made by splitting. After the cleanup an island whose nodes are no longer joined through its own nodes falls into its parts: the largest part keeps the brain, and every other part becomes an island of its own with a mutated copy. This counts those other parts. Empty in a world whose agents are single nodes.',
-    islandsBorn: 'How many children of this reproduction phase became islands of their own, because their copied brain changed. A child whose brain did not change is a new node of its parent\u2019s island and is not counted here. Empty in a game phase, and in a world whose agents are single nodes.',
+    islandSplits: 'How many new islands this phase made by splitting. After the cleanup an island whose nodes are no longer joined through its own nodes falls into its parts: one part keeps the brain (the one with most nodes, or with most tokens if the run says so), and every other part becomes an island of its own with a copy of the brain, changed for certain or with a child\u2019s chance. This counts those other parts. Empty in a world whose agents are single nodes.',
+    islandsBorn: 'How many children of this reproduction phase became islands of their own: every child, or those whose copied brain changed, as the run\u2019s births say. A child that became a node of its parent\u2019s island is not counted. Empty in a game phase, and in a world whose agents are single nodes.',
+    islandsLeft: 'How many nodes left their island after this game because their copy of its brain changed; each is a new island of one node. Only where every node\u2019s copy may change after a game (islands with mutation = node); empty elsewhere.',
     redistributed: 'How many tokens were shared out over the survivors at the end of the phase \u2014 evenly unless the run names another rule for the estate of the dead \u2014 which is what keeps the global count conserved. Mostly this is what the agents who died this phase were holding, plus anything the run was configured to mint each phase; that setting is zero by default, and while it is, this is the estate of the dead and nothing else. It reads zero when there were no survivors to scatter it over \u2014 the pool is then dropped, and a single fresh agent is given the whole world instead.'
   },
 

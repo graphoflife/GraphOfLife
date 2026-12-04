@@ -428,8 +428,13 @@ const RunsView = {
   fillForm(cfg) {
     for (const input of this.form.querySelectorAll('[data-cfg]')) {
       const value = cfg[input.dataset.cfg];
-      if (input.type === 'checkbox') input.checked = Boolean(value);
-      else if (input.dataset.cfg === 'proto') {
+      if (input.type === 'checkbox') {
+        input.checked = Boolean(value);
+        // A setting that is on with a table of switches (islands) is carried
+        // as it is: a copy of a run keeps the rules it played.
+        if (value && typeof value === 'object') input.dataset.rules = JSON.stringify(value);
+        else delete input.dataset.rules;
+      } else if (input.dataset.cfg === 'proto') {
         // Shown in words, carried as it is: a copy of a run keeps the rules it played.
         input.dataset.rules = JSON.stringify(value || {});
         input.value = this.rulesText(value);
@@ -597,7 +602,7 @@ const RunsView = {
       const key = input.dataset.cfg;
 
       if (input.type === 'checkbox') {
-        config[key] = input.checked;
+        config[key] = input.checked && input.dataset.rules ? JSON.parse(input.dataset.rules) : input.checked;
       } else if (key === 'proto') {
         config[key] = JSON.parse(input.dataset.rules || '{}');
       } else if (key === 'hidden_layers') {
