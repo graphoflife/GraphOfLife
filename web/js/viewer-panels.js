@@ -284,6 +284,14 @@ Object.assign(Viewer, {
     if (s.tokensOut !== null && s.tokensOut !== undefined) cells.tokensOut = formatNumber(s.tokensOut);
     if (s.sourceMoved !== null && s.sourceMoved !== undefined) cells.sourceMoved = s.sourceMoved ? 'yes' : 'no';
     if (s.sourceLost !== null && s.sourceLost !== undefined) cells.sourceLost = s.sourceLost ? 'yes' : 'no';
+    // Agent islands: present only in a world whose agents are islands.
+    if (s.islands !== null && s.islands !== undefined) {
+      cells.islands = formatNumber(s.islands);
+      cells.largestIslandShare = pct(s.largestIslandShare);
+      cells.largestIslandTokenShare = pct(s.largestIslandTokenShare);
+    }
+    if (s.islandSplits !== null && s.islandSplits !== undefined) cells.islandSplits = formatNumber(s.islandSplits);
+    if (s.islandsBorn !== null && s.islandsBorn !== undefined) cells.islandsBorn = formatNumber(s.islandsBorn);
 
     // Counts of agents also read as a share of those who entered the phase.
     for (const key of RunStats.POPULATION_COUNTS) {

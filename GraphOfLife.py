@@ -102,6 +102,19 @@ A FLOW (off by default)
   keeps books: what it holds is what it began with, plus what came in, less
   what went out.
 
+AGENT ISLANDS (off by default)
+  Under `islands` an agent is not one node but an island: a set of nodes
+  joined to one another that share one brain. The brain is still asked once
+  for every node, and sees besides whether a candidate is its own island's
+  node and what its whole island holds and touches. In the game the stakes of
+  one island on a node count as one offer; a node staked on by its own island
+  alone is not contested, and its tokens only move. A node that another island
+  wins joins that island. A child whose copied brain did not change is a new
+  node of its parent's island, and one whose brain changed is a new island.
+  After every cleanup an island that is no longer in one piece splits: the
+  largest part keeps the brain and each other part becomes an island with a
+  mutated copy. After a game every island's brain mutates once.
+
 
 AGENT-CONTROLLED RANDOMNESS
 ---------------------------
@@ -128,7 +141,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 import networkx as nx
 import numpy as np
 
-from gol_config import SimConfig
+from gol_config import ISLAND_VIEW, SimConfig
 from gol_rounds import stake_in_rounds
 
 # Node ids use -1 to mean "no parent" (founder or resurrected agent).
@@ -218,7 +231,8 @@ def decision_keys(cfg: SimConfig) -> Dict[str, frozenset]:
     a test holds every frame to it. Every key is always written — an empty
     list when its mechanic is off, so whether a mechanic was on is the run's
     settings to say, not the frame's — with one exception: a stake's and a
-    conquest's `revolt` is left out when revolutions are off, the reproduction
+    conquest's `revolt` is left out when revolutions are off, a conquest's
+    `island` when agents are not islands, the reproduction
     record's `proposals` when nobody may search for strangers, its `upkeep`
     when links cost no upkeep and its `mate_paid` when mates pay nothing, so
     that "not part of these rules" can be told from "allowed and unused".
@@ -227,13 +241,14 @@ def decision_keys(cfg: SimConfig) -> Dict[str, frozenset]:
     search = frozenset({"proposals"}) if cfg.link_search != "off" else frozenset()
     upkeep = frozenset({"upkeep"}) if cfg.link_upkeep != "off" else frozenset()
     mates = frozenset({"mate_paid"}) if cfg.mate_pays else frozenset()
+    island = frozenset({"island"}) if cfg.islands else frozenset()
     return {
         "reproduction": frozenset({"births", "gifts", "pruned_edges"}) | search | upkeep | mates,
         "birth": frozenset({"agent", "tokens_before", "invested", "child", "links",
                             "handed_over"}),
         "game": frozenset({"allocations", "winners", "pruned_edges"}),
         "allocation": frozenset({"agent", "tokens", "spread", "targets", "alloc"}) | revolt,
-        "winner": frozenset({"node", "winner", "amount"}) | revolt,
+        "winner": frozenset({"node", "winner", "amount"}) | revolt | island,
     }
 
 
@@ -1092,6 +1107,17 @@ class GraphOfLife:
         self.tokens_out = 0
         # Under source = node, the node tokens come in on, or None once it is lost.
         self.source: Optional[int] = None
+        # Under islands, the island each node belongs to. The nodes of one
+        # island hold one brain between them: self.brains names the same object
+        # for each. An island keeps its id for as long as it has a node, and
+        # ids are never used twice.
+        self.island_of: Dict[int, int] = {}
+        self.next_island_id = 0
+        # What each island is as a whole, as the brains see it: measured with
+        # the other features at the start of a phase (_measure_islands).
+        self._island_view: Dict[int, Tuple[float, ...]] = {}
+        # How many children of this phase became islands of their own.
+        self._islands_born = 0
 
         if _empty:
             return
@@ -1112,8 +1138,11 @@ class GraphOfLife:
             self._add_edge(old2new[u], old2new[v], when=self._first_unrun_phase())
 
         share = cfg.total_tokens // self.G.number_of_nodes()
+        # Under islands the founders are grouped first, and each group starts
+        # with one brain; else every founder has a brain of its own.
+        founding = self._found_islands() if cfg.islands else {}
         for aid in self.G.nodes():
-            self._register_agent(aid, share, self._new_brain(), NO_PARENT)
+            self._register_agent(aid, share, founding[aid] if cfg.islands else self._new_brain(), NO_PARENT)
 
         # Hand any rounding remainder to the founders so the count is exact.
         self._settle_remainder()
@@ -1179,6 +1208,197 @@ class GraphOfLife:
         for book in self._books:
             book.pop(aid, None)
         self.scouts.pop(aid, None)
+        self.island_of.pop(aid, None)
+
+    # ------------------------------------------------------------------------
+    # Agent islands
+    # ------------------------------------------------------------------------
+
+    def _new_island(self) -> int:
+        """A fresh island id. Ids are handed out in order and never used twice."""
+        island = self.next_island_id
+        self.next_island_id += 1
+        return island
+
+    def _found_islands(self) -> Dict[int, Brain]:
+        """
+        Group the founders into islands, and give each island one new brain.
+
+        The seed graph's nodes are taken in a random order. One that is in no
+        island yet founds one, with those of its neighbours that are in none:
+        so an island starts as a node and what is left of its neighbourhood,
+        joined through that node, and its size comes from the seed graph alone.
+        Returns each node's brain, the same object for the nodes of an island.
+        """
+        nodes = sorted(self.G.nodes())
+        brains: Dict[int, Brain] = {}
+        for i in self.rng.permutation(len(nodes)):
+            u = nodes[int(i)]
+            if u in self.island_of:
+                continue
+            island, brain = self._new_island(), self._new_brain()
+            for v in [u] + [v for v in sorted(self.G.neighbors(u)) if v not in self.island_of]:
+                self.island_of[v] = island
+                brains[v] = brain
+        return brains
+
+    def islands(self) -> Dict[int, List[int]]:
+        """Every island's nodes, in the order of their ids."""
+        members: Dict[int, List[int]] = {}
+        for u in sorted(self.G.nodes()):
+            members.setdefault(self.island_of[u], []).append(u)
+        return members
+
+    def _island_brains(self) -> List[Brain]:
+        """One brain for each island, in the order of the islands' ids."""
+        members = self.islands()
+        return [self.brains[members[island][0]] for island in sorted(members)]
+
+    def _measure_islands(self) -> Dict[int, Tuple[float, ...]]:
+        """
+        What each island is as a whole, in the order of ISLAND_VIEW: its
+        tokens, its nodes, and how many foreign islands and foreign nodes it
+        touches, each log-scaled like every other magnitude a brain reads.
+
+        Every node of an island reads the same four numbers at once, however
+        far apart the nodes are: this is the one thing a brain sees that is
+        not its own neighbourhood.
+        """
+        of = self.island_of
+        held: Dict[int, int] = {}
+        size: Dict[int, int] = {}
+        islands_near: Dict[int, set] = {}
+        nodes_near: Dict[int, set] = {}
+        for u in self.G.nodes():
+            i = of[u]
+            held[i] = held.get(i, 0) + max(0, int(self.tokens.get(u, 0)))
+            size[i] = size.get(i, 0) + 1
+            for v in self.G.neighbors(u):
+                if of[v] != i:
+                    islands_near.setdefault(i, set()).add(of[v])
+                    nodes_near.setdefault(i, set()).add(v)
+        return {i: (float(np.log1p(held[i])), float(np.log1p(size[i])),
+                    float(np.log1p(len(islands_near.get(i, ())))),
+                    float(np.log1p(len(nodes_near.get(i, ())))))
+                for i in size}
+
+    def _island_of_child(self, child: int, parent: int, brain: Brain) -> Brain:
+        """
+        Which island a newborn belongs to, and the brain it then holds.
+
+        Its brain is its parent's, copied and mutated (or mixed) as at any
+        birth. If that left it the parent's genotype, the child is a new node
+        of the parent's island and shares the island's brain. If it changed,
+        the child is another creature: a new island of one node.
+        """
+        own = self.brains[parent]
+        if brain.brain_id == own.brain_id:
+            self.island_of[child] = self.island_of[parent]
+            return own
+        self.island_of[child] = self._new_island()
+        self._islands_born += 1
+        return brain
+
+    def _island_winner(self, v: int, offers: Dict[int, int],
+                       revolts: Dict[int, int]) -> Tuple[int, float, bool, int]:
+        """
+        Who takes node `v` under islands, given every stake placed on it.
+
+        The stakes of one island's nodes count as one offer, and so do the
+        tokens they flag as revolutionary. If only v's own island staked on
+        it there is no contest: the tokens have moved inside the island. Else
+        the islands contest the node by the world's own rule, with the islands
+        in the place of the stakers: the largest offer or a coalition that
+        outweighs it, or a lottery; under incumbency the offer of v's own
+        island counts that many times over.
+
+        Returns (a node to name as the winner, the largest offer, whether a
+        revolution won, the island that takes v). The node is v itself when
+        its island keeps it, and else the winning island's largest staker on
+        v, the lowest id among equals.
+        """
+        of = self.island_of
+        own = of[v]
+        stakes: Dict[int, float] = {}
+        lead: Dict[int, int] = {}
+        for u in sorted(offers):
+            i = of[u]
+            stakes[i] = stakes.get(i, 0) + offers[u]
+            if i not in lead or offers[u] > offers[lead[i]]:
+                lead[i] = u
+        if len(stakes) == 1 and own in stakes:
+            return v, stakes[own], False, own
+
+        flagged: Dict[int, int] = {}
+        for u in sorted(revolts):
+            flagged[of[u]] = flagged.get(of[u], 0) + revolts[u]
+        claims = self._claims(stakes, flagged)
+        h = self.cfg.incumbency
+        if h != 1.0 and own in claims:
+            claims = {**claims, own: claims[own] * h}
+        if self.cfg.contest == "lottery":
+            island, most, by_revolt = self._lottery(claims)
+        else:
+            island, most, by_revolt = self._resolve_winner(
+                claims, flagged, self.rng, heads=self.cfg.wealth_guard == "heads")
+        return (v if island == own else lead[island]), most, by_revolt, island
+
+    def _settle_islands(self, report: Dict[str, Any]) -> None:
+        """
+        After a cleanup, split every island that is no longer in one piece.
+
+        An island is in one piece while each of its nodes can be reached from
+        every other through its own nodes. Lost links, dead nodes and nodes
+        another island took can leave it in several parts. The part with most
+        nodes stays the island and keeps the brain; between parts of equal
+        size the one holding most tokens, and between those a draw. Every
+        other part becomes an island of its own, with a copy of the brain
+        that is mutated as a child's is at birth.
+
+        Writes into the phase's report how many islands were made this way.
+        """
+        of = self.island_of
+        adj = self.G.adj
+        made = 0
+        members = self.islands()
+        for island in sorted(members):
+            nodes = members[island]
+            if len(nodes) < 2:
+                continue
+            # The island's parts, each in the order of its ids, by a walk that
+            # never leaves the island.
+            seen: set = set()
+            parts: List[List[int]] = []
+            for start in nodes:
+                if start in seen:
+                    continue
+                seen.add(start)
+                part, stack = [start], [start]
+                while stack:
+                    for w in adj[stack.pop()]:
+                        if w not in seen and of.get(w) == island:
+                            seen.add(w)
+                            part.append(w)
+                            stack.append(w)
+                parts.append(sorted(part))
+            if len(parts) < 2:
+                continue
+            weight = [(len(part), sum(int(self.tokens.get(u, 0)) for u in part)) for part in parts]
+            best = max(weight)
+            tied = [k for k, w in enumerate(weight) if w == best]
+            keeps = tied[self.rng.randint(len(tied))] if len(tied) > 1 else tied[0]
+            brain = self.brains[nodes[0]]
+            for k, part in enumerate(parts):
+                if k == keeps:
+                    continue
+                copy = self._copy_brain(brain)
+                self._mutate_brain(copy)
+                fresh = self._new_island()
+                for u in part:
+                    of[u] = fresh
+                    self.brains[u] = copy
+                made += 1
+        report["islandSplits"] = made
 
     # ------------------------------------------------------------------------
     # Edge upkeep
@@ -1504,6 +1724,12 @@ class GraphOfLife:
         # the same reason messages are delivered from an outbox.
         at_risk = set(self._stale_edges()) if self.cfg.allow_gifting else set()
 
+        # Under islands, what each island is as a whole. Kept beside the
+        # features, not among them, so that everything that reads those six
+        # reads what it always read.
+        if self.cfg.islands:
+            self._island_view = self._measure_islands()
+
         return log_degrees, neighs, q_tok, q_deg, log_tokens, at_risk
 
     def _inputs(self, u: int, candidates: List[int], log_deg, q_tok, q_deg,
@@ -1531,6 +1757,12 @@ class GraphOfLife:
         X[rows["self"]] = [u == v for v in candidates]
         if cfg.allow_gifting:
             X[rows["at_risk"]] = [u != v and self._edge_key(u, v) in at_risk for v in candidates]
+        if cfg.islands:
+            # Another node of the observer's own island, and the island as a whole.
+            mine = self.island_of[u]
+            X[rows["same_island"]] = [v != u and self.island_of[v] == mine for v in candidates]
+            for name, value in zip(ISLAND_VIEW, self._island_view[mine]):
+                X[rows[name]] = value
 
         # Tokens and degree, the observer's then the candidate's, then the six
         # quantiles of each over their neighbourhoods.
@@ -1713,6 +1945,7 @@ class GraphOfLife:
         outbox: Dict[int, Dict[int, List[float]]] = {}
         self.phase_count += 1
         self._lapsed = []
+        self._islands_born = 0
         # Captured before anything changes, so the viewer can express births and
         # deaths as a share of the population that actually faced this phase,
         # and show how much each agent gained or lost across it.
@@ -1844,6 +2077,9 @@ class GraphOfLife:
             over=before)
         if self.cfg.source == "node":
             cleanup["tokensIn"] = came_in
+        if self.cfg.islands:
+            self._settle_islands(cleanup)
+            cleanup["islandsBorn"] = self._islands_born
 
         payload = None
         if record_decisions:
@@ -1904,6 +2140,10 @@ class GraphOfLife:
         # pays the full price.
         child_brain = self._inherit(parent, candidates)
         self._mutate_brain(child_brain)
+        # Under islands the child is a new node of its parent's island if its
+        # brain came out unchanged, and a new island if it did not.
+        if self.cfg.islands:
+            child_brain = self._island_of_child(child_id, parent, child_brain)
 
         self._register_agent(child_id, child_tokens, child_brain, int(parent))
         self.tokens[parent] = parent_tokens - child_tokens
@@ -2252,6 +2492,10 @@ class GraphOfLife:
                     # On another's node at most what its agent holds; what is over stays at home.
                     held = np.array([self.tokens.get(v, 0) for v in targets[1:]], dtype=int)
                     over = np.maximum(alloc[1:] - held, 0)
+                    if self.cfg.islands:
+                        # Another's node is a foreign one: inside its island an agent moves what it likes.
+                        mine = self.island_of[u]
+                        over *= np.array([self.island_of[v] != mine for v in targets[1:]], dtype=int)
                     alloc[1:] -= over
                     alloc[0] += int(over.sum())
                 alloc[0] += kept
@@ -2309,14 +2553,37 @@ class GraphOfLife:
         # whichever of the two is listening keeps the cost off a plain run and
         # the dependency in one visible place.
         wanted = record_decisions or self.on_step is not None
+        islands = self.cfg.islands
+        # Under islands, the nodes that pass to another island in this game,
+        # applied once every node is decided so that all are decided alike.
+        taken: Dict[int, int] = {}
 
         for v in list(self.G.nodes()):
             offers = allocations_to[v]
             if not offers:
                 # Nobody wanted this node, not even itself. It starves, but its
                 # lineage gets one last copy before cleanup decides its fate.
+                # Under islands it stays its island's node, with the island's
+                # brain, until the cleanup removes it.
                 new_tokens[v] = 0
-                new_brains[v] = self._copy_brain(self.brains[v])
+                if not islands:
+                    new_brains[v] = self._copy_brain(self.brains[v])
+                continue
+
+            if islands:
+                # The node goes to an island, and holds its brain: no copy is
+                # made, so nothing mutates here under mutate_on_replication.
+                winner, max_amount, by_revolt, island = self._island_winner(v, offers, revolution_to[v])
+                if island != self.island_of[v]:
+                    taken[v] = island
+                    new_brains[v] = self.brains[winner]
+                new_tokens[v] = int(incoming_totals[v])
+                if wanted:
+                    entry = {"node": int(v), "winner": int(winner), "amount": int(max_amount)}
+                    if self.cfg.allow_revolutions:
+                        entry["revolt"] = int(by_revolt)
+                    entry["island"] = int(island)
+                    winners.append(entry)
                 continue
 
             if self.cfg.contest == "lottery":
@@ -2358,6 +2625,7 @@ class GraphOfLife:
 
         self.tokens = new_tokens
         self.brains = new_brains
+        self.island_of.update(taken)
         self._note("game.conquer", lambda: {
             "taken": [[int(x["node"]), int(x["winner"])] for x in winners
                       if int(x["winner"]) != int(x["node"])]})
@@ -2387,6 +2655,8 @@ class GraphOfLife:
             cleanup["tokensIn"] = came_in
         if self.cfg.sink == "agents":
             cleanup["tokensOut"] = paid_out
+        if self.cfg.islands:
+            self._settle_islands(cleanup)
         if self.cfg.wealth_guard == "level":
             self._level()
 
@@ -2398,7 +2668,9 @@ class GraphOfLife:
         # mutate_on_replication nothing happens here: a brain has changed
         # already, if at all, where it was copied.
         if not self.cfg.mutate_on_replication:
-            for brain in self.brains.values():
+            # Under islands the nodes of an island hold one brain between
+            # them, and it mutates once: an island is one creature.
+            for brain in (self._island_brains() if islands else self.brains.values()):
                 self._mutate_brain(brain)
         self._note("game.mutate")
 
@@ -2754,6 +3026,10 @@ class GraphOfLife:
             self._register_agent(aid, self.cfg.total_tokens,
                                  self._new_brain(), NO_PARENT)
             self.tokens_in += int(self.cfg.total_tokens)
+            # Under islands the fresh agent is an island of one node.
+            self.island_of.clear()
+            if self.cfg.islands:
+                self.island_of[aid] = self._new_island()
             report["resurrected"] = True
             # The fresh agent's node is the source, whether or not one was lost.
             if self.cfg.source == "node":
@@ -3083,6 +3359,9 @@ class GraphOfLife:
             "ages": [self._age_of(u) for u in nodes],
             **({"family_ids": [int(self.family(brains[u].brain_id)) for u in nodes]}
                if self.cfg.pool == "family" else {}),
+            # Under islands, the island each node belongs to.
+            **({"island_ids": [int(self.island_of[u]) for u in nodes]}
+               if self.cfg.islands else {}),
             # What this phase did to each agent's pile, end to end: a parent
             # paying for a child, a newborn receiving its endowment, a node
             # conquered or defended, plus whatever cleanup redistributed. A
@@ -3209,6 +3488,13 @@ class GraphOfLife:
         if self.cfg.source == "node":
             blob["source"] = np.array([-1 if self.source is None else self.source], dtype=np.int64)
 
+        # Under islands, each node's island in the order of `ids`, and the next
+        # island id. Written only under that rule, so that every other world's
+        # checkpoint holds what it always held.
+        if self.cfg.islands:
+            blob["islands"] = np.array([self.island_of[u] for u in nodes], dtype=np.int64)
+            blob["next_island"] = np.array([self.next_island_id], dtype=np.int64)
+
         # Preserve the world's stream so a resumed run is not merely similar.
         state = self.rng.get_state()
         blob["rng_keys"] = state[1].astype(np.uint32)
@@ -3329,6 +3615,18 @@ class GraphOfLife:
                 world.source = kept if kept >= 0 else None
             else:
                 world.source = min(world.G.nodes()) if world.G.number_of_nodes() else None
+
+        # Under islands, the nodes of one island hold one brain between them
+        # again: the first node's, which every other's was a copy of. A
+        # checkpoint without islands starts every node as an island of its own.
+        if cfg.islands:
+            marks = blob["islands"].tolist() if "islands" in blob else list(range(len(ids)))
+            shared: Dict[int, Brain] = {}
+            for u, island in zip(ids, marks):
+                world.island_of[u] = int(island)
+                world.brains[u] = shared.setdefault(int(island), world.brains[u])
+            world.next_island_id = (int(blob["next_island"][0]) if "next_island" in blob
+                                    else max(marks, default=-1) + 1)
 
         scalars = blob["rng_scalars"].tolist()
         world.rng.set_state((

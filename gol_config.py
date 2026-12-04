@@ -144,6 +144,13 @@ MECHANICS: Dict[str, Any] = {
     # contested. Off here, so `gol-1` keeps naming what it always named.
     "pool": "off",
 
+    # ---- agent islands (2026-12-03) ---------------------------------------------
+    #
+    # The author's idea of an agent that lives on several joined nodes at once,
+    # with one brain for all of them (book/pages/settings.md#islands). Off here,
+    # so `gol-1` keeps naming what it always named.
+    "islands": False,
+
     # ---- the pilots' rules ---------------------------------------------------
     #
     # Rules first played in the pilots' prototype (research/oee/pilots/proto.py)
@@ -185,6 +192,12 @@ BOARD: Tuple[str, ...] = (
     "lead_revolts",     # whether its largest staker is also its largest revolutionary
     "would_win",        # whether I would take it if the game ended now (under the lottery, my chance)
 )
+
+# What a brain sees of its whole island under `islands`, each a row of its
+# observation, in this order: the tokens on all its nodes, how many nodes it
+# has, how many other islands it touches, and how many of their nodes.
+ISLAND_VIEW: Tuple[str, ...] = (
+    "island_tokens", "island_nodes", "island_foreign_islands", "island_foreign_nodes")
 
 # The pilots' rules a run may switch on in `proto`, each with the values it may
 # take. A switch at its default is left out rather than spelt, so one world has
@@ -563,6 +576,40 @@ class SimConfig:
     # pool = family.
     tag_rate: float = 0.0
 
+    # Agent islands (the author, 2026-12-03). An agent is no longer one node
+    # with a brain of its own: it is an island, a set of nodes joined to one
+    # another that share one brain. Nothing here has a number of its own.
+    #
+    #   the start    the seed graph's nodes are taken in a random order; one not
+    #                yet in an island founds one with those of its neighbours
+    #                that are in none. Each island starts with one new brain.
+    #   the brain    is asked once for every node of its island, as a brain is
+    #                asked for its one node today. It sees five things more:
+    #                whether a candidate is a node of its own island, and its
+    #                island's tokens, its nodes, and how many foreign islands
+    #                and foreign nodes the island touches.
+    #   the game     the stakes of one island on a node count as one offer. A
+    #                node staked on by its own island alone is not contested:
+    #                the tokens only move. Any other node goes to an island by
+    #                the world's rule for a contest (largest stake, coalition,
+    #                lottery), joins that island and keeps every token staked
+    #                on it. A node no one stakes on starves, as always.
+    #   a birth      the child's brain is its parent's, copied and mutated as
+    #                always. Unchanged, the child is a new node of the parent's
+    #                island; changed, it is a new island of one node.
+    #   a split      after every cleanup an island whose nodes are no longer
+    #                joined through its own nodes falls into its parts. The
+    #                part with most nodes keeps the brain (most tokens between
+    #                equals, then a draw); every other part becomes an island
+    #                with a copy of the brain, mutated as a child's is.
+    #   mutation     after a game every island's brain mutates once, not every
+    #                node's (under mutate_on_replication no brain does, and a
+    #                won node is no copy: it joins the island as it is).
+    #
+    # It needs the stakes placed all at once (allocation = full) and no pools
+    # (pool = off): an island is a pool already.
+    islands: bool = False
+
     # The control. With this on, an agent never reads its inputs: the numbers
     # its brain would have produced are replaced with noise, and every decision
     # downstream follows from that instead. Nothing else changes — the same
@@ -913,12 +960,22 @@ class SimConfig:
         blocks = [("self", 1, "flag")]
         if self.allow_gifting:
             blocks.append(("at_risk", 1, "flag"))
+        # Under islands, whether the candidate is another node of the
+        # observer's own island: without it a brain could not tell a node it
+        # moves tokens to from one it fights for.
+        if self.islands:
+            blocks.append(("same_island", 1, "flag"))
         blocks += [
             ("own_tokens", 1, "magnitude"), ("its_tokens", 1, "magnitude"),
             ("own_degree", 1, "magnitude"), ("its_degree", 1, "magnitude"),
             ("own_token_quantiles", 6, "magnitude"), ("its_token_quantiles", 6, "magnitude"),
             ("own_degree_quantiles", 6, "magnitude"), ("its_degree_quantiles", 6, "magnitude"),
         ]
+        # Under islands, what the observer's whole island is: its tokens, its
+        # nodes, and how many foreign islands and foreign nodes it touches.
+        # The same in every column, like the observer's own tokens.
+        if self.islands:
+            blocks += [(name, 1, "magnitude") for name in ISLAND_VIEW]
         # The game as it stands, read before each token under a step allocation (BOARD).
         if self.allocation != "full":
             blocks.append(("board", len(BOARD), "magnitude"))
@@ -971,7 +1028,7 @@ class SimConfig:
         return out
 
     def flag_inputs(self) -> int:
-        """Single-bit inputs: is-self, and with gifting whether the link is at risk."""
+        """Single-bit inputs: is-self, with gifting whether the link is at risk, under islands whether it is my island's."""
         return self._input_rows("flag")
 
     def n_inputs(self) -> int:
@@ -1202,6 +1259,9 @@ class SimConfig:
         if self.pool != "off" and self.proto:
             raise ValueError("pool is the engine's pools and the prototype (proto) has its own: a world "
                              "takes one")
+        if self.islands and (self.allocation != "full" or self.pool != "off" or self.proto):
+            raise ValueError("islands pools the stakes of an island's nodes, placed all at once: it needs "
+                             "allocation = full, pool = off and no prototype (proto)")
         if self.revolt_tokens != "both" and not self.allow_revolutions:
             raise ValueError("revolt_tokens says what a revolutionary token counts for: it needs "
                              "allow_revolutions")

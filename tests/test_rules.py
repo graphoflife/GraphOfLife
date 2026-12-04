@@ -67,6 +67,14 @@ RULES = {
     "a source and a sink, mended, no cull, link_token": dict(source="node", sink="agents", tokens_created_per_phase=40,
                                                              mend_on_death=True, birth_links=2, link_token=True,
                                                              cull="off"),
+    "islands": dict(islands=True),
+    "islands, coalitions by heads, home advantage": dict(islands=True, wealth_guard="heads", incumbency=1.5),
+    "islands, lottery, tokens level": dict(islands=True, contest="lottery", allow_revolutions=False,
+                                           wealth_guard="level"),
+    "islands, replication only, mended, link_token": dict(islands=True, mutate_on_replication=True,
+                                                          mend_on_death=True, birth_links=2, link_token=True),
+    "islands, no cull, local estate, strangers": dict(islands=True, cull="off", redistribution="local",
+                                                      link_search="walk"),
     "genotype pools": dict(pool="genotype"),
     "family pools": dict(pool="family", tag_rate=0.2),
     "weakest first": dict(allocation="weakest_first"),
@@ -110,6 +118,9 @@ def test_what_each_new_rule_needs():
     _refused(dict(tag_rate=0.2), "pool")
     _refused(dict(pool="genotype", allocation="weakest_first"), "allocation")
     _refused(dict(allocation="weakest_first", proto={"came_from": True}), "proto")
+    _refused(dict(islands=True, pool="genotype"), "islands")
+    _refused(dict(islands=True, allocation="strongest_first"), "islands")
+    _refused(dict(islands=True, proto={"came_from": True}), "islands")
     _refused(dict(source="node", proto={"came_from": True}), "proto")
     _refused(dict(cull="off", proto={"came_from": True}), "proto")
     small(source="node").validate()                     # a source with no inflow is allowed

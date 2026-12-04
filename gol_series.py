@@ -36,6 +36,9 @@ NO_PARENT = -1
 # row at once, which is how the power-law statistics came to be computed and
 # then dropped on the way out.
 #
+# 25: agent islands — `islands`, `largestIslandShare`, `largestIslandTokenShare`,
+# `islandSplits` and `islandsBorn`, from a frame's `island_ids` and its cleanup
+# report, and empty in a world whose agents are not islands.
 # 24: a flow — `tokensIn`, `tokensOut`, `sourceMoved` and `sourceLost`, from
 # the cleanup report of a world with a source or a sink, and empty in any other.
 # 23: `cladesInWindow` — a genotype alive for longer than twice the window
@@ -51,7 +54,7 @@ NO_PARENT = -1
 # pool was dropped in favour of a resurrection. That commit did not bump this,
 # so every cache built before it has been serving the old number ever since,
 # which is the exact failure the paragraph above describes.
-SERIES_VERSION = 24
+SERIES_VERSION = 25
 
 # At most this many iterations are analysed for a run's history.
 #
@@ -846,6 +849,25 @@ def frame_stats(frame: Dict[str, Any], previous: Dict[str, Any] | None = None,
                  if winners else None)
 
 
+    # Agent islands: how many there are, and how much of the world the one
+    # with most nodes holds, of its nodes and of its tokens. Absent, and so
+    # empty, in a world whose agents are not islands.
+    islands = largest_island = largest_island_tokens = None
+    island_ids = frame.get("island_ids")
+    if island_ids is not None:
+        size: Dict[int, int] = {}
+        held: Dict[int, int] = {}
+        for island, amount in zip(island_ids, tokens):
+            size[island] = size.get(island, 0) + 1
+            held[island] = held.get(island, 0) + amount
+        islands = len(size)
+        if size:
+            # The island with most nodes; between equals the one that holds
+            # most tokens, so the two shares are of one island.
+            top = max(size, key=lambda island: (size[island], held[island], -island))
+            largest_island = size[top] / n
+            largest_island_tokens = (held[top] / total_tokens) if total_tokens else 0.0
+
     births = decisions.get("births")
     mean_invested = None
     mean_links = None
@@ -1016,6 +1038,16 @@ def frame_stats(frame: Dict[str, Any], previous: Dict[str, Any] | None = None,
         "tokensOut": cleanup.get("tokensOut"),
         "sourceMoved": int(cleanup["sourceMoved"]) if "sourceMoved" in cleanup else None,
         "sourceLost": int(cleanup["sourceLost"]) if "sourceLost" in cleanup else None,
+        # Agent islands: how many islands the world holds after the phase, the
+        # share of its nodes and of its tokens in the island with most nodes,
+        # how many islands the phase made by splitting one that fell apart,
+        # and (reproduction only) how many children became islands of their
+        # own. Absent, and so empty, in a world whose agents are not islands.
+        "islands": islands,
+        "largestIslandShare": largest_island,
+        "largestIslandTokenShare": largest_island_tokens,
+        "islandSplits": cleanup.get("islandSplits"),
+        "islandsBorn": cleanup.get("islandsBorn"),
     }
 
 

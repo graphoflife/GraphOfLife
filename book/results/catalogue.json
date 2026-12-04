@@ -309,6 +309,15 @@
     ],
     [
      {
+      "text": "`islands`",
+      "href": "pages/settings.md#islands"
+     },
+     "off",
+     "off",
+     "an agent is an island of nodes"
+    ],
+    [
+     {
       "text": "`allow_gifting`",
       "href": "pages/settings.md#allow_gifting"
      },
