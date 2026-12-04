@@ -1,12 +1,12 @@
 """Cut a ball of agents out of a world the lab kept, for the video's pictures: the agents within a few links of one
 agent, their links among themselves and their tokens. Reads a kept world; plays nothing.
 
-    GOL_RUNS_DIR=<runs> python3 research/video/make_world.py B1-30000-d6955f-s3026 3000 300
+    GOL_RUNS_DIR=<runs> python3 video/make_world.py B1-30000-d6955f-s3026 3000 300
 
-Writes research/video/data/<run>-<iteration>.json, which the scenes read, so that rendering needs no run folder."""
+Writes video/data/<run>-<iteration>.json, which the scenes read, so that rendering needs no run folder."""
 import json, os, sys
 import numpy as np
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import gol_store
 
 HERE = os.path.dirname(os.path.abspath(__file__))

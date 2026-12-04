@@ -1,7 +1,7 @@
 """The prologue of the video: what the goal is, before any code. Seven scenes, each as long as its narration
 (book/pages/the-video-script.md), slow on purpose.
 
-    .venv/bin/python -m manim render -qm research/video/prologue.py P1Opening     (and P2Goal ... P7Plan)
+    .venv/bin/python -m manim render -qm video/prologue.py P1Opening     (and P2Goal ... P7Plan)
 
 Every length below is in seconds and is the narration's, read at an easy pace."""
 import colorsys, os, sys
@@ -28,7 +28,7 @@ _LAID = {}
 
 def living_world(scene, centre=(0, 0, 0), size=3.0, speed=0.12):
     """A piece of a real world on the stage, turning: 300 agents of round 3's world s3026 as the lab kept it at
-    iteration 3,000 (research/video/make_world.py)."""
+    iteration 3,000 (video/make_world.py)."""
     n, edges, tokens, start = kept_world()
     if "P" not in _LAID:
         _LAID["P"] = in_space(n, edges, seed=5)

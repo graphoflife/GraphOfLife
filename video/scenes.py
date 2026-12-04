@@ -1,7 +1,7 @@
 """The scenes of words and diagrams: the opening and the end of act 1, acts 2 and 3, and the last act. Their
 timing and their spoken words are script.py.
 
-    .venv/bin/python -m manim render -qm research/video/scenes.py A1Open
+    .venv/bin/python -m manim render -qm video/scenes.py A1Open
     (A1Words, A1Together, A2Square, A2Gas, A2Lenia, A2Space, A3Families, A12)
 """
 import os

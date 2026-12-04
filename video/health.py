@@ -2,7 +2,7 @@
 every so often, the size of the world, how its tokens and links are spread, and how many dimensions it has
 (how fast the number of agents within r links of an agent grows with r; the notebook's own measure).
 
-    python3 research/video/health.py <stage> [iterations] [seed]
+    python3 video/health.py <stage> [iterations] [seed]
 """
 import os
 import sys
@@ -10,7 +10,7 @@ from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(HERE, "..", ".."))
+sys.path.insert(0, os.path.join(HERE, ".."))
 import life                                  # noqa: E402
 from gol_series import _ball_growth          # noqa: E402
 

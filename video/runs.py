@@ -2,8 +2,8 @@
 it. What plays when is script.py (RUNS and the scene's beats); the films are made by film.py, the numbers are the
 counts life.py kept of the whole run (out/stages/<stage>-s1.json).
 
-    .venv/bin/python research/video/runs.py R7 [more scenes]      writes out/scenes/R7.mp4
-    .venv/bin/python research/video/runs.py R7 --still 31.5       one frame, at that second, as out/scenes/R7.png
+    .venv/bin/python video/runs.py R7 [more scenes]      writes out/scenes/R7.mp4
+    .venv/bin/python video/runs.py R7 --still 31.5       one frame, at that second, as out/scenes/R7.png
 """
 import json
 import os

@@ -1,6 +1,6 @@
 """A pilot of the video's look: the first half minute of the first chapter. A pile of tokens, agents in a ring,
 a few links redrawn, the tokens shared out, and the ring let go into a world that turns.
-    .venv/bin/python -m manim render -qm research/video/pilot.py Pilot"""
+    .venv/bin/python -m manim render -qm video/pilot.py Pilot"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np

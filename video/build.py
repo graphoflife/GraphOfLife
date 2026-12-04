@@ -1,8 +1,8 @@
 """Makes the video: renders every scene of script.py into out/scenes/, checks each one's length against the
 script, and joins them into out/graph-of-life.mp4 (silent; the narration is spoken over it).
 
-    .venv/bin/python research/video/build.py render [scene ...]     all scenes, or only those named
-    .venv/bin/python research/video/build.py join                    check the lengths, write the timeline, join
+    .venv/bin/python video/build.py render [scene ...]     all scenes, or only those named
+    .venv/bin/python video/build.py join                    check the lengths, write the timeline, join
 """
 import json
 import os

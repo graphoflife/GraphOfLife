@@ -7,4 +7,4 @@ __pycache__/
 
 # Assembled by build_site.sh; rebuilt on every deploy.
 _site/
-research/video/out/
+video/out

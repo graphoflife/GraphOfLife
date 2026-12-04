@@ -147,7 +147,7 @@ def recorded_world(step="repro.observe", which=0):
 
 
 def kept_world(name="B1-30000-d6955f-s3026-3000"):
-    """A ball of agents cut out of a world the lab kept (research/video/make_world.py): how many, their links as
+    """A ball of agents cut out of a world the lab kept (video/make_world.py): how many, their links as
     pairs of indices, their tokens, and the agent the ball was grown from."""
     import json, os
     here = os.path.dirname(os.path.abspath(__file__))

@@ -1,7 +1,7 @@
 """Act 1 of the video, "The dream": other people's algorithms, each running for a quarter of a minute beside its
 name, its rule in one sentence and the space it lives in. The algorithms themselves are others.py.
 
-    .venv/bin/python -m manim render -qm research/video/act1.py A1Life     (A1Ant, A1Spots, A1Flock,
+    .venv/bin/python -m manim render -qm video/act1.py A1Life     (A1Ant, A1Spots, A1Flock,
                                                                              A1Particles, A1Lenia)
 """
 import os

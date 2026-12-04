@@ -1,7 +1,7 @@
 """What each stage of the video's script did: the numbers quoted on the script page, read from the counts that
-`life.py` keeps of every iteration (research/video/out/stages/<stage>-s<seed>.json).
+`life.py` keeps of every iteration (video/out/stages/<stage>-s<seed>.json).
 
-    python3 research/video/stages.py
+    python3 video/stages.py
 """
 import glob
 import json

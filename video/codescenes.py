@@ -2,7 +2,7 @@
 little network that does what the lines say. The pieces are life.py with the switches for the other stages left
 out; the timing and the words are script.py.
 
-    .venv/bin/python -m manim render -qm research/video/codescenes.py C4      (C5 ... C10, A9Hoarder)
+    .venv/bin/python -m manim render -qm video/codescenes.py C4      (C5 ... C10, A9Hoarder)
 """
 import os
 import sys

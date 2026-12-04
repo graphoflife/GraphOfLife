@@ -1,8 +1,8 @@
 """A still picture of a stage's world, to look at before a scene is made of it: the agents laid out in three
 dimensions by their links, each as large as its tokens and in the colour of its brain's kind.
 
-    .venv/bin/python research/video/portrait.py <stage> <seed> <iteration> [out.png]
-reads research/video/out/stages/<stage>-s<seed>.json (made by life.py with that iteration among its pictures)
+    .venv/bin/python video/portrait.py <stage> <seed> <iteration> [out.png]
+reads video/out/stages/<stage>-s<seed>.json (made by life.py with that iteration among its pictures)
 """
 import json
 import os

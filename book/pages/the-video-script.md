@@ -228,20 +228,20 @@ every 75 iterations of stage 8. It lay between 1.5 and 4.1; half of the
 twenty readings lay between 2.8 and 3.5, and the last one was 2.7.
 
 > [!example]- How to play the stages again
-> The script is `research/video/life.py`: a world of three tables (links,
+> The script is `video/life.py`: a world of three tables (links,
 > tokens, brains) and one function for an iteration, in which each stage
 > switches one more rule on. It is not the notebook's engine; it is the same
 > idea with everything left out that the story can do without.
 >
-> 1. `python3 research/video/life.py 1-free 20 1` plays stage 1 for at most
+> 1. `python3 video/life.py 1-free 20 1` plays stage 1 for at most
 >    20 iterations with seed 1. The other stages are `2-tokens` (80
 >    iterations), `3-game` (150), `4-cut`, `5-mutation` and `6-raffle` (400
 >    each), `7-drift` and `8-both-ends` (1,500 each; the latter also with
 >    seed 2), `tried-mend` and `tried-drift`.
 > 2. Each run writes what it counted after every iteration to
->    `research/video/out/stages/<stage>-s<seed>.json`.
-> 3. `python3 research/video/stages.py` prints the numbers of this page
->    from those files, and `python3 research/video/health.py 8-both-ends
+>    `video/out/stages/<stage>-s<seed>.json`.
+> 3. `python3 video/stages.py` prints the numbers of this page
+>    from those files, and `python3 video/health.py 8-both-ends
 >    1500 1` prints the dimension.
 
 ## Where the facts of acts 1 to 3 come from
@@ -279,8 +279,10 @@ named, unless marked.
 
 ## How the video is made
 
-Everything is in `research/video/`, and the whole video can be made again
-from it.
+Everything is in `video/`, a project of its own beside the notebook
+(`video/README.md` says what each file is), and the whole video can be made
+again from it. The author's notes on it go into `video/feedback.md`, which
+lists every scene with a line to write under.
 
 - **The script** is `script.py`: every scene, and in every scene its beats
   (seconds, what is on the screen, what is said). The scenes take their
@@ -309,7 +311,7 @@ A first opening was made on 3 December 2026: seven scenes that state the
 goal directly. The author found that it did not feel discovered, and asked
 for the build above, for more colour, and for the scene in which all the
 algorithms stand side by side and their grids turn into one network. The
-old scenes are still `research/video/prologue.py`.
+old scenes are still `video/prologue.py`.
 
 ## An idea for later: a world that computes
 

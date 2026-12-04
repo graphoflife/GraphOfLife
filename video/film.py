@@ -1,7 +1,7 @@
 """A film of a stage: every iteration of a world of life.py, with a place in three dimensions for every agent
 that moves only a little from one iteration to the next, so that the run scenes can show the world changing.
 
-    python3 research/video/film.py <stage> <iterations> [seed]      writes out/films/<stage>-s<seed>.pkl
+    python3 video/film.py <stage> <iterations> [seed]      writes out/films/<stage>-s<seed>.pkl
 
 A film is a list of frames, one for each iteration from 0 on. A frame holds the agents' ids, their places, tokens
 and brain kinds, the links (as positions in the list of ids), and what life.py's census counted.

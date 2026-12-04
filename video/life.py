@@ -5,9 +5,9 @@ plays one iteration under a set of rules, and each stage of the video switches o
 Nothing here is the notebook's engine (GraphOfLife.py): it is the same idea with everything left out that the
 story can do without, so that every line can be shown on the screen.
 
-    python3 research/video/life.py <stage> [iterations] [seed] [pictures]
+    python3 video/life.py <stage> [iterations] [seed] [pictures]
 plays a stage, prints what happens, and keeps the counts of every iteration and the pictures asked for (a list of
-iterations, "50,200") in research/video/out/stages/<stage>-s<seed>.json
+iterations, "50,200") in video/out/stages/<stage>-s<seed>.json
 """
 import sys
 import numpy as np

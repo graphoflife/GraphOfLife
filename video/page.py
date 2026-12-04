@@ -3,7 +3,7 @@
 what is on the screen and what is said. The times are those of the rendered scenes (out/timeline.json, written by
 build.py join); without that file they are the script's own.
 
-    python3 research/video/page.py
+    python3 video/page.py
 """
 import json
 import os
@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import script                                # noqa: E402
 
-PAGE = os.path.join(HERE, "..", "..", "book", "pages", "the-video-script.md")
+PAGE = os.path.join(HERE, "..", "book", "pages", "the-video-script.md")
 
 
 def clock(seconds):

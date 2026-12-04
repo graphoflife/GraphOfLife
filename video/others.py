@@ -8,7 +8,7 @@ generator of pictures (arrays of numbers between 0 and 1, or points), so that a 
     particles()    Particle Life (Ventrella's Clusters, in the form made popular later)
     lenia()        Chan's Lenia with the creature Orbium (its pattern: data/lenia_orbium.json, MIT licence)
 
-    python3 research/video/others.py      checks that each does the thing it is famous for
+    python3 video/others.py      checks that each does the thing it is famous for
 """
 import json
 import os
