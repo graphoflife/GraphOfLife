@@ -151,6 +151,16 @@ MECHANICS: Dict[str, Any] = {
     # so `gol-1` keeps naming what it always named.
     "islands": False,
 
+    # ---- a world without the game, and links an agent cuts (2026-12-04) --------
+    #
+    # The author's: an iteration that is only its reproduction phase, where the
+    # one pressure is not to be cut off from the largest piece of the network;
+    # and an agent's own choice to cut a link (book/pages/settings.md#game,
+    # #link_cut). The game is on and nothing is cut here, so `gol-1` keeps
+    # naming what it always named.
+    "game": True,
+    "link_cut": "off",
+
     # ---- the pilots' rules ---------------------------------------------------
     #
     # Rules first played in the pilots' prototype (research/oee/pilots/proto.py)
@@ -345,7 +355,7 @@ class SimConfig:
     #
     # After which phases unused connections are cut, by phase number.
     PRUNE_AFTER: ClassVar[Dict[str, Tuple[int, ...]]] = {
-        "blotto": (2,), "reproduction": (1,), "both": (1, 2)}
+        "blotto": (2,), "reproduction": (1,), "both": (1, 2), "never": ()}
     # How many phases a connection may go without carrying anything.
     INACTIVE_WINDOW: ClassVar[Dict[str, int]] = {"phase": 1, "iteration": 2}
     # How the tokens of removed agents are shared among the survivors.
@@ -390,6 +400,9 @@ class SimConfig:
     # Whether links cost upkeep, and what then keeps one alive; and where the
     # token paid for it goes.
     LINK_UPKEEPS: ClassVar[Tuple[str, ...]] = ("off", "paid_or_used", "paid_only")
+    # Whether an agent may cut a link by its own choice, and whether one end's
+    # choice is enough or it takes both.
+    LINK_CUTS: ClassVar[Tuple[str, ...]] = ("off", "either", "both")
     UPKEEP_TO: ClassVar[Tuple[str, ...]] = ("end", "estate")
     MODES: ClassVar[Dict[str, Tuple[str, ...]]] = {
         "brain_kind": tuple(BRAIN_PRESETS),
@@ -413,6 +426,7 @@ class SimConfig:
         "pool": POOLS,
         "link_upkeep": LINK_UPKEEPS,
         "upkeep_to": UPKEEP_TO,
+        "link_cut": LINK_CUTS,
     }
 
     # ---- Economy ----
@@ -646,6 +660,27 @@ class SimConfig:
     # (when brains change is the `mutation` switch).
     islands: Any = False
 
+    # Whether the game is played (the author, 2026-12-04). Off, an iteration is
+    # only its reproduction phase: nobody stakes, no node changes hands, no
+    # token is won or lost, and no brain changes after a game, so brains change
+    # at births only. What is left to die of is being cut off from the largest
+    # piece of the network (cull), giving a child one's last token, and age.
+    # The second phase of every iteration is still recorded, as a frame in
+    # which nothing was decided, so that a run has two frames an iteration
+    # whatever its rules. Unused links can then not be judged on the game:
+    # prune_after has to be `reproduction` or `never`.
+    game: bool = True
+
+    # An agent's own choice to cut a link (the author, 2026-12-04). Every
+    # iteration, in the reproduction phase, a brain says of each neighbour
+    # whether to cut the link to it (its CUT head, read like the link
+    # decision). `either`: the link is cut if one of its ends says so; `both`:
+    # only if both do. It costs nothing, and it is beside whatever else ends a
+    # link: a link an agent keeps can still lapse unused. Off, no brain has the
+    # head. It adds an output head, so it cannot be switched on for a run that
+    # already exists.
+    link_cut: str = "off"
+
     # The control. With this on, an agent never reads its inputs: the numbers
     # its brain would have produced are replaced with noise, and every decision
     # downstream follows from that instead. Nothing else changes — the same
@@ -678,7 +713,8 @@ class SimConfig:
     # When the accounting falls due: after the reproduction phase, after the
     # Blotto phase, or after both. Pruning after reproduction is what gives a
     # gift somewhere to land — an agent sees a connection about to lapse and
-    # can spend to save it in the same phase.
+    # can spend to save it in the same phase. `never`: no accounting at all, so
+    # no link is lost for being unused (2026-12-04).
     prune_after: str = "blotto"
 
     # What "unused" means. `phase` judges an edge on the phase just ended;
@@ -1159,6 +1195,11 @@ class SimConfig:
             # read like the link decision (with LINK_MODE).
             layout["UPKEEP"] = [nxt, nxt + 2]
             nxt += 2
+        if self.link_cut != "off":
+            # Yes or no to cutting the link to each neighbour, read like the
+            # link decision (with LINK_MODE).
+            layout["CUT"] = [nxt, nxt + 2]
+            nxt += 2
         layout["MESSAGE"] = [nxt, nxt + self.message_amount]
         return layout
 
@@ -1303,6 +1344,14 @@ class SimConfig:
             raise ValueError("pool is the engine's pools and the prototype (proto) has its own: a world "
                              "takes one")
         self._validate_islands()
+        if not self.game:
+            if self.prune_after not in ("reproduction", "never"):
+                raise ValueError("without the game no token crosses a link in a game: prune_after has to be "
+                                 "reproduction or never")
+            if (self.allocation != "full" or self.pool != "off" or self.islands or self.proto
+                    or self.wealth_guard != "off" or (self.source, self.sink) != ("off", "off")):
+                raise ValueError("game = false plays no game: it does not go with a rule of the game or of its "
+                                 "cleanup (allocation, pool, islands, wealth_guard, source, sink, proto)")
         if self.revolt_tokens != "both" and not self.allow_revolutions:
             raise ValueError("revolt_tokens says what a revolutionary token counts for: it needs "
                              "allow_revolutions")

@@ -235,16 +235,18 @@ def decision_keys(cfg: SimConfig) -> Dict[str, frozenset]:
     conquest's `revolt` is left out when revolutions are off, a conquest's
     `island` when agents are not islands, the reproduction
     record's `proposals` when nobody may search for strangers, its `upkeep`
-    when links cost no upkeep and its `mate_paid` when mates pay nothing, so
+    when links cost no upkeep, its `mate_paid` when mates pay nothing and its
+    `cut` when no agent may cut a link, so
     that "not part of these rules" can be told from "allowed and unused".
     """
     revolt = frozenset({"revolt"}) if cfg.allow_revolutions else frozenset()
     search = frozenset({"proposals"}) if cfg.link_search != "off" else frozenset()
     upkeep = frozenset({"upkeep"}) if cfg.link_upkeep != "off" else frozenset()
     mates = frozenset({"mate_paid"}) if cfg.mate_pays else frozenset()
+    cuts = frozenset({"cut"}) if cfg.link_cut != "off" else frozenset()
     island = frozenset({"island"}) if cfg.islands else frozenset()
     return {
-        "reproduction": frozenset({"births", "gifts", "pruned_edges"}) | search | upkeep | mates,
+        "reproduction": frozenset({"births", "gifts", "pruned_edges"}) | search | upkeep | mates | cuts,
         "birth": frozenset({"agent", "tokens_before", "invested", "child", "links",
                             "handed_over"}),
         "game": frozenset({"allocations", "winners", "pruned_edges"}),
@@ -2019,6 +2021,7 @@ class GraphOfLife:
         handovers: List[Tuple[int, int, int]] = []
         gifts: List[Tuple[int, int, int]] = []
         upkeep: List[Tuple[int, int, float]] = []
+        cuts: List[Tuple[int, int]] = []
         searches: List[Tuple[int, int]] = []
         outbox: Dict[int, Dict[int, List[float]]] = {}
         self.phase_count += 1
@@ -2082,6 +2085,7 @@ class GraphOfLife:
             gifts.extend(self._choose_gifts(u, tokens_u - child_tokens,
                                             candidates, Y))
             upkeep.extend(self._choose_upkeep(u, candidates, Y))
+            cuts.extend(self._choose_cuts(u, candidates, Y))
             spend = self._choose_search(tokens_u - child_tokens, Y)
             if spend:
                 searches.append((int(u), spend))
@@ -2139,11 +2143,16 @@ class GraphOfLife:
             self._note("repro.search", lambda: {
                 "proposals": [[u, w, int(made)] for u, w, made in proposals]})
 
+        # The links the agents chose to cut go first: what an agent cut is not
+        # judged for being unused as well.
+        cut_edges = self._cut_links(cuts)
+        self._lapse(cut_edges)
+
         # The accounting may fall due here rather than after the game. When it
         # does, a gift paid moments ago is what keeps a connection standing.
         dead_edges = self._stale_edges() if self._prunes_after(1) else []
         self._lapse(dead_edges)
-        self._note("repro.prune", lambda: {"cut": [[int(a), int(b)] for a, b in dead_edges]})
+        self._note("repro.prune", lambda: {"cut": [[int(a), int(b)] for a, b in cut_edges + dead_edges]})
 
         self._deliver_messages(outbox)
 
@@ -2170,6 +2179,10 @@ class GraphOfLife:
                    if self.cfg.link_upkeep != "off" else {}),
                 **({"mate_paid": [[int(m), int(c), int(a)] for m, c, a in mate_paid]}
                    if self.cfg.mate_pays else {}),
+                # The links agents cut by their own choice (link_cut), which
+                # are not among the pruned ones below.
+                **({"cut": [[int(a), int(b)] for a, b in cut_edges]}
+                   if self.cfg.link_cut != "off" else {}),
                 # The prune can run here now, so a reproduction frame says what
                 # it cut — an empty list on a run that settles up only after the
                 # game. Whether this phase prunes at all is the run's
@@ -2326,6 +2339,32 @@ class GraphOfLife:
             if _choose_binary(logits[0, col], logits[1, col], mode[0, col], mode[1, col], self.rng):
                 wanted.append((int(u), int(candidates[col]), float(logits[0, col] - logits[1, col])))
         return wanted
+
+    def _choose_cuts(self, u: int, candidates: List[int], Y: np.ndarray) -> List[Tuple[int, int]]:
+        """
+        Which of its links `u` says it would cut this iteration (link_cut): yes
+        or no to each neighbour, read like the link decision. Column zero is the
+        agent itself: no link there.
+        """
+        if self.cfg.link_cut == "off" or len(candidates) < 2:
+            return []
+        logits = Y[self.heads["CUT"], :]
+        mode = Y[self.heads["LINK_MODE"], :]
+        return [(int(u), int(candidates[col])) for col in range(1, len(candidates))
+                if _choose_binary(logits[0, col], logits[1, col], mode[0, col], mode[1, col], self.rng)]
+
+    def _cut_links(self, said: List[Tuple[int, int]]) -> List[Tuple[int, int]]:
+        """
+        The links that are cut by their ends' choice, in order: under `either`
+        every link one of whose ends said so, under `both` those both ends
+        named. A link handed on or gone since the choice is not there to cut.
+        """
+        votes: Dict[Tuple[int, int], set] = {}
+        for u, v in said:
+            votes.setdefault(self._edge_key(u, v), set()).add(u)
+        need = 2 if self.cfg.link_cut == "both" else 1
+        return [edge for edge in sorted(votes)
+                if len(votes[edge]) >= need and self.G.has_edge(*edge)]
 
     def _pay_upkeep(self, wanted: List[Tuple[int, int, float]]) -> List[Tuple[int, int]]:
         """
@@ -2504,6 +2543,8 @@ class GraphOfLife:
         Every agent spends its entire token pool bidding on itself and its
         neighbors. The winner of each node implants its brain there.
         """
+        if not self.cfg.game:
+            return self._no_game(record_decisions)
         nodes_before = self.G.number_of_nodes()
         tokens_before = dict(self.tokens)
         self.phase_count += 1
@@ -2790,6 +2831,24 @@ class GraphOfLife:
                 "winners": winners,
                 "pruned_edges": [[int(a), int(b)] for a, b in dead_edges],
             }
+        return self._frame(phase=2, cleanup=cleanup, nodes_before=nodes_before,
+                           tokens_before=tokens_before, decisions=decisions)
+
+    def _no_game(self, record_decisions: bool) -> Dict[str, Any]:
+        """
+        game = false: the second phase of an iteration, in which nothing is
+        played. Nobody is asked, nobody stakes, no node changes hands, no link
+        is judged and no brain changes. The cleanup is run as after any phase,
+        so that the frame says what every frame says; after a reproduction
+        phase that has cleaned up already it finds only those who grew too old.
+        """
+        nodes_before = self.G.number_of_nodes()
+        tokens_before = dict(self.tokens)
+        self.phase_count += 1
+        self._lapsed = []
+        cleanup = self._cleanup_and_redistribute()
+        self._prune_stale_messages()
+        decisions = {"allocations": [], "winners": [], "pruned_edges": []} if record_decisions else None
         return self._frame(phase=2, cleanup=cleanup, nodes_before=nodes_before,
                            tokens_before=tokens_before, decisions=decisions)
 

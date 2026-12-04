@@ -318,6 +318,24 @@
     ],
     [
      {
+      "text": "`game`",
+      "href": "pages/settings.md#game"
+     },
+     "on",
+     "on",
+     "whether the game is played"
+    ],
+    [
+     {
+      "text": "`link_cut`",
+      "href": "pages/settings.md#link_cut"
+     },
+     "off",
+     "off",
+     "links an agent cuts by choice"
+    ],
+    [
+     {
       "text": "`allow_gifting`",
       "href": "pages/settings.md#allow_gifting"
      },
@@ -1625,11 +1643,251 @@
      "\u2014",
      "as their worlds",
      "1,000 each",
-     "0 played",
+     "114 played",
      [
       {
        "text": "A world of equals",
        "href": "pages/a-world-of-equals.md"
+      }
+     ]
+    ],
+    [
+     "E67",
+     "The two worlds of equals that died, played again from the last world each kept",
+     "B1",
+     "*30 numbers, again* (message_amount = 4, random_input_amount = 2, message_prepass = off, hidden_activation = tanh, hidden_layers = 50, 50, 50, 50, 50, allow_handover = off, mutate_on_replication = on, mend_on_death = on, redistribution = children, link_search = walk, link_consent = forced, link_token = on, mutation_numbers = 30); *50 numbers, again* (message_amount = 4, random_input_amount = 2, message_prepass = off, hidden_activation = tanh, hidden_layers = 50, 50, 50, 50, 50, allow_handover = off, mutate_on_replication = on, mend_on_death = on, redistribution = children, link_search = walk, link_consent = forced, link_token = on, mutation_numbers = 50)",
+     "6302",
+     "40,000",
+     "30,000",
+     "2",
+     [
+      {
+       "text": "A world of equals",
+       "href": "pages/a-world-of-equals.md"
+      }
+     ]
+    ],
+    [
+     "E68",
+     "A coalition counted by heads against the lines that evolved: the two worlds that died, played on from inside the takeover",
+     "trials",
+     "90 sequels from 2 worlds: *no rule: 30 numbers at iteration 29280*; *no rule: 30 numbers at iteration 29300*; *no rule: 30 numbers at iteration 29320*; *no rule: 50 numbers at iteration 23400*; *no rule: 50 numbers at iteration 23470*; *no rule: 50 numbers at iteration 23520*; *by heads: 30 numbers at iteration 29280*; *by heads: 30 numbers at iteration 29300*; *by heads: 30 numbers at iteration 29320*; *by heads: 50 numbers at iteration 23400*; *by heads: 50 numbers at iteration 23470*; *by heads: 50 numbers at iteration 23520*; *levelling: 30 numbers at iteration 29280*; *levelling: 30 numbers at iteration 29300*; *levelling: 30 numbers at iteration 29320*; *levelling: 50 numbers at iteration 23400*; *levelling: 50 numbers at iteration 23470*; *levelling: 50 numbers at iteration 23520*",
+     "\u2014",
+     "as their worlds",
+     "1,000 each",
+     "90 played",
+     [
+      {
+       "text": "A world of equals",
+       "href": "pages/a-world-of-equals.md"
+      }
+     ]
+    ],
+    [
+     "E69",
+     "Do worlds with larger steps live under a head count? Six worlds with mutations of 30 and 50 numbers, played with the rule",
+     "B1",
+     "*30 numbers, by heads* (message_amount = 4, random_input_amount = 2, message_prepass = off, hidden_activation = tanh, hidden_layers = 50, 50, 50, 50, 50, allow_handover = off, mutate_on_replication = on, mend_on_death = on, redistribution = children, link_search = walk, link_consent = forced, link_token = on, mutation_numbers = 30, wealth_guard = heads); *50 numbers, by heads* (message_amount = 4, random_input_amount = 2, message_prepass = off, hidden_activation = tanh, hidden_layers = 50, 50, 50, 50, 50, allow_handover = off, mutate_on_replication = on, mend_on_death = on, redistribution = children, link_search = walk, link_consent = forced, link_token = on, mutation_numbers = 50, wealth_guard = heads)",
+     "6301\u20136303",
+     "40,000",
+     "30,000",
+     "6",
+     [
+      {
+       "text": "A world of equals",
+       "href": "pages/a-world-of-equals.md"
+      }
+     ]
+    ],
+    [
+     "E70",
+     "Does the order of equals form under a head count? Nine worlds played 1,500 iterations with the rule",
+     "B1",
+     "*20 numbers, by heads* (message_amount = 4, random_input_amount = 2, message_prepass = off, hidden_activation = tanh, hidden_layers = 50, 50, 50, 50, 50, allow_handover = off, mutate_on_replication = on, mend_on_death = on, redistribution = children, link_search = walk, link_consent = forced, link_token = on, mutation_numbers = 20, wealth_guard = heads); *30 numbers, by heads* (message_amount = 4, random_input_amount = 2, message_prepass = off, hidden_activation = tanh, hidden_layers = 50, 50, 50, 50, 50, allow_handover = off, mutate_on_replication = on, mend_on_death = on, redistribution = children, link_search = walk, link_consent = forced, link_token = on, mutation_numbers = 30, wealth_guard = heads); *50 numbers, by heads* (message_amount = 4, random_input_amount = 2, message_prepass = off, hidden_activation = tanh, hidden_layers = 50, 50, 50, 50, 50, allow_handover = off, mutate_on_replication = on, mend_on_death = on, redistribution = children, link_search = walk, link_consent = forced, link_token = on, mutation_numbers = 50, wealth_guard = heads)",
+     "6301\u20136303",
+     "40,000",
+     "21,500",
+     "9",
+     [
+      {
+       "text": "A world of equals",
+       "href": "pages/a-world-of-equals.md"
+      }
+     ]
+    ],
+    [
+     "E71",
+     "Does the order of equals last under a head count? Four worlds of equals with mutations of 30 and 50 numbers, played on with the rule",
+     "B1",
+     "*30 numbers, the world of seed 6301, by heads* (message_amount = 4, random_input_amount = 2, message_prepass = off, hidden_activation = tanh, hidden_layers = 50, 50, 50, 50, 50, allow_handover = off, mutate_on_replication = on, mend_on_death = on, redistribution = children, link_search = walk, link_consent = forced, link_token = on, mutation_numbers = 30, wealth_guard = heads); *30 numbers, the world of seed 6302, by heads* (message_amount = 4, random_input_amount = 2, message_prepass = off, hidden_activation = tanh, hidden_layers = 50, 50, 50, 50, 50, allow_handover = off, mutate_on_replication = on, mend_on_death = on, redistribution = children, link_search = walk, link_consent = forced, link_token = on, mutation_numbers = 30, wealth_guard = heads); *50 numbers, the world of seed 6302, by heads* (message_amount = 4, random_input_amount = 2, message_prepass = off, hidden_activation = tanh, hidden_layers = 50, 50, 50, 50, 50, allow_handover = off, mutate_on_replication = on, mend_on_death = on, redistribution = children, link_search = walk, link_consent = forced, link_token = on, mutation_numbers = 50, wealth_guard = heads); *50 numbers, the world of seed 6303, by heads* (message_amount = 4, random_input_amount = 2, message_prepass = off, hidden_activation = tanh, hidden_layers = 50, 50, 50, 50, 50, allow_handover = off, mutate_on_replication = on, mend_on_death = on, redistribution = children, link_search = walk, link_consent = forced, link_token = on, mutation_numbers = 50, wealth_guard = heads)",
+     "7101",
+     "40,000",
+     "30,000",
+     "4",
+     [
+      {
+       "text": "A world of equals",
+       "href": "pages/a-world-of-equals.md"
+      }
+     ]
+    ],
+    [
+     "E72",
+     "Do brains get better under a head count? The later brains of four worlds against their earlier ones",
+     "trials",
+     "192 contests from 4 worlds: *30 numbers, seed 6301: 30,000 against 26,000*; *30 numbers, seed 6301: 26,000 against 22,500*; *30 numbers, seed 6301: 30,000 against 22,500*; *30 numbers, seed 6302: 30,000 against 26,000*; *30 numbers, seed 6302: 26,000 against 22,500*; *30 numbers, seed 6302: 30,000 against 22,500*; *50 numbers, seed 6302: 30,000 against 26,000*; *50 numbers, seed 6302: 26,000 against 22,500*; *50 numbers, seed 6302: 30,000 against 22,500*; *50 numbers, seed 6303: 30,000 against 26,000*; *50 numbers, seed 6303: 26,000 against 22,500*; *50 numbers, seed 6303: 30,000 against 22,500*",
+     "\u2014",
+     "as their worlds",
+     "100 each",
+     "192 played",
+     [
+      {
+       "text": "A world of equals",
+       "href": "pages/a-world-of-equals.md"
+      }
+     ]
+    ],
+    [
+     "E73",
+     "What does a burst of births end in? The four worlds under a head count played on to iteration 37,500",
+     "B1",
+     "*30 numbers, the world of seed 6301, played on* (message_amount = 4, random_input_amount = 2, message_prepass = off, hidden_activation = tanh, hidden_layers = 50, 50, 50, 50, 50, allow_handover = off, mutate_on_replication = on, mend_on_death = on, redistribution = children, link_search = walk, link_consent = forced, link_token = on, mutation_numbers = 30, wealth_guard = heads); *30 numbers, the world of seed 6302, played on* (message_amount = 4, random_input_amount = 2, message_prepass = off, hidden_activation = tanh, hidden_layers = 50, 50, 50, 50, 50, allow_handover = off, mutate_on_replication = on, mend_on_death = on, redistribution = children, link_search = walk, link_consent = forced, link_token = on, mutation_numbers = 30, wealth_guard = heads); *50 numbers, the world of seed 6302, played on* (message_amount = 4, random_input_amount = 2, message_prepass = off, hidden_activation = tanh, hidden_layers = 50, 50, 50, 50, 50, allow_handover = off, mutate_on_replication = on, mend_on_death = on, redistribution = children, link_search = walk, link_consent = forced, link_token = on, mutation_numbers = 50, wealth_guard = heads); *50 numbers, the world of seed 6303, played on* (message_amount = 4, random_input_amount = 2, message_prepass = off, hidden_activation = tanh, hidden_layers = 50, 50, 50, 50, 50, allow_handover = off, mutate_on_replication = on, mend_on_death = on, redistribution = children, link_search = walk, link_consent = forced, link_token = on, mutation_numbers = 50, wealth_guard = heads)",
+     "7301",
+     "40,000",
+     "37,500",
+     "4",
+     [
+      {
+       "text": "A world of equals",
+       "href": "pages/a-world-of-equals.md"
+      }
+     ]
+    ],
+    [
+     "E74",
+     "Does a brain fit the state of its world? Brains of two eras played in each era's world, where a world changed under a head count and where it did not",
+     "trials",
+     "112 contests from 4 worlds: *30 numbers, seed 6301: 31,500 against 30,000*; *30 numbers, seed 6301: 37,500 against 31,500*; *50 numbers, seed 6302: 36,000 against 30,000*; *30 numbers, seed 6302: 37,500 against 36,000*; *50 numbers, seed 6303: 37,500 against 30,000*; *30 numbers, seed 6302: 33,500 against 31,000*; *50 numbers, seed 6302: 37,500 against 35,500*",
+     "\u2014",
+     "as their worlds",
+     "100 each",
+     "112 played",
+     [
+      {
+       "text": "A world of equals",
+       "href": "pages/a-world-of-equals.md"
+      }
+     ]
+    ],
+    [
+     "E75",
+     "Do the brains of one world get better? The world with 30 numbers and seed 6301, its brains of 37,500 against those of 30,000",
+     "trials",
+     "128 contests from 2 worlds: *30 numbers, seed 6301: 37,500 against 30,000*; *30 numbers, seed 6301: 37,500 against 26,000*; *30 numbers, seed 6301: 37,500 against 22,500*; *30 numbers, seed 6301: 34,500 against 31,500*; *30 numbers, seed 6301: 37,500 against 34,500*",
+     "\u2014",
+     "as their worlds",
+     "100 each",
+     "128 played",
+     [
+      {
+       "text": "A world of equals",
+       "href": "pages/a-world-of-equals.md"
+      }
+     ]
+    ],
+    [
+     "E76",
+     "Is the gain a thin world's? The brains of 37,500 against those of 30,000 of one world, played in worlds of other eras and of other runs",
+     "trials",
+     "112 contests from 4 worlds: *37,500 against 30,000 in this world at 24,000*; *37,500 against 30,000 in this world at 28,500*; *37,500 against 30,000 in this world at 33,000*; *37,500 against 30,000 in this world at 36,000*; *37,500 against 30,000 in the world of 30 numbers and seed 6302 at 33,500*; *37,500 against 30,000 in the world of 30 numbers and seed 6302 at 37,500*; *37,500 against 30,000 in the world of 50 numbers and seed 6302 at 37,500*",
+     "\u2014",
+     "as their worlds",
+     "100 each",
+     "112 played",
+     [
+      {
+       "text": "A world of equals",
+       "href": "pages/a-world-of-equals.md"
+      }
+     ]
+    ],
+    [
+     "E77",
+     "Does the thin world grow dense again? Two worlds under a head count played on from iteration 37,500 to 45,000",
+     "B1",
+     "*30 numbers, the world of seed 6301, played on again* (message_amount = 4, random_input_amount = 2, message_prepass = off, hidden_activation = tanh, hidden_layers = 50, 50, 50, 50, 50, allow_handover = off, mutate_on_replication = on, mend_on_death = on, redistribution = children, link_search = walk, link_consent = forced, link_token = on, mutation_numbers = 30, wealth_guard = heads); *30 numbers, the world of seed 6302, played on again* (message_amount = 4, random_input_amount = 2, message_prepass = off, hidden_activation = tanh, hidden_layers = 50, 50, 50, 50, 50, allow_handover = off, mutate_on_replication = on, mend_on_death = on, redistribution = children, link_search = walk, link_consent = forced, link_token = on, mutation_numbers = 30, wealth_guard = heads)",
+     "7701",
+     "40,000",
+     "45,000",
+     "2",
+     [
+      {
+       "text": "A world of equals",
+       "href": "pages/a-world-of-equals.md"
+      }
+     ]
+    ],
+    [
+     "E78",
+     "Do the brains get better when stakes are pooled by family? The three worlds of Experiment 46 that lived, their later brains against their earlier ones",
+     "trials",
+     "192 contests from 3 worlds: *seed 4601: 20,000 against 10,000*; *seed 4602: 20,000 against 10,000*; *seed 4603: 20,000 against 10,000*; *seed 4601: 10,000 against 5,000*; *seed 4602: 10,000 against 5,000*; *seed 4603: 10,000 against 5,000*; *seed 4601: 5,000 against 500*; *seed 4602: 5,000 against 500*; *seed 4603: 5,000 against 500*; *seed 4601: 20,000 against 500*; *seed 4602: 20,000 against 500*; *seed 4603: 20,000 against 500*",
+     "\u2014",
+     "as their worlds",
+     "100 each",
+     "97 played",
+     [
+      {
+       "text": "Stakes pooled by family",
+       "href": "pages/stakes-pooled-by-family.md"
+      }
+     ]
+    ],
+    [
+     "E79",
+     "The simplest world: a raffle or the highest bidder? One setting changed, and whether the rich then end the world",
+     "B1",
+     "*B1's brain, a raffle* (exchange_messages = off, message_prepass = off, allow_handover = off, allow_revolutions = off, mutate_on_replication = on, contest = lottery); *B1's brain, the highest bidder* (exchange_messages = off, message_prepass = off, allow_handover = off, allow_revolutions = off, mutate_on_replication = on); *B1's brain, a raffle, and the rich inherit* (exchange_messages = off, message_prepass = off, allow_handover = off, allow_revolutions = off, mutate_on_replication = on, contest = lottery, redistribution = by_tokens); *a small brain that sees, a raffle* (exchange_messages = off, message_prepass = off, allow_handover = off, allow_revolutions = off, mutate_on_replication = on, hidden_layers = 16, 16, 16, hidden_activation = tanh, contest = lottery); *a small brain that sees, the highest bidder* (exchange_messages = off, message_prepass = off, allow_handover = off, allow_revolutions = off, mutate_on_replication = on, hidden_layers = 16, 16, 16, hidden_activation = tanh); *a small brain that sees, a raffle, and the rich inherit* (exchange_messages = off, message_prepass = off, allow_handover = off, allow_revolutions = off, mutate_on_replication = on, hidden_layers = 16, 16, 16, hidden_activation = tanh, contest = lottery, redistribution = by_tokens)",
+     "7901\u20137903",
+     "10,000",
+     "3,000",
+     "18",
+     [
+      {
+       "text": "The simplest world, and one setting that may end it",
+       "href": "pages/the-simplest-world.md"
+      }
+     ]
+    ],
+    [
+     "E80",
+     "Agent islands: does one island take the world, and which rule prevents it?",
+     "B1",
+     "49 conditions, each a world with its own settings (every setting on the page): *islands: a changed child is an island, stakes alone, the richest part keeps the brain*, *islands: one pile, the richest part keeps the brain, a part changes by chance, brains change at splits only*, *islands: every child is an island, a part changes by chance, brains change at births only*, *islands: stakes alone, one pile, nodes leave*, *islands: every child is an island, the richest part keeps the brain, nodes leave*, *islands: every child is an island, stakes alone, one pile, a part changes by chance*, *islands: a changed child is an island, one pile, brains change at births only*, *islands: a changed child is an island, stakes alone, the richest part keeps the brain, a part changes by chance, brains change at splits only*, *islands: brains change at splits only*, *islands: every child is an island, stakes alone, one pile, the richest part keeps the brain, brains change at births only*, *islands: a changed child is an island, one pile, the richest part keeps the brain, a part changes by chance, nodes leave*, *islands: stakes alone, a part changes by chance, nodes leave*, *islands: one pile, the richest part keeps the brain, a part changes by chance*, *islands: a changed child is an island*, *islands: every child is an island, stakes alone, one pile, brains change at splits only*, *islands: a changed child is an island, stakes alone, the richest part keeps the brain, a part changes by chance, brains change at births only*, *islands: stakes alone, the richest part keeps the brain*, *islands: every child is an island, a part changes by chance, nodes leave*, *islands: a changed child is an island, stakes alone, one pile, a part changes by chance, brains change at splits only*, *islands: every child is an island, one pile, the richest part keeps the brain, brains change at births only*, *islands: stakes alone, one pile, the richest part keeps the brain, nodes leave*, *islands: every child is an island, the richest part keeps the brain, a part changes by chance, brains change at splits only*, *islands: a changed child is an island, one pile*, *islands: stakes alone, a part changes by chance*, *islands: a changed child is an island, stakes alone, brains change at births only*, *islands: every child is an island, stakes alone, one pile, the richest part keeps the brain, a part changes by chance, brains change at births only*, *islands: the richest part keeps the brain, brains change at splits only*, *islands: a changed child is an island, one pile, a part changes by chance, nodes leave*, *islands: every child is an island, stakes alone, the richest part keeps the brain, nodes leave*, *islands: one pile, a part changes by chance*, *islands: a changed child is an island, stakes alone, one pile, the richest part keeps the brain, brains change at splits only*, *islands: every child is an island, brains change at splits only*, *islands: a changed child is an island, the richest part keeps the brain, a part changes by chance, brains change at births only*, *islands: stakes alone, one pile, a part changes by chance, nodes leave*, *islands: every child is an island, one pile, the richest part keeps the brain, a part changes by chance*, *islands: every child is an island, stakes alone, a part changes by chance, brains change at births only*, *islands: the richest part keeps the brain, nodes leave*, *islands: a changed child is an island, stakes alone, one pile, brains change at splits only*, *islands: a changed child is an island, stakes alone, the richest part keeps the brain, a part changes by chance*, *islands: every child is an island, one pile, brains change at births only*, *islands: a part changes by chance, brains change at splits only*, *islands: stakes alone, one pile, the richest part keeps the brain*, *islands: a changed child is an island, nodes leave*, *islands: every child is an island, stakes alone, one pile, the richest part keeps the brain, a part changes by chance, nodes leave*, *islands: every child is an island, stakes alone*, *islands: a changed child is an island, one pile, the richest part keeps the brain, a part changes by chance, brains change at births only*, *islands: stakes alone, a part changes by chance, brains change at splits only*, *islands: one pile, the richest part keeps the brain, brains change at splits only*, *no islands, for comparison*",
+     "8049\u20138050",
+     "10,000",
+     "1,000",
+     "0",
+     [
+      {
+       "text": "Agent islands: does one island take the world?",
+       "href": "pages/agent-islands.md"
+      }
+     ]
+    ],
+    [
+     "E81",
+     "A world without the game: is staying connected enough of a pressure, and do gifts decide who grows old?",
+     "B1",
+     "25 conditions, each a world with its own settings (every setting on the page): *no game: no link dies unused, no gifts, nobody cuts, the dead leave to anyone*, *no game: no link dies unused, no gifts, nobody cuts, the dead leave to the nearest*, *no game: no link dies unused, no gifts, either end cuts, the dead leave to anyone*, *no game: no link dies unused, no gifts, either end cuts, the dead leave to the nearest*, *no game: no link dies unused, no gifts, both ends cut, the dead leave to anyone*, *no game: no link dies unused, no gifts, both ends cut, the dead leave to the nearest*, *no game: no link dies unused, gifts, nobody cuts, the dead leave to anyone*, *no game: no link dies unused, gifts, nobody cuts, the dead leave to the nearest*, *no game: no link dies unused, gifts, either end cuts, the dead leave to anyone*, *no game: no link dies unused, gifts, either end cuts, the dead leave to the nearest*, *no game: no link dies unused, gifts, both ends cut, the dead leave to anyone*, *no game: no link dies unused, gifts, both ends cut, the dead leave to the nearest*, *no game: unused links die, no gifts, nobody cuts, the dead leave to anyone*, *no game: unused links die, no gifts, nobody cuts, the dead leave to the nearest*, *no game: unused links die, no gifts, either end cuts, the dead leave to anyone*, *no game: unused links die, no gifts, either end cuts, the dead leave to the nearest*, *no game: unused links die, no gifts, both ends cut, the dead leave to anyone*, *no game: unused links die, no gifts, both ends cut, the dead leave to the nearest*, *no game: unused links die, gifts, nobody cuts, the dead leave to anyone*, *no game: unused links die, gifts, nobody cuts, the dead leave to the nearest*, *no game: unused links die, gifts, either end cuts, the dead leave to anyone*, *no game: unused links die, gifts, either end cuts, the dead leave to the nearest*, *no game: unused links die, gifts, both ends cut, the dead leave to anyone*, *no game: unused links die, gifts, both ends cut, the dead leave to the nearest*, *B1 with the game, for comparison*",
+     "8125\u20138126",
+     "10,000",
+     "500",
+     "0",
+     [
+      {
+       "text": "A world without the game",
+       "href": "pages/a-world-without-the-game.md"
       }
      ]
     ]
@@ -4395,6 +4653,141 @@
      ""
     ],
     [
+     "E67",
+     "2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "E68",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "E69",
+     "6",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "E70",
+     "9",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "E71",
+     "4",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "E72",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "E73",
+     "4",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "E74",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "E75",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "E76",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "E77",
+     "2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "E78",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "E79",
+     "18",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "E80",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "E81",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
      "A3k",
      "8",
      "0",
@@ -4595,8 +4988,8 @@
    ]
   },
   "totals": {
-   "lab experiments": 60,
-   "lab runs on disk": 865,
+   "lab experiments": 75,
+   "lab runs on disk": 910,
    "pilot batches": 22,
    "pilot worlds": 484
   }

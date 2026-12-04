@@ -58,6 +58,8 @@
     "sink": "off",
     "pool": "off",
     "islands": false,
+    "game": true,
+    "link_cut": "off",
     "tag_rate": 0.0,
     "mate_pays": false,
     "link_token": false,

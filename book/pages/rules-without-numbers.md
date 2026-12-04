@@ -435,7 +435,7 @@ settings.
 <!-- turns -->
 ---
 
-← [Agent islands: does one island take the world?](agent-islands.md) · [Changing the rules](../README.md#changing-the-rules)
+← [A world without the game](a-world-without-the-game.md) · [Changing the rules](../README.md#changing-the-rules)
 
 **Also about:** [The baselines B1 and B2](../README.md#the-baselines-b1-and-b2).
 

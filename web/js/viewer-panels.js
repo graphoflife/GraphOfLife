@@ -261,6 +261,7 @@ Object.assign(Viewer, {
     if (s.revolutions !== null) cells.revolutions = formatNumber(s.revolutions);
     if (s.heldHomeShare !== null) cells.heldHomeShare = pct(s.heldHomeShare);
     if (s.prunedEdges !== null) cells.prunedEdges = formatNumber(s.prunedEdges);
+    if (s.linksCut !== null && s.linksCut !== undefined) cells.linksCut = formatNumber(s.linksCut);
     if (s.starved !== null) cells.starved = formatNumber(s.starved);
     if (s.orphaned !== null) cells.orphaned = formatNumber(s.orphaned);
     if (s.cutRiskBefore !== null && s.cutRiskBefore !== undefined) {

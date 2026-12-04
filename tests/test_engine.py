@@ -4508,5 +4508,144 @@ def test_what_deals_a_brain_to_every_node_refuses_a_world_of_islands():
             raise AssertionError(f"{name} was played in a world of islands")
 
 
+# ---------------------------------------------------------------------------
+# A world without the game, and links an agent cuts
+# ---------------------------------------------------------------------------
+
+def test_without_the_game_an_iteration_is_only_its_reproduction_phase():
+    assert SimConfig().game is True and SimConfig().link_cut == "off"
+    quiet = small(game=False, prune_after="never")
+    quiet.validate()
+    assert SimConfig(game=False, prune_after="never").strain_id() == "gol-1+game=false+prune_after=never"
+    assert quiet.n_inputs() == small().n_inputs() and quiet.n_outputs() == small().n_outputs()
+    # No token crosses a link in a game that is not played, and no rule of the game goes with none.
+    for rules in (dict(), dict(prune_after="both"), dict(prune_after="never", islands=True),
+                  dict(prune_after="never", pool="genotype"), dict(prune_after="never", wealth_guard="heads"),
+                  dict(prune_after="never", allocation="weakest_first"), dict(prune_after="never", sink="agents")):
+        try:
+            small(game=False, **rules).validate()
+        except ValueError as exc:
+            assert "game" in str(exc), str(exc)
+        else:
+            raise AssertionError(f"game = false accepted with {rules}")
+
+    # Every copy changes, so every birth makes a genotype and nothing else does.
+    world = new_world(small(game=False, prune_after="never", mutation_probability=1.0, seed=3))
+    total = sum(world.tokens.values())
+    births = 0
+    for _ in range(8):
+        made = world.next_brain_id
+        first, second = world.step(record_decisions=True)
+        assert (first["phase"], second["phase"]) == (1, 2)
+        # The second phase decides nothing and changes nothing: the same agents, tokens, links and brains.
+        assert second["decisions"] == {"allocations": [], "winners": [], "pruned_edges": []}
+        for key in ("ids", "tokens", "brain_ids", "edges"):
+            assert second[key] == first[key], f"the unplayed game changed {key}"
+        assert second["cleanup"]["starved"] == 0 and second["cleanup"]["orphaned"] == 0
+        assert first["decisions"]["pruned_edges"] == [], "a link lapsed under prune_after = never"
+        assert world.next_brain_id - made == len(first["decisions"]["births"]), "a brain changed without a birth"
+        assert sum(world.tokens.values()) == total
+        births += len(first["decisions"]["births"])
+        # Where nobody was removed, nobody but a parent or a child holds another number of tokens.
+        if first["cleanup"]["starved"] == 0 and first["cleanup"]["orphaned"] == 0:
+            touched = {b["agent"] for b in first["decisions"]["births"]} | {b["child"] for b in first["decisions"]["births"]}
+            assert all(d == 0 for u, d in zip(first["ids"], first["delta"]) if u not in touched), (
+                "an agent that had no child won or lost tokens without a game")
+    assert births > 0, "eight iterations without a birth"
+
+    # The same world for the same seed, and from a checkpoint.
+    import gol_run
+    import gol_store
+
+    cfg = small(game=False, prune_after="reproduction", allow_gifting=True, link_cut="either", seed=8,
+                checkpoint_every=3)
+    with scratch_runs():
+        straight = gol_store.create_run("straight", cfg)["id"]
+        gol_run.advance(straight, until=8)
+        paused = gol_store.create_run("paused", cfg)["id"]
+        gol_run.advance(paused, until=3)
+        gol_run.advance(paused, until=8)
+        assert _what_was_recorded(paused) == _what_was_recorded(straight)
+
+
+def _cut_as(world, cuts):
+    """Make every agent have no child and say it would cut exactly the links `cuts` names for it."""
+    heads = world.heads
+
+    def observe(u, candidates, *features):
+        Y = np.zeros((world.output_rows, len(candidates)))
+        Y[heads["REPRO_FRACTION"], :] = [[0.0], [1.0]]       # nothing of its tokens to a child
+        Y[heads["CUT"], :] = [[1.0 if v in cuts.get(u, ()) else 0.0 for v in candidates],
+                              [0.0 if v in cuts.get(u, ()) else 1.0 for v in candidates]]
+        return Y                                              # every mode a tie: the larger of yes and no wins
+
+    world._observe = observe
+
+
+def _path_world(**rules):
+    settings = dict(n_nodes=5, k_neighbors=2, total_tokens=25, game=False, prune_after="never",
+                    allow_handover=False)
+    settings.update(rules)
+    world = GraphOfLife(nx.path_graph(5), small(**settings))
+    for u in range(5):
+        world.tokens[u] = 5
+    _rebook(world)
+    return world
+
+
+def test_an_agent_cuts_a_link_by_its_own_choice():
+    plain, cutting = small(), small(link_cut="either")
+    assert cutting.strain_id() == "gol-1+link_cut=either"
+    assert cutting.n_outputs() == plain.n_outputs() + 2 and "CUT" in cutting.head_layout()
+    assert "CUT" not in plain.head_layout()
+    try:
+        small(link_cut="one").validate()
+    except ValueError as exc:
+        assert "link_cut" in str(exc)
+    else:
+        raise AssertionError("link_cut = one was accepted")
+
+    # 0 - 1 - 2 - 3 - 4.  Agent 1 says cut the link to 2; agents 3 and 4 both say cut theirs.
+    said = {1: {2}, 3: {4}, 4: {3}}
+    for rule, gone in (("either", [[1, 2], [3, 4]]), ("both", [[3, 4]])):
+        world = _path_world(link_cut=rule, cull="off")
+        _cut_as(world, said)
+        first = world.reproduction_phase(record_decisions=True)
+        assert first["decisions"]["cut"] == gone, f"link_cut = {rule} cut {first['decisions']['cut']}"
+        assert first["decisions"]["pruned_edges"] == [] and first["decisions"]["births"] == []
+        assert sorted(map(sorted, first["edges"])) == [e for e in [[0, 1], [1, 2], [2, 3], [3, 4]] if e not in gone]
+        assert first["tokens"] == [5] * 5, "cutting a link cost a token"
+        assert gol_series.frame_stats(first, heavy=False)["linksCut"] == len(gone)
+
+    # With the cull, whoever is cut off from the largest piece dies of it, and the others inherit.
+    world = _path_world(link_cut="either")
+    _cut_as(world, {1: {2}})
+    first = world.reproduction_phase(record_decisions=True)
+    assert first["ids"] == [2, 3, 4] and first["cleanup"]["orphaned"] == 2
+    assert sum(first["tokens"]) == 25
+
+    # Nobody can cut without the setting: a world of the old rules has no such record and no such number.
+    world = new_world(small(seed=4))
+    first = world.step(record_decisions=True)[0]
+    assert "cut" not in first["decisions"] and gol_series.frame_stats(first, heavy=False)["linksCut"] is None
+
+    # A link an agent keeps can still lapse unused, and a cut link is not counted among the lapsed.
+    world = _path_world(link_cut="either", prune_after="reproduction", cull="off")
+    world.phase_count += 4                                   # the links are old: none counts as new
+    _cut_as(world, {1: {2}})
+    first = world.reproduction_phase(record_decisions=True)
+    assert first["decisions"]["cut"] == [[1, 2]]
+    assert first["decisions"]["pruned_edges"] == [[0, 1], [2, 3], [3, 4]] and first["edges"] == []
+
+
+def test_with_prune_after_never_no_link_dies_unused():
+    for rule, lapses in (("blotto", True), ("never", False)):
+        world = new_world(small(prune_after=rule, seed=4))
+        pruned = 0
+        for _ in range(4):
+            pruned += sum(len(f["decisions"]["pruned_edges"]) for f in world.step(record_decisions=True))
+        assert (pruned > 0) == lapses, f"prune_after = {rule}: {pruned} links lapsed"
+
+
 if __name__ == "__main__":
     sys.exit(runner.main(globals()))

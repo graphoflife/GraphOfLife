@@ -58,6 +58,8 @@ Every setting, with its value in each baseline. A name leads to its entry.
 | [`wealth_guard`](settings.md#wealth_guard) | off | off | a rule that wealth cannot break |
 | [`pool`](settings.md#pool) | off | off | stakes pooled by kin |
 | [`islands`](settings.md#islands) | off | off | an agent is an island of nodes |
+| [`game`](settings.md#game) | on | on | whether the game is played |
+| [`link_cut`](settings.md#link_cut) | off | off | links an agent cuts by choice |
 | [`allow_gifting`](settings.md#allow_gifting) | off | off | gifts of tokens |
 | [`random_decisions`](settings.md#random_decisions) | off | off | the control without brains |
 | [`prune_after`](settings.md#prune_after) | blotto | blotto | when unused connections are cut |
@@ -512,6 +514,56 @@ nodes are. That breaks the rule that news travels one link a phase. The
 author chose to keep it for the first experiments and to try local knowledge
 later. No run of this notebook uses the setting yet.
 
+### game
+
+Whether the [game](one-iteration.md#phase-2-the-game) is played.
+
+- on: every iteration has its two phases, reproduction and the game, as
+  since the simple engine.
+- off: an iteration is only its reproduction phase. Nobody stakes, no node
+  changes hands, and no token is won or lost.
+
+The idea is the author's, of 4 December 2026: a world whose one pressure is
+to stay part of the largest piece of the network. Without the game:
+
+- **What an agent can die of.** Being cut off from the largest piece
+  ([`cull`](#cull)); giving a child its last token; and age, where
+  [`max_age`](#max_age) is set. Nobody loses a token to anybody else.
+- **When brains change.** At births only. The change every brain may take
+  after a game does not happen, because there is no game.
+- **Links.** No token crosses a link in a game, so unused links cannot be
+  judged after it: [`prune_after`](#prune_after) has to be `reproduction` or
+  `never`. In the reproduction phase a link is used when a gift crosses it
+  ([`allow_gifting`](#allow_gifting)), and a link counts as used in the phase
+  it is made.
+- **What a run records.** Still two frames an iteration. The second is a
+  frame in which nothing was decided, so that every run can be read the same
+  way.
+
+It is refused together with rules that belong to the game or its cleanup:
+[`allocation`](#allocation) other than full, [`pool`](#pool),
+[`islands`](#islands), [`wealth_guard`](#wealth_guard),
+[`source`](#source) and [`sink`](#sink). The brain keeps its outputs for
+the stakes; they are not read.
+
+### link_cut
+
+Whether an agent may cut a link by its own choice.
+
+- off: no agent can cut a link. A link ends only when it lapses unused
+  ([`prune_after`](#prune_after)), is not paid for
+  ([`link_upkeep`](#link_upkeep)), is handed to a child, or loses one of its
+  ends.
+- either: every iteration, in the reproduction phase, a brain says of each
+  neighbour whether to cut the link to it. The link is cut if one of its two
+  ends says so.
+- both: the same choice, but the link is cut only if both ends say so.
+
+The choice costs nothing. The brain has one more output for it, read like
+the choice of a newborn's links, so the setting cannot be changed in a run
+that exists. A link that nobody cuts can still lapse unused. The links cut
+this way are counted on their own (`linksCut`), not among the pruned ones.
+
 ### allow_gifting
 
 Whether agents may give tokens to their neighbours during reproduction. Off,
@@ -532,7 +584,10 @@ and still mutate; they are just never asked.
 
 After which phase connections that carried no tokens are cut: `blotto` (the
 [game](one-iteration.md#phase-2-the-game)), `reproduction`, or `both`. In the game, a connection carries tokens
-when one of its two agents stakes at least one token on the other.
+when one of its two agents stakes at least one token on the other. With
+`never` no link is cut for being unused: a link then ends only by a choice
+([`link_cut`](#link_cut), [`link_upkeep`](#link_upkeep)), by being handed to
+a child, or with one of its ends.
 
 ### inactive_window
 
@@ -1089,6 +1144,6 @@ A plan asks for it in its `record` block.
 
 ← [Is a run reproducible?](is-a-run-reproducible.md) · [How the simulation works](../README.md#how-the-simulation-works)
 
-> [!info]- Pages that link here (37)
-> [What this notebook is about](what-this-notebook-is-about.md) · [A screen of random worlds](a-screen-of-random-worlds.md) · [How the drawn settings shape a world](how-the-drawn-settings-shape-a-world.md) · [The world: tokens, agents and a network](the-world.md) · [The brain](the-brain.md) · [Questioning the mechanics](questioning-the-mechanics.md) · [Is a run reproducible?](is-a-run-reproducible.md) · [Glossary](glossary.md) · [The rules in detail](rules-in-detail.md) · [B1 and B2: the two baselines](b1-and-b2.md) · [Measuring lives: births, deaths, ages and estates](measuring-lives.md) · [Measuring tokens: inequality and flow](measuring-tokens.md) · [Measuring a network: connections, hubs, distances and cuts](measuring-networks.md) · [Physical inspiration](physical-inspiration.md) · [Measuring space: dimension and the random twin](measuring-space.md) · [Do the brains matter?](do-the-brains-matter.md) · [Brains replaced by their average](brains-replaced-by-their-average.md) · [Measuring evolution: genotypes, eras and the open-ended test](measuring-evolution.md) · [Why does evolution level off?](why-does-evolution-level-off.md) · [Does a smaller step restart evolution?](does-a-smaller-step-restart-evolution.md) · [A world of equals](a-world-of-equals.md) · [Agent islands: does one island take the world?](agent-islands.md) · [A source and a sink](a-source-and-a-sink.md) · [What a brain can compute](what-a-brain-can-compute.md) · [Rules without numbers](rules-without-numbers.md) · [How runs are made, recorded and costed](runs-and-records.md) · [Every simulation: what was run, and what was measured](every-simulation.md) · [What B1 is, and what stood in its way](what-the-baseline-world-is.md) · [B1: lives and wealth](b1-lives-and-wealth.md) · [B1: the game and its flows](b1-the-game-and-its-flows.md) · [B1: the network, size and scaling](b1-the-network-size-and-scaling.md) · [B1: brains, lineages and messages](b1-brains-lineages-and-messages.md) · [Building B2, and the search for a healthy, rich world](building-b2-and-the-search-for-a-healthy-rich-world.md) · [Rounds 1 and 2 of the screen, and the criteria they were judged by](rounds-1-and-2-of-the-screen.md) · [What the switches did in pilots (indicative)](what-the-switches-did-in-pilots.md) · [Crews, breeders and B1 raiders: Experiments 33 to 35](crews-breeders-and-b1-raiders.md) · [Measures, atlases and assembly (side studies)](measures-atlases-and-assembly.md)
+> [!info]- Pages that link here (38)
+> [What this notebook is about](what-this-notebook-is-about.md) · [A screen of random worlds](a-screen-of-random-worlds.md) · [How the drawn settings shape a world](how-the-drawn-settings-shape-a-world.md) · [The world: tokens, agents and a network](the-world.md) · [The brain](the-brain.md) · [Questioning the mechanics](questioning-the-mechanics.md) · [Is a run reproducible?](is-a-run-reproducible.md) · [Glossary](glossary.md) · [The rules in detail](rules-in-detail.md) · [B1 and B2: the two baselines](b1-and-b2.md) · [Measuring lives: births, deaths, ages and estates](measuring-lives.md) · [Measuring tokens: inequality and flow](measuring-tokens.md) · [Measuring a network: connections, hubs, distances and cuts](measuring-networks.md) · [Physical inspiration](physical-inspiration.md) · [Measuring space: dimension and the random twin](measuring-space.md) · [Do the brains matter?](do-the-brains-matter.md) · [Brains replaced by their average](brains-replaced-by-their-average.md) · [Measuring evolution: genotypes, eras and the open-ended test](measuring-evolution.md) · [Why does evolution level off?](why-does-evolution-level-off.md) · [Does a smaller step restart evolution?](does-a-smaller-step-restart-evolution.md) · [A world of equals](a-world-of-equals.md) · [Agent islands: does one island take the world?](agent-islands.md) · [A world without the game](a-world-without-the-game.md) · [A source and a sink](a-source-and-a-sink.md) · [What a brain can compute](what-a-brain-can-compute.md) · [Rules without numbers](rules-without-numbers.md) · [How runs are made, recorded and costed](runs-and-records.md) · [Every simulation: what was run, and what was measured](every-simulation.md) · [What B1 is, and what stood in its way](what-the-baseline-world-is.md) · [B1: lives and wealth](b1-lives-and-wealth.md) · [B1: the game and its flows](b1-the-game-and-its-flows.md) · [B1: the network, size and scaling](b1-the-network-size-and-scaling.md) · [B1: brains, lineages and messages](b1-brains-lineages-and-messages.md) · [Building B2, and the search for a healthy, rich world](building-b2-and-the-search-for-a-healthy-rich-world.md) · [Rounds 1 and 2 of the screen, and the criteria they were judged by](rounds-1-and-2-of-the-screen.md) · [What the switches did in pilots (indicative)](what-the-switches-did-in-pilots.md) · [Crews, breeders and B1 raiders: Experiments 33 to 35](crews-breeders-and-b1-raiders.md) · [Measures, atlases and assembly (side studies)](measures-atlases-and-assembly.md)
 <!-- /turns -->

@@ -294,6 +294,18 @@
           </div>
         </fieldset>
         <fieldset>
+          <legend>The game</legend>
+          <div class="field checkbox">
+            <label><input type="checkbox" id="cfg_game" data-cfg="game"> Play the game</label>
+            <small>Off, an iteration is only its reproduction phase: nobody
+              stakes, no node changes hands and brains change at births only.
+              An agent then dies of being cut off from the largest piece of
+              the network, of giving a child its last token, or of age.
+              Unused links must then die after the reproduction phase or
+              never.</small>
+          </div>
+        </fieldset>
+        <fieldset>
           <legend>What an agent is</legend>
           <div class="field checkbox">
             <label><input type="checkbox" id="cfg_islands" data-cfg="islands"> Agent islands</label>
@@ -622,6 +634,7 @@
               <option value="reproduction">After the reproduction phase</option>
               <option value="blotto">After the game phase</option>
               <option value="both">After both phases</option>
+              <option value="never">Never: no link dies unused</option>
             </select>
             <small>When the accounting falls due. Settling up after reproduction is
               what gives a gift somewhere to land: an agent sees a connection about
@@ -656,6 +669,17 @@
             <small>Whoever makes a link pays one token for it, and gets it back when
               the link lapses; a dead agent's links give theirs to the agents they
               joined. The links can never outnumber the tokens.</small>
+          </div>
+          <div class="field">
+            <label for="cfg_link_cut">Links an agent cuts</label>
+            <select id="cfg_link_cut" data-cfg="link_cut">
+              <option value="off">None: no agent can cut a link</option>
+              <option value="either">A link is cut if one end says so</option>
+              <option value="both">A link is cut if both ends say so</option>
+            </select>
+            <small>Each brain decides, every iteration, which of its links to
+              cut. It costs nothing. It adds an output to the brain, so it
+              cannot be altered later.</small>
           </div>
           <div class="field">
             <label for="cfg_link_upkeep">Upkeep of links</label>

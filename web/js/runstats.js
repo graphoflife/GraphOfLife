@@ -90,6 +90,7 @@ const RunStats = {
       revolutions: 'Revolutions',
       heldHomeShare: 'Held own node',
       prunedEdges: 'Pruned edges',
+      linksCut: 'Links cut by choice',
       lightningScore: 'Lightning score',
       cyclingShare: 'Tokens circulating',
       lightningLongest: 'Longest lightning',
@@ -159,6 +160,7 @@ const RunStats = {
     giftTokens: 'allow_gifting',
     giftShare: 'allow_gifting',
     handovers: 'allow_handover',
+    linksCut: 'link_cut',
     revolutions: 'allow_revolutions',
     revoltShare: 'allow_revolutions',
     // Not a mechanic's record but the split it makes. Every token is an
@@ -179,7 +181,8 @@ const RunStats = {
   /** Whether a run of these settings can have measured a statistic. Unknown settings count as on. */
   applies(key, config) {
     const setting = this.NEEDS[key];
-    return !setting || !config || !(setting in config) || Boolean(config[setting]);
+    // A setting spelt in words is off when it says so.
+    return !setting || !config || !(setting in config) || (Boolean(config[setting]) && config[setting] !== 'off');
   },
 
   /** What each statistic means, as the stat popup and Diagrams explain it. */
@@ -275,6 +278,7 @@ const RunStats = {
     spreadShare: 'What share of agents spread their tokens proportionally across several targets instead of putting everything on a single one. Each agent makes this choice with its own mode head, so the line tracks a strategy that evolves rather than a setting that was fixed in advance.',
     heldHomeShare: 'What share of nodes were still held by their occupant at the end of the phase. The rest were taken over, and the winner\u2019s genome copied into them.',
     prunedEdges: 'How many connections were removed for carrying no tokens this phase. Connections have to be used to survive.',
+    linksCut: 'How many links agents cut by their own choice in this reproduction phase (link_cut): under either, every link one of whose ends said to cut it; under both, those both ends named. They are not counted among the pruned edges. Empty in a game phase, and in a world whose agents cannot cut links.',
     maxTokenAdded: 'The largest gain any single agent made this phase. In a reproduction phase that is usually a newborn receiving its endowment; in a game phase it is a node that collected a heavy bid, often one conquered by a wealthy neighbour. It will not cancel against the largest loss, for two reasons. Both are maxima over individual agents, and the biggest winner and the biggest loser are different agents with nothing tying one\u2019s fortune to the other\u2019s. Summed across everyone, gains exceed losses by exactly what the agents who did not survive the phase were holding when it began. Those agents are gone from the recorded frame, so their losses are never counted, while the tokens they let go of turn up as gains for the survivors \u2014 some spent on neighbours during the phase, the rest scattered by cleanup. Tokens are still conserved overall; it is the bookkeeping that is one-sided, because a frame can only describe agents still alive to be described.',
     maxTokenLost: 'The largest loss any single agent took this phase, given as a positive number. In a reproduction phase that is a parent paying for a child; in a game phase it is an agent that spent its pile on neighbours and got little back. Summed across everyone, gains exceed losses by exactly what the agents who did not survive the phase were holding when it began. Those agents are gone from the recorded frame, so their losses are never counted, while the tokens they let go of turn up as gains for the survivors \u2014 some spent on neighbours during the phase, the rest scattered by cleanup. Tokens are still conserved overall; it is the bookkeeping that is one-sided, because a frame can only describe agents still alive to be described.',
     gainers: 'How many agents ended the phase holding more tokens than they started it with.',

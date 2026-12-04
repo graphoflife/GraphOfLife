@@ -36,6 +36,8 @@ NO_PARENT = -1
 # row at once, which is how the power-law statistics came to be computed and
 # then dropped on the way out.
 #
+# 27: `linksCut`, the links agents cut by their own choice in a reproduction
+# phase (link_cut), which are not among the pruned ones.
 # 26: `islandsLeft`, the nodes that left their island after a game because
 # their copy of its brain changed (islands with `mutation` = node).
 # 25: agent islands — `islands`, `largestIslandShare`, `largestIslandTokenShare`,
@@ -56,7 +58,7 @@ NO_PARENT = -1
 # pool was dropped in favour of a resurrection. That commit did not bump this,
 # so every cache built before it has been serving the old number ever since,
 # which is the exact failure the paragraph above describes.
-SERIES_VERSION = 26
+SERIES_VERSION = 27
 
 # At most this many iterations are analysed for a run's history.
 #
@@ -1023,6 +1025,7 @@ def frame_stats(frame: Dict[str, Any], previous: Dict[str, Any] | None = None,
         "revoltShare": revolt_share,
         "spreadShare": spread_share,
         "prunedEdges": len(decisions["pruned_edges"]) if "pruned_edges" in decisions else None,
+        "linksCut": len(decisions["cut"]) if "cut" in decisions else None,
         "starved": cleanup.get("starved"),
         "orphaned": cleanup.get("orphaned"),
         # Measured on the graph as it stood before this phase's cull, which is

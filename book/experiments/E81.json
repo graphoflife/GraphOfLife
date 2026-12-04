@@ -1,0 +1,261 @@
+{
+ "id": "E81",
+ "title": "A world without the game: is staying connected enough of a pressure, and do gifts decide who grows old?",
+ "thesis": {
+  "claim": "In a world without the game whose unused links die, gifts decide how long an agent lives. Without gifts an agent stays in the world only while it makes new links, so nobody grows old; with gifts agents keep their links and grow older.",
+  "why": "It is the author's own conjecture, said when they asked for this world on 4 December 2026: if links are killed for being unused, gifting will be an important feature, because otherwise no link can be active during reproduction. That follows from the rules. Without the game a token crosses a link only as a gift. A link counts as used in the phase it is made, and is judged from the next iteration on. So without gifts every link is gone one iteration after it was made, and an agent is part of the largest piece only through the links of that iteration: its newborn children's, and its own if it was just born. Whoever has no child is cut off and culled. With gifts a link lives as long as one of its ends sends a token across it every iteration. It may be otherwise. A brain has to gift, and the first brains are random; gifts move tokens to others, and nothing here rewards holding or giving them; a cut by choice or a local estate may matter more than gifts; and a world of either kind may die out or grow too slow to play before anything can be read.",
+  "confirm": "24 worlds of B1 at 10,000 tokens without the game, one for every combination of four settings: unused links never die or die after reproduction; gifts off or on; no agent can cut a link, either end can, or both ends must; the tokens of the dead go to survivors drawn evenly or to the nearest living. Each world has a seed of its own and plays 500 iterations. Twelve of them have unused links that die; they are six pairs that differ in gifts alone. An agent's age is the number of iterations it has lived; a world's age is the median age of its agents, averaged over the frames after reproduction of its last 200 iterations (the last 200 it had, if it died out or was stopped as too slow). The thesis holds if in at least five of the six pairs the world with gifts is the older one.",
+  "refute": "In two or more of the six pairs the world without gifts is as old or older. Reported beside it, with no line drawn: for all 24 worlds whether they lived, died out (20 agents or fewer) or were stopped as too slow; agents, agents to a token, links to an agent, births and culled agents to an agent and iteration, links cut by choice and links that died unused, the richest agent's share and the dimension, over the last 200 iterations; each setting's two or three values against each other; and two worlds of B1 with the game."
+ },
+ "runs": {
+  "baseline": "B1",
+  "world": {
+   "total_tokens": 10000
+  },
+  "seeds": "8125..8126",
+  "iterations": 500,
+  "record": {
+   "heavy_every": 25,
+   "checkpoint_every": 50,
+   "archive_every": 250
+  },
+  "workers": 4,
+  "conditions": [
+   {
+    "name": "no game: no link dies unused, no gifts, nobody cuts, the dead leave to anyone",
+    "set": {
+     "game": false,
+     "prune_after": "never"
+    },
+    "seeds": "8101"
+   },
+   {
+    "name": "no game: no link dies unused, no gifts, nobody cuts, the dead leave to the nearest",
+    "set": {
+     "game": false,
+     "prune_after": "never",
+     "redistribution": "local"
+    },
+    "seeds": "8102"
+   },
+   {
+    "name": "no game: no link dies unused, no gifts, either end cuts, the dead leave to anyone",
+    "set": {
+     "game": false,
+     "prune_after": "never",
+     "link_cut": "either"
+    },
+    "seeds": "8103"
+   },
+   {
+    "name": "no game: no link dies unused, no gifts, either end cuts, the dead leave to the nearest",
+    "set": {
+     "game": false,
+     "prune_after": "never",
+     "link_cut": "either",
+     "redistribution": "local"
+    },
+    "seeds": "8104"
+   },
+   {
+    "name": "no game: no link dies unused, no gifts, both ends cut, the dead leave to anyone",
+    "set": {
+     "game": false,
+     "prune_after": "never",
+     "link_cut": "both"
+    },
+    "seeds": "8105"
+   },
+   {
+    "name": "no game: no link dies unused, no gifts, both ends cut, the dead leave to the nearest",
+    "set": {
+     "game": false,
+     "prune_after": "never",
+     "link_cut": "both",
+     "redistribution": "local"
+    },
+    "seeds": "8106"
+   },
+   {
+    "name": "no game: no link dies unused, gifts, nobody cuts, the dead leave to anyone",
+    "set": {
+     "game": false,
+     "prune_after": "never",
+     "allow_gifting": true
+    },
+    "seeds": "8107"
+   },
+   {
+    "name": "no game: no link dies unused, gifts, nobody cuts, the dead leave to the nearest",
+    "set": {
+     "game": false,
+     "prune_after": "never",
+     "allow_gifting": true,
+     "redistribution": "local"
+    },
+    "seeds": "8108"
+   },
+   {
+    "name": "no game: no link dies unused, gifts, either end cuts, the dead leave to anyone",
+    "set": {
+     "game": false,
+     "prune_after": "never",
+     "allow_gifting": true,
+     "link_cut": "either"
+    },
+    "seeds": "8109"
+   },
+   {
+    "name": "no game: no link dies unused, gifts, either end cuts, the dead leave to the nearest",
+    "set": {
+     "game": false,
+     "prune_after": "never",
+     "allow_gifting": true,
+     "link_cut": "either",
+     "redistribution": "local"
+    },
+    "seeds": "8110"
+   },
+   {
+    "name": "no game: no link dies unused, gifts, both ends cut, the dead leave to anyone",
+    "set": {
+     "game": false,
+     "prune_after": "never",
+     "allow_gifting": true,
+     "link_cut": "both"
+    },
+    "seeds": "8111"
+   },
+   {
+    "name": "no game: no link dies unused, gifts, both ends cut, the dead leave to the nearest",
+    "set": {
+     "game": false,
+     "prune_after": "never",
+     "allow_gifting": true,
+     "link_cut": "both",
+     "redistribution": "local"
+    },
+    "seeds": "8112"
+   },
+   {
+    "name": "no game: unused links die, no gifts, nobody cuts, the dead leave to anyone",
+    "set": {
+     "game": false,
+     "prune_after": "reproduction"
+    },
+    "seeds": "8113"
+   },
+   {
+    "name": "no game: unused links die, no gifts, nobody cuts, the dead leave to the nearest",
+    "set": {
+     "game": false,
+     "prune_after": "reproduction",
+     "redistribution": "local"
+    },
+    "seeds": "8114"
+   },
+   {
+    "name": "no game: unused links die, no gifts, either end cuts, the dead leave to anyone",
+    "set": {
+     "game": false,
+     "prune_after": "reproduction",
+     "link_cut": "either"
+    },
+    "seeds": "8115"
+   },
+   {
+    "name": "no game: unused links die, no gifts, either end cuts, the dead leave to the nearest",
+    "set": {
+     "game": false,
+     "prune_after": "reproduction",
+     "link_cut": "either",
+     "redistribution": "local"
+    },
+    "seeds": "8116"
+   },
+   {
+    "name": "no game: unused links die, no gifts, both ends cut, the dead leave to anyone",
+    "set": {
+     "game": false,
+     "prune_after": "reproduction",
+     "link_cut": "both"
+    },
+    "seeds": "8117"
+   },
+   {
+    "name": "no game: unused links die, no gifts, both ends cut, the dead leave to the nearest",
+    "set": {
+     "game": false,
+     "prune_after": "reproduction",
+     "link_cut": "both",
+     "redistribution": "local"
+    },
+    "seeds": "8118"
+   },
+   {
+    "name": "no game: unused links die, gifts, nobody cuts, the dead leave to anyone",
+    "set": {
+     "game": false,
+     "prune_after": "reproduction",
+     "allow_gifting": true
+    },
+    "seeds": "8119"
+   },
+   {
+    "name": "no game: unused links die, gifts, nobody cuts, the dead leave to the nearest",
+    "set": {
+     "game": false,
+     "prune_after": "reproduction",
+     "allow_gifting": true,
+     "redistribution": "local"
+    },
+    "seeds": "8120"
+   },
+   {
+    "name": "no game: unused links die, gifts, either end cuts, the dead leave to anyone",
+    "set": {
+     "game": false,
+     "prune_after": "reproduction",
+     "allow_gifting": true,
+     "link_cut": "either"
+    },
+    "seeds": "8121"
+   },
+   {
+    "name": "no game: unused links die, gifts, either end cuts, the dead leave to the nearest",
+    "set": {
+     "game": false,
+     "prune_after": "reproduction",
+     "allow_gifting": true,
+     "link_cut": "either",
+     "redistribution": "local"
+    },
+    "seeds": "8122"
+   },
+   {
+    "name": "no game: unused links die, gifts, both ends cut, the dead leave to anyone",
+    "set": {
+     "game": false,
+     "prune_after": "reproduction",
+     "allow_gifting": true,
+     "link_cut": "both"
+    },
+    "seeds": "8123"
+   },
+   {
+    "name": "no game: unused links die, gifts, both ends cut, the dead leave to the nearest",
+    "set": {
+     "game": false,
+     "prune_after": "reproduction",
+     "allow_gifting": true,
+     "link_cut": "both",
+     "redistribution": "local"
+    },
+    "seeds": "8124"
+   },
+   {
+    "name": "B1 with the game, for comparison"
+   }
+  ]
+ }
+}
