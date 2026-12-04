@@ -32,6 +32,9 @@ was read on 4 December 2026.
 - **The fear came true in three ways.** Some worlds stopped: nobody was
   born any more. Some became one island with one brain that never changed
   again. And three became one island and then died in a single iteration.
+- **One taken world has the healthiest network the notebook has scored,**
+  and two brains ([seed](rules-in-detail.md#seeds-and-the-random-stream "The number that fixes every random choice of a run: the same settings and the same seed make the same world.") 8038). The worlds where nodes leave are healthier
+  than the two worlds without islands.
 
 ## What an island is
 
@@ -90,7 +93,7 @@ often, and meets every value of every other switch about equally often.
 Two values of different switches meet in 3 to 13 worlds. So the effect of
 one switch can be read as the difference between the worlds that have one
 value and the worlds that have the other, with the other switches averaged
-out. No two worlds differ in one switch alone, and every world has a [seed](rules-in-detail.md#seeds-and-the-random-stream "The number that fixes every random choice of a run: the same settings and the same seed make the same world.")
+out. No two worlds differ in one switch alone, and every world has a seed
 of its own, so a difference between two single worlds says little. Two
 worlds without islands are played beside them for comparison.
 
@@ -235,6 +238,69 @@ middle taken world holds about twice as many agents, and its richest agent
 holds a much smaller share. That is the middle world only: in one taken
 world the richest agent holds 20% of all tokens.
 
+### Is any of these worlds healthy?
+
+The author asked this on 4 December 2026, after the result. The notebook
+scores a world's health by six criteria: decentralised, resilient, a
+space, diverse, uneven, and few tokens culled
+([Round 3 of the screen](a-screen-of-random-worlds.md)). A score says how
+many worlds a world does better than: 1 is the best, near 0 the worst.
+Here each of the 44 island worlds that lived, and the two worlds without
+islands, is scored alone among the 82 living worlds of round 3. Its place
+says how many of those 82 are healthier, plus one.
+
+| world | place | decentralised | resilient | space | diverse | uneven | few culled |
+|---|---|---|---|---|---|---|---|
+| seed 8038, taken: one island holds 98.5% | 1 | 0.87 | 0.84 | 0.57 | 0.23 | 0.65 | 1.00 |
+| seed 8048, taken | 16 | 0.16 | 0.65 | 0.51 | 0.36 | 0.87 | 1.00 |
+| seed 8010, not taken, stakes alone | 35 | 0.15 | 0.31 | 0.72 | 0.48 | 0.53 | 0.77 |
+| seed 8043, nodes leave | 38 | 0.10 | 0.33 | 0.69 | 0.34 | 0.78 | 0.78 |
+| seed 8037, nodes leave | 38 | 0.12 | 0.28 | 0.80 | 0.43 | 0.55 | 0.75 |
+| seed 8050, no islands | 61 | 0.08 | 0.21 | 0.59 | 0.29 | 0.78 | 0.81 |
+| seed 8049, no islands | 70 | 0.08 | 0.27 | 0.34 | 0.24 | 0.72 | 0.78 |
+
+**One world has the healthiest network of all, and almost nothing left
+to evolve.** The world of seed 8038 would be first among round 3's worlds.
+It holds about 4,750 agents. Its best-linked agent is linked to 0.3% of
+the others, 85% of its agents are in the [2-core](measuring-networks.md#core-trees-and-leaves "What is left of a network when agents with one connection or none are peeled away again and again: the agents on loops or between them."), the loss of one agent or one
+link cuts off 1.6% of the world at most, and its typical distance is 1.84
+times its [random twin](measuring-space.md#the-random-twin-is-a-world-a-space "A network with the same agents and as many links each, wired at random: what a world would be if it were no space at all.")'s. Almost no token is culled in its games. But it is one
+island with two brains. Its score for diversity is 0.23: more than half
+its agents hold the same number of tokens. It is the healthy network the
+author describes, and the opposite of the diversity they ask for with it.
+
+**The three worlds of one brain score last or near it.** Seeds 8008 and
+8027 would be place 82, seed 8002 place 76. In them no two agents in the
+same situation act differently at all.
+
+**The worlds that kept their brains apart are in the middle.** The best
+world that was not taken is seed 8010 (place 35). In it two agents in the
+same situation act differently 96 times in 100, and its typical distance
+is 2.38 times its twin's.
+
+The middle world of each kind:
+
+| kind of world | worlds | place of the middle world | best place | typical distance over the twin's |
+|---|---|---|---|---|
+| taken | 14 | 73.5 | 1 | 1.81 (1.09 to 3.67) |
+| not taken, nodes do not leave | 18 | 70.5 | 35 | 1.97 (1.30 to 3.33) |
+| nodes leave | 12 | 50.5 | 38 | 2.35 (1.90 to 3.03) |
+| no islands | 2 | 61 and 70 | 61 | 1.35 and 1.76 |
+
+- **The worlds where nodes leave are the healthiest kind in the middle.**
+  All twelve are wider than both worlds without islands, by the typical
+  distance over the twin's. Their islands hold one or two nodes, so this
+  is not what islands do. It is what happens when neighbours with the
+  same brain do not play against each other for a while.
+- **Eighteen of the 44 island worlds place ahead of both worlds without
+  islands.** Two worlds without islands are a thin comparison.
+- **A taken world is not a [healthy world](measuring-health.md#the-definition-in-force-health-of-9-november-2026 "A world scored high by health as the author defined it on 9 November 2026: six criteria from fifteen measures, each against round 3's living worlds. Since 11 November health only filters.") as a rule.** The middle taken
+  world is at place 73.5 of 82. Seed 8038 is the exception.
+
+These scores stand on less than round 3's. A world here plays 1,000
+iterations where a world of round 3 plays 3,000, and keeps two worlds for
+the slow measures where round 3 keeps six.
+
 ### What this does not show
 
 - **One world for each combination.** No two worlds differ in one switch
@@ -267,6 +333,16 @@ These are proposals, not plans.
   is not known.
 - **Look at the world of seed 8014** in the Viewer, to see whether its 163
   islands are rivals or leftovers.
+- **The world of seed 8038 again, with other seeds.** It has the
+  healthiest network the notebook has scored. Whether that is the rule's
+  doing (a changed child is an island, stakes alone, one pile, brains
+  change at splits only) or one seed's luck needs more worlds of the same
+  settings. The other world taken under stakes alone, seed 8008, has the
+  same `births`, `stakes` and `mutation` and scores last.
+- **Nodes that do not fight their own kind, without islands.** The worlds
+  where nodes leave are wider than plain B1. A rule that only stops an
+  agent from playing against a neighbour with the same brain would test
+  whether that is the cause.
 
 <!-- runs E80 -->
 > [!info]- The runs behind this page
@@ -361,4 +437,8 @@ The plan is `book/experiments/E80.json`. It is written by
 how often the values meet. The count of 176 playable combinations is that
 script's too. The result is read by `python3 research/islands/e80.py`,
 which reads the runs' statistics and writes `e80.json` beside it. Every
-number of the result is in that file.
+number of the result is in that file. The health scores are made by
+`python3 research/islands/health80.py --read 2`, which uses the measures
+and the scoring of round 3 (`research/screen/measures.py` and
+`health.py`), scores each world among the worlds of
+`research/screen/health.json` and writes `health80.json`.

@@ -397,6 +397,7 @@ tells the story, with its numbers.
 - [Measuring lives: births, deaths, ages and estates](measuring-lives.md#an-example-paying-for-births)
 - [Measuring a network: connections, hubs, distances and cuts](measuring-networks.md#where-degree-is-used)
 - [Is a world a space? Dimension, and what folds it](how-many-dimensions-does-a-world-have.md#the-rulers-on-the-worlds)
+- [Agent islands: does one island take the world?](agent-islands.md#is-any-of-these-worlds-healthy)
 - [Measuring health: criteria, the health bar and diversity](measuring-health.md#read-it-with-care)
 
 > [!info]- And in the Archive (6)

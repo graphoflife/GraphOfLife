@@ -18,6 +18,7 @@ world compares, not that it would stay so.
 import argparse
 import json
 import os
+import statistics
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -55,6 +56,34 @@ def scored(mine, reference):
     return got
 
 
+def kinds(out):
+    """The middle world of each kind (as e80.py reads the kinds): its place, health and criteria."""
+    with open(os.path.join(HERE, "e80.json")) as f:
+        taken = {w["seed"] for w in json.load(f)["worlds"] if w["taken"]}
+
+    def kind(w):
+        if not w["switches"]:
+            return "no islands"
+        if w["switches"]["mutation"] == "node":
+            return "nodes leave"
+        return "taken" if w["seed"] in taken else "not taken, nodes stay"
+
+    rows = {}
+    for name in ("taken", "not taken, nodes stay", "nodes leave", "no islands"):
+        mine = [w for w in out if kind(w) == name]
+        if mine:
+            rows[name] = {"worlds": len(mine), "best_place": min(w["place"] for w in mine),
+                          "place": statistics.median(w["place"] for w in mine),
+                          "product": statistics.median(w["health"]["product"] for w in mine),
+                          **{c: statistics.median(w["criteria"][c] for w in mine) for c in H.CRITERIA},
+                          "width": statistics.median(w["averages"]["width"] for w in mine),
+                          "width_least": min(w["averages"]["width"] for w in mine),
+                          "width_most": max(w["averages"]["width"] for w in mine)}
+    plain = [w["place"] for w in out if not w["switches"]]
+    ahead = sum(w["place"] < min(plain) for w in out if w["switches"]) if plain else None
+    return rows, ahead
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--read", type=int, default=0, metavar="JOBS")
@@ -84,6 +113,14 @@ if __name__ == "__main__":
               + "  ".join(f"{w['criteria'][c]:6.2f}" for c in H.CRITERIA)
               + f"   {v.get('median_agents') or 0:6.0f}  {v.get('links') or 0:5.1f}  {v.get('width') or 0:5.2f}  "
                 f"{v.get('dimension') or 0:9.2f}  {v.get('apart') or 0:5.2f}   {w['condition'][:60]}")
+    rows, ahead = kinds(out)
+    print("\nthe middle world of each kind (medians):")
+    for name, r in rows.items():
+        print(f"  {name:22s} {r['worlds']:2d} worlds, best place {r['best_place']:2d}, place {r['place']:4.1f}, "
+              f"product {r['product']:.3f} | " + "  ".join(f"{c[:6]} {r[c]:.2f}" for c in H.CRITERIA)
+              + f" | width {r['width']:.2f} ({r['width_least']:.2f} to {r['width_most']:.2f})")
+    islands = sum(bool(w["switches"]) for w in out)
+    print(f"{ahead} of the {islands} living island worlds place ahead of both worlds without islands")
     with open(os.path.join(HERE, "health80.json"), "w") as f:
         json.dump({"reference": "research/screen/health.json: round 3's living worlds", "criteria": H.CRITERIA,
-                   "worlds": out}, f, indent=1)
+                   "worlds": out, "kinds": rows, "ahead_of_both_plain": ahead}, f, indent=1)

@@ -1069,3 +1069,10 @@ Read by `python3 research/islands/e80.py`. Page: `agent-islands.md`.
 - Not shown: more than one world a combination; life after 1,000; why
   worlds stop; what the brain did when a world died; whether any of these
   worlds evolves.
+- Health (`python3 research/islands/health80.py`, each living world scored
+  alone among round 3's 82 living worlds): seed 8038 (taken, two brains)
+  place 1 (decentralised 0.87, resilient 0.84, space 0.57, diverse 0.23);
+  8048 place 16; best untaken 8010 place 35; the one-brain worlds 76, 82,
+  82; no islands 61 and 70. Middle place: taken 73.5, not taken 70.5,
+  nodes leave 50.5. Width over the twin's: nodes leave 1.90 to 3.03, no
+  islands 1.35 and 1.76. 18 of 44 island worlds ahead of both plain ones.
