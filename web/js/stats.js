@@ -166,11 +166,46 @@ class FrameMetrics {
         case 'age':              out[i] = f.ages?.[i] >= 0 ? f.ages[i] : NaN; break;
         case 'node_id':          out[i] = f.ids[i]; break;
         case 'token_share':      out[i] = this.totalTokens ? f.tokens[i] / this.totalTokens : 0; break;
+        // Only a world of islands says which island a node is in; elsewhere
+        // nobody knows, and that reads NaN like an age nobody recorded.
+        case 'island':           out[i] = f.island_ids ? f.island_ids[i] : NaN; break;
+        case 'island_nodes':     out[i] = f.island_ids ? this.islands.nodes.get(f.island_ids[i]) : NaN; break;
+        case 'island_tokens':    out[i] = f.island_ids ? this.islands.tokens.get(f.island_ids[i]) : NaN; break;
         default:                 out[i] = 0.5;
       }
     }
     this._nodeCache.set(key, out);
     return out;
+  }
+
+  /**
+   * What each island of the frame holds and how many nodes it has, by island
+   * id. Both are empty in a world whose agents are single nodes: its frames
+   * name no islands.
+   */
+  get islands() {
+    if (!this._islands) {
+      const f = this.frame, of = f.island_ids || [];
+      const tokens = new Map(), nodes = new Map();
+      for (let i = 0; i < of.length; i++) {
+        tokens.set(of[i], (tokens.get(of[i]) || 0) + f.tokens[i]);
+        nodes.set(of[i], (nodes.get(of[i]) || 0) + 1);
+      }
+      this._islands = { tokens, nodes };
+    }
+    return this._islands;
+  }
+
+  /** One value for each island, in the order of the islands' ids: its `tokens` or its `nodes`. */
+  islandValues(key) {
+    const of = this.islands[key === 'nodes' ? 'nodes' : 'tokens'];
+    return Float64Array.from([...of.keys()].sort((a, b) => a - b), island => of.get(island));
+  }
+
+  /** Raw values for a metric of any domain: one a node, one an edge, or one an island. */
+  values(domain, key) {
+    if (domain === 'edge') return this.edgeValues(key);
+    return domain === 'island' ? this.islandValues(key) : this.nodeValues(key);
   }
 
   /** The same values under the reader's choice of scale. */

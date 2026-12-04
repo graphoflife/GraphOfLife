@@ -54,7 +54,9 @@ const RunStats = {
       sourceMoved: 'Source moved',
       sourceLost: 'Source lost',
       islands: 'Islands',
+      largestIsland: 'Largest island, node count',
       largestIslandShare: 'Largest island, nodes',
+      largestIslandTokens: 'Largest island, token count',
       largestIslandTokenShare: 'Largest island, tokens',
       islandSplits: 'Islands split off',
       islandsBorn: 'Islands born',
@@ -169,7 +171,9 @@ const RunStats = {
     largestIslandTokenShare: 'islands',
     islandSplits: 'islands',
     islandsBorn: 'islands',
-    islandsLeft: 'islands'
+    islandsLeft: 'islands',
+    largestIsland: 'islands',
+    largestIslandTokens: 'islands'
   },
 
   /** Whether a run of these settings can have measured a statistic. Unknown settings count as on. */
@@ -280,6 +284,8 @@ const RunStats = {
     sourceMoved: 'Whether the source passed to another node in this phase\u2019s cleanup (1) or stayed where it was (0). It passes only when its node dies, to the living neighbour that holds the most tokens. Empty in a world without a source.',
     sourceLost: 'Whether the source was lost in this phase\u2019s cleanup (1): its node died with no living neighbour to pass to, and from then on no tokens come in. Empty in a world without a source.',
     islands: 'How many agent islands the world holds after this phase (islands). An island is a set of nodes joined to one another that share one brain: it is the agent. One island means one agent holds the whole world. Empty in a world whose agents are single nodes.',
+    largestIsland: 'How many nodes the island with the most nodes has: the size of the biggest agent. Worked out from its share of the nodes. Empty in a world whose agents are single nodes.',
+    largestIslandTokens: 'How many tokens sit on the nodes of the island with the most nodes. Worked out from its share of the tokens the agents hold. Empty in a world whose agents are single nodes.',
     largestIslandShare: 'The share of all nodes that belong to the island with the most nodes. Near 1, one agent holds almost the whole world and little is left to contest. Empty in a world whose agents are single nodes.',
     largestIslandTokenShare: 'The share of all tokens the agents hold that sits on the nodes of the island with the most nodes (between islands of equal size, the one that holds most). Empty in a world whose agents are single nodes.',
     islandSplits: 'How many new islands this phase made by splitting. After the cleanup an island whose nodes are no longer joined through its own nodes falls into its parts: one part keeps the brain (the one with most nodes, or with most tokens if the run says so), and every other part becomes an island of its own with a copy of the brain, changed for certain or with a child\u2019s chance. This counts those other parts. Empty in a world whose agents are single nodes.',
@@ -335,6 +341,17 @@ const RunStats = {
       label: 'Culled share',
       needs: ['orphaned', 'nodes_before'],
       of: r => (r.nodes_before && r.orphaned != null ? r.orphaned / r.nodes_before : null)
+    },
+    // The island with the most nodes, in nodes and in tokens rather than as
+    // shares: how big the biggest creature is, beside how many there are.
+    largestIsland: {
+      needs: ['largestIslandShare', 'nodes'],
+      of: r => (r.largestIslandShare != null && r.nodes != null ? Math.round(r.largestIslandShare * r.nodes) : null)
+    },
+    largestIslandTokens: {
+      needs: ['largestIslandTokenShare', 'tokens'],
+      of: r => (r.largestIslandTokenShare != null && r.tokens != null
+        ? Math.round(r.largestIslandTokenShare * r.tokens) : null)
     },
     leafShare: {
       label: 'Leaf share',

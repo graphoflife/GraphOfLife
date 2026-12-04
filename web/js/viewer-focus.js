@@ -111,7 +111,7 @@ Object.assign(Viewer, {
     // was a field that silently read as absent in focus mode and nowhere else.
     // Ones an older recording lacks are simply not copied.
     for (const name of ['tokens', 'brain_ids', 'parent_brain_ids', 'parent_ids',
-                        'ages', 'delta']) {
+                        'ages', 'delta', 'island_ids']) {
       if (full[name]) sub[name] = take(full[name]);
     }
 

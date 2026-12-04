@@ -287,6 +287,8 @@ Object.assign(Viewer, {
     // Agent islands: present only in a world whose agents are islands.
     if (s.islands !== null && s.islands !== undefined) {
       cells.islands = formatNumber(s.islands);
+      cells.largestIsland = formatNumber(RunStats.DERIVED.largestIsland.of(s));
+      cells.largestIslandTokens = formatNumber(RunStats.DERIVED.largestIslandTokens.of(s));
       cells.largestIslandShare = pct(s.largestIslandShare);
       cells.largestIslandTokenShare = pct(s.largestIslandTokenShare);
     }
@@ -358,9 +360,7 @@ Object.assign(Viewer, {
 
   /** Raw values for a domain-qualified metric, whichever domain it names. */
   chartValues(parsed) {
-    return parsed.domain === 'edge'
-      ? this.metrics.edgeValues(parsed.key)
-      : this.metrics.nodeValues(parsed.key);
+    return this.metrics.values(parsed.domain, parsed.key);
   },
 
   updateCharts() {
@@ -388,7 +388,7 @@ Object.assign(Viewer, {
     // than plotting a grid that would mean nothing.
     if (x.domain !== y.domain) {
       drawHeatmap(heat, null, null, {
-        message: 'Pick two node metrics or two edge metrics — mixing them has no pairing.'
+        message: 'Pick two metrics of one kind (nodes, edges or islands) — mixing them has no pairing.'
       });
       return;
     }

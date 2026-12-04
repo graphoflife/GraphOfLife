@@ -66,7 +66,7 @@ const Diagrams = {
   // carries the cleanup report and the winners and pruned edges beside the
   // allocations, and none of those is plotted here.
   FRAME_FIELDS: ['iteration', 'phase', 'ids', 'tokens', 'edges', 'delta',
-                 'ages', 'brain_ids', 'parent_brain_ids', 'decisions.allocations'],
+                 'ages', 'brain_ids', 'parent_brain_ids', 'island_ids', 'decisions.allocations'],
 
   // Stop pooling once this many values have been gathered. A span measured in
   // iterations is a very different amount of data at sixty agents and at forty
@@ -568,8 +568,7 @@ const Diagrams = {
         const out = [];
         for (const frame of this.frames) {
           const metrics = this.metricsOf(frame);
-          const values = parsed.domain === 'edge'
-            ? metrics.edgeValues(parsed.key) : metrics.nodeValues(parsed.key);
+          const values = metrics.values(parsed.domain, parsed.key);
           for (const v of values) out.push(v);
         }
         return out;
@@ -590,7 +589,7 @@ const Diagrams = {
       const x = Metrics.parse(s.x), y = Metrics.parse(s.y);
       if (x.domain !== y.domain) {
         drawHeatmap(this.canvas, null, null, {
-          message: 'Pick two node metrics or two edge metrics — mixing them has no pairing.'
+          message: 'Pick two metrics of one kind (nodes, edges or islands) — mixing them has no pairing.'
         });
         return;
       }

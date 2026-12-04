@@ -417,6 +417,37 @@ function test_the_key_reads_in_the_units_that_were_chosen() {
   if (!log.colorLabel.includes('log')) throw new Error('a log scale is not labelled as one');
 }
 
+function test_islands_are_measured_one_value_an_island_and_a_node_reads_its_islands() {
+  // Islands 7 = {1, 2}, 3 = {3} and 9 = {4, 5}: tokens 30, 30 and 90.
+  const m = metricsOf(frame({ island_ids: [7, 7, 3, 9, 9] }));
+  const list = values => Array.from(values).join(',');
+  // One value an island, in the order of the islands' ids: 3, 7, 9.
+  if (list(m.islandValues('tokens')) !== '30,30,90') throw new Error(`island tokens ${list(m.islandValues('tokens'))}`);
+  if (list(m.islandValues('nodes')) !== '1,2,2') throw new Error(`island nodes ${list(m.islandValues('nodes'))}`);
+  if (list(m.values('island', 'nodes')) !== '1,2,2') throw new Error('values() does not read islands');
+  if (m.values('edge', 'flow').length !== 5 || m.values('node', 'tokens').length !== 5) {
+    throw new Error('values() does not read nodes and edges as before');
+  }
+  // A node reads the island it is in, and that island's nodes and tokens.
+  if (list(m.nodeValues('island')) !== '7,7,3,9,9') throw new Error('a node does not read its island');
+  if (list(m.nodeValues('island_nodes')) !== '2,2,1,2,2') throw new Error(`nodes of its island ${list(m.nodeValues('island_nodes'))}`);
+  if (list(m.nodeValues('island_tokens')) !== '30,30,30,90,90') throw new Error(`tokens of its island ${list(m.nodeValues('island_tokens'))}`);
+
+  // A world whose agents are single nodes has no islands to measure, and its nodes read nothing.
+  const plain = metricsOf();
+  if (plain.islandValues('tokens').length || plain.islandValues('nodes').length) {
+    throw new Error('a frame that names no islands has some');
+  }
+  for (const key of ['island', 'island_nodes', 'island_tokens']) {
+    if (!Array.from(plain.nodeValues(key)).every(Number.isNaN)) throw new Error(`${key} has a value without islands`);
+  }
+  // Every island metric the menus offer is one islandValues can read.
+  for (const metric of Metrics.list('island')) {
+    if (!['tokens', 'nodes'].includes(metric.key)) throw new Error(`no island metric ${metric.key}`);
+  }
+  if (Metrics.label('island', 'nodes') !== 'Nodes of an island') throw new Error('an island metric has no name');
+}
+
 // ---------------------------------------------------------------------------
 
 require('./harness').run(__filename, name => eval(name));

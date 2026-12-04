@@ -14,6 +14,11 @@
  * anywhere both domains are on offer the key is qualified: `node:loops`
  * against `edge:loops`. The visual settings do not need that, since a
  * nodeColorBy is always a node metric.
+ *
+ * A third domain has one value for each island, in a world whose agents are
+ * islands of nodes (the setting `islands`): `island:tokens`, `island:nodes`.
+ * It is on offer in the charts only, since nothing on the canvas is an
+ * island; a node can be coloured by the island it belongs to instead.
  */
 const Metrics = {
   // `signed` marks quantities that read as up-or-down rather than more-or-less.
@@ -38,7 +43,12 @@ const Metrics = {
     // is not a duration — it says who is older, never by how much, and nothing
     // at all across two runs.
     { key: 'age',              label: 'Age (iterations lived)' },
-    { key: 'node_id',          label: 'Node id (birth order)' }
+    { key: 'node_id',          label: 'Node id (birth order)' },
+    // In a world of islands: which island a node belongs to, and how large
+    // that island is. No value in a world whose agents are single nodes.
+    { key: 'island',           label: 'Island (id)' },
+    { key: 'island_nodes',     label: 'Nodes of its island' },
+    { key: 'island_tokens',    label: 'Tokens of its island' }
   ],
 
   EDGE: [
@@ -56,13 +66,19 @@ const Metrics = {
     { key: 'bridge',        label: 'Bridge (on no loop)' }
   ],
 
+  // One value for each island, in a world whose agents are islands.
+  ISLAND: [
+    { key: 'tokens', label: 'Tokens of an island' },
+    { key: 'nodes',  label: 'Nodes of an island' }
+  ],
+
   // Choices that are not measurements of anything, and so have no distribution
   // to plot. They belong in the visual menus but not in the chart menus.
   CONSTANT: { key: 'constant', label: 'Constant' },
   INHERIT: { key: 'source', label: 'Inherit from node colour' },
 
   list(domain) {
-    return domain === 'edge' ? this.EDGE : this.NODE;
+    return domain === 'edge' ? this.EDGE : domain === 'island' ? this.ISLAND : this.NODE;
   },
 
   get(domain, key) {
@@ -274,7 +290,7 @@ const Metrics = {
         `<option value="${this.qualify(domain, m.key)}">${m.label}</option>`).join('') +
       '</optgroup>';
 
-    select.innerHTML = group('node', 'Nodes') + group('edge', 'Edges');
+    select.innerHTML = group('node', 'Nodes') + group('edge', 'Edges') + group('island', 'Islands');
     if (selected !== null) select.value = selected;
     select._syncSteppers?.();
   },
