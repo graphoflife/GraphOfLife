@@ -503,7 +503,10 @@ def runs(md: str, name: str) -> str:
                     if "from" in spec else
                     f", played on or again from a kept world of its own to iteration {number(spec['iterations'])} — or "
                     if any("from" in c for c in conditions) else f", for {number(spec['iterations'])} iterations — or ")
-                 + "until its world dies out. " + baseline(md, base) + "\n")
+                 + "until its world dies out"
+                 + (f", or until {spec['budget_hours']:g} hours of playing have gone by: a world that slow stops "
+                    "as too slow" if spec.get("budget_hours") else "")
+                 + ". " + baseline(md, base) + "\n")
     for c in conditions:
         # A condition may start its worlds with founders of its own (gol_plan): a world played again at a new size.
         drawn = drawn_as(c, base)

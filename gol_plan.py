@@ -138,7 +138,8 @@ class RunSpec:
     experiments: List[str] = dataclasses.field(default_factory=list)
     #: A trial's own settings (gol_trial.py) when this is a trial and not a run.
     trial: Optional[Dict[str, Any]] = None
-    #: The most seconds the run may take, over all its sessions, before it stops as too slow (screens).
+    #: The most seconds the run may take, over all its sessions, before it stops as too slow (a screen's
+    #: `budget_hours`, or a plan's own).
     budget: Optional[float] = None
     #: A readout's contest is played only once its run has kept the world of this iteration.
     after: Optional[int] = None
@@ -224,7 +225,8 @@ def _experiment_runs(name: str) -> List[RunSpec]:
         raise LabError(f"{name}: a plan says its runs, its trials or its screen, and this one says none")
 
     _check_keys(f"{name} runs", runs,
-                ("baseline", "world", "seeds", "iterations", "conditions", "record", "workers", "readout", "from"))
+                ("baseline", "world", "seeds", "iterations", "conditions", "record", "workers", "readout", "from",
+                 "budget_hours"))
     base_name = runs["baseline"]
     base = baseline(base_name)
     world = dict(runs["world"])
@@ -235,11 +237,13 @@ def _experiment_runs(name: str) -> List[RunSpec]:
     iterations = int(runs["iterations"])
     workers_cap(name)                                       # refuses one that is not a count
     checks = readout_checks(name)
+    # As a screen's worlds: a world that takes longer than this, over all its sessions, stops as too slow.
+    budget = float(runs["budget_hours"]) * 3600 if runs.get("budget_hours") else None
 
     specs: List[RunSpec] = []
     for condition in runs["conditions"]:
         specs.extend(_condition_runs(name, base_name, base, world, record, iterations, condition,
-                                     runs.get("seeds")))
+                                     runs.get("seeds"), budget))
     # A run stops at every check of its readout, so that the lab can play the check's
     # contests before the run goes on, whatever else is waiting (gol_lab.jobs).
     for spec in specs:

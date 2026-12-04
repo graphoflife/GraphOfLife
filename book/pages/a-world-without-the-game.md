@@ -71,11 +71,23 @@ play to the end. The [lab](runs-and-records.md#the-lab-the-engine-and-pilots "Th
 > **It fails if:** In two or more of the six pairs the world without gifts is as old or older. Reported beside it, with no line drawn: for all 24 worlds whether they lived, died out (20 agents or fewer) or were stopped as too slow; agents, agents to a token, links to an agent, births and culled agents to an agent and iteration, links cut by choice and links that died unused, the richest agent's share and the dimension, over the last 200 iterations; each setting's two or three values against each other; and two worlds of B1 with the game.
 <!-- /thesis -->
 
-*Planned; the result follows here when the runs are played.*
+> [!note] A limit of two hours a world, added on 4 December 2026
+> The thesis speaks of worlds "stopped as too slow", but the plan gave no
+> limit. The first three worlds showed that it needs one. All three are
+> worlds where no link dies unused, and they grew very dense: after 50 to
+> 150 iterations they held 7,400 to 9,600 agents with 26, 68 and 230 links
+> to an agent. The densest needed about two minutes for an iteration, and
+> about 14 hours more for the rest of its 500. So since the evening of
+> 4 December a world of this experiment may take two hours of playing, and
+> then stops as too slow. Nothing else of the plan changed, and the thesis
+> stands as written. That worlds without the game and without dying links
+> fill up with links is a first result.
+
+*Playing; the result follows here when the runs are played.*
 
 <!-- runs E81 -->
 > [!info]- The runs behind this page
-> **26 runs.** Every condition below is run once for each of its seeds, for 500 iterations — or until its world dies out. Every setting is that of the baseline **B1** (the algorithm exactly as a new run is offered it) unless the condition changes it ([At a glance](settings.md#at-a-glance)).
+> **26 runs.** Every condition below is run once for each of its seeds, for 500 iterations — or until its world dies out, or until 2 hours of playing have gone by: a world that slow stops as too slow. Every setting is that of the baseline **B1** (the algorithm exactly as a new run is offered it) unless the condition changes it ([At a glance](settings.md#at-a-glance)).
 >
 > - **no game: no link dies unused, no gifts, nobody cuts, the dead leave to anyone** — changes `game` = off, `prune_after` = never; 10,000 tokens; seeds 8101. Run `B1-10000-302b80-s8101`.
 > - **no game: no link dies unused, no gifts, nobody cuts, the dead leave to the nearest** — changes `game` = off, `prune_after` = never, `redistribution` = local; 10,000 tokens; seeds 8102. Run `B1-10000-ae09f8-s8102`.

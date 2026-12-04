@@ -22,6 +22,9 @@ sys.path.insert(0, ROOT)
 from gol_config import SimConfig          # noqa: E402
 
 ITERATIONS = 500
+#: Added on 4 December 2026, after the first worlds had begun: a world may take this many hours of playing. Where
+#: no link dies unused, worlds grew to 60 and to 230 links an agent, and one alone needed about 15 hours more.
+BUDGET_HOURS = 2
 FIRST_SEED = 8101
 SETTINGS = {"prune_after": ("never", "reproduction"), "allow_gifting": (False, True),
             "link_cut": ("off", "either", "both"), "redistribution": ("uniform", "local")}
@@ -96,6 +99,7 @@ def plan():
             "world": {"total_tokens": 10000},
             "seeds": f"{last}..{last + 1}",
             "iterations": ITERATIONS,
+            "budget_hours": BUDGET_HOURS,
             "record": {"heavy_every": 25, "checkpoint_every": 50, "archive_every": 250},
             "workers": 4,
             "conditions": conditions,

@@ -160,6 +160,14 @@ def test_a_condition_may_have_seeds_of_its_own():
             [("a", 1), ("a", 2), ("b", 7)]
 
 
+def test_a_plan_may_give_its_worlds_a_budget_of_hours():
+    """As a screen's worlds: every run of the plan carries it, and no run's name changes with it."""
+    with lab(plan("E90"), plan("E91", budget_hours=1.5)):
+        without, with_it = gol_plan.experiment_runs("E90"), gol_plan.experiment_runs("E91")
+        assert all(s.budget is None for s in without) and all(s.budget == 5400.0 for s in with_it)
+        assert [s.run_id for s in without] == [s.run_id for s in with_it]
+
+
 def test_a_condition_may_start_with_founders_of_its_own():
     """A world played again at another size keeps its founders a token: a condition may say its own."""
     own = plan("E91", [{"name": "a"}, {"name": "b", "world": {"n_nodes": 20}}])
