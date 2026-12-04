@@ -781,9 +781,9 @@
       "experiments": [
         "E79"
       ],
-      "status": "ready",
+      "status": "analysed",
       "added": "2026-12-03",
-      "summary": "A search for one clear example: a world with as few rules as the engine allows, and one simple setting that, changed alone, lets the rich take it apart every time. Tried first: who takes a node in the game, its highest bidder or the winner of a raffle weighted by the stakes. Experiment 79, planned: both, with two brains and three seeds each, and beside them a raffle in which the rich inherit the tokens of the dead."
+      "summary": "A search for one clear example: a world with as few rules as the engine allows, and one simple setting that, changed alone, lets the rich take it apart every time. Experiment 79 changed who takes a node in the game. All six raffle worlds lived to iteration 3,000; four of the six worlds of the highest bidder died out (one of three with B1's brain, three of three with a small brain), so the thesis, which asked for five, fails by its own line. The worlds of the highest bidder boom and bust; two of the four deaths were one agent taking more than half the tokens, two were a bust with the tokens spread. Letting the rich inherit the tokens of the dead ended no world."
     },
     {
       "id": "agent-islands",

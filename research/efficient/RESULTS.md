@@ -1011,3 +1011,26 @@ Two worlds of Experiment 73 played on under a head count from 37,500 to
 - Not shown: where a world of equals with four links ends; whether the
   brains keep the thin-world gain in a dense world (it never became
   dense).
+
+### Experiment 79: a raffle or the highest bidder in the simplest world? (refuted by its line)
+
+B1 at 10,000 tokens without messages, handed-over links or coalitions, a
+brain changed only when copied; two brains, three seeds (7901 to 7903),
+3,000 iterations. Read by `python3 research/efficient/simplest/e79.py`.
+
+- Thesis: at least five of the six worlds of the highest bidder die out
+  and at most one of the six raffle worlds. Died out: 4 of 6 (B1's brain
+  1 of 3, the small brain 3 of 3) and 0 of 6: refuted, direction right.
+- The highest bidder: every world between 2,763 and 3,792 agents at its
+  most and 79 or fewer at its least; the two survivors fell to 40 and 79.
+  Raffle worlds: never under their 100 founders, never over 2,970.
+- Deaths: two with one agent over half the tokens ten iterations before
+  the end (small brain, seeds 7901 and 7903; hubs of 1,173 and 370 links
+  fifty iterations before); two in a bust with tokens spread.
+- While alive the highest bidder is the more even (B1's brain: richest
+  0.7% to 1.8%, Gini 0.35 to 0.37; raffle 3.3% to 5.0%, 0.42 to 0.50).
+- The rich inherit (raffle): 0 of 6 died; in five of the six one agent
+  held 41% to 60% of all tokens at some moment.
+- Not shown: more than three seeds a cell; why B1's brain dies less often;
+  life after 3,000.
+
