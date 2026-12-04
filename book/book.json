@@ -798,7 +798,7 @@
       "experiments": [
         "E80"
       ],
-      "status": "ready",
+      "status": "analysed",
       "added": "2026-12-04",
       "summary": "The author's idea of 3 December 2026: an agent is an island of joined nodes with one brain, the game is played only where islands meet, and a node that is won joins the winner. The fear: one island takes the world and nothing can happen any more. Experiment 80 played 48 of the 176 combinations of the six switches of islands for 1,000 iterations each. Its thesis, that one island takes the world unless nodes whose brain changed leave their island, fails by its own line: 16 of the 36 worlds where nodes do not leave were taken, and it asked for 27. Where nodes leave, none of 12 was taken, but their islands hold one or two nodes. How stakes are counted decides it: 14 of 18 worlds taken where an island's stakes count together, 2 of 18 where each counts alone. Nothing happens any more in three ways: a world stops having births, it becomes one island with one brain that cannot change, or it becomes one island and dies in a single iteration. Scored by the health criteria of round 3, one taken world (seed 8038) has the healthiest network of all the worlds scored, with two brains in it; the worlds where nodes leave are healthier than the two worlds without islands."
     },

@@ -184,6 +184,18 @@ the control moves 38% to 70%. The agents grow hundreds of iterations old.
 Whether their brains still get better is Experiment 78
 ([Stakes pooled by family](stakes-pooled-by-family.md)).
 
+Agent islands are pools of another kind: joined nodes with one brain that
+do not play against each other. Experiment 80 played 48 combinations of
+their rules for 1,000 iterations (read on 4 December 2026; it is not yet
+in the counts above, nor is Experiment 79). One island took the world
+where an island's stakes on a node count together (14 of 18 worlds), and
+rarely where each stake counts alone (2 of 18). What followed was a world
+that stopped having births, or one brain that could never change again,
+or, three times, the death of the whole world in one iteration. One taken
+world has the healthiest network the notebook has scored, with two brains
+in it. So islands, too, gave peace or an end, not bodies that compete
+([Agent islands](agent-islands.md)).
+
 ### The rules decide more than the brains
 
 - Where the [estates](measuring-lives.md#the-estate-of-the-dead "The tokens a dead agent leaves, and who gets them.") of the dead go sets how unequal a world is, more than
