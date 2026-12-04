@@ -786,6 +786,23 @@
       "summary": "A search for one clear example: a world with as few rules as the engine allows, and one simple setting that, changed alone, lets the rich take it apart every time. Tried first: who takes a node in the game, its highest bidder or the winner of a raffle weighted by the stakes. Experiment 79, planned: both, with two brains and three seeds each, and beside them a raffle in which the rich inherit the tokens of the dead."
     },
     {
+      "id": "agent-islands",
+      "title": "Agent islands: does one island take the world?",
+      "file": "pages/agent-islands.md",
+      "topics": [
+        "rules",
+        "groups",
+        "evolution"
+      ],
+      "kind": "experiment",
+      "experiments": [
+        "E80"
+      ],
+      "status": "ready",
+      "added": "2026-12-04",
+      "summary": "The author's idea of 3 December 2026: an agent is an island of joined nodes with one brain, the game is played only where islands meet, and a node that is won joins the winner. The fear: one island takes the world and nothing can happen any more. Experiment 80, planned: 48 of the 176 combinations of the six switches of islands, chosen so that every value of a switch meets every value of the others about equally often, 1,000 iterations each; its thesis says one island takes the world unless nodes whose brain changed leave their island."
+    },
+    {
       "id": "a-source-and-a-sink",
       "title": "A source and a sink",
       "file": "pages/a-source-and-a-sink.md",

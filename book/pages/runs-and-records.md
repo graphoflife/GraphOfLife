@@ -245,6 +245,7 @@ Every page with a box *The runs behind this page* reads the lab's runs.
 - [A world of equals](a-world-of-equals.md#in-short)
 - [Stakes pooled by family](stakes-pooled-by-family.md#the-agents-grow-old-and-nearly-every-child-is-gone-at-once)
 - [The simplest world, and one setting that may end it](the-simplest-world.md#the-simplest-world-and-one-setting-that-may-end-it)
+- [Agent islands: does one island take the world?](agent-islands.md#in-short)
 - [Can a strategy written by hand beat evolution?](strategies-written-by-hand.md#what-we-expected-of-a-crowd)
 - [What a brain can compute](what-a-brain-can-compute.md#the-check)
 - [Other contests: a lottery, and alliances](another-game.md#in-short)

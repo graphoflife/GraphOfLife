@@ -1,0 +1,577 @@
+{
+ "id": "E80",
+ "title": "Agent islands: does one island take the world, and which rule prevents it?",
+ "thesis": {
+  "claim": "In a world of agent islands one island comes to hold most of the nodes within 1,000 iterations, whatever the other rules are, with one exception: where every node's copy of its island's brain may change after a game and a changed node leaves its island, no island grows large.",
+  "why": "It is the author's fear, said when they proposed islands on 3 December 2026: it does not take long until the whole world is one large island, after which nothing can happen any more. It is what happened where stakes were pooled by family: within 1,000 iterations one family held 98 agents in 100 (Experiment 46). An island is a pool too. Its nodes do not fight one another, so what it holds is never lost inside it, and what it wins it keeps. Nodes that leave are the one rule here that takes nodes from an island in proportion to its size: at B1's chance of mutation one node in five of every island leaves after every game. It may be otherwise. No world of islands has been played. Stakes counted alone may be enough to stop a large island, because many small stakes then win nothing together. An island that stakes all its tokens as one pile may take the world faster, or end it. A part that splits off with a changed brain may be enough of a rival. And a world where nodes leave may be no world of islands at all, only single nodes.",
+  "confirm": "48 worlds of B1 at 10,000 tokens with islands, each with another combination of the six switches of islands, chosen by research/islands/design.py so that every value of a switch meets every value of every other about equally often. Each world has a seed of its own and plays 1,000 iterations. A world is taken if the island with the most nodes holds more than half of all nodes, averaged over the world's last 200 iterations (the last 200 before it died out, if it does: 20 agents or fewer). The thesis holds if at least three quarters of the 36 worlds where nodes do not leave are taken (27 or more), and at most one quarter of the 12 worlds where nodes leave (3 or fewer).",
+  "refute": "Fewer than 27 of the 36 worlds where nodes do not leave are taken, or more than 3 of the 12 where they leave. Reported beside it, with no line drawn: for every value of every switch, the share of its worlds that are taken, the size of the largest island and the number of islands over the last 200 iterations; the iteration at which the largest island first held half the nodes; how many worlds died out; and, against the two worlds without islands, each world's agents, links to an agent and the share of all tokens its richest agent holds."
+ },
+ "runs": {
+  "baseline": "B1",
+  "world": {
+   "total_tokens": 10000
+  },
+  "seeds": "8049..8050",
+  "iterations": 1000,
+  "record": {
+   "heavy_every": 25,
+   "checkpoint_every": 100,
+   "archive_every": 500
+  },
+  "workers": 4,
+  "conditions": [
+   {
+    "name": "islands: a changed child is an island, stakes alone, the richest part keeps the brain",
+    "set": {
+     "islands": {
+      "births": "mutant",
+      "stakes": "alone",
+      "keeps": "tokens"
+     }
+    },
+    "seeds": "8001"
+   },
+   {
+    "name": "islands: one pile, the richest part keeps the brain, a part changes by chance, brains change at splits only",
+    "set": {
+     "islands": {
+      "tokens": "island",
+      "keeps": "tokens",
+      "split": "chance",
+      "mutation": "split"
+     }
+    },
+    "seeds": "8002"
+   },
+   {
+    "name": "islands: every child is an island, a part changes by chance, brains change at births only",
+    "set": {
+     "islands": {
+      "births": "always",
+      "split": "chance",
+      "mutation": "births"
+     }
+    },
+    "seeds": "8003"
+   },
+   {
+    "name": "islands: stakes alone, one pile, nodes leave",
+    "set": {
+     "islands": {
+      "stakes": "alone",
+      "tokens": "island",
+      "mutation": "node"
+     }
+    },
+    "seeds": "8004"
+   },
+   {
+    "name": "islands: every child is an island, the richest part keeps the brain, nodes leave",
+    "set": {
+     "islands": {
+      "births": "always",
+      "keeps": "tokens",
+      "mutation": "node"
+     }
+    },
+    "seeds": "8005"
+   },
+   {
+    "name": "islands: every child is an island, stakes alone, one pile, a part changes by chance",
+    "set": {
+     "islands": {
+      "births": "always",
+      "stakes": "alone",
+      "tokens": "island",
+      "split": "chance"
+     }
+    },
+    "seeds": "8006"
+   },
+   {
+    "name": "islands: a changed child is an island, one pile, brains change at births only",
+    "set": {
+     "islands": {
+      "births": "mutant",
+      "tokens": "island",
+      "mutation": "births"
+     }
+    },
+    "seeds": "8007"
+   },
+   {
+    "name": "islands: a changed child is an island, stakes alone, the richest part keeps the brain, a part changes by chance, brains change at splits only",
+    "set": {
+     "islands": {
+      "births": "mutant",
+      "stakes": "alone",
+      "keeps": "tokens",
+      "split": "chance",
+      "mutation": "split"
+     }
+    },
+    "seeds": "8008"
+   },
+   {
+    "name": "islands: brains change at splits only",
+    "set": {
+     "islands": {
+      "mutation": "split"
+     }
+    },
+    "seeds": "8009"
+   },
+   {
+    "name": "islands: every child is an island, stakes alone, one pile, the richest part keeps the brain, brains change at births only",
+    "set": {
+     "islands": {
+      "births": "always",
+      "stakes": "alone",
+      "tokens": "island",
+      "keeps": "tokens",
+      "mutation": "births"
+     }
+    },
+    "seeds": "8010"
+   },
+   {
+    "name": "islands: a changed child is an island, one pile, the richest part keeps the brain, a part changes by chance, nodes leave",
+    "set": {
+     "islands": {
+      "births": "mutant",
+      "tokens": "island",
+      "keeps": "tokens",
+      "split": "chance",
+      "mutation": "node"
+     }
+    },
+    "seeds": "8011"
+   },
+   {
+    "name": "islands: stakes alone, a part changes by chance, nodes leave",
+    "set": {
+     "islands": {
+      "stakes": "alone",
+      "split": "chance",
+      "mutation": "node"
+     }
+    },
+    "seeds": "8012"
+   },
+   {
+    "name": "islands: one pile, the richest part keeps the brain, a part changes by chance",
+    "set": {
+     "islands": {
+      "tokens": "island",
+      "keeps": "tokens",
+      "split": "chance"
+     }
+    },
+    "seeds": "8013"
+   },
+   {
+    "name": "islands: a changed child is an island",
+    "set": {
+     "islands": {
+      "births": "mutant"
+     }
+    },
+    "seeds": "8014"
+   },
+   {
+    "name": "islands: every child is an island, stakes alone, one pile, brains change at splits only",
+    "set": {
+     "islands": {
+      "births": "always",
+      "stakes": "alone",
+      "tokens": "island",
+      "mutation": "split"
+     }
+    },
+    "seeds": "8015"
+   },
+   {
+    "name": "islands: a changed child is an island, stakes alone, the richest part keeps the brain, a part changes by chance, brains change at births only",
+    "set": {
+     "islands": {
+      "births": "mutant",
+      "stakes": "alone",
+      "keeps": "tokens",
+      "split": "chance",
+      "mutation": "births"
+     }
+    },
+    "seeds": "8016"
+   },
+   {
+    "name": "islands: stakes alone, the richest part keeps the brain",
+    "set": {
+     "islands": {
+      "stakes": "alone",
+      "keeps": "tokens"
+     }
+    },
+    "seeds": "8017"
+   },
+   {
+    "name": "islands: every child is an island, a part changes by chance, nodes leave",
+    "set": {
+     "islands": {
+      "births": "always",
+      "split": "chance",
+      "mutation": "node"
+     }
+    },
+    "seeds": "8018"
+   },
+   {
+    "name": "islands: a changed child is an island, stakes alone, one pile, a part changes by chance, brains change at splits only",
+    "set": {
+     "islands": {
+      "births": "mutant",
+      "stakes": "alone",
+      "tokens": "island",
+      "split": "chance",
+      "mutation": "split"
+     }
+    },
+    "seeds": "8019"
+   },
+   {
+    "name": "islands: every child is an island, one pile, the richest part keeps the brain, brains change at births only",
+    "set": {
+     "islands": {
+      "births": "always",
+      "tokens": "island",
+      "keeps": "tokens",
+      "mutation": "births"
+     }
+    },
+    "seeds": "8020"
+   },
+   {
+    "name": "islands: stakes alone, one pile, the richest part keeps the brain, nodes leave",
+    "set": {
+     "islands": {
+      "stakes": "alone",
+      "tokens": "island",
+      "keeps": "tokens",
+      "mutation": "node"
+     }
+    },
+    "seeds": "8021"
+   },
+   {
+    "name": "islands: every child is an island, the richest part keeps the brain, a part changes by chance, brains change at splits only",
+    "set": {
+     "islands": {
+      "births": "always",
+      "keeps": "tokens",
+      "split": "chance",
+      "mutation": "split"
+     }
+    },
+    "seeds": "8022"
+   },
+   {
+    "name": "islands: a changed child is an island, one pile",
+    "set": {
+     "islands": {
+      "births": "mutant",
+      "tokens": "island"
+     }
+    },
+    "seeds": "8023"
+   },
+   {
+    "name": "islands: stakes alone, a part changes by chance",
+    "set": {
+     "islands": {
+      "stakes": "alone",
+      "split": "chance"
+     }
+    },
+    "seeds": "8024"
+   },
+   {
+    "name": "islands: a changed child is an island, stakes alone, brains change at births only",
+    "set": {
+     "islands": {
+      "births": "mutant",
+      "stakes": "alone",
+      "mutation": "births"
+     }
+    },
+    "seeds": "8025"
+   },
+   {
+    "name": "islands: every child is an island, stakes alone, one pile, the richest part keeps the brain, a part changes by chance, brains change at births only",
+    "set": {
+     "islands": {
+      "births": "always",
+      "stakes": "alone",
+      "tokens": "island",
+      "keeps": "tokens",
+      "split": "chance",
+      "mutation": "births"
+     }
+    },
+    "seeds": "8026"
+   },
+   {
+    "name": "islands: the richest part keeps the brain, brains change at splits only",
+    "set": {
+     "islands": {
+      "keeps": "tokens",
+      "mutation": "split"
+     }
+    },
+    "seeds": "8027"
+   },
+   {
+    "name": "islands: a changed child is an island, one pile, a part changes by chance, nodes leave",
+    "set": {
+     "islands": {
+      "births": "mutant",
+      "tokens": "island",
+      "split": "chance",
+      "mutation": "node"
+     }
+    },
+    "seeds": "8028"
+   },
+   {
+    "name": "islands: every child is an island, stakes alone, the richest part keeps the brain, nodes leave",
+    "set": {
+     "islands": {
+      "births": "always",
+      "stakes": "alone",
+      "keeps": "tokens",
+      "mutation": "node"
+     }
+    },
+    "seeds": "8029"
+   },
+   {
+    "name": "islands: one pile, a part changes by chance",
+    "set": {
+     "islands": {
+      "tokens": "island",
+      "split": "chance"
+     }
+    },
+    "seeds": "8030"
+   },
+   {
+    "name": "islands: a changed child is an island, stakes alone, one pile, the richest part keeps the brain, brains change at splits only",
+    "set": {
+     "islands": {
+      "births": "mutant",
+      "stakes": "alone",
+      "tokens": "island",
+      "keeps": "tokens",
+      "mutation": "split"
+     }
+    },
+    "seeds": "8031"
+   },
+   {
+    "name": "islands: every child is an island, brains change at splits only",
+    "set": {
+     "islands": {
+      "births": "always",
+      "mutation": "split"
+     }
+    },
+    "seeds": "8032"
+   },
+   {
+    "name": "islands: a changed child is an island, the richest part keeps the brain, a part changes by chance, brains change at births only",
+    "set": {
+     "islands": {
+      "births": "mutant",
+      "keeps": "tokens",
+      "split": "chance",
+      "mutation": "births"
+     }
+    },
+    "seeds": "8033"
+   },
+   {
+    "name": "islands: stakes alone, one pile, a part changes by chance, nodes leave",
+    "set": {
+     "islands": {
+      "stakes": "alone",
+      "tokens": "island",
+      "split": "chance",
+      "mutation": "node"
+     }
+    },
+    "seeds": "8034"
+   },
+   {
+    "name": "islands: every child is an island, one pile, the richest part keeps the brain, a part changes by chance",
+    "set": {
+     "islands": {
+      "births": "always",
+      "tokens": "island",
+      "keeps": "tokens",
+      "split": "chance"
+     }
+    },
+    "seeds": "8035"
+   },
+   {
+    "name": "islands: every child is an island, stakes alone, a part changes by chance, brains change at births only",
+    "set": {
+     "islands": {
+      "births": "always",
+      "stakes": "alone",
+      "split": "chance",
+      "mutation": "births"
+     }
+    },
+    "seeds": "8036"
+   },
+   {
+    "name": "islands: the richest part keeps the brain, nodes leave",
+    "set": {
+     "islands": {
+      "keeps": "tokens",
+      "mutation": "node"
+     }
+    },
+    "seeds": "8037"
+   },
+   {
+    "name": "islands: a changed child is an island, stakes alone, one pile, brains change at splits only",
+    "set": {
+     "islands": {
+      "births": "mutant",
+      "stakes": "alone",
+      "tokens": "island",
+      "mutation": "split"
+     }
+    },
+    "seeds": "8038"
+   },
+   {
+    "name": "islands: a changed child is an island, stakes alone, the richest part keeps the brain, a part changes by chance",
+    "set": {
+     "islands": {
+      "births": "mutant",
+      "stakes": "alone",
+      "keeps": "tokens",
+      "split": "chance"
+     }
+    },
+    "seeds": "8039"
+   },
+   {
+    "name": "islands: every child is an island, one pile, brains change at births only",
+    "set": {
+     "islands": {
+      "births": "always",
+      "tokens": "island",
+      "mutation": "births"
+     }
+    },
+    "seeds": "8040"
+   },
+   {
+    "name": "islands: a part changes by chance, brains change at splits only",
+    "set": {
+     "islands": {
+      "split": "chance",
+      "mutation": "split"
+     }
+    },
+    "seeds": "8041"
+   },
+   {
+    "name": "islands: stakes alone, one pile, the richest part keeps the brain",
+    "set": {
+     "islands": {
+      "stakes": "alone",
+      "tokens": "island",
+      "keeps": "tokens"
+     }
+    },
+    "seeds": "8042"
+   },
+   {
+    "name": "islands: a changed child is an island, nodes leave",
+    "set": {
+     "islands": {
+      "births": "mutant",
+      "mutation": "node"
+     }
+    },
+    "seeds": "8043"
+   },
+   {
+    "name": "islands: every child is an island, stakes alone, one pile, the richest part keeps the brain, a part changes by chance, nodes leave",
+    "set": {
+     "islands": {
+      "births": "always",
+      "stakes": "alone",
+      "tokens": "island",
+      "keeps": "tokens",
+      "split": "chance",
+      "mutation": "node"
+     }
+    },
+    "seeds": "8044"
+   },
+   {
+    "name": "islands: every child is an island, stakes alone",
+    "set": {
+     "islands": {
+      "births": "always",
+      "stakes": "alone"
+     }
+    },
+    "seeds": "8045"
+   },
+   {
+    "name": "islands: a changed child is an island, one pile, the richest part keeps the brain, a part changes by chance, brains change at births only",
+    "set": {
+     "islands": {
+      "births": "mutant",
+      "tokens": "island",
+      "keeps": "tokens",
+      "split": "chance",
+      "mutation": "births"
+     }
+    },
+    "seeds": "8046"
+   },
+   {
+    "name": "islands: stakes alone, a part changes by chance, brains change at splits only",
+    "set": {
+     "islands": {
+      "stakes": "alone",
+      "split": "chance",
+      "mutation": "split"
+     }
+    },
+    "seeds": "8047"
+   },
+   {
+    "name": "islands: one pile, the richest part keeps the brain, brains change at splits only",
+    "set": {
+     "islands": {
+      "tokens": "island",
+      "keeps": "tokens",
+      "mutation": "split"
+     }
+    },
+    "seeds": "8048"
+   },
+   {
+    "name": "no islands, for comparison"
+   }
+  ]
+ }
+}

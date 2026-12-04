@@ -435,7 +435,7 @@ settings.
 <!-- turns -->
 ---
 
-← [The simplest world, and one setting that may end it](the-simplest-world.md) · [Changing the rules](../README.md#changing-the-rules)
+← [Agent islands: does one island take the world?](agent-islands.md) · [Changing the rules](../README.md#changing-the-rules)
 
 **Also about:** [The baselines B1 and B2](../README.md#the-baselines-b1-and-b2).
 
