@@ -1104,3 +1104,52 @@ pooled by family.
   with almost no game a brain is no longer tested on fighting); more than
   three worlds of one set of rules; whether a brain that loses a war of
   two families is worse at living in peace.
+
+### Experiment 81: a world without the game: do gifts decide who grows old? (refuted)
+
+Page `a-world-without-the-game.md`; reader
+`python3 research/nogame/e81.py` (`e81.json`). Played 4 and 5 December
+2026: 24 worlds of B1 at 10,000 tokens without the game, one for each
+combination of `prune_after`, `allow_gifting`, `link_cut` and
+`redistribution`, 500 iterations, two hours a world at most; two worlds of
+B1 with the game beside them. 18 played to the end, 5 too slow, 1 died.
+
+- Thesis (where unused links die, the world with gifts is older in at
+  least five of six pairs): 3 of 6. Median age with gifts against
+  without: 15.6 and 1.1, 4.2 and 1.1 (nobody cuts); 1.4 and 1.0, 1.1 and
+  1.3 (either end); 1.1 and 1.5, 0.0 and 1.0 (both ends).
+- Without gifts agents still grow old: 4% to 27% older than 10 in five of
+  six worlds; seed 8117 5% older than 100, oldest 374.
+- Gifts are rare: 0.006 to 0.017 to an agent and iteration in four of six
+  worlds with gifts, the two clearly older ones among them (41% and 49%
+  older than 10); 0.14 and 0.26 in the other two, with 0% and 1% older
+  than 10.
+- Unused links die (12 worlds): 32% to 42% newborn in eleven, 93% in seed
+  8124 (0.91 starve an iteration: a relay); cut off 0.11 to 0.46 in
+  eleven. Cut off fell from iterations 20 to 99 to the last 200 in 12 of
+  12; the share older than 10 rose in 12 of 12 (by more than two points
+  in 8).
+- The dead leave to the nearest: richest 10% to 21% and 333 agents or
+  fewer at the least in four of six; seed 8118 died at 346. To anyone:
+  richest 0.1% to 1.3%, never under 758 agents.
+- No link dies unused (12 worlds): 88% to 98% hold exactly one token over
+  iterations 20 to 99; births 0.3 to 9.6 to 1,000 agents and iteration in
+  the seven that played to the end (46 and 47 with the game); median age
+  364 to 392; 9.6 to 190.6 links to an agent; five too slow, four of them
+  where the dead leave to anyone.
+- With the game: 4% and 5% newborn, median age 29 and 41.
+- Not shown: more than one world a combination; anything after 500;
+  whether brains caused the fall in agents cut off; what the stopped
+  worlds would have become.
+- Health (`python3 research/nogame/health81.py`, each of the 20 living
+  worlds scored alone among round 3's 82): the culls criterion reads the
+  game phase only, so all 18 worlds without the game score 1.00 on it and
+  seed 8123 would be place 2, with 27% of all tokens culled an iteration
+  (round 3's most in a game: 26%). Scored again with the culls of a whole
+  iteration: 8123 place 73; best 8101 (a still world) place 32; with the
+  game 42 and 73; unused links die 45 to 73, the relay 8124 last (83).
+  Middle place: no link dies 68, unused links die 61, with the game 57.5.
+  Still worlds: space 0.77, diverse 0.15; rush: decentralised 0.42,
+  resilient 0.13, culls 0.30.
+- Open for the author: count both phases in the culls criterion for every
+  world (round 3 would be scored again).

@@ -328,6 +328,7 @@ at random, a brain may choose at most 8 links
 - [Does evolution keep going?](how-to-tell-a-world-that-keeps-evolving.md#the-network-that-holds-in-numbers)
 - [Does a smaller step restart evolution?](does-a-smaller-step-restart-evolution.md#does-the-core-last)
 - [A world of equals](a-world-of-equals.md#in-short)
+- [A world without the game](a-world-without-the-game.md#is-any-of-these-worlds-healthy)
 - [Rules without numbers](rules-without-numbers.md#why-ask)
 - [Measuring health: criteria, the health bar and diversity](measuring-health.md#from-11-november-2026-health-as-a-filter)
 - [Statistics: the tools of the notebook](statistics.md#what-thirty-seeds-can-see)

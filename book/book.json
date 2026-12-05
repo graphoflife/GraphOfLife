@@ -118,7 +118,7 @@
       "kind": "overview",
       "status": "written",
       "added": "2026-12-03",
-      "summary": "A look back over the whole notebook on 3 December 2026: what was looked at, how its 61 judged theses fared (20 confirmed, 33 refuted, 8 undecided), and what holds across all of it. Every world gains early and then stops; the game is not used up, the search is; small mutations give an order that stands still, a rule against wealth keeps it alive without evolution, and pooled stakes give peace under one family. No change of settings lifted the plateau, so the next steps change how a world is built."
+      "summary": "A look back over the whole notebook, written on 3 December 2026 and brought up to 5 December: what was looked at, how its 65 judged theses fared (21 confirmed, 36 refuted, 8 undecided), and what holds across all of it. Every world gains early and then stops; the game is not used up, the search is; small mutations give an order that stands still, a rule against wealth keeps it alive without evolution, pooled stakes and islands of agents give peace under one family, and a world without the game stops or rushes. No change of settings lifted the plateau, so the next steps change how a world is built."
     },
     {
       "id": "the-video-script",
@@ -815,9 +815,9 @@
       "experiments": [
         "E81"
       ],
-      "status": "ready",
+      "status": "analysed",
       "added": "2026-12-04",
-      "summary": "The author's idea of 4 December 2026: no game at all, only reproduction, so that the one pressure is to stay part of the largest piece of the network. Three settings were built for it: the game switched off, a link an agent cuts by its own choice, and unused links that never die. Experiment 81, planned: every one of the 24 combinations of those with gifts and with two ways of sharing out the tokens of the dead, 500 iterations each; its thesis is the author's conjecture that where unused links die, gifts decide how long an agent lives."
+      "summary": "The author's idea of 4 December 2026: no game at all, only reproduction, so that the one pressure is to stay part of the largest piece of the network. Three settings were built for it: the game switched off, a link an agent cuts by its own choice, and unused links that never die. Experiment 81 played every one of the 24 combinations of those with gifts and with two ways of sharing out the tokens of the dead, 500 iterations each. Its thesis, the author's conjecture that where unused links die gifts decide how long an agent lives, fails: the world with gifts is older in three of six pairs (five needed), and the brains hardly gift. Where no link dies unused the world fills up and stops: nine agents in ten hold one token and cannot afford a child. Where unused links die the world is a rush: a third or more of the agents are newborn in every iteration, and fewer are cut off late than early in all twelve worlds. None of the worlds is healthy: the best, a still one, stands at place 32 among round 3's 82, and the criterion for culled tokens turned out to read the game phase only."
     },
     {
       "id": "a-source-and-a-sink",

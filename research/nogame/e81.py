@@ -8,8 +8,10 @@ fewer, or was stopped as too slow). It holds if in at least five of the six pair
 Beside it, with no line drawn, for all 24 worlds and the two worlds of B1 with the game: whether they lived, died
 out or were stopped as too slow; the oldest agent; agents, agents to a token and links to an agent; births, culled
 agents (cut off from the largest piece) and starved agents to an agent and iteration; links cut by choice and links
-that died unused to an agent and iteration; the richest agent's share of all tokens; and the dimension. And each
-setting's values against each other. Reads the runs' statistics and frames; plays nothing.
+that died unused, and gifts, to an agent and iteration; the shares of the agents that are newborn, older than 10
+and older than 100 iterations, and that hold exactly one token; the fewest agents of the window; the richest
+agent's share of all tokens; and the dimension. And each setting's values against each other, and births, culled and starved agents and ages
+in iterations 20 to 99 beside the last window. Reads the runs' statistics and frames; plays nothing.
 
     python3 research/nogame/e81.py        prints the tables; writes e81.json beside this file once every world is played
 
@@ -29,6 +31,7 @@ import gol_store as store                    # noqa: E402
 from design import SETTINGS, WORDS           # noqa: E402
 
 DEAD, WINDOW, PAIRS_NEEDED = 20, 200, 5
+EARLY = (20, 100)                            # iterations 20 to 99, read beside the last window; no line is drawn on it
 
 
 def mean(values):
@@ -36,18 +39,30 @@ def mean(values):
     return sum(values) / len(values) if values else None
 
 
-def ages(run_id, iterations):
-    """The median and the greatest age of the agents after reproduction, at each of the iterations that has a frame."""
-    middle, oldest = [], []
+OLD, VERY_OLD = 10, 100                      # "older than" marks for the tables beside the thesis; no line is drawn at them
+
+
+def frames(run_id, iterations):
+    """What the frames after reproduction say of the agents, at each of the iterations that has a frame: the median
+    and the greatest age, the shares that are newborn, older than 10 and older than 100 iterations, and the share
+    that holds exactly one token (such an agent cannot have a child without starving)."""
+    out = {key: [] for key in ("age", "oldest", "newborn", "old", "very_old", "one_token")}
     for it in iterations:
         try:
             frame = store.read_frame(run_id, 2 * it)             # an iteration's first frame is its reproduction
         except (OSError, ValueError, EOFError):
             continue
-        if frame.get("ages"):
-            middle.append(statistics.median(frame["ages"]))
-            oldest.append(max(frame["ages"]))
-    return middle, oldest
+        ages, tokens = frame.get("ages"), frame.get("tokens")
+        if not ages:
+            continue
+        out["age"].append(statistics.median(ages))
+        out["oldest"].append(max(ages))
+        out["newborn"].append(sum(a == 0 for a in ages) / len(ages))
+        out["old"].append(sum(a > OLD for a in ages) / len(ages))
+        out["very_old"].append(sum(a > VERY_OLD for a in ages) / len(ages))
+        if tokens:
+            out["one_token"].append(sum(t == 1 for t in tokens) / len(tokens))
+    return out
 
 
 def read(spec):
@@ -70,24 +85,34 @@ def read(spec):
     last = [r for r in rows if first <= r["iteration"] < until]
     born = [r for r in last if r["phase"] == 1]                  # the rows after reproduction
     lived = sum(r["nodes_before"] or 0 for r in born)            # agents times iterations, at the start of each
-    middle, oldest = ages(spec.run_id, range(first, until))
+    seen = frames(spec.run_id, range(first, until))
 
     def each(key):
         return sum(r[key] or 0 for r in last) / lived if lived else None
+
+    # Beside the last window, the world's early time: after the founding burst, before the last window can begin.
+    start = [r for r in rows if EARLY[0] <= r["iteration"] < min(EARLY[1], until) and r["phase"] == 1]
+    lived_early = sum(r["nodes_before"] or 0 for r in start)
+    seen_early = frames(spec.run_id, range(EARLY[0], min(EARLY[1], until)))
+    early = {key: sum(r[stat] or 0 for r in start) / lived_early if lived_early else None
+             for key, stat in (("births", "births"), ("culled", "orphaned"), ("starved", "starved"))}
+    early.update(age=mean(seen_early["age"]), old=mean(seen_early["old"]), one_token=mean(seen_early["one_token"]))
 
     game = bool(spec.config["game"])
     return {
         "condition": spec.condition, "seed": spec.config["seed"], "run": spec.run_id, "game": game,
         "settings": {key: spec.config[key] for key in SETTINGS} if not game else None,
         "status": meta.get("status"), "ended": ended, "done": done, "died": died, "low_at": low, "too_slow": slow,
-        "age": mean(middle), "oldest": mean(oldest), "frames": len(middle),
-        "agents": mean([r["nodes"] for r in born]),
+        "age": mean(seen["age"]), "oldest": mean(seen["oldest"]), "frames": len(seen["age"]),
+        "newborn": mean(seen["newborn"]), "old": mean(seen["old"]), "very_old": mean(seen["very_old"]),
+        "one_token": mean(seen["one_token"]),
+        "agents": mean([r["nodes"] for r in born]), "fewest": min([r["nodes"] for r in born], default=None),
         "agents_to_token": mean([r["nodes"] / r["tokens"] for r in born if r["tokens"]]),
         "links": mean([r["meanDegree"] for r in born]),
         "births": each("births"), "culled": each("orphaned"), "starved": each("starved"),
-        "cut": each("linksCut"), "unused": each("prunedEdges"),
+        "cut": each("linksCut"), "unused": each("prunedEdges"), "gifts": each("gifts"),
         "richest": mean([r["maxTokens"] / r["tokens"] for r in born if r["tokens"]]),
-        "dimension": mean([r["dimension"] for r in last]),
+        "dimension": mean([r["dimension"] for r in last]), "early": early,
     }
 
 
@@ -122,8 +147,8 @@ def judge(worlds):
 def by_setting(worlds):
     """For every value of every setting: its finished worlds, how they ended, and their averages."""
     done = [w for w in worlds if w["done"]]
-    keys = ("age", "oldest", "agents", "agents_to_token", "links", "births", "culled", "starved", "cut", "unused",
-            "richest", "dimension")
+    keys = ("age", "oldest", "newborn", "old", "very_old", "one_token", "agents", "fewest", "agents_to_token", "links",
+            "births", "culled", "starved", "cut", "unused", "gifts", "richest", "dimension")
     out = {}
     for name, values in SETTINGS.items():
         for value in values:
@@ -140,10 +165,13 @@ def said(value, form):
 
 
 def numbers(w):
-    return (f"age {said(w['age'], '6.1f')}, oldest {said(w['oldest'], '5.0f')} | {said(w['agents'], '6.0f')} agents, "
-            f"{said(w['agents_to_token'], '5.3f')} to a token, {said(w['links'], '5.1f')} links | born "
-            f"{said(w['births'], '5.3f')}, culled {said(w['culled'], '5.3f')}, starved {said(w['starved'], '5.3f')} | "
-            f"cut {said(w['cut'], '5.3f')}, unused {said(w['unused'], '5.3f')} | richest {said(w['richest'], '6.2%')}, "
+    return (f"age {said(w['age'], '6.1f')}, oldest {said(w['oldest'], '5.0f')}, newborn {said(w['newborn'], '4.0%')}, "
+            f"over {OLD} {said(w['old'], '4.0%')}, over {VERY_OLD} {said(w['very_old'], '4.0%')} | "
+            f"{said(w['agents'], '6.0f')} agents (fewest {said(w['fewest'], '5.0f')}), "
+            f"{said(w['agents_to_token'], '5.3f')} to a token, one token {said(w['one_token'], '4.0%')}, "
+            f"{said(w['links'], '5.1f')} links | born {said(w['births'], '5.3f')}, culled {said(w['culled'], '5.3f')}, "
+            f"starved {said(w['starved'], '5.3f')} | cut {said(w['cut'], '5.3f')}, unused {said(w['unused'], '5.3f')}, "
+            f"gifts {said(w['gifts'], '5.3f')} | richest {said(w['richest'], '6.2%')}, "
             f"dimension {said(w['dimension'], '4.2f')}")
 
 
@@ -159,6 +187,23 @@ if __name__ == "__main__":
                  else f"now at  {w['ended']:3d}")
         print(f"s{w['seed']} {state} | {numbers(w)} | {w['condition']}")
 
+    print(f"\nfrom iterations {EARLY[0]} to {EARLY[1] - 1} to the last window, where unused links die:")
+    for w in worlds:
+        if w["settings"]["prune_after"] == "reproduction":
+            e = w["early"]
+            print(f"s{w['seed']} culled {said(e['culled'], '5.3f')} -> {said(w['culled'], '5.3f')}, starved "
+                  f"{said(e['starved'], '5.3f')} -> {said(w['starved'], '5.3f')}, born {said(e['births'], '5.3f')} -> "
+                  f"{said(w['births'], '5.3f')}, age {said(e['age'], '5.1f')} -> {said(w['age'], '5.1f')}, over {OLD} "
+                  f"{said(e['old'], '4.0%')} -> {said(w['old'], '4.0%')}")
+
+    print(f"\nfrom iterations {EARLY[0]} to {EARLY[1] - 1} to the last window, where no link dies unused:")
+    for w in worlds:
+        if w["settings"]["prune_after"] == "never":
+            e = w["early"]
+            print(f"s{w['seed']} born {said(e['births'], '5.3f')} -> {said(w['births'], '5.3f')}, one token "
+                  f"{said(e['one_token'], '4.0%')} -> {said(w['one_token'], '4.0%')}, culled {said(e['culled'], '5.3f')} "
+                  f"-> {said(w['culled'], '5.3f')}")
+
     thesis = judge(worlds)
     print(f"\n{sum(w['done'] for w in everything)} of {len(specs)} worlds are finished")
     print("the six pairs whose unused links die (median age with gifts against without):")
@@ -173,12 +218,16 @@ if __name__ == "__main__":
                            "can still hold" if thesis["can_still_hold"] else
                            "can no longer hold, whatever the worlds still to be played do"))
 
-    table = by_setting(worlds)
-    print("\nby setting (finished worlds without the game only):")
-    for key, row in table.items():
-        if row["worlds"]:
-            print(f"  {key:30s} {row['worlds']:2d} worlds, {row['died']:2d} died, {row['too_slow']:2d} too slow | "
-                  f"{numbers(row)}")
+    # The two halves apart: a world where no link dies unused and one where they die are too unlike to average.
+    table = {}
+    for value in SETTINGS["prune_after"]:
+        half = WORDS[("prune_after", value)]
+        table[half] = by_setting([w for w in worlds if w["settings"]["prune_after"] == value])
+        print(f"\nby setting, among the worlds where {half} (finished worlds only):")
+        for key, row in table[half].items():
+            if row["worlds"]:
+                print(f"  {key:30s} {row['worlds']:2d} worlds, {row['died']:2d} died, {row['too_slow']:2d} too slow | "
+                      f"{numbers(row)}")
 
     if thesis["complete"] and len(everything) == len(specs) and all(w["done"] for w in everything):
         with open(os.path.join(HERE, "e81.json"), "w") as f:
