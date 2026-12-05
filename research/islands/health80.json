@@ -21,6 +21,7 @@
     "split": "changed",
     "mutation": "split"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.015977849520068282,
     "agents": 4738.566666666667,
@@ -95,6 +96,7 @@
     "split": "changed",
     "mutation": "split"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.06667058647445691,
     "agents": 4181.248888888889,
@@ -169,6 +171,7 @@
     "split": "changed",
     "mutation": "births"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.19706576726471361,
     "agents": 1612.2433333333333,
@@ -243,6 +246,7 @@
     "split": "changed",
     "mutation": "node"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.1630309430534572,
     "agents": 1311.128888888889,
@@ -317,6 +321,7 @@
     "split": "changed",
     "mutation": "node"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.2666692045150645,
     "agents": 1629.5722222222223,
@@ -391,6 +396,7 @@
     "split": "chance",
     "mutation": "node"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.2047317992177447,
     "agents": 1343.7177777777779,
@@ -465,6 +471,7 @@
     "split": "changed",
     "mutation": "node"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.2282482293077579,
     "agents": 1322.4611111111112,
@@ -539,6 +546,7 @@
     "split": "chance",
     "mutation": "island"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.08435558068144815,
     "agents": 2125.552222222222,
@@ -613,6 +621,7 @@
     "split": "chance",
     "mutation": "node"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.18319260131407325,
     "agents": 1838.8355555555556,
@@ -687,6 +696,7 @@
     "split": "chance",
     "mutation": "island"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.13081603290030824,
     "agents": 2036.818888888889,
@@ -761,6 +771,7 @@
     "split": "changed",
     "mutation": "node"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.22203615821884412,
     "agents": 1271.9788888888888,
@@ -835,6 +846,7 @@
     "split": "changed",
     "mutation": "split"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.1808978366861363,
     "agents": 1629.2611111111112,
@@ -909,6 +921,7 @@
     "split": "chance",
     "mutation": "node"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.27260317808641377,
     "agents": 1408.358888888889,
@@ -983,6 +996,7 @@
     "split": "chance",
     "mutation": "node"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.26461446746531125,
     "agents": 1068.6933333333334,
@@ -1057,6 +1071,7 @@
     "split": "changed",
     "mutation": "node"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.23724829926779092,
     "agents": 1405.55,
@@ -1131,6 +1146,7 @@
     "split": "chance",
     "mutation": "node"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.2227378030682903,
     "agents": 1878.5955555555556,
@@ -1205,6 +1221,7 @@
     "split": "changed",
     "mutation": "island"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.19864663656381082,
     "agents": 1558.0377777777778,
@@ -1279,6 +1296,7 @@
     "split": "chance",
     "mutation": "island"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.16246547300420916,
     "agents": 1784.8633333333332,
@@ -1346,6 +1364,7 @@
    "run": "B1-10000-s8050",
    "condition": "no islands, for comparison",
    "switches": null,
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.2452936101958668,
     "agents": 1005.57,
@@ -1420,6 +1439,7 @@
     "split": "changed",
     "mutation": "node"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.1747702681021313,
     "agents": 1296.1366666666668,
@@ -1494,6 +1514,7 @@
     "split": "changed",
     "mutation": "births"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.10270439777158977,
     "agents": 2045.14,
@@ -1568,6 +1589,7 @@
     "split": "chance",
     "mutation": "split"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.18023761561825574,
     "agents": 2457.13,
@@ -1642,6 +1664,7 @@
     "split": "changed",
     "mutation": "island"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.3322786762430484,
     "agents": 1136.1266666666668,
@@ -1716,6 +1739,7 @@
     "split": "chance",
     "mutation": "node"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.27083973931292077,
     "agents": 1392.4922222222222,
@@ -1790,6 +1814,7 @@
     "split": "chance",
     "mutation": "island"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.17619995398783975,
     "agents": 1131.4677777777779,
@@ -1857,6 +1882,7 @@
    "run": "B1-10000-s8049",
    "condition": "no islands, for comparison",
    "switches": null,
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.19669069974994566,
     "agents": 1608.3766666666668,
@@ -1931,6 +1957,7 @@
     "split": "changed",
     "mutation": "births"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.30046681186361324,
     "agents": 1637.0711111111111,
@@ -2005,6 +2032,7 @@
     "split": "changed",
     "mutation": "island"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.21583246505488038,
     "agents": 3173.3955555555553,
@@ -2079,6 +2107,7 @@
     "split": "changed",
     "mutation": "island"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.23458668933054916,
     "agents": 1433.9766666666667,
@@ -2153,6 +2182,7 @@
     "split": "chance",
     "mutation": "births"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.26269009823868833,
     "agents": 1660.5566666666666,
@@ -2227,6 +2257,7 @@
     "split": "changed",
     "mutation": "split"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.3418301803186904,
     "agents": 1119.8955555555556,
@@ -2301,6 +2332,7 @@
     "split": "chance",
     "mutation": "births"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.31414244232825517,
     "agents": 1241.2488888888888,
@@ -2375,6 +2407,7 @@
     "split": "changed",
     "mutation": "births"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.3558784792873494,
     "agents": 1019.3966666666666,
@@ -2449,6 +2482,7 @@
     "split": "changed",
     "mutation": "split"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.6083333333333334,
     "agents": 840.0,
@@ -2523,6 +2557,7 @@
     "split": "changed",
     "mutation": "split"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.48389485727518683,
     "agents": 2093.0177777777776,
@@ -2597,6 +2632,7 @@
     "split": "chance",
     "mutation": "split"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.30521261777011216,
     "agents": 403.6433333333333,
@@ -2671,6 +2707,7 @@
     "split": "chance",
     "mutation": "births"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.6125581404160227,
     "agents": 826.96,
@@ -2745,6 +2782,7 @@
     "split": "changed",
     "mutation": "births"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.2686615271835331,
     "agents": 719.6988888888889,
@@ -2819,6 +2857,7 @@
     "split": "chance",
     "mutation": "births"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.1730842950602266,
     "agents": 1113.7,
@@ -2893,6 +2932,7 @@
     "split": "chance",
     "mutation": "split"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.3600120641176143,
     "agents": 1165.7077777777777,
@@ -2967,6 +3007,7 @@
     "split": "chance",
     "mutation": "split"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.39536748893169565,
     "agents": 7096.194444444444,
@@ -3041,6 +3082,7 @@
     "split": "chance",
     "mutation": "births"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.1485913328260849,
     "agents": 3727.748888888889,
@@ -3115,6 +3157,7 @@
     "split": "chance",
     "mutation": "split"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.2361162807908181,
     "agents": 1711.0077777777778,
@@ -3189,6 +3232,7 @@
     "split": "chance",
     "mutation": "split"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.2899018560943704,
     "agents": 2278.9666666666667,
@@ -3263,6 +3307,7 @@
     "split": "chance",
     "mutation": "births"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.8436355620162167,
     "agents": 2004.49,
@@ -3336,6 +3381,7 @@
     "split": "changed",
     "mutation": "split"
    },
+   "tokens": 10000,
    "averages": {
     "agent_cut": 0.13457033601193416,
     "agents": 1913.2944444444445,
