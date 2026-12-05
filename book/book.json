@@ -764,9 +764,9 @@
       "experiments": [
         "E78"
       ],
-      "status": "ready",
+      "status": "analysed",
       "added": "2026-12-03",
-      "summary": "The three runs of Experiment 46 whose stakes are pooled by family lived where the control died out. Read from their frames: within 1,000 iterations one family holds 98 agents in 100 or more, and from then on a game moves under 2.5% of the nodes to another brain (38% to 70% without pools). The agents grow hundreds of iterations old and nearly every child is gone in the phase it is born in. They are worlds at peace, not bodies that compete. Experiment 78, planned: their later brains against their earlier ones; its thesis says they do not get better."
+      "summary": "The three runs of Experiment 46 whose stakes are pooled by family lived where the control died out. Read from their frames: within 1,000 iterations one family holds 98 agents in 100 or more, and from then on a game moves under 2.5% of the nodes to another brain (38% to 70% without pools). The agents grow hundreds of iterations old and nearly every child is gone in the phase it is born in. They are worlds at peace, not bodies that compete. Experiment 78 played their later brains against their earlier ones, and its thesis, that they do not get better, holds by its line: the brains of 20,000 score 0.598 against those of 10,000, with a band (0.460 to 0.736) that includes a half. But the three worlds disagree: in one the later brains won all eight coins, in one the sides stayed even, and in one the later brains lost."
     },
     {
       "id": "the-simplest-world",

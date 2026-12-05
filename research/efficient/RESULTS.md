@@ -1076,3 +1076,31 @@ Read by `python3 research/islands/e80.py`. Page: `agent-islands.md`.
   82; no islands 61 and 70. Middle place: taken 73.5, not taken 70.5,
   nodes leave 50.5. Width over the twin's: nodes leave 1.90 to 3.03, no
   islands 1.35 and 1.76. 18 of 44 island worlds ahead of both plain ones.
+
+### Experiment 78: do the brains of a world of one family get better? (confirmed by its line; the worlds disagree)
+
+Page `stakes-pooled-by-family.md`; reader
+`python3 research/efficient/pools/e78.py` (`e78.json`, with `tokens`
+after it `e78_tokens.json`). Played 4 and 5 December 2026: 96 coins, eight
+a pair of eras and world, in the three runs of Experiment 46 with stakes
+pooled by family.
+
+- Thesis (the later brains do not beat the earlier ones): 20,000 against
+  10,000 scores 0.598 (0.460 to 0.736) over 24 coins; the band includes a
+  half, so it holds. Tokens: 0.613 (0.476 to 0.751).
+- Each world alone: seed 4601 0.965 (8 of 8 coins above a half), 4602
+  0.488 (3 of 8; 48.8% of its agents of 20,000 carry a brain of 10,000),
+  4603 0.341 (3 of 8; 2% to 6% in the world of 10,000, 41% to 100% in its
+  own).
+- Other pairs, later era's score (all; 4601, 4602, 4603): 5,000 against
+  500: 0.668 (0.515 to 0.820); 0.193, 0.817, 0.993. 10,000 against 5,000:
+  0.519 (0.396 to 0.642); 0.859, 0.437, 0.260. 20,000 against 500: 0.520
+  (0.389 to 0.652); 0.782, 0.624, 0.154.
+- Each world's story: 4601 worse first (5,000 lost to 500 in 8 of 8),
+  then better at every step; 4602 better early, then nearly still; 4603
+  better early (0.993), then worse at every step, and 20,000 loses to 500.
+- Only the step from 500 to 5,000 has a pooled band above a half.
+- Not shown: why the brains change in two directions (untested reading:
+  with almost no game a brain is no longer tested on fighting); more than
+  three worlds of one set of rules; whether a brain that loses a war of
+  two families is worse at living in peace.

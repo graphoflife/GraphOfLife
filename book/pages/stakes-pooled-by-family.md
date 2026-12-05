@@ -25,8 +25,16 @@ from iteration 2,000 on, where the control runs move 38% to 70%.
 The worlds lived because they are at peace, not because bodies of agents
 compete in them. Their agents grow old, hundreds to thousands of
 iterations, and nearly every child is gone again in the phase it is born
-in. Experiment 78 asks whether the brains of such a world still get
-better. It is planned, and its thesis says they do not.
+in.
+
+Experiment 78 asked whether the brains of such a world still get better,
+and its thesis said they do not. Played on 4 and 5 December 2026, the
+thesis holds by its line: over the three worlds the brains of iteration
+20,000 end with 0.598 of the agents against those of 10,000, and the band
+(0.460 to 0.736) includes a half. But the three worlds do not agree. In
+one the later brains won all eight coins, in one the two sides stayed
+even, and in one the later brains lost five of eight. So "no better" is
+the middle of three different stories, not what happened in each.
 
 ## What the worlds with pools are
 
@@ -147,7 +155,89 @@ since their first thousand iterations.
 > **It fails if:** That band lies wholly above 0.5: the brains still got better after one family held the world. Reported beside it, with no line drawn: each world alone; 10,000 against 5,000, 5,000 against 500 and 20,000 against 500, eight coins a world each, played the same way, where iteration 500 is from the time when several families still fought in two of the three worlds; each pair in each of its two worlds; and the share of the tokens. Known before: in the world of seed 4602, 48.8% of the agents of 20,000 carry a brain that was already there at 10,000, so its two sides are in part the same brains; in the other two worlds none do.
 <!-- /thesis -->
 
-*Planned; the result follows here when the contests are played.*
+### What the contests say
+
+The 96 coins were played on 4 and 5 December 2026. A score is the share of
+the agents that the later era's brains hold after 100 iterations, averaged
+over the coins. A half means that neither side gained.
+
+**The thesis holds by its line.** Over the 24 coins of the three worlds,
+the brains of iteration 20,000 score 0.598 against those of 10,000, with a
+band of 0.460 to 0.736. The band includes a half, and that is what the
+thesis asked for. By the share of the tokens it is the same: 0.613 (0.476
+to 0.751).
+
+**But the three worlds do not agree.** The band is wide because the worlds
+differ, not because the coins of one world differ:
+
+| world | 20,000 against 10,000 | coins above a half | each coin |
+|---|---|---|---|
+| seed 4601 | 0.965 (0.926 to 1.005) | 8 of 8 | 0.83 to 1.00 |
+| seed 4602 | 0.488 (0.462 to 0.515) | 3 of 8 | 0.43 to 0.55 |
+| seed 4603 | 0.341 (0.088 to 0.594) | 3 of 8 | 0.02 to 1.00 |
+
+- In the world of **seed 4601** the later brains took nearly every agent,
+  in all eight coins and in both eras' worlds.
+- In the world of **seed 4602** nothing was won. It was known before that
+  48.8% of its agents of 20,000 carry a brain that was already there at
+  10,000, so the two sides are in part the same brains.
+- In the world of **seed 4603** the later brains lost all four coins in
+  the world of 10,000, where they ended with 2% to 6% of the agents. In
+  their own world of 20,000 they held 41%, 55%, 59% and 100%.
+
+### The other pairs: each world has a story of its own
+
+Beside the thesis, with no line drawn, three more pairs of eras were
+played the same way. The score is again the later era's.
+
+| pair | all three worlds | seed 4601 | seed 4602 | seed 4603 |
+|---|---|---|---|---|
+| 5,000 against 500 | 0.668 (0.515 to 0.820) | 0.193 | 0.817 | 0.993 |
+| 10,000 against 5,000 | 0.519 (0.396 to 0.642) | 0.859 | 0.437 | 0.260 |
+| 20,000 against 10,000 | 0.598 (0.460 to 0.736) | 0.965 | 0.488 | 0.341 |
+| 20,000 against 500 | 0.520 (0.389 to 0.652) | 0.782 | 0.624 | 0.154 |
+
+Read along a column, each world tells its own story:
+
+- **Seed 4601: worse first, then better.** The brains of 5,000 lost to
+  those of 500 (no coin of eight above a half). After that every later era
+  beat the one before it, in all eight coins each time, and the brains of
+  20,000 also beat those of 500.
+- **Seed 4602: better early, then nearly still.** The brains of 5,000 beat
+  those of 500 in seven of eight coins. The brains of 10,000 then did a
+  little worse than those of 5,000, in all eight coins (0.437), and those
+  of 20,000 are level with those of 10,000.
+- **Seed 4603: better early, then worse.** The brains of 5,000 took the
+  whole world from those of 500 (0.993). Then each later era lost to the
+  one before it, and the brains of 20,000 lost to those of 500: no coin of
+  eight above a half, six below and two at exactly a half.
+
+Only the first step, from 500 to 5,000, has a band over all three worlds
+that lies above a half. In two of the three worlds, several families were
+still fighting at iteration 500.
+
+### What this shows, and what it does not
+
+- **It shows** that once one family holds the world, the brains of these
+  worlds do not keep getting better as a rule. Over the three worlds, no
+  step after iteration 5,000 has a band that lies above a half.
+- **It shows** that they still change, and that the change matters in a
+  fight. In two of the three worlds the later brains are clearly better or
+  clearly worse than the earlier ones, in nearly every coin. A world at
+  peace does not hold its brains still. They went on changing, for the
+  better in one world and for the worse in another.
+- **It does not show** why. One reading is that with almost no game, a
+  brain is no longer tested on fighting, so what it would do in a fight is
+  left to chance. That fits the two directions, but it was not tested.
+- **It does not show** more than three worlds of one set of rules, and a
+  contest is a war between two families, which these worlds no longer
+  have. A brain that loses such a war may still be the better one at
+  living in peace.
+
+This is where the notebook leaves stakes pooled by family for now. Pooled
+stakes let these worlds live, but they did it by ending the game, and
+after that the brains do not get better in any way that three worlds can
+show.
 
 <!-- runs E78 -->
 > [!info]- The trials behind this page
