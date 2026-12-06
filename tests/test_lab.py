@@ -1320,6 +1320,30 @@ def test_a_run_on_a_drive_that_fails_is_blocked_and_the_lab_plays_the_rest():
             gol_store.load_meta, gol_costs.tail_rows = real_meta, real_rows
 
 
+def test_a_record_that_ends_in_empty_bytes_does_not_stop_the_lab():
+    """
+    A computer that goes down while a run writes can leave a run of NUL bytes at the end of the run's
+    record (2026-12-05: two worlds of Experiment 48, and the lab then fell over every time it was
+    started). Such a line is no row: the costs are fitted without it, and the run goes on from its
+    checkpoint with a record that is whole again.
+    """
+    import gol_costs
+    import gol_record
+    with lab(plan("E91", seeds="1", iterations=8)):
+        (one,) = gol_plan.experiment_runs("E91")
+        assert work(one, 4) == 0
+        path = gol_record.stats_path(one.run_id)
+        rows = gol_record.read_stats(one.run_id)
+        assert rows, "the plan records statistics"
+        with open(path, "ab") as f:
+            f.write(b"\x00" * 2593)
+        assert len(gol_costs.tail_rows(path)) == len(rows)
+        gol_costs.fit_costs()
+        assert work(one, 8) == 0
+        after = gol_record.read_stats(one.run_id)
+        assert after[:len(rows)] == rows and after[-1]["iteration"] == 7, (len(rows), len(after))
+
+
 def test_a_run_moved_away_is_remembered_and_done_without_its_disk():
     """
     Moved to another disk and done, a run stays done when the disk is unplugged, and is not read again

@@ -63,7 +63,8 @@ def samples(count: int = 400) -> Iterator[Tuple[Dict[str, Any], List[Dict[str, A
 
 
 def tail_rows(path: str, count: int = 400) -> List[Dict[str, Any]]:
-    """The last complete rows of a stats file, read from its end."""
+    """The last complete rows of a stats file, read from its end. A line that is no row is passed over: the cut
+    first line, a half-written last one, or the empty bytes a computer that went down mid-write leaves behind."""
     try:
         with open(path, "rb") as f:
             f.seek(0, os.SEEK_END)
@@ -77,7 +78,7 @@ def tail_rows(path: str, count: int = 400) -> List[Dict[str, Any]]:
         if line:
             try:
                 rows.append(json.loads(line))
-            except json.JSONDecodeError:
+            except ValueError:        # not JSON, or not even text (a run of NUL bytes is neither)
                 pass
     return rows
 
