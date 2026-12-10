@@ -143,6 +143,7 @@ view shows how the pages hang together.
 - [A world of equals](pages/a-world-of-equals.md)
 - [Stakes pooled by family](pages/stakes-pooled-by-family.md)
 - [A source and a sink](pages/a-source-and-a-sink.md)
+- [Can open-ended evolution happen here at all?](pages/can-open-ended-evolution-happen-here.md)
 
 #### Changing the rules
 

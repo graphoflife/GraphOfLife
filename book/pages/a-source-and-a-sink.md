@@ -387,10 +387,10 @@ under *A source and a sink*.
 <!-- turns -->
 ---
 
-← [Stakes pooled by family](stakes-pooled-by-family.md) · [Does evolution keep going?](../README.md#does-evolution-keep-going)
+← [Stakes pooled by family](stakes-pooled-by-family.md) · [Does evolution keep going?](../README.md#does-evolution-keep-going) · [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md) →
 
 **Also about:** [Space and dimension](../README.md#space-and-dimension), [Changing the rules](../README.md#changing-the-rules).
 
-> [!info]- Pages that link here (6)
-> [What this notebook is about](what-this-notebook-is-about.md) · [Where the search stands](where-the-search-stands.md) · [Physical inspiration](physical-inspiration.md) · [Local rules only](local-rules-only.md) · [How far does a difference travel?](how-far-does-a-difference-travel.md) · [Why does evolution level off?](why-does-evolution-level-off.md)
+> [!info]- Pages that link here (7)
+> [What this notebook is about](what-this-notebook-is-about.md) · [Where the search stands](where-the-search-stands.md) · [Physical inspiration](physical-inspiration.md) · [Local rules only](local-rules-only.md) · [How far does a difference travel?](how-far-does-a-difference-travel.md) · [Why does evolution level off?](why-does-evolution-level-off.md) · [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md)
 <!-- /turns -->

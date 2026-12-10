@@ -736,6 +736,7 @@ solved, but not that it is.
 - [Rules without numbers](rules-without-numbers.md#did-the-worlds-that-lived-keep-evolving)
 - [How runs are made, recorded and costed](runs-and-records.md#runs-and-experiments)
 - [Every simulation: what was run, and what was measured](every-simulation.md#the-labs-experiments)
+- [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md#under-the-lottery-staking-is-a-fair-bet)
 
 > [!info]- And in the Archive (7)
 > [What B1 is, and what stood in its way](what-the-baseline-world-is.md#where-the-world-stands-on-the-ladder) · [B1: the game and its flows](b1-the-game-and-its-flows.md#what-we-learned-how-the-game-is-played) · [Building B2, and the search for a healthy, rich world](building-b2-and-the-search-for-a-healthy-rich-world.md#what-kills-a-world) · [What the switches did in pilots (indicative)](what-the-switches-did-in-pilots.md#does-any-switch-keep-evolution-going) · [Crews, breeders and B1 raiders: Experiments 33 to 35](crews-breeders-and-b1-raiders.md#where-to-go-next) · [Cooperation, help and gliders (side study)](cooperation-help-and-gliders.md#both-inputs-tested) · [Measures, atlases and assembly (side studies)](measures-atlases-and-assembly.md#brains-as-assembled-objects)

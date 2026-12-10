@@ -1191,6 +1191,19 @@
       "status": "written",
       "added": "2026-11-12",
       "summary": "The measures only the Archive's pages use, kept as they were written: fitting a power law, splitting a decision's variance, the participation ratio, assortativity, preferential attachment, scaling relations, mobility, lightning, four measures of age, and assembly."
+    },
+    {
+      "id": "can-open-ended-evolution-happen-here",
+      "title": "Can open-ended evolution happen here at all?",
+      "file": "pages/can-open-ended-evolution-happen-here.md",
+      "topics": [
+        "evolution",
+        "start"
+      ],
+      "kind": "study",
+      "status": "written",
+      "added": "2026-12-10",
+      "summary": "The author asked for a proof that open-ended evolution cannot happen here, or a well-founded guess. A proof for every setting is out of reach, so the page builds a ladder: a finite world must repeat, so the question is whether evolution lasts longer as the world grows; under the lottery every way of staking returns, on average, exactly the tokens staked (proven); a line its brain does not help changes at the rate of mutation, and the lasting lines of Experiment 48 changed at that rate or slower; a brain is a fixed function of fixed size, so growth would have to be in groups, which the game does not reward. The guess, written before round 4: in every combination of the present settings later brains stop beating earlier ones, and lasting lines change no faster than chance. Where the proof stops: fixed brains, memory only in messages, a closed economy, contests that do not pay for size."
     }
   ],
   "parts": [
