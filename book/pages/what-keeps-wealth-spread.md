@@ -218,8 +218,8 @@ culls anything: it hands on a median of 3.4% of its tokens a phase, against
 10.9% in a world that does not. Fewer estates pass through the share-out, and
 its wealth stays where it is. The culls the health of a world counts against it
 ([Which worlds are healthy?](which-worlds-are-healthy.md)) are also its
-largest leveller: over the seventy worlds, the share of tokens culled in a
-game and the Gini coefficient go together at −0.45.
+largest leveller: over the seventy worlds, the share of tokens culled in an
+iteration and the Gini coefficient go together at −0.46.
 
 The worlds with more agents are more even as well (−0.68). Some of that is the
 arithmetic of paupers: at 30,000 tokens, more agents means fewer tokens each,

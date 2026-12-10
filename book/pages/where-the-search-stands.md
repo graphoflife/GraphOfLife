@@ -13,8 +13,10 @@ This page looks back over the whole notebook. It was written on 3 December
 66 theses judged, and many studies beside them.
 
 Open-ended evolution has not been found. In every kind of world played,
-the [brains](the-brain.md "The neural network each agent decides with: inputs about itself and its neighbours, outputs that become its decisions.") get better early and then stop. The [game](one-iteration.md#phase-2-the-game "The second phase of an iteration: every agent stakes all its tokens on its own node and its neighbours', and every node goes to someone.") is not used up: rules
-written by hand beat what evolution finds. What gives out is the search.
+which is about 320 of the [engine](runs-and-records.md#the-lab-the-engine-and-pilots "The program that runs an experiment's plan as runs, each on a frozen copy of the engine, the code that plays a world.")'s some 300 billion combinations of
+[settings](settings.md "One number or switch of a run's rules, fixed before it starts."), the [brains](the-brain.md "The neural network each agent decides with: inputs about itself and its neighbours, outputs that become its decisions.") get better early and then stop. The [game](one-iteration.md#phase-2-the-game "The second phase of an iteration: every agent stakes all its tokens on its own node and its neighbours', and every node goes to someone.") is not used up: in three young worlds of ten, rules written by hand took
+half the world from evolved brains, and a better reply gains a little at
+every era. What gives out is the search.
 One [mutation](rules-in-detail.md#how-a-brain-changes "A random change to a brain, made with a set probability when it is copied, and in B1 also after every game: a changed brain is a new genotype.") is nearly a new brain, a brain's success is mostly its place,
 most [agents](the-world.md#agents-and-tokens "One member of a world: it lives on a node of the network, holds tokens and has a brain that takes all its decisions.") live an [iteration](one-iteration.md "One step of a world's time: a phase of reproduction, then a phase of the game.") or two, and nothing in one game rewards a
 body of several agents.
@@ -36,9 +38,20 @@ how a world is built, and read what was recorded and never looked at.
 | October 2026 | Whether evolution goes on: eras of a world played against each other | 12, 16, 28 | [Does evolution keep going?](how-to-tell-a-world-that-keeps-evolving.md), [Every era against three](every-era-against-three.md) |
 | October 2026 | Strategies written by hand, planted in evolved worlds | 29, 30, 33 to 35 | [Strategies written by hand](strategies-written-by-hand.md) |
 | October and November 2026 | The second aim: is a world a space, and does anything last in it | none | [Is a world a space?](how-many-dimensions-does-a-world-have.md), [Particles](particles.md) |
-| November 2026 | Rounds of worlds with every [setting](settings.md "One number or switch of a run's rules, fixed before it starts.") drawn at random; health; a rank by evolution; long runs | 38 to 48 | [A screen of random worlds](a-screen-of-random-worlds.md), [Candidates](candidates-for-open-ended-evolution.md) |
+| November 2026 | Rounds of worlds with every setting drawn at random; health; a rank by evolution; long runs | 38 to 48 | [A screen of random worlds](a-screen-of-random-worlds.md), [Candidates](candidates-for-open-ended-evolution.md) |
 | from 23 November 2026 | Why evolution stops, read from recorded worlds; small mutations; the world of equals; a rule wealth cannot break | 49 to 77 | [A world of equals](a-world-of-equals.md) |
 | December 2026 | Stakes pooled by family; the simplest world; islands of agents; a world without the game | 78 to 81 | [Stakes pooled by family](stakes-pooled-by-family.md), [The simplest world](the-simplest-world.md), [Agent islands](agent-islands.md), [A world without the game](a-world-without-the-game.md) |
+
+> [!note] How little of the settings was played, counted on 10 December 2026
+> The engine has 65 settings. Its on/off and option settings alone allow
+> about 300 billion combinations that it accepts, and more than 10²⁰ with
+> four values for each number. About 1,000 worlds were played, in about 320
+> combinations; 152 of them were drawn at random, over 17 settings. Ten
+> settings were added after the last random round and never drawn, and the
+> source, the sink and pieces that live on were never played at all. So
+> "every kind of world played" is a small corner, and what this page says
+> holds for that corner
+> (`research/plan-2026-12-10.md` says how it was counted).
 
 ## How the theses fared
 
@@ -161,7 +174,7 @@ A world that is both healthy and rich was not found. Round 1 found none in
   links, never born and never dying, all staking one token on every
   [neighbour](the-world.md#the-network "An agent joined to another by a connection."). It is the first lasting structure of many agents that formed
   by itself. It formed in 6 of 20 runs with small steps and in none of 10
-  with the [engine](runs-and-records.md#the-lab-the-engine-and-pilots "The program that runs an experiment's plan as runs, each on a frozen copy of the engine, the code that plays a world.")'s mutation.
+  with the engine's mutation.
 - **It is fallen into, not selected for.** Brains that play otherwise
   leave as many copies there as the rest (Experiment 62).
 - **A step that brains inherit shrinks.** From 1,357 numbers to between 4
@@ -289,7 +302,7 @@ contact, and rules made local.
   25 are needed, or worlds must be pooled
   ([Did the brains get better?](round-3-eras-against-each-other.md)).
 - **Neither rank found the worlds that gained.** Health and the evolution
-  rank are unrelated to each other (a [rank correlation](statistics.md#rank-correlation "How alike two orders are: the correlation of the ranks, 1 when the orders agree and 0 when one says nothing of the other.") of −0.01), and the
+  rank are unrelated to each other (a [rank correlation](statistics.md#rank-correlation "How alike two orders are: the correlation of the ranks, 1 when the orders agree and 0 when one says nothing of the other.") of 0.02), and the
   evolution rank did not tell which worlds gained in Experiment 45
   ([Candidates](candidates-for-open-ended-evolution.md)).
 - **Long runs ended undecided.** Experiments 43, 46 and 48 took days and
@@ -325,13 +338,16 @@ lifts the plateau, stop turning settings and change how a world is built
 The experiment that was to decide it, Experiment 46, could not be judged.
 The experiments since have decided it in effect.
 
+Since 10 December 2026 the long plan of `research/plan-2026-12-10.md` sets
+the order; the four directions below are inside it.
+
 On 3 December 2026 the author chose four directions, in this order:
 
 1. **Stakes pooled by family**, the one rule under which a team gains.
    Read and played (Experiment 78): peace, and brains that are not better
    as a rule. The notebook leaves it there for now.
 2. **An open economy**: tokens that enter at a source and leave at a sink
-   ([A source and a sink](a-source-and-a-sink.md)).
+   ([A source and a sink](a-source-and-a-sink.md)). Experiment 82 plays it from 10 December.
 3. **Reading what exists**: the tests never run and the worlds of long
    lives. Experiment 48's hundred thousand iterations ended on 7 December
    and are read: more time changes nothing.
@@ -346,6 +362,19 @@ one, Experiments 78 to 81 were added on 5 December, and Experiment 48 on
 from the page that section links to.
 
 ## How our view changed
+
+- **10 December 2026, later: a smaller claim, and a new plan.** The author
+  asked whether the right combination of settings had simply not been
+  played. Counted, about 320 of some 300 billion were. "In every kind of
+  world played" now says so, and "rules written by hand beat what evolution
+  finds" now says where: in three young worlds of ten. The author's six
+  ideas became a long plan (`research/plan-2026-12-10.md`): culls counted
+  in both phases of an iteration; every recorded world read with one
+  scorecard; a hundred strategies written by hand, with a new group of
+  settings that lets an agent remember the last iteration; an attempt to
+  show where open-ended evolution cannot happen; missing settings; and a
+  fourth random round of 300 worlds over every setting. Experiment 82, the
+  open economy, plays first.
 
 - **3 December 2026.** First written, after a look back over the whole
   notebook that the author asked for.

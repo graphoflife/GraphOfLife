@@ -26,7 +26,7 @@ from what it recorded; no world is played again.
   world, but it holds behaviour in place: hardly any line of descent finds
   more new behaviour than mutation alone would.
 - **The shortlist** is drawn from health instead: every candidate world among
-  the first 13 of any of health's three orders, 21 worlds. Four of them are
+  the first 13 of any of health's three orders, 20 worlds. Four of them are
   among the rank's first ten, and health and the rank do not go together.
 
 Until 12 November 2026 this page read a family tree of births alone, which
@@ -124,8 +124,8 @@ meets, in this order (research/screen/funnel.py). The other 72 are the
   every game and not only when they are copied, and two mutate with a
   probability of 0.8. One of them is seed 3077, the worked example of
   [Which worlds are healthy?](which-worlds-are-healthy.md#three-ways-to-put-the-criteria-together):
-  the first by the sum of its health's criteria, the 80th of the 82 by
-  evolution.
+  the third by the sum of its health's criteria when the shortlist was
+  drawn (the 24th since 10 December 2026), the 80th of the 82 by evolution.
 - **It stands still** (5): its line of descent hardly moves from era to era,
   and two agents of one era hardly act differently (both less than 0.05 above
   the noise of playing one brain twice). All five are crowded and poor: from
@@ -178,7 +178,7 @@ of its children's than chance would (a median of 0.18 above chance in the
 correlation).
 
 Three pulls showed across the 72 worlds ([rank correlations](statistics.md#rank-correlation "How alike two orders are: the correlation of the ranks, 1 when the orders agree and 0 when one says nothing of the other.")): heredity against
-novelty (−0.37), health against heredity (−0.30), and health with novelty
+novelty (−0.37), health against heredity (−0.25), and health with novelty
 (+0.23). Where children were most like their parents, the line of descent
 changed least; and the healthiest worlds passed on less, but changed a little
 more.
@@ -239,7 +239,9 @@ Health comes in three orders: the six criteria multiplied, added, or the
 worst of them ([Which worlds are healthy?](which-worlds-are-healthy.md#three-ways-to-put-the-criteria-together)).
 The author (9 November 2026): "the union of the best of these rankings are
 candidates." So the **shortlist** is every candidate world among the first 13
-of any of the three orders: 21 worlds since later on 9 November 2026, when
+of any of the three orders: 20 worlds since 10 December 2026, when health
+began to count the culls of both [cleanups](one-iteration.md#cleanup "The end of every phase: only the largest connected piece of the network lives on, and the tokens of the dead are shared out.") of an iteration, and 21 from later
+on 9 November 2026, when
 health came to count agents on [loops](measuring-networks.md#loops "A path through the network that comes back to where it started without using a connection twice.") per link
 ([Which worlds are healthy?](which-worlds-are-healthy.md)). Before, it held 24,
 and the author chose to play those again with new seeds
@@ -253,31 +255,31 @@ and its births-only numbers.
 <!-- table oeecandidates/shortlist -->
 | world | round | among the first 13 by | health (product) | evolution rank | heredity (births only) | novelty (births only) | generations (births only) | effective population (births only) | fertility passed on | channels open |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [s3042](run:B1-30000-b82ad0-s3042) | round 3 | product, sum, worst | 0.606 | 59 | 0.14 | 0.15 | 1,180 | 247 | 0.04 | messages, gifts, handover, mates pay, partner search, upkeep, mixing |
-| [s4006 s](run:B1-30000-8526cf-s4006) | round 3, strongest first | product, sum, worst | 0.587 | 10 | 0.51 | 0.07 | 940 | 30 | 0.12 | messages, gifts, handover, upkeep, revolutions |
-| [s3018](run:B1-30000-af1e28-s3018) | round 3 | product, sum, worst | 0.565 | 75 | 0.16 | 0.10 | 313 | 263 | 0.06 | messages, gifts, handover, mates pay, partner search, mixing |
-| [s3080](run:B1-30000-625bc7-s3080) | round 3 | product, sum, worst | 0.549 | 81 | 0.34 | 0.11 | 121 | 11 | 0.04 | messages, gifts, handover, partner search, revolutions |
-| [s4002 w](run:B1-30000-5379e2-s4002) | round 3, weakest first | product, sum | 0.544 | 2 | 0.22 | 0.22 | 822 | 8 | 0.37 | messages, gifts, mates pay, partner search, mixing |
-| [s3057](run:B1-30000-38aee9-s3057) | round 3 | product, sum, worst | 0.541 | 16 | 0.14 | 0.07 | 597 | 11 | 0.26 | messages, partner search, mixing |
-| [s3024](run:B1-30000-f05874-s3024) | round 3 | product, worst | 0.536 | 51 | 0.44 | 0.11 | 878 | 12 | 0.12 | messages, gifts, handover, upkeep, revolutions |
-| [s4008 w](run:B1-30000-1cfaa4-s4008) | round 3, weakest first | product, sum | 0.528 | 3 | 0.23 | 0.23 | 662 | 12 | 0.42 | messages, gifts |
-| [s3006](run:B1-30000-023c0a-s3006) | round 3 | product, sum | 0.526 | 43 | 0.48 | 0.05 | 652 | 59 | 0.09 | messages, gifts, handover, partner search, upkeep |
-| [s3008](run:B1-30000-e19f2d-s3008) | round 3 | product, worst | 0.526 | 67 | 0.62 | 0.14 | 947 | 24 | 0.01 | messages, gifts, partner search, revolutions |
-| [s3022](run:B1-30000-298337-s3022) | round 3 | product, worst | 0.525 | 45 | 0.22 | 0.07 | 199 | 9 | 0.25 | messages, partner search |
-| [s3023](run:B1-30000-b0f6e3-s3023) | round 3 | product, worst | 0.515 | 46 | 0.34 | 0.06 | 955 | 22 | 0.19 | messages, gifts, upkeep |
-| [s3054](run:B1-30000-d9254e-s3054) | round 3 | product, sum | 0.513 | 20 | 0.63 | 0.05 | 224 | 34 | 0.07 | messages, partner search, upkeep |
-| [s3087](run:B1-30000-363694-s3087) | round 3 | sum | 0.511 | 60 | 0.54 | 0.04 | 1,179 | 12 | 0.31 | messages, handover, partner search, upkeep |
-| [s3064](run:B1-30000-a6a7ec-s3064) | round 3 | sum | 0.511 | 56 | 0.13 | 0.10 | 232 | 2,072 | 0.09 | messages, handover, partner search |
-| [s3019](run:B1-30000-b1209a-s3019) | round 3 | worst | 0.485 | 73 | 0.13 | 0.05 | 101 | 1,526 | -0.03 | messages, handover, partner search, upkeep |
-| [s3005](run:B1-30000-c18a1f-s3005) | round 3 | worst | 0.481 | 26 | 0.51 | 0.08 | 950 | 35 | -0.05 | messages, handover, mixing |
-| [s3045](run:B1-30000-f6d23f-s3045) | round 3 | sum | 0.476 | 55 | 0.22 | 0.14 | 1,237 | 490 | 0.08 | messages, gifts, handover, partner search, upkeep, revolutions |
-| [s3058](run:B1-30000-4108dd-s3058) | round 3 | sum | 0.473 | 28 | 0.46 | 0.13 | 142 | 10 | 0.12 | messages, partner search, revolutions |
-| [s3093](run:B1-30000-26a341-s3093) | round 3 | worst | 0.457 | 9 | 0.61 | 0.05 | 207 | 9 | 0.08 | messages, gifts, handover, partner search |
-| [s4004 w](run:B1-30000-17ac6e-s4004) | round 3, weakest first | worst | 0.345 | 42 | 0.34 | 0.14 | 1,309 | 5 | 0.35 | messages, handover, mates pay, partner search, mixing |
+| [s3042](run:B1-30000-b82ad0-s3042) | round 3 | product, sum, worst | 0.618 | 59 | 0.14 | 0.15 | 1,180 | 247 | 0.04 | messages, gifts, handover, mates pay, partner search, upkeep, mixing |
+| [s3018](run:B1-30000-af1e28-s3018) | round 3 | product, sum, worst | 0.567 | 75 | 0.16 | 0.10 | 313 | 263 | 0.06 | messages, gifts, handover, mates pay, partner search, mixing |
+| [s4002 w](run:B1-30000-5379e2-s4002) | round 3, weakest first | product, sum, worst | 0.566 | 2 | 0.22 | 0.22 | 822 | 8 | 0.37 | messages, gifts, mates pay, partner search, mixing |
+| [s4008 w](run:B1-30000-1cfaa4-s4008) | round 3, weakest first | product, sum, worst | 0.555 | 3 | 0.23 | 0.23 | 662 | 12 | 0.42 | messages, gifts |
+| [s3080](run:B1-30000-625bc7-s3080) | round 3 | product, sum, worst | 0.554 | 81 | 0.34 | 0.11 | 121 | 11 | 0.04 | messages, gifts, handover, partner search, revolutions |
+| [s3087](run:B1-30000-363694-s3087) | round 3 | product, sum, worst | 0.545 | 60 | 0.54 | 0.04 | 1,179 | 12 | 0.31 | messages, handover, partner search, upkeep |
+| [s4008 s](run:B1-30000-645972-s4008) | round 3, strongest first | product, sum, worst | 0.545 | 39 | 0.25 | 0.17 | 691 | 14 | 0.40 | messages, gifts |
+| [s3057](run:B1-30000-38aee9-s3057) | round 3 | product, worst | 0.541 | 16 | 0.14 | 0.07 | 597 | 11 | 0.26 | messages, partner search, mixing |
+| [s3022](run:B1-30000-298337-s3022) | round 3 | product, worst | 0.537 | 45 | 0.22 | 0.07 | 199 | 9 | 0.25 | messages, partner search |
+| [s3023](run:B1-30000-b0f6e3-s3023) | round 3 | product, worst | 0.536 | 46 | 0.34 | 0.06 | 955 | 22 | 0.19 | messages, gifts, upkeep |
+| [s3008](run:B1-30000-e19f2d-s3008) | round 3 | product | 0.527 | 67 | 0.62 | 0.14 | 947 | 24 | 0.01 | messages, gifts, partner search, revolutions |
+| [s3024](run:B1-30000-f05874-s3024) | round 3 | product, worst | 0.527 | 51 | 0.44 | 0.11 | 878 | 12 | 0.12 | messages, gifts, handover, upkeep, revolutions |
+| [s3054](run:B1-30000-d9254e-s3054) | round 3 | product, sum | 0.519 | 20 | 0.63 | 0.05 | 224 | 34 | 0.07 | messages, partner search, upkeep |
+| [s4006 s](run:B1-30000-8526cf-s4006) | round 3, strongest first | sum | 0.517 | 10 | 0.51 | 0.07 | 940 | 30 | 0.12 | messages, gifts, handover, upkeep, revolutions |
+| [s3064](run:B1-30000-a6a7ec-s3064) | round 3 | sum | 0.516 | 56 | 0.13 | 0.10 | 232 | 2,072 | 0.09 | messages, handover, partner search |
+| [s3051](run:B1-30000-b5a76a-s3051) | round 3 | sum | 0.513 | 63 | 0.41 | 0.09 | 141 | 4 | 0.14 | messages, gifts, partner search, upkeep, revolutions |
+| [s3005](run:B1-30000-c18a1f-s3005) | round 3 | worst | 0.490 | 26 | 0.51 | 0.08 | 950 | 35 | -0.05 | messages, handover, mixing |
+| [s3058](run:B1-30000-4108dd-s3058) | round 3 | sum | 0.484 | 28 | 0.46 | 0.13 | 142 | 10 | 0.12 | messages, partner search, revolutions |
+| [s3093](run:B1-30000-26a341-s3093) | round 3 | worst | 0.461 | 9 | 0.61 | 0.05 | 207 | 9 | 0.08 | messages, gifts, handover, partner search |
+| [s3016](run:B1-30000-b23381-s3016) | round 3 | sum | 0.437 | 74 | 0.28 | 0.05 | 1,071 | 31 | 0.04 | messages, partner search, upkeep |
 <!-- /table -->
 
-- **Five worlds are among the first 13 of all three orders:** seeds 3042,
-  4006 played strongest first, 3018, 3080 and 3057. Seed 3042 is the
+- **Seven worlds are among the first 13 of all three orders:** seeds 3042,
+  3018, 3080, 3087, 4002 played weakest first, and 4008 played both ways.
+  Seed 3042 is the
   healthiest by the product. The births-only tree gave it a large effective
   population (247) but children little like their parents (0.14). On the
   brain tree its children act almost as their parents (0.95), and it is the
@@ -289,11 +291,11 @@ and its births-only numbers.
   readings put it first: the most generations (2,159) and the line of descent
   reaching furthest into new behaviour (0.26 above the noise). The evolution
   rank puts it 19th, its children faithful copies (an index of 1.00). It just
-  misses the shortlist: it is the 17th by its worst criterion of health, the
-  23rd by the product and the 36th by the sum, since it culls 12% of its
-  tokens in a game and its agents act alike.
+  misses the shortlist: it is the 18th by its worst criterion of health and
+  by the product, and the 32nd by the sum, since it culls 14% of its tokens
+  in an iteration and its agents act alike.
 - **Seed 3092, which meets every one of the author's lines, is not on the
-  shortlist:** it is the 30th by the product, the 31st by the sum and the 31st
+  shortlist:** it is the 29th by the product, the 33rd by the sum and the 31st
   by its worst criterion, and the 44th by evolution
   ([Which worlds are healthy?](which-worlds-are-healthy.md#what-the-orders-show)).
 
@@ -440,16 +442,16 @@ the third in full):
 <!-- table evolutionrank/top -->
 | rank | world | round | score | among the first 10 by | lines beyond luck (z) | novelty above the null | selection strength | heredity | copies by conquest | health's rank | on the shortlist | health filters it out |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | [s4003 s](run:B1-30000-fffc7d-s4003) | round 3, strongest first | 0.779 | product, sum, worst | 21.4 | -0.032 | 0.081 | 0.98 | 58% | 18 | no | — |
-| 2 | [s4002 w](run:B1-30000-5379e2-s4002) | round 3, weakest first | 0.732 | product, sum, worst | 14.3 | -0.021 | 0.068 | 1.00 | 67% | 5 | yes | — |
-| 3 | [s4008 w](run:B1-30000-1cfaa4-s4008) | round 3, weakest first | 0.703 | product, sum, worst | 14.0 | -0.053 | 0.070 | 1.00 | 64% | 8 | yes | — |
-| 4 | [s4007 w](run:B1-30000-04d3eb-s4007) | round 3, weakest first | 0.674 | product, sum, worst | 16.5 | -0.051 | 0.086 | 0.96 | 61% | 80 | no | — |
-| 5 | [s4003 w](run:B1-30000-9efb1d-s4003) | round 3, weakest first | 0.656 | product, sum | 28.1 | -0.102 | 0.072 | 1.00 | 45% | 29 | no | — |
-| 6 | [s4007 s](run:B1-30000-a8a2d2-s4007) | round 3, strongest first | 0.654 | product, sum, worst | 17.4 | -0.056 | 0.084 | 0.96 | 61% | 77 | no | — |
-| 7 | [s4002 s](run:B1-30000-192733-s4002) | round 3, strongest first | 0.639 | product, sum, worst | 14.7 | -0.085 | 0.068 | 1.00 | 66% | 33 | no | — |
-| 8 | [s3037](run:B1-30000-845393-s3037) | round 3 | 0.620 | product, sum | 32.8 | -0.067 | 0.050 | 1.00 | 66% | 74 | no | standing still |
-| 9 | [s3093](run:B1-30000-26a341-s3093) | round 3 | 0.617 | product, worst | 8.1 | -0.087 | 0.091 | 0.98 | 78% | 31 | yes | — |
-| 10 | [s4006 s](run:B1-30000-8526cf-s4006) | round 3, strongest first | 0.596 | product | 15.0 | -0.058 | 0.050 | 0.99 | 45% | 2 | yes | — |
+| 1 | [s4003 s](run:B1-30000-fffc7d-s4003) | round 3, strongest first | 0.779 | product, sum, worst | 21.4 | -0.032 | 0.081 | 0.98 | 58% | 26 | no | — |
+| 2 | [s4002 w](run:B1-30000-5379e2-s4002) | round 3, weakest first | 0.732 | product, sum, worst | 14.3 | -0.021 | 0.068 | 1.00 | 67% | 3 | yes | — |
+| 3 | [s4008 w](run:B1-30000-1cfaa4-s4008) | round 3, weakest first | 0.703 | product, sum, worst | 14.0 | -0.053 | 0.070 | 1.00 | 64% | 4 | yes | — |
+| 4 | [s4007 w](run:B1-30000-04d3eb-s4007) | round 3, weakest first | 0.674 | product, sum, worst | 16.5 | -0.051 | 0.086 | 0.96 | 61% | 75 | no | — |
+| 5 | [s4003 w](run:B1-30000-9efb1d-s4003) | round 3, weakest first | 0.656 | product, sum | 28.1 | -0.102 | 0.072 | 1.00 | 45% | 19 | no | — |
+| 6 | [s4007 s](run:B1-30000-a8a2d2-s4007) | round 3, strongest first | 0.654 | product, sum, worst | 17.4 | -0.056 | 0.084 | 0.96 | 61% | 72 | no | — |
+| 7 | [s4002 s](run:B1-30000-192733-s4002) | round 3, strongest first | 0.639 | product, sum, worst | 14.7 | -0.085 | 0.068 | 1.00 | 66% | 24 | no | — |
+| 8 | [s3037](run:B1-30000-845393-s3037) | round 3 | 0.620 | product, sum | 32.8 | -0.067 | 0.050 | 1.00 | 66% | 73 | no | standing still |
+| 9 | [s3093](run:B1-30000-26a341-s3093) | round 3 | 0.617 | product, worst | 8.1 | -0.087 | 0.091 | 0.98 | 78% | 28 | yes | — |
+| 10 | [s4006 s](run:B1-30000-8526cf-s4006) | round 3, strongest first | 0.596 | product | 15.0 | -0.058 | 0.050 | 0.99 | 45% | 14 | yes | — |
 <!-- /table -->
 
 - **Eight of the first ten play the game a token at a time.** Round 3 drew
@@ -470,7 +472,7 @@ the third in full):
   the round's highest, which says its lines sweep, not that they find
   anything new.
 - **Health and evolution do not go together.** The rank correlation between
-  health's product and the evolution score, over the 82 worlds, is −0.01. The
+  health's product and the evolution score, over the 82 worlds, is 0.02. The
   first ten of each of the evolution rank's three orders together hold 15
   worlds, five of them on the shortlist; the shortlist's other worlds stand
   from 16th to 81st.
@@ -563,11 +565,11 @@ effective population.
 | 36 | [s3098](run:B1-30000-794ae8-s3098) | 0.444 | 36, 43, 33 | 16.3 | -0.102 | 0.073 | 0.90 | 46% | 2,012 (256) | 42 (6, 2,595) | no | — |
 | 37 | [s3061](run:B1-30000-00e3c8-s3061) | 0.442 | 37, 44, 26 | 8.9 | -0.104 | 0.116 | 0.92 | 57% | 3,933 (1,092) | 32 (8, 2,626) | no | — |
 | 38 | [s4004 s](run:B1-30000-2bac4d-s4004) | 0.441 | 38, 32, 42 | 4.5 | -0.046 | 0.140 | 0.90 | 54% | 3,774 (1,392) | 26 (6, 680) | no | — |
-| 39 | [s4008 s](run:B1-30000-645972-s4008) | 0.435 | 39, 33, 53 | 14.2 | -0.137 | 0.061 | 1.00 | 66% | 3,883 (691) | 32 (14, 5,758) | no | — |
+| 39 | [s4008 s](run:B1-30000-645972-s4008) | 0.435 | 39, 33, 53 | 14.2 | -0.137 | 0.061 | 1.00 | 66% | 3,883 (691) | 32 (14, 5,758) | yes | — |
 | 40 | [s3043](run:B1-30000-02ed17-s3043) | 0.435 | 40, 38, 49 | 2.7 | -0.081 | 0.079 | 0.98 | 91% | 2,394 (73) | 663 (904, 2,119) | no | — |
 | 41 | [s3083](run:B1-30000-0d7e0c-s3083) | 0.432 | 41, 51, 39 | 11.1 | -0.127 | 0.078 | 0.96 | 66% | 1,987 (389) | 137 (11, 2,927) | no | — |
-| 42 | [s4004 w](run:B1-30000-17ac6e-s4004) | 0.423 | 42, 30, 45 | 4.2 | -0.018 | 0.138 | 0.89 | 55% | 3,738 (1,309) | 15 (5, 639) | yes | — |
-| 43 | [s3006](run:B1-30000-023c0a-s3006) | 0.419 | 43, 58, 17 | 15.7 | -0.105 | 0.056 | 0.94 | 46% | 1,892 (652) | 113 (59, 4,598) | yes | — |
+| 42 | [s4004 w](run:B1-30000-17ac6e-s4004) | 0.423 | 42, 30, 45 | 4.2 | -0.018 | 0.138 | 0.89 | 55% | 3,738 (1,309) | 15 (5, 639) | no | — |
+| 43 | [s3006](run:B1-30000-023c0a-s3006) | 0.419 | 43, 58, 17 | 15.7 | -0.105 | 0.056 | 0.94 | 46% | 1,892 (652) | 113 (59, 4,598) | no | — |
 | 44 | [s3092](run:B1-30000-7fc03f-s3092) | 0.419 | 44, 55, 36 | 6.1 | -0.126 | 0.084 | 0.96 | 77% | 2,760 (253) | 1,144 (74, 5,441) | no | — |
 | 45 | [s3022](run:B1-30000-298337-s3022) | 0.416 | 45, 37, 50 | 14.6 | -0.103 | 0.124 | 0.87 | 69% | 2,579 (199) | 103 (9, 4,127) | yes | — |
 | 46 | [s3023](run:B1-30000-b0f6e3-s3023) | 0.413 | 46, 53, 29 | 4.9 | -0.018 | 0.048 | 0.96 | 49% | 3,875 (955) | 99 (22, 1,080) | yes | — |
@@ -579,7 +581,7 @@ effective population.
 | 52 | [s3099](run:B1-30000-1ab8a0-s3099) | 0.362 | 52, 21, 74 | 62.1 | -0.042 | 0.019 | 0.97 | 18% | 375 (2,764) | 27 (350, 7,188) | no | standing still |
 | 53 | [s3046](run:B1-30000-27bd64-s3046) | 0.361 | 53, 49, 61 | 6.6 | -0.159 | 0.071 | 1.00 | 51% | 4,198 (1,321) | 173 (51, 1,340) | no | — |
 | 54 | [s3072](run:B1-30000-f05562-s3072) | 0.355 | 54, 39, 58 | 42.0 | -0.043 | 0.046 | 0.81 | 16% | 1,013 (1,894) | 60 (86, 8,571) | no | standing still |
-| 55 | [s3045](run:B1-30000-f6d23f-s3045) | 0.355 | 55, 60, 56 | 1.7 | -0.027 | 0.058 | 0.95 | 51% | 2,874 (1,237) | 202 (490, 850) | yes | — |
+| 55 | [s3045](run:B1-30000-f6d23f-s3045) | 0.355 | 55, 60, 56 | 1.7 | -0.027 | 0.058 | 0.95 | 51% | 2,874 (1,237) | 202 (490, 850) | no | — |
 | 56 | [s3064](run:B1-30000-a6a7ec-s3064) | 0.354 | 56, 69, 40 | 3.8 | -0.089 | 0.069 | 0.94 | 82% | 2,526 (232) | 458 (2,072, 5,115) | yes | — |
 | 57 | [s3059](run:B1-30000-2ec87a-s3059) | 0.326 | 57, 45, 70 | 11.6 | -0.195 | 0.056 | 1.00 | 75% | 2,321 (310) | 93 (12, 3,179) | no | — |
 | 58 | [s3013](run:B1-30000-7f7cd5-s3013) | 0.322 | 58, 57, 54 | 30.6 | -0.131 | 0.072 | 0.85 | 45% | 2,163 (500) | 20 (5, 6,613) | no | — |
@@ -587,7 +589,7 @@ effective population.
 | 60 | [s3087](run:B1-30000-363694-s3087) | 0.317 | 60, 62, 62 | 23.8 | -0.086 | 0.029 | 0.92 | 59% | 4,035 (1,179) | 115 (12, 8,922) | yes | — |
 | 61 | [s3070](run:B1-30000-a4d3a0-s3070) | 0.311 | 61, 27, 76 | 20.3 | -0.228 | 0.065 | 1.00 | 56% | 2,109 (774) | 35 (12, 4,803) | no | — |
 | 62 | [s3020](run:B1-30000-511930-s3020) | 0.303 | 62, 42, 75 | 20.8 | -0.047 | 0.053 | 0.50 | 1% | 837 (826) | 410 (736, 5,038) | no | a star |
-| 63 | [s3051](run:B1-30000-b5a76a-s3051) | 0.302 | 63, 76, 37 | 3.9 | -0.107 | 0.055 | 0.95 | 83% | 2,137 (141) | 44 (4, 420) | no | — |
+| 63 | [s3051](run:B1-30000-b5a76a-s3051) | 0.302 | 63, 76, 37 | 3.9 | -0.107 | 0.055 | 0.95 | 83% | 2,137 (141) | 44 (4, 420) | yes | — |
 | 64 | [s3090](run:B1-30000-05ba40-s3090) | 0.289 | 64, 75, 46 | 3.3 | -0.117 | 0.051 | 0.97 | 77% | 2,590 (14) | 279 (365, 959) | no | — |
 | 65 | [s3066](run:B1-30000-dfd51b-s3066) | 0.278 | 65, 71, 63 | 0.7 | -0.073 | 0.044 | 0.97 | 58% | 3,837 (1,821) | 5,757 (7,585, 8,835) | no | — |
 | 66 | [s3044](run:B1-30000-63827e-s3044) | 0.277 | 66, 20, 79 | 10.9 | +0.022 | 0.110 | 0.26 | 56% | 3,708 (916) | 26 (7, 3,396) | no | — |
@@ -597,8 +599,8 @@ effective population.
 | 70 | [s3065](run:B1-30000-ba3afe-s3065) | 0.265 | 70, 73, 57 | 3.4 | -0.100 | 0.034 | 0.98 | 92% | 2,351 (54) | 689 (1,147, 2,143) | no | — |
 | 71 | [s3033](run:B1-30000-631e49-s3033) | 0.255 | 71, 65, 66 | 0.6 | -0.022 | 0.060 | 0.89 | 52% | 2,628 (1,083) | 649 (988, 1,050) | no | — |
 | 72 | [s3063](run:B1-30000-924e70-s3063) | 0.237 | 72, 56, 67 | 37.2 | -0.178 | 0.083 | 0.78 | 30% | 1,963 (1,053) | 19 (8, 8,339) | no | — |
-| 73 | [s3019](run:B1-30000-b1209a-s3019) | 0.220 | 73, 72, 71 | 2.9 | -0.094 | 0.027 | 0.98 | 88% | 2,317 (101) | 830 (1,526, 3,139) | yes | — |
-| 74 | [s3016](run:B1-30000-b23381-s3016) | 0.217 | 74, 68, 64 | 0.7 | -0.164 | 0.059 | 1.00 | 44% | 1,926 (1,071) | 75 (31, 715) | no | — |
+| 73 | [s3019](run:B1-30000-b1209a-s3019) | 0.220 | 73, 72, 71 | 2.9 | -0.094 | 0.027 | 0.98 | 88% | 2,317 (101) | 830 (1,526, 3,139) | no | — |
+| 74 | [s3016](run:B1-30000-b23381-s3016) | 0.217 | 74, 68, 64 | 0.7 | -0.164 | 0.059 | 1.00 | 44% | 1,926 (1,071) | 75 (31, 715) | yes | — |
 | 75 | [s3018](run:B1-30000-af1e28-s3018) | 0.205 | 75, 78, 68 | 3.6 | -0.125 | 0.082 | 0.74 | 79% | 2,452 (313) | 754 (263, 2,465) | yes | — |
 | 76 | [s3085](run:B1-30000-801b34-s3085) | 0.195 | 76, 77, 69 | 11.5 | -0.087 | 0.028 | 0.79 | 42% | 3,195 (1,303) | 13 (5, 3,058) | no | — |
 | 77 | [s3095](run:B1-30000-3e5856-s3095) | 0.179 | 77, 79, 65 | 2.7 | -0.133 | 0.029 | 0.99 | 49% | 1,372 (1,338) | 509 (1,219, 2,663) | no | — |
@@ -773,6 +775,11 @@ themselves.
   [The evolution rank](#the-evolution-rank).
 
 ## How our view changed
+
+- **10 December 2026: culls of both phases.** Health now counts the culls of
+  both cleanups of an iteration. The shortlist became 20 worlds: seeds 3006,
+  3019, 3045 and 4004 played weakest first left it, seeds 4008 played
+  strongest first, 3016 and 3051 joined. The evolution rank does not change.
 
 - **9 November 2026, later.** Health came to count agents on loops per link
   ([Which worlds are healthy?](which-worlds-are-healthy.md#not-a-tree-and-not-crowded-with-links)).

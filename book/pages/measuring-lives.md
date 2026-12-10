@@ -232,6 +232,7 @@ them had 12 to 23.
 <!-- used the-estate-of-the-dead -->
 - [Where the search stands](where-the-search-stands.md#the-rules-decide-more-than-the-brains)
 - [A screen of random worlds](a-screen-of-random-worlds.md#why-draw-worlds-at-random)
+- [Which worlds are healthy? Three orders](which-worlds-are-healthy.md#few-tokens-culled)
 - [How the drawn settings shape a world](how-the-drawn-settings-shape-a-world.md#in-short)
 - [Candidates for open-ended evolution](candidates-for-open-ended-evolution.md#the-shortlist)
 - [Questioning the mechanics](questioning-the-mechanics.md#the-share-out-lottery)

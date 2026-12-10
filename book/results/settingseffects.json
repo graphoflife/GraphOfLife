@@ -33,22 +33,22 @@
     [
      "health (the six criteria multiplied, as their geometric average)",
      {
-      "text": "`link_upkeep`",
-      "href": "pages/settings.md#link_upkeep"
+      "text": "`redistribution`",
+      "href": "pages/settings.md#redistribution"
      },
-     "0.0024",
-     "0.037",
-     "off: 0.42 (27); paid_only: 0.34 (21); paid_or_used: 0.42 (22)"
+     "0.0019",
+     "0.047",
+     "children: 0.41 (13); local: 0.45 (9); newborns: 0.44 (10); parents: 0.42 (9); poorest: 0.35 (24); uniform: 0.49 (5)"
     ],
     [
      "health (the six criteria multiplied, as their geometric average)",
      {
-      "text": "`redistribution`",
-      "href": "pages/settings.md#redistribution"
+      "text": "`link_upkeep`",
+      "href": "pages/settings.md#link_upkeep"
      },
-     "0.0030",
-     "0.037",
-     "children: 0.40 (13); local: 0.46 (9); newborns: 0.46 (10); parents: 0.42 (9); poorest: 0.34 (24); uniform: 0.49 (5)"
+     "0.0054",
+     "0.068",
+     "off: 0.42 (27); paid_only: 0.34 (21); paid_or_used: 0.42 (22)"
     ],
     [
      "resilient",
@@ -116,9 +116,9 @@
       "text": "`mend_on_death`",
       "href": "pages/settings.md#mend_on_death"
      },
-     "0.0006",
-     "0.015",
-     "false: 0.42 (28); true: 0.68 (42)"
+     "0.0000",
+     "0.001",
+     "false: 0.34 (28); true: 0.69 (42)"
     ],
     [
      "agents (log10 of the median)",
@@ -171,14 +171,14 @@
      "children: 0.45 (13); local: 0.53 (9); newborns: 0.44 (10); parents: 0.42 (9); poorest: 0.32 (24); uniform: 0.36 (5)"
     ],
     [
-     "share of all tokens culled a game",
+     "share of all tokens culled an iteration",
      {
       "text": "`mend_on_death`",
       "href": "pages/settings.md#mend_on_death"
      },
-     "0.0005",
-     "0.012",
-     "false: 0.11 (28); true: 0.04 (42)"
+     "0.0002",
+     "0.005",
+     "false: 0.21 (28); true: 0.06 (42)"
     ],
     [
      "heredity index",
@@ -309,8 +309,8 @@
      },
      "false: 12/43; true: 2/41",
      "0.007",
-     "false: 0.38; true: 0.40",
-     "0.555"
+     "false: 0.40; true: 0.41",
+     "0.860"
     ],
     [
      {
@@ -319,8 +319,8 @@
      },
      "false: 7/37; true: 7/47",
      "0.767",
-     "false: 0.40; true: 0.40",
-     "1.000"
+     "false: 0.41; true: 0.40",
+     "0.882"
     ],
     [
      {
@@ -329,8 +329,8 @@
      },
      "false: 4/18; true: 6/23",
      "1.000",
-     "false: 0.37; true: 0.42",
-     "0.234"
+     "false: 0.39; true: 0.42",
+     "0.318"
     ],
     [
      {
@@ -339,8 +339,8 @@
      },
      "largest: 10/41; lottery: 4/43",
      "0.081",
-     "largest: 0.40; lottery: 0.40",
-     "0.777"
+     "largest: 0.41; lottery: 0.40",
+     "0.540"
     ],
     [
      {
@@ -349,8 +349,8 @@
      },
      "[16, 16, 16, 16, 16]: 1/11; [16, 16, 16, 16]: 3/9; [16, 16, 16]: 0/10; [32, 32, 32, 32, 32]: 3/10; [32, 32, 32, 32]: 1/6; [32, 32, 32]: 1/5; [50, 50, 50, 50, 50]: 3/15; [50, 50, 50, 50]: 1/5; [50, 50, 50]: 1/13",
      "0.621",
-     "[16, 16, 16, 16, 16]: 0.42; [16, 16, 16, 16]: 0.34; [16, 16, 16]: 0.47; [32, 32, 32, 32, 32]: 0.48; [32, 32, 32, 32]: 0.36; [32, 32, 32]: 0.36; [50, 50, 50, 50, 50]: 0.44; [50, 50, 50, 50]: 0.39; [50, 50, 50]: 0.39",
-     "0.301"
+     "[16, 16, 16, 16, 16]: 0.42; [16, 16, 16, 16]: 0.35; [16, 16, 16]: 0.45; [32, 32, 32, 32, 32]: 0.46; [32, 32, 32, 32]: 0.38; [32, 32, 32]: 0.34; [50, 50, 50, 50, 50]: 0.43; [50, 50, 50, 50]: 0.41; [50, 50, 50]: 0.41",
+     "0.215"
     ],
     [
      {
@@ -359,8 +359,8 @@
      },
      "forced: 5/32; mutual: 8/33",
      "0.535",
-     "forced: 0.40; mutual: 0.41",
-     "0.984"
+     "forced: 0.41; mutual: 0.42",
+     "0.837"
     ],
     [
      {
@@ -369,8 +369,8 @@
      },
      "jump: 2/20; off: 1/19; reach: 5/24; walk: 6/21",
      "0.183",
-     "jump: 0.38; off: 0.39; reach: 0.41; walk: 0.40",
-     "0.549"
+     "jump: 0.41; off: 0.40; reach: 0.42; walk: 0.41",
+     "0.785"
     ],
     [
      {
@@ -379,8 +379,8 @@
      },
      "looking: 4/32; random: 9/33",
      "0.214",
-     "looking: 0.40; random: 0.41",
-     "0.656"
+     "looking: 0.40; random: 0.42",
+     "0.508"
     ],
     [
      {
@@ -389,8 +389,8 @@
      },
      "false: 6/43; true: 8/41",
      "0.570",
-     "false: 0.39; true: 0.40",
-     "0.200"
+     "false: 0.40; true: 0.41",
+     "0.386"
     ],
     [
      {
@@ -400,7 +400,7 @@
      "off: 5/32; paid_only: 4/25; paid_or_used: 5/27",
      "1.000",
      "off: 0.42; paid_only: 0.34; paid_or_used: 0.42",
-     "0.002"
+     "0.005"
     ],
     [
      {
@@ -409,8 +409,8 @@
      },
      "false: 5/16; true: 1/11",
      "0.346",
-     "false: 0.36; true: 0.38",
-     "0.383"
+     "false: 0.35; true: 0.39",
+     "0.311"
     ],
     [
      {
@@ -419,8 +419,8 @@
      },
      "false: 7/35; true: 7/49",
      "0.559",
-     "false: 0.38; true: 0.41",
-     "0.045"
+     "false: 0.38; true: 0.42",
+     "0.038"
     ],
     [
      {
@@ -429,8 +429,8 @@
      },
      "0: 1/4; 16: 2/17; 30: 4/21; 4: 6/25; 8: 1/17",
      "0.583",
-     "0: 0.36; 16: 0.40; 30: 0.46; 4: 0.38; 8: 0.41",
-     "0.443"
+     "0: 0.35; 16: 0.40; 30: 0.44; 4: 0.41; 8: 0.41",
+     "0.518"
     ],
     [
      {
@@ -439,8 +439,8 @@
      },
      "false: 5/32; true: 8/48",
      "1.000",
-     "false: 0.40; true: 0.40",
-     "0.804"
+     "false: 0.41; true: 0.41",
+     "0.774"
     ],
     [
      {
@@ -449,8 +449,8 @@
      },
      "false: 8/57; true: 6/27",
      "0.533",
-     "false: 0.42; true: 0.37",
-     "0.111"
+     "false: 0.42; true: 0.38",
+     "0.095"
     ],
     [
      {
@@ -459,8 +459,8 @@
      },
      "false: 7/48; true: 7/36",
      "0.773",
-     "false: 0.40; true: 0.38",
-     "0.189"
+     "false: 0.41; true: 0.39",
+     "0.264"
     ],
     [
      {
@@ -469,8 +469,8 @@
      },
      "0.1: 0/12; 0.2: 11/59; 0.4: 3/13",
      "0.279",
-     "0.1: 0.40; 0.2: 0.40; 0.4: 0.44",
-     "0.545"
+     "0.1: 0.41; 0.2: 0.40; 0.4: 0.45",
+     "0.471"
     ],
     [
      {
@@ -479,8 +479,8 @@
      },
      "0.1: 0/5; 0.2: 14/66; 0.4: 0/6; 0.8: 0/7",
      "0.192",
-     "0.1: 0.38; 0.2: 0.40; 0.4: 0.37; 0.8: 0.42",
-     "0.980"
+     "0.1: 0.33; 0.2: 0.40; 0.4: 0.40; 0.8: 0.42",
+     "0.953"
     ],
     [
      {
@@ -489,8 +489,8 @@
      },
      "0.05: 2/8; 0.1: 11/66; 0.3: 1/10",
      "0.669",
-     "0.05: 0.40; 0.1: 0.40; 0.3: 0.41",
-     "0.957"
+     "0.05: 0.40; 0.1: 0.41; 0.3: 0.38",
+     "0.834"
     ],
     [
      {
@@ -499,8 +499,8 @@
      },
      "0: 6/33; 150: 5/30; 600: 3/21",
      "1.000",
-     "0: 0.40; 150: 0.40; 600: 0.40",
-     "0.754"
+     "0: 0.40; 150: 0.41; 600: 0.41",
+     "0.689"
     ],
     [
      {
@@ -509,8 +509,8 @@
      },
      "0: 2/12; 10: 3/22; 2: 6/27; 5: 3/23",
      "0.847",
-     "0: 0.39; 10: 0.40; 2: 0.39; 5: 0.42",
-     "0.929"
+     "0: 0.41; 10: 0.40; 2: 0.42; 5: 0.41",
+     "0.988"
     ],
     [
      {
@@ -519,8 +519,8 @@
      },
      "children: 3/16; local: 4/13; newborns: 0/10; parents: 2/11; poorest: 3/27; uniform: 2/7",
      "0.397",
-     "children: 0.40; local: 0.46; newborns: 0.46; parents: 0.42; poorest: 0.34; uniform: 0.49",
-     "0.003"
+     "children: 0.41; local: 0.45; newborns: 0.44; parents: 0.42; poorest: 0.35; uniform: 0.49",
+     "0.002"
     ],
     [
      {
@@ -529,8 +529,8 @@
      },
      "largest: 7/31; own: 6/49",
      "0.356",
-     "largest: 0.38; own: 0.42",
-     "0.086"
+     "largest: 0.40; own: 0.42",
+     "0.134"
     ],
     [
      {
@@ -539,8 +539,8 @@
      },
      "end: 6/27; estate: 3/25",
      "0.467",
-     "end: 0.38; estate: 0.38",
-     "0.877"
+     "end: 0.40; estate: 0.39",
+     "0.695"
     ],
     [
      {
@@ -549,8 +549,8 @@
      },
      "0: 6/59; 16: 1/6; 2: 6/6; 4: 1/8; 8: 0/5",
      "0.000",
-     "0: 0.40; 16: 0.50; 4: 0.37; 8: 0.38",
-     "0.101"
+     "0: 0.40; 16: 0.51; 4: 0.38; 8: 0.42",
+     "0.112"
     ]
    ]
   },
@@ -786,7 +786,7 @@
    ]
   },
   "simplicity": {
-   "spearman": 0.08712645586717237,
+   "spearman": 0.043563227933586184,
    "dead_counts": {
     "n": 14,
     "mean": 7.642857142857143,
@@ -822,38 +822,38 @@
     ],
     [
      "s4002",
-     "0.544",
-     "0.442"
+     "0.566",
+     "0.484"
     ],
     [
      "s4003",
-     "0.466",
-     "0.498"
+     "0.490",
+     "0.478"
     ],
     [
      "s4004",
-     "0.345",
-     "0.303"
+     "0.272",
+     "0.200"
     ],
     [
      "s4005",
      "died at 230",
-     "0.373"
+     "0.371"
     ],
     [
      "s4006",
      "died at 1,445",
-     "0.587"
+     "0.517"
     ],
     [
      "s4007",
-     "0.164",
-     "0.197"
+     "0.233",
+     "0.258"
     ],
     [
      "s4008",
-     "0.528",
-     "0.501"
+     "0.555",
+     "0.545"
     ]
    ]
   },
@@ -863,13 +863,13 @@
     "died": 14,
     "health": {
      "n": 70,
-     "mean": 0.39897868296516664,
-     "median": 0.3978668673855791,
-     "sd": 0.10494312313999361,
-     "min": 0.10471492365308838,
-     "max": 0.6056472296657149,
-     "q25": 0.346621354451719,
-     "q75": 0.47669930041014813
+     "mean": 0.4001474417996519,
+     "median": 0.4046621848927624,
+     "sd": 0.10830634493380538,
+     "min": 0.10346631095777598,
+     "max": 0.6184140464069903,
+     "q25": 0.34508067987529334,
+     "q75": 0.48269369060837164
     }
    },
    "E41": {
@@ -877,13 +877,13 @@
     "died": 3,
     "health": {
      "n": 5,
-     "mean": 0.40960649091551826,
-     "median": 0.46570690282081145,
-     "sd": 0.15782461938171777,
-     "min": 0.16442462771100466,
-     "max": 0.5444951300559061,
-     "q25": 0.34529812617423583,
-     "q75": 0.5281076678156333
+     "mean": 0.42321928656848995,
+     "median": 0.49041352334390476,
+     "sd": 0.15939538587417992,
+     "min": 0.23253153849704983,
+     "max": 0.5661136238914491,
+     "q25": 0.2718437420617084,
+     "q75": 0.5551940050483378
     }
    },
    "E42": {
@@ -891,13 +891,13 @@
     "died": 1,
     "health": {
      "n": 7,
-     "mean": 0.41460198558474737,
-     "median": 0.4424045752777941,
-     "sd": 0.1333023698168271,
-     "min": 0.19734654498305917,
-     "max": 0.5873961572305955,
-     "q25": 0.3377826989381561,
-     "q75": 0.4997506118627353
+     "mean": 0.407549673578374,
+     "median": 0.47775268303342117,
+     "sd": 0.13438042258100663,
+     "min": 0.19997510617004316,
+     "max": 0.5445551219922851,
+     "q25": 0.31462527443101407,
+     "q75": 0.5006571274954204
     }
    }
   }
@@ -905,7 +905,7 @@
  "figures": {
   "matrix": {
    "title": "Which settings matter for what",
-   "caption": "Each row is a drawn setting, each column an outcome of the worlds; a cell is bright where the worlds drawn with the setting's different values differ in that outcome more than shuffling the outcome among the worlds would make them differ. Its brightness is how unlikely that is by chance: 1 for a chance of 1 in 10, 2 for 1 in 100, 4.3 for none in 20,000 shuffles. Many cells are tested, so a few are bright by luck alone: the table below gives each its false discovery rate. Whether a world died is tested over all of them; every other outcome over the living. A blank cell was not tested (a setting that cannot matter there, or too few worlds). The columns: died, died; died*, died, valence 2 aside; health, health (the six criteria multiplied, as their geometric average); decent., decentralised; resil., resilient; 3-D, almost three-dimensional; diverse, diverse; uneven, not too even; culls, few tokens culled; agents, agents (log10 of the median); apart, same-position share; Gini, Gini of the tokens; culled, share of all tokens culled a game; hered., heredity index; gener., generations; popul., effective population (log10); novelty, late novelty of the line of descent; fertil., fertility passed on.",
+   "caption": "Each row is a drawn setting, each column an outcome of the worlds; a cell is bright where the worlds drawn with the setting's different values differ in that outcome more than shuffling the outcome among the worlds would make them differ. Its brightness is how unlikely that is by chance: 1 for a chance of 1 in 10, 2 for 1 in 100, 4.3 for none in 20,000 shuffles. Many cells are tested, so a few are bright by luck alone: the table below gives each its false discovery rate. Whether a world died is tested over all of them; every other outcome over the living. A blank cell was not tested (a setting that cannot matter there, or too few worlds). The columns: died, died; died*, died, valence 2 aside; health, health (the six criteria multiplied, as their geometric average); decent., decentralised; resil., resilient; 3-D, almost three-dimensional; diverse, diverse; uneven, not too even; culls, few tokens culled; agents, agents (log10 of the median); apart, same-position share; Gini, Gini of the tokens; culled, share of all tokens culled an iteration; hered., heredity index; gener., generations; popul., effective population (log10); novelty, late novelty of the line of descent; fertil., fertility passed on.",
    "recipe": "**Runs.** Experiment 40's 84 worlds, each with its settings drawn at random by the screen's second sampler (30,000 tokens, 3,000 iterations); 14 died and 70 lived to the end\n\n**Data.** From each world's drawn settings (its plan, `book/experiments/E40.json`, drawn by `gol_screen.py`), and its outcomes: whether it died, and, for the living, its health and numbers (`research/screen/health.json`) and its dossier (`GraphOfLifeRuns/.pilots/screen/candidates/<run>.json`), tested by `research/screen/effects.py` into `research/screen/effects.json`.\n\n1. For each setting, the worlds where it can matter (as the sampler draws it), grouped by its value.\n2. Died: the chi-square statistic of the deaths across the groups; numbers: the Kruskal-Wallis statistic of their ranks.\n3. The share of 20,000 shuffles of the outcome among the worlds whose statistic is at least as large (seed 11): the chance.\n4. The false discovery rate of each chance among all settings tested on that outcome (Benjamini-Hochberg).\n\n**To make it again:** `python3 book_figures.py settingseffects`."
   },
   "deaths": {
@@ -915,7 +915,7 @@
   },
   "simplicity": {
    "title": "Do worlds with more mechanisms switched on do better?",
-   "caption": "Each dot is a living world of Experiment 40, placed by how many of 14 mechanisms it switches on beyond the simplest rules (no messages, no noise inputs, the largest stake wins, no coalitions, no handing over, no gifts, no mending, no mixing, estates shared uniformly, no search, no cap on links, no token in links, no upkeep) and by its health; the bar is the median. Rank correlation 0.09.",
+   "caption": "Each dot is a living world of Experiment 40, placed by how many of 14 mechanisms it switches on beyond the simplest rules (no messages, no noise inputs, the largest stake wins, no coalitions, no handing over, no gifts, no mending, no mixing, estates shared uniformly, no search, no cap on links, no token in links, no upkeep) and by its health; the bar is the median. Rank correlation 0.04.",
    "recipe": "**Runs.** Experiment 40's 84 worlds, each with its settings drawn at random by the screen's second sampler (30,000 tokens, 3,000 iterations); 14 died and 70 lived to the end\n\n**Data.** From each world's drawn settings (its plan, `book/experiments/E40.json`, drawn by `gol_screen.py`), and its outcomes: whether it died, and, for the living, its health and numbers (`research/screen/health.json`) and its dossier (`GraphOfLifeRuns/.pilots/screen/candidates/<run>.json`), tested by `research/screen/effects.py` into `research/screen/effects.json`.\n\n1. Count each world's drawn values that differ from `SIMPLEST` in effects.py.\n2. Plot against its health; the Spearman correlation of the two.\n\n**To make it again:** `python3 book_figures.py settingseffects`."
   }
  }

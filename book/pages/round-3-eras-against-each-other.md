@@ -13,7 +13,7 @@
 Experiment 45 played the brains of round 3's eras against each other in 17
 worlds: the ten the evolution rank puts first
 ([Candidates for open-ended evolution](candidates-for-open-ended-evolution.md)),
-and the five healthiest and the five least healthy that lived. In each world,
+and the five healthiest and the five least healthy that lived, by health as it stood before 10 December 2026, when it began to count the culls of both phases. In each world,
 the brains of [iterations](one-iteration.md "One step of a world's time: a phase of reproduction, then a phase of the game.") 500 to 3,000 played those of 250
 and those of 1,500, six contests a pair, three on each era's world, and three
 eras played themselves: 1,326 contests of 100 iterations. The thesis, written
@@ -258,7 +258,7 @@ in each world on its own.
 The gain does not follow the evolution rank. Over the 17 worlds, Spearman's
 [rank correlation](statistics.md#rank-correlation) of the gain with the
 evolution score is 0.11, and shuffled gains reach that 33 times in 100. Nor
-does the gain follow health (−0.04). In s4002 w, second in the rank, the later
+does the gain follow health (0.05). In s4002 w, second in the rank, the later
 eras lost to the brains of 250 in most contests. But a world's gain is the
 median of six noisy scores, so this test could find only a strong link.
 
@@ -307,13 +307,13 @@ both readings.
     against 1,500, and in those 14 they could not do otherwise;
   - part (3) is undecided: the gain's rank correlation with the evolution
     score is above 0 (0.11) but not beyond chance (*p* = 0.33), and its
-    correlation with health is smaller (−0.04).
+    correlation with health is smaller (0.05).
 - **In the second reading,** on the 14 worlds not played when it was written:
   - part (1) fails: 5 of the 14 score above the narrower band against 250,
     fewer than half;
   - part (2) holds: 10 of the 14 score within the band against 1,500, at least
     two thirds; 2 score above it, and 2 below;
-  - part (3) is undecided: 0.24 with the evolution score (*p* = 0.21), 0.14
+  - part (3) is undecided: 0.24 with the evolution score (*p* = 0.21), 0.18
     with health.
 - **Beside them,** the three worlds played first change nothing. On all 17,
   the second reading finds 7 worlds above the band against 250, 12 within it

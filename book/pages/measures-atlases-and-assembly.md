@@ -934,8 +934,9 @@ A handful of worlds read with care, each after its last game:
 - **B2 at 10,000 tokens**, the ten worlds of B2 in Experiment 16 after
   iteration 1,999, with 3,400 in the median world
   ([Does evolution keep going?](how-to-tell-a-world-that-keeps-evolving.md)).
-- **Round 3**, after iteration 2,999: its five healthiest worlds by the
-  product ([Which worlds are healthy?](which-worlds-are-healthy.md)): s3042,
+- **Round 3**, after iteration 2,999: the five worlds then among the first
+  13 of all three orders of health ([Which worlds are healthy?](which-worlds-are-healthy.md),
+  by health as it stood before 10 December 2026, when it began to count the culls of both phases): s3042,
   s4006 played strongest first, s3018, s3080 and s3057; its densest, s3094,
   with 24.6 links an agent at its end; and its star, s3020, one hub joined to
   every other agent.
@@ -1134,11 +1135,11 @@ world 99.1% of the agents whose shape has a known index sit on the floor
 l(*m*), and no shape that two agents share, of those whose index is known,
 takes more than 9 joins. Set
 against health, the ratio does not follow it. Its rank correlation with the
-product of the six criteria is −0.05, with their sum −0.20 and with the worst
-of them 0.09; shuffling the worlds gives one as strong by chance 66, 8 and 43
+product of the six criteria is 0.02, with their sum −0.16 and with the worst
+of them 0.21; shuffling the worlds gives one as strong by chance 89, 16 and 6
 times in a hundred. The healthiest world, s3042, holds 1.28 times its twin's
 assembly; the five that hold the most over their twins, 2.0 to 3.3 times,
-have a health of 0.23 to 0.40, against its 0.61.
+have a health of 0.24 to 0.42, against its 0.62.
 
 **A cap on links raises it.** The 70 worlds of Experiment 40 that lived are
 each a draw of its own, so each setting can be tested on them as

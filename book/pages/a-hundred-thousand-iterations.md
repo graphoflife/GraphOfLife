@@ -476,13 +476,13 @@ brackets stands the world of round 3 whose rules it plays, which had
 
 | world | place | health | decentralised | resilient | space | diverse | uneven | few culls |
 |---|---|---|---|---|---|---|---|---|
-| s4002 | 19 (5) | 0.486 (0.544) | 0.31 (0.58) | 0.61 (0.66) | 0.58 (0.67) | 0.70 (0.71) | 0.65 (0.62) | 0.27 (0.23) |
-| s4008 | 27 (8) | 0.475 (0.528) | 0.23 (0.38) | 0.59 (0.60) | 0.69 (0.85) | 0.56 (0.60) | 0.78 (0.78) | 0.29 (0.24) |
-| s4003 | 29 (18) | 0.469 (0.498) | 0.73 (0.91) | 0.50 (0.44) | 0.60 (0.68) | 0.51 (0.54) | 0.48 (0.48) | 0.19 (0.22) |
+| s4002 | 18 (3) | 0.508 (0.566) | 0.31 (0.58) | 0.61 (0.66) | 0.58 (0.67) | 0.70 (0.71) | 0.65 (0.62) | 0.35 (0.29) |
+| s4008 | 19 (4) | 0.493 (0.555) | 0.23 (0.38) | 0.59 (0.60) | 0.69 (0.85) | 0.56 (0.60) | 0.78 (0.78) | 0.36 (0.33) |
+| s4003 | 28 (26) | 0.473 (0.478) | 0.73 (0.91) | 0.50 (0.44) | 0.60 (0.68) | 0.51 (0.54) | 0.48 (0.48) | 0.20 (0.17) |
 
-- **In the upper third, none near the top.** The three stand at places 19,
-  27 and 29 of 83. Each is a little less healthy than its world of round
-  3, which stood at 5, 8 and 18.
+- **In the upper third, none near the top.** The three stand at places 18,
+  19 and 28 of 83. Each is a little less healthy than its world of round
+  3, which stands at 3, 4 and 26.
 - **A world of 10,000 tokens is a small copy of the world of 30,000.** It
   has a third of the agents (1,664 against 5,258, 1,741 against 5,205,
   3,108 against 8,936) and the same links an agent (3.8 and 3.8, 3.9 and
@@ -498,7 +498,8 @@ One thing differs from how round 3 was scored. Some of health's readings
 are made from frames, and the frames up to the stop of 23 November were
 deleted. Those readings start where the frames start: 2,899, 3,267 and
 3,312 of 4,000 frames were read. The statistics, which the other readings
-use, are whole.
+use, are whole. The culls are those of both [cleanups](one-iteration.md#cleanup "The end of every phase: only the largest connected piece of the network lives on, and the tokens of the dead are shared out.") of an iteration, as
+health counts them since 10 December (see How our view changed).
 
 ### What this means
 
@@ -678,6 +679,12 @@ are in `research/Plans.md`.
 <!-- /runs -->
 
 ## How our view changed
+
+- **10 December 2026, later still: culls of both phases.** Health's sixth
+  criterion now counts the culls of both cleanups of an iteration, for
+  round 3's worlds too. The three worlds moved from places 19, 27 and 29
+  to 18, 19 and 28, and their worlds of round 3 from 5, 8 and 18 to 3, 4
+  and 26.
 
 - **10 December 2026, later: counted, and one reading corrected.** For a
   few hours this page gave how often a line of descent changed as read from

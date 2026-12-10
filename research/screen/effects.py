@@ -201,7 +201,7 @@ def outcomes(health: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], List[Tuple[s
             ("c_culls", "few tokens culled", False, "living"),
             ("agents", "agents (log10 of the median)", False, "living"),
             ("apart", "same-position share", False, "living"), ("gini", "Gini of the tokens", False, "living"),
-            ("culls", "share of all tokens culled a game", False, "living"),
+            ("culls", "share of all tokens culled an iteration", False, "living"),
             ("heredity", "heredity index", False, "living"), ("generations", "generations", False, "living"),
             ("population", "effective population (log10)", False, "living"),
             ("novelty", "late novelty of the line of descent", False, "living"),

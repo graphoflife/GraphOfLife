@@ -31,13 +31,20 @@ side by side, the worst never above the geometric average, nor that above the
 average.
 
 The sixth criterion is the author's (2026-11-08, 2026-11-09): the share of all
-tokens culled in a game, on average. Culled are the agents the engine removes for
-being cut off from the largest piece of the network ("Culled" in the web app's
-statistics). The starved hold nothing, so every token a game's cleanup shares out
-was a culled agent's, and the run's statistics record it (`redistributed`;
-under link_token it also holds the token of a link between two of the dead, a
-token or two in a game). Counted in tokens, an agent cut off alone at the edge,
-a leaf, weighs little, and a whole branch weighs what it held.
+tokens culled in an iteration, on average. Culled are the agents the engine removes
+for being cut off from the largest piece of the network ("Culled" in the web app's
+statistics). Until 10 December 2026 only the game's cleanup was counted; since then
+both cleanups of an iteration are, at the author's word ("Yes update the health's
+cull criterion"), since a world can cull as much after reproduction as after the
+game. The starved hold nothing, so the tokens a cleanup shares out are the culled
+agents' (`redistributed`), less what else joins its pool (`culled_in`): the upkeep of
+links paid into the estate (upkeep_to = estate, read from the reproduction frame's
+decisions), tokens created there (tokens_created_per_phase without a source) and
+lives bought (buy_life, not recorded: such worlds are refused). Under max_age the
+estates of the old are in it too, and cannot be told apart: such worlds are refused
+as well. Under link_token it also holds the token of a link between two of the
+dead, a token or two. Counted in tokens, an agent cut off alone at the edge, a leaf,
+weighs little, and a whole branch weighs what it held.
 
 A few of the author's measures are left out, each for its reason (DROPPED). A
 world that died has no health: the dead come last, the longest-lived first. The
@@ -113,7 +120,7 @@ MEASURES: List[Dict[str, Any]] = [
     {"key": "gini_random", "criterion": "uneven", "better": "more",
      "name": "Gini of the tokens, over the Gini of tokens dealt out at random at the same mean holding"},
     {"key": "culled_tokens", "criterion": "culls", "better": "less",
-     "name": "share of all tokens culled in a game, with the agents cut off from the largest piece"},
+     "name": "share of all tokens culled in an iteration (both cleanups), with the agents cut off from the largest piece"},
 ]
 #: The author's measures left out, with the reason.
 DROPPED = {"links": "links per agent asked for a range, 3 to 12, and neither more nor fewer is simply better: "
@@ -240,17 +247,18 @@ def random_gini(mean: float) -> float:
     return (mean - 1.0) / (2.0 * mean - 1.0) if mean > 1.0 else 0.0
 
 
-#: What each world's statistics say of its games, kept beside the readings: the runs may be on a drive that is not
-#: plugged in when the worlds are scored again.
+#: What each world's statistics say of its iterations, kept beside the readings: the runs may be on a drive that is
+#: not plugged in when the worlds are scored again. VERSION 2 counts the culls of both phases (10 December 2026);
+#: a kept file of another version is not used.
 GAMES = os.path.join(gol_store.BASE_DIR, ".pilots", "screen", "games")
+GAMES_VERSION = 2
 
 
 def games(run_id: str, tokens: int) -> Dict[int, Dict[str, float]]:
     """
-    Every game of a world, from its statistics: the mean holding after it (tokens a link locks are held by
-    none), the share of all tokens its cleanup culled (`redistributed`: the starved hold nothing), and the share
-    of its agents culled (`nodes` are those left after the cleanup). Read from the run when it can be, and
-    kept; from what was kept when the run cannot be read.
+    Every iteration of a world, from its statistics: the mean holding after its game (tokens a link locks are
+    held by none), the share of all tokens its two cleanups culled, and the share of its agents they culled.
+    Read from the run when it can be, and kept; from what was kept when the run cannot be read.
     """
     kept = os.path.join(GAMES, f"{run_id}.json")
     try:
@@ -259,21 +267,56 @@ def games(run_id: str, tokens: int) -> Dict[int, Dict[str, float]]:
         if not os.path.exists(kept):
             raise
         with open(kept) as f:
-            return {int(t): g for t, g in json.load(f).items()}
+            stored = json.load(f)
+        if stored.get("version") != GAMES_VERSION:
+            raise
+        return {int(t): g for t, g in stored["games"].items()}
     os.makedirs(GAMES, exist_ok=True)
     with open(kept, "w") as f:
-        json.dump(out, f)
+        json.dump({"version": GAMES_VERSION, "games": out}, f)
     return out
 
 
+def culled_in(config: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    What joins a cleanup's pool beside the culled agents' tokens, by the world's settings: tokens created in each
+    cleanup, and whether the reproduction frames have to be read for the upkeep paid into the estate. Refuses a
+    world whose pool holds what cannot be told apart from the culls (the estates of the old, lives bought).
+    """
+    if int(config.get("max_age") or 0) > 0:
+        raise ValueError("under max_age the estates of the old join the pool with the culled agents' tokens, and "
+                         "the statistics do not tell them apart")
+    return {"created": 0 if config.get("source", "off") == "node" else int(config.get("tokens_created_per_phase") or 0),
+            "upkeep": config.get("link_upkeep", "off") != "off" and config.get("upkeep_to", "end") == "estate"}
+
+
 def _games(run_id: str, tokens: int) -> Dict[int, Dict[str, float]]:
-    out = {}
+    extra = culled_in(gol_store.load_meta(run_id)["config"])
+    phases: Dict[int, Dict[int, Dict[str, Any]]] = {}
     for r in gol_record.read_stats(run_id):
-        if r["phase"] == 2 and r.get("meanTokens") is not None:
-            before = (r.get("nodes") or 0) + (r.get("starved") or 0) + (r.get("orphaned") or 0) + (r.get("aged") or 0)
-            out[int(r["iteration"])] = {"mean": float(r["meanTokens"]),
-                                        "culled": float(r.get("redistributed") or 0) / tokens,
-                                        "culled_agents": float(r.get("orphaned") or 0) / before if before else 0.0}
+        phases.setdefault(int(r["iteration"]), {})[int(r["phase"])] = r
+    out = {}
+    for t, rows in sorted(phases.items()):
+        game = rows.get(2)
+        if game is None or game.get("meanTokens") is None:
+            continue
+        culled, agents = 0.0, 0.0
+        for phase, r in sorted(rows.items()):
+            pool = float(r.get("redistributed") or 0) - extra["created"]
+            if phase == 1 and extra["upkeep"]:
+                try:
+                    pool -= len(gol_store.read_frame(run_id, 2 * t)["decisions"].get("upkeep", []))
+                except FileNotFoundError:
+                    # A frame that is gone (Experiment 48's first frames): the iteration's culls cannot be read.
+                    culled = None
+                    break
+            culled += max(0.0, pool) / tokens
+            before = (r.get("nodes") or 0) + (r.get("starved") or 0) + (r.get("orphaned") or 0)
+            agents += float(r.get("orphaned") or 0) / before if before else 0.0
+        row = {"mean": float(game["meanTokens"])}
+        if culled is not None:
+            row.update(culled=culled, culled_agents=agents)
+        out[t] = row
     return out
 
 
@@ -304,7 +347,7 @@ def averages(rows: List[Dict[str, Any]], tokens: int, start: int, stop: int,
     if agents:
         out["low"] = float(np.quantile(agents, 0.05))
         out["median_agents"] = float(np.median(agents))
-    played = [g for t, g in (game or {}).items() if start <= t < stop]
+    played = [g for t, g in (game or {}).items() if start <= t < stop and "culled" in g]
     out["culled_tokens"] = float(np.mean([g["culled"] for g in played])) if played else None
     out["culled_agents"] = float(np.mean([g["culled_agents"] for g in played])) if played else None
     return out

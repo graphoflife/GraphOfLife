@@ -56,7 +56,7 @@ finding.
 <!-- figure settingseffects/matrix -->
 ![Which settings matter for what](../figures/settingseffects/matrix.svg)
 
-**Which settings matter for what.** Each row is a drawn setting, each column an outcome of the worlds; a cell is bright where the worlds drawn with the setting's different values differ in that outcome more than shuffling the outcome among the worlds would make them differ. Its brightness is how unlikely that is by chance: 1 for a chance of 1 in 10, 2 for 1 in 100, 4.3 for none in 20,000 shuffles. Many cells are tested, so a few are bright by luck alone: the table below gives each its false discovery rate. Whether a world died is tested over all of them; every other outcome over the living. A blank cell was not tested (a setting that cannot matter there, or too few worlds). The columns: died, died; died*, died, valence 2 aside; health, health (the six criteria multiplied, as their geometric average); decent., decentralised; resil., resilient; 3-D, almost three-dimensional; diverse, diverse; uneven, not too even; culls, few tokens culled; agents, agents (log10 of the median); apart, same-position share; Gini, Gini of the tokens; culled, share of all tokens culled a game; hered., heredity index; gener., generations; popul., effective population (log10); novelty, late novelty of the line of descent; fertil., fertility passed on.
+**Which settings matter for what.** Each row is a drawn setting, each column an outcome of the worlds; a cell is bright where the worlds drawn with the setting's different values differ in that outcome more than shuffling the outcome among the worlds would make them differ. Its brightness is how unlikely that is by chance: 1 for a chance of 1 in 10, 2 for 1 in 100, 4.3 for none in 20,000 shuffles. Many cells are tested, so a few are bright by luck alone: the table below gives each its false discovery rate. Whether a world died is tested over all of them; every other outcome over the living. A blank cell was not tested (a setting that cannot matter there, or too few worlds). The columns: died, died; died*, died, valence 2 aside; health, health (the six criteria multiplied, as their geometric average); decent., decentralised; resil., resilient; 3-D, almost three-dimensional; diverse, diverse; uneven, not too even; culls, few tokens culled; agents, agents (log10 of the median); apart, same-position share; Gini, Gini of the tokens; culled, share of all tokens culled an iteration; hered., heredity index; gener., generations; popul., effective population (log10); novelty, late novelty of the line of descent; fertil., fertility passed on.
 
 > [!example]- How to make this figure
 > **Runs.** Experiment 40's 84 worlds, each with its settings drawn at random by the screen's second sampler (30,000 tokens, 3,000 iterations); 14 died and 70 lived to the end
@@ -78,21 +78,21 @@ The findings, every one with a false discovery rate below 0.1:
 |---|---|---|---|---|
 | died | [`valence`](settings.md#valence) | 0.0001 | 0.002 | 0: 0.10 (59); 16: 0.17 (6); 2: 1.00 (6); 4: 0.12 (8); 8: 0.00 (5) |
 | died | [`allow_gifting`](settings.md#allow_gifting) | 0.0069 | 0.086 | false: 0.28 (43); true: 0.05 (41) |
-| health (the six criteria multiplied, as their geometric average) | [`link_upkeep`](settings.md#link_upkeep) | 0.0024 | 0.037 | off: 0.42 (27); paid_only: 0.34 (21); paid_or_used: 0.42 (22) |
-| health (the six criteria multiplied, as their geometric average) | [`redistribution`](settings.md#redistribution) | 0.0030 | 0.037 | children: 0.40 (13); local: 0.46 (9); newborns: 0.46 (10); parents: 0.42 (9); poorest: 0.34 (24); uniform: 0.49 (5) |
+| health (the six criteria multiplied, as their geometric average) | [`redistribution`](settings.md#redistribution) | 0.0019 | 0.047 | children: 0.41 (13); local: 0.45 (9); newborns: 0.44 (10); parents: 0.42 (9); poorest: 0.35 (24); uniform: 0.49 (5) |
+| health (the six criteria multiplied, as their geometric average) | [`link_upkeep`](settings.md#link_upkeep) | 0.0054 | 0.068 | off: 0.42 (27); paid_only: 0.34 (21); paid_or_used: 0.42 (22) |
 | resilient | [`valence`](settings.md#valence) | 0.0003 | 0.007 | 0: 0.50 (53); 16: 0.49 (5); 4: 0.14 (7); 8: 0.28 (5) |
 | resilient | [`link_search`](settings.md#link_search) | 0.0053 | 0.067 | jump: 0.35 (18); off: 0.45 (18); reach: 0.54 (19); walk: 0.48 (15) |
 | diverse | [`mend_on_death`](settings.md#mend_on_death) | 0.0044 | 0.058 | false: 0.33 (28); true: 0.48 (42) |
 | diverse | [`link_upkeep`](settings.md#link_upkeep) | 0.0046 | 0.058 | off: 0.44 (27); paid_only: 0.29 (21); paid_or_used: 0.49 (22) |
 | not too even | [`redistribution`](settings.md#redistribution) | 0.0028 | 0.062 | children: 0.55 (13); local: 0.76 (9); newborns: 0.71 (10); parents: 0.52 (9); poorest: 0.24 (24); uniform: 0.43 (5) |
 | not too even | [`mix_at_birth`](settings.md#mix_at_birth) | 0.0050 | 0.062 | false: 0.65 (49); true: 0.35 (21) |
-| few tokens culled | [`mend_on_death`](settings.md#mend_on_death) | 0.0006 | 0.015 | false: 0.42 (28); true: 0.68 (42) |
+| few tokens culled | [`mend_on_death`](settings.md#mend_on_death) | 0.0000 | 0.001 | false: 0.34 (28); true: 0.69 (42) |
 | agents (log10 of the median) | [`link_token`](settings.md#link_token) | 0.0000 | 0.001 | false: 3.80 (37); true: 3.47 (33) |
 | agents (log10 of the median) | [`redistribution`](settings.md#redistribution) | 0.0014 | 0.018 | children: 3.40 (13); local: 3.54 (9); newborns: 3.53 (10); parents: 3.52 (9); poorest: 3.82 (24); uniform: 3.77 (5) |
 | same-position share | [`random_input_amount`](settings.md#random_input_amount) | 0.0001 | 0.002 | 0: 0.98 (10); 10: 0.27 (19); 2: 0.49 (21); 5: 0.50 (20) |
 | same-position share | [`mend_on_death`](settings.md#mend_on_death) | 0.0007 | 0.009 | false: 0.29 (28); true: 0.60 (42) |
 | Gini of the tokens | [`redistribution`](settings.md#redistribution) | 0.0001 | 0.002 | children: 0.45 (13); local: 0.53 (9); newborns: 0.44 (10); parents: 0.42 (9); poorest: 0.32 (24); uniform: 0.36 (5) |
-| share of all tokens culled a game | [`mend_on_death`](settings.md#mend_on_death) | 0.0005 | 0.012 | false: 0.11 (28); true: 0.04 (42) |
+| share of all tokens culled an iteration | [`mend_on_death`](settings.md#mend_on_death) | 0.0002 | 0.005 | false: 0.21 (28); true: 0.06 (42) |
 | heredity index | [`mutate_on_replication`](settings.md#mutate_on_replication) | 0.0006 | 0.016 | false: 0.34 (41); true: 0.61 (29) |
 | heredity index | [`valence`](settings.md#valence) | 0.0027 | 0.024 | 0: 0.35 (53); 16: 0.41 (5); 4: 0.67 (7); 8: 0.58 (5) |
 | heredity index | [`mutation_probability`](settings.md#mutation_probability) | 0.0028 | 0.024 | 0.1: 0.83 (5); 0.2: 0.45 (52); 0.4: 0.48 (6); 0.8: 0.16 (7) |
@@ -181,21 +181,21 @@ criterion:
    no cap (false discovery rate 0.007). An agent at its cap can neither take a
    new link nor have a child, so where many agents sit at their cap, [loops](measuring-networks.md#loops "A path through the network that comes back to where it started without using a connection twice.")
    are few and single agents hold whole parts of the world together. Health
-   falls less: a median of 0.37 and 0.38, against 0.40 with no cap and 0.50
-   with a cap of 16 (chance 0.10). The author never liked the cap (it limits
+   hardly follows: a median of 0.38 at a cap of 4 and 0.42 at 8, against 0.40
+   with no cap and 0.51 with a cap of 16 (chance 0.11). The author never liked the cap (it limits
    by rule what the brains should decide), and a cap of 16 seldom binds.
 2. **Links kept by payment alone make a world sick.** Where only paying keeps
    a link ([`link_upkeep`](settings.md#link_upkeep) `paid_only`), the median
-   health is 0.35, against 0.42 with no upkeep and 0.42 where paying or using
-   keeps it (chance 0.002, false discovery rate 0.04). These worlds are also
+   health is 0.34, against 0.42 with no upkeep and 0.42 where paying or using
+   keeps it (chance 0.005, false discovery rate 0.07). These worlds are also
    the least diverse, 0.29 against 0.44 and 0.49 (0.06). Four of them hold 10
    to 28 links an agent: a new link counts as paid for its first iteration,
    so in a world whose agents are nearly all newborns every newborn's links
    stand, and health's agents on loops per link scores those worlds low
    ([Not a tree, and not crowded with links](which-worlds-are-healthy.md#not-a-tree-and-not-crowded-with-links)).
 3. **Estates given to the poorest make worlds even, crowded and less
-   healthy.** Their median health is 0.34, against 0.40 to 0.49 under the
-   other five ways (chance 0.003, false discovery rate 0.04). The [Gini](measuring-tokens.md#the-gini-coefficient-and-the-lorenz-curve "How unequally tokens are held: 0 if every agent holds as many, near 1 if one holds nearly all.") of
+   healthy.** Their median health is 0.35, against 0.41 to 0.49 under the
+   other five ways (chance 0.002, false discovery rate 0.05). The [Gini](measuring-tokens.md#the-gini-coefficient-and-the-lorenz-curve "How unequally tokens are held: 0 if every agent holds as many, near 1 if one holds nearly all.") of
    the tokens has a median of 0.32 where the estate goes to the poorest, 0.36
    where it is shared uniformly, and 0.42 to 0.53 under the other four ways
    (false discovery rate 0.002). Raising the poorest keeps many poor agents
@@ -203,12 +203,12 @@ criterion:
    where the estate goes to the dead agent's children (0.02).
 4. **Mending deaths spares a world its culls, and makes its agents act
    differently.** With [`mend_on_death`](settings.md#mend_on_death) a living
-   world culls a median of 4% of its tokens in a [game](one-iteration.md#phase-2-the-game "The second phase of an iteration: every agent stakes all its tokens on its own node and its neighbours', and every node goes to someone."); without it, 11% (false
-   discovery rate 0.01). The rule says why: without mending, a death that cuts
+   world culls a median of 6% of its tokens in an iteration; without it, 21%
+   (false discovery rate 0.005). The rule says why: without mending, a death that cuts
    the network in two culls everything on the far side of it at once, with all
    it held; with mending, only links that lapse can cut a piece off
    ([Few tokens culled](which-worlds-are-healthy.md#few-tokens-culled)). Its
-   health is 0.41 against 0.38 (chance 0.05, false discovery rate 0.38). The
+   health is 0.42 against 0.38 (chance 0.04, false discovery rate 0.31). The
    diverse criterion's median is 0.48 with mending and 0.33 without (false
    discovery rate 0.06), and the [same-position share](measuring-health.md#the-same-position-share "Of two agents put in the same situation, how often they stake their tokens measurably differently.") 0.60 against 0.29
    (0.009). Why mending makes agents act differently is not yet clear. One
@@ -216,8 +216,8 @@ criterion:
    fewer lines, which act alike.
 5. **Mixing brains at birth makes worlds more even.** Not too even: 0.35 with
    mixing against 0.65 without (false discovery rate 0.06, a finding). Its
-   health, 0.37 against 0.42, and its resilience, 0.36 against 0.49, differ by
-   no more than chance can tell (chances 0.11 and 0.10).
+   health, 0.38 against 0.42, and its resilience, 0.36 against 0.49, differ by
+   no more than chance can tell (chances 0.09 and 0.10).
 6. **How agents search for partners shapes resilience.** Worlds whose agents
    reach, a free jump as long as their tokens allow, score 0.54; walking 0.48;
    no search 0.45; and paid jumps 0.35 (false discovery rate 0.07).
@@ -244,7 +244,7 @@ line of descent keeps moving into new behaviour.
 - **Mutation decides heredity, as it should.** Where brains change only when
   they are copied ([`mutate_on_replication`](settings.md#mutate_on_replication)),
   children act more like their parents: a median heredity index of 0.61,
-  against 0.34 where every brain also changes after every game (false discovery
+  against 0.34 where every brain also changes after every [game](one-iteration.md#phase-2-the-game "The second phase of an iteration: every agent stakes all its tokens on its own node and its neighbours', and every node goes to someone.") (false discovery
   rate 0.02). The more often a brain mutates, the less a child is like its
   parent: 0.83 at a mutation probability of 0.1, 0.16 at 0.8 (0.02). Worlds
   that search by reaching far pass on less too (0.20, against about 0.55 where
@@ -290,23 +290,29 @@ steers at random.
 **A tree of health.** The living worlds are split, step by step, by the one
 drawn value that best divides them into a healthier and a sicker group, so
 long as each group keeps six worlds at least. Its first steps:
-- estates given to the poorest: 24 worlds with a mean health of 0.33; among
-  them, links kept while paid for or used, 8 worlds at 0.40, and of the other
-  16, those with a token in every link, 6 at 0.24;
-- of the other 46 worlds (a mean of 0.44), a cap of 4 links: 6 worlds at 0.35;
-- the 40 left have a mean of 0.45, and the 28 of them that do not keep links
-  only by paying, 0.47: the healthiest group the tree finds.
+- estates given to the poorest: 24 worlds with a mean health of 0.32; among
+  them, links kept while paid for or used, 8 worlds at 0.39, and of the other
+  16, those with a token in every link, 6 at 0.23, without it 10 at 0.33;
+- of the other 46 worlds (a mean of 0.44), those drawn with links' upkeep
+  taken out of the world (`upkeep_to` = end; the value is drawn in every
+  world, and matters only where links pay upkeep): 31 worlds at 0.46, and
+  the 20 of them where an agent's message to itself is its own column
+  (`self_message` = own), 0.49: the healthiest group the tree finds;
+- the other 15, drawn with upkeep paid into the estate, have a mean of
+  0.40; those without handing over, 6 worlds at 0.44, the rest 9 at 0.37.
 
-A tree this small also splits on chance: its first steps agree with the tests
-above, its last (a token in every link, among the worlds of the poorest's
-estates) is no finding.
+A tree this small also splits on chance: its first step agrees with the
+tests above, and none of its later splits (`upkeep_to`, `self_message`,
+`allow_handover`, a token in every link) is a finding. Until 10 December
+2026, when health began to count the culls of both phases, the second step
+was a cap of 4 links.
 
 ## Fewer mechanisms, worse worlds?
 
 <!-- figure settingseffects/simplicity -->
 ![Do worlds with more mechanisms switched on do better?](../figures/settingseffects/simplicity.svg)
 
-**Do worlds with more mechanisms switched on do better?** Each dot is a living world of Experiment 40, placed by how many of 14 mechanisms it switches on beyond the simplest rules (no messages, no noise inputs, the largest stake wins, no coalitions, no handing over, no gifts, no mending, no mixing, estates shared uniformly, no search, no cap on links, no token in links, no upkeep) and by its health; the bar is the median. Rank correlation 0.09.
+**Do worlds with more mechanisms switched on do better?** Each dot is a living world of Experiment 40, placed by how many of 14 mechanisms it switches on beyond the simplest rules (no messages, no noise inputs, the largest stake wins, no coalitions, no handing over, no gifts, no mending, no mixing, estates shared uniformly, no search, no cap on links, no token in links, no upkeep) and by its health; the bar is the median. Rank correlation 0.04.
 
 > [!example]- How to make this figure
 > **Runs and data.** As for the figure *Which settings matter for what* above.
@@ -323,7 +329,7 @@ mechanisms switched on pay for it? They do not. Counting fourteen mechanisms
 mixing, estates other than uniform, search, a cap on links, a token in every
 link, upkeep, and a game in rounds), the drawn worlds switched on 5 to 11. The
 four worlds with only 5 have a mean health of 0.45, the most of any count,
-and the rank correlation of mechanisms with health is 0.09: more mechanisms
+and the rank correlation of mechanisms with health is 0.04: more mechanisms
 go with no more health. No mechanism is needed for a [healthy world](measuring-health.md#the-definition-in-force-health-of-9-november-2026 "A world scored high by health as the author defined it on 9 November 2026: six criteria from fifteen measures, each against round 3's living worlds. Since 11 November health only filters.") in round 3; a
 few ([above](#what-decides-how-healthy-a-living-world-grows)) do harm.
 
@@ -338,17 +344,17 @@ is the world's health, or when it died:
 | draw | weakest first | strongest first |
 |---|---|---|
 | s4001 | died at 144 | died at 387 |
-| s4002 | 0.544 | 0.442 |
-| s4003 | 0.466 | 0.498 |
-| s4004 | 0.345 | 0.303 |
-| s4005 | died at 230 | 0.373 |
-| s4006 | died at 1,445 | 0.587 |
-| s4007 | 0.164 | 0.197 |
-| s4008 | 0.528 | 0.501 |
+| s4002 | 0.566 | 0.484 |
+| s4003 | 0.490 | 0.478 |
+| s4004 | 0.272 | 0.200 |
+| s4005 | died at 230 | 0.371 |
+| s4006 | died at 1,445 | 0.517 |
+| s4007 | 0.233 | 0.258 |
+| s4008 | 0.555 | 0.545 |
 <!-- /table -->
 
 - **The order changed little in the worlds that lived.** In the five draws
-  that lived both ways, the two worlds' health differs by 0.03 to 0.11.
+  that lived both ways, the two worlds' health differs by 0.01 to 0.08.
 - **Weakest first lost two worlds that strongest first kept.** Draws 4005 and
   4006 died weakest first and lived strongest first; draw 4001 died both ways.
   So three of eight died weakest first and one strongest first. But two
@@ -413,31 +419,31 @@ only over far longer runs than ours, messages above all
 <!-- table settingseffects/all -->
 | setting | died, by value | chance | median health of the living, by value | chance |
 |---|---|---|---|---|
-| [`allow_gifting`](settings.md#allow_gifting) | false: 12/43; true: 2/41 | 0.007 | false: 0.38; true: 0.40 | 0.555 |
-| [`allow_handover`](settings.md#allow_handover) | false: 7/37; true: 7/47 | 0.767 | false: 0.40; true: 0.40 | 1.000 |
-| [`allow_revolutions`](settings.md#allow_revolutions) | false: 4/18; true: 6/23 | 1.000 | false: 0.37; true: 0.42 | 0.234 |
-| [`contest`](settings.md#contest) | largest: 10/41; lottery: 4/43 | 0.081 | largest: 0.40; lottery: 0.40 | 0.777 |
-| [`hidden_layers`](settings.md#hidden_layers) | [16, 16, 16, 16, 16]: 1/11; [16, 16, 16, 16]: 3/9; [16, 16, 16]: 0/10; [32, 32, 32, 32, 32]: 3/10; [32, 32, 32, 32]: 1/6; [32, 32, 32]: 1/5; [50, 50, 50, 50, 50]: 3/15; [50, 50, 50, 50]: 1/5; [50, 50, 50]: 1/13 | 0.621 | [16, 16, 16, 16, 16]: 0.42; [16, 16, 16, 16]: 0.34; [16, 16, 16]: 0.47; [32, 32, 32, 32, 32]: 0.48; [32, 32, 32, 32]: 0.36; [32, 32, 32]: 0.36; [50, 50, 50, 50, 50]: 0.44; [50, 50, 50, 50]: 0.39; [50, 50, 50]: 0.39 | 0.301 |
-| [`link_consent`](settings.md#link_consent) | forced: 5/32; mutual: 8/33 | 0.535 | forced: 0.40; mutual: 0.41 | 0.984 |
-| [`link_search`](settings.md#link_search) | jump: 2/20; off: 1/19; reach: 5/24; walk: 6/21 | 0.183 | jump: 0.38; off: 0.39; reach: 0.41; walk: 0.40 | 0.549 |
-| [`link_steering`](settings.md#link_steering) | looking: 4/32; random: 9/33 | 0.214 | looking: 0.40; random: 0.41 | 0.656 |
-| [`link_token`](settings.md#link_token) | false: 6/43; true: 8/41 | 0.570 | false: 0.39; true: 0.40 | 0.200 |
-| [`link_upkeep`](settings.md#link_upkeep) | off: 5/32; paid_only: 4/25; paid_or_used: 5/27 | 1.000 | off: 0.42; paid_only: 0.34; paid_or_used: 0.42 | 0.002 |
-| [`mate_pays`](settings.md#mate_pays) | false: 5/16; true: 1/11 | 0.346 | false: 0.36; true: 0.38 | 0.383 |
-| [`mend_on_death`](settings.md#mend_on_death) | false: 7/35; true: 7/49 | 0.559 | false: 0.38; true: 0.41 | 0.045 |
-| [`message_amount`](settings.md#message_amount) | 0: 1/4; 16: 2/17; 30: 4/21; 4: 6/25; 8: 1/17 | 0.583 | 0: 0.36; 16: 0.40; 30: 0.46; 4: 0.38; 8: 0.41 | 0.443 |
-| [`message_prepass`](settings.md#message_prepass) | false: 5/32; true: 8/48 | 1.000 | false: 0.40; true: 0.40 | 0.804 |
-| [`mix_at_birth`](settings.md#mix_at_birth) | false: 8/57; true: 6/27 | 0.533 | false: 0.42; true: 0.37 | 0.111 |
-| [`mutate_on_replication`](settings.md#mutate_on_replication) | false: 7/48; true: 7/36 | 0.773 | false: 0.40; true: 0.38 | 0.189 |
-| [`mutation_noise_std`](settings.md#mutation_noise_std) | 0.1: 0/12; 0.2: 11/59; 0.4: 3/13 | 0.279 | 0.1: 0.40; 0.2: 0.40; 0.4: 0.44 | 0.545 |
-| [`mutation_probability`](settings.md#mutation_probability) | 0.1: 0/5; 0.2: 14/66; 0.4: 0/6; 0.8: 0/7 | 0.192 | 0.1: 0.38; 0.2: 0.40; 0.4: 0.37; 0.8: 0.42 | 0.980 |
-| [`mutation_sparsity`](settings.md#mutation_sparsity) | 0.05: 2/8; 0.1: 11/66; 0.3: 1/10 | 0.669 | 0.05: 0.40; 0.1: 0.40; 0.3: 0.41 | 0.957 |
-| [`n_nodes`](settings.md#n_nodes) | 0: 6/33; 150: 5/30; 600: 3/21 | 1.000 | 0: 0.40; 150: 0.40; 600: 0.40 | 0.754 |
-| [`random_input_amount`](settings.md#random_input_amount) | 0: 2/12; 10: 3/22; 2: 6/27; 5: 3/23 | 0.847 | 0: 0.39; 10: 0.40; 2: 0.39; 5: 0.42 | 0.929 |
-| [`redistribution`](settings.md#redistribution) | children: 3/16; local: 4/13; newborns: 0/10; parents: 2/11; poorest: 3/27; uniform: 2/7 | 0.397 | children: 0.40; local: 0.46; newborns: 0.46; parents: 0.42; poorest: 0.34; uniform: 0.49 | 0.003 |
-| [`self_message`](settings.md#self_message) | largest: 7/31; own: 6/49 | 0.356 | largest: 0.38; own: 0.42 | 0.086 |
-| [`upkeep_to`](settings.md#upkeep_to) | end: 6/27; estate: 3/25 | 0.467 | end: 0.38; estate: 0.38 | 0.877 |
-| [`valence`](settings.md#valence) | 0: 6/59; 16: 1/6; 2: 6/6; 4: 1/8; 8: 0/5 | 0.000 | 0: 0.40; 16: 0.50; 4: 0.37; 8: 0.38 | 0.101 |
+| [`allow_gifting`](settings.md#allow_gifting) | false: 12/43; true: 2/41 | 0.007 | false: 0.40; true: 0.41 | 0.860 |
+| [`allow_handover`](settings.md#allow_handover) | false: 7/37; true: 7/47 | 0.767 | false: 0.41; true: 0.40 | 0.882 |
+| [`allow_revolutions`](settings.md#allow_revolutions) | false: 4/18; true: 6/23 | 1.000 | false: 0.39; true: 0.42 | 0.318 |
+| [`contest`](settings.md#contest) | largest: 10/41; lottery: 4/43 | 0.081 | largest: 0.41; lottery: 0.40 | 0.540 |
+| [`hidden_layers`](settings.md#hidden_layers) | [16, 16, 16, 16, 16]: 1/11; [16, 16, 16, 16]: 3/9; [16, 16, 16]: 0/10; [32, 32, 32, 32, 32]: 3/10; [32, 32, 32, 32]: 1/6; [32, 32, 32]: 1/5; [50, 50, 50, 50, 50]: 3/15; [50, 50, 50, 50]: 1/5; [50, 50, 50]: 1/13 | 0.621 | [16, 16, 16, 16, 16]: 0.42; [16, 16, 16, 16]: 0.35; [16, 16, 16]: 0.45; [32, 32, 32, 32, 32]: 0.46; [32, 32, 32, 32]: 0.38; [32, 32, 32]: 0.34; [50, 50, 50, 50, 50]: 0.43; [50, 50, 50, 50]: 0.41; [50, 50, 50]: 0.41 | 0.215 |
+| [`link_consent`](settings.md#link_consent) | forced: 5/32; mutual: 8/33 | 0.535 | forced: 0.41; mutual: 0.42 | 0.837 |
+| [`link_search`](settings.md#link_search) | jump: 2/20; off: 1/19; reach: 5/24; walk: 6/21 | 0.183 | jump: 0.41; off: 0.40; reach: 0.42; walk: 0.41 | 0.785 |
+| [`link_steering`](settings.md#link_steering) | looking: 4/32; random: 9/33 | 0.214 | looking: 0.40; random: 0.42 | 0.508 |
+| [`link_token`](settings.md#link_token) | false: 6/43; true: 8/41 | 0.570 | false: 0.40; true: 0.41 | 0.386 |
+| [`link_upkeep`](settings.md#link_upkeep) | off: 5/32; paid_only: 4/25; paid_or_used: 5/27 | 1.000 | off: 0.42; paid_only: 0.34; paid_or_used: 0.42 | 0.005 |
+| [`mate_pays`](settings.md#mate_pays) | false: 5/16; true: 1/11 | 0.346 | false: 0.35; true: 0.39 | 0.311 |
+| [`mend_on_death`](settings.md#mend_on_death) | false: 7/35; true: 7/49 | 0.559 | false: 0.38; true: 0.42 | 0.038 |
+| [`message_amount`](settings.md#message_amount) | 0: 1/4; 16: 2/17; 30: 4/21; 4: 6/25; 8: 1/17 | 0.583 | 0: 0.35; 16: 0.40; 30: 0.44; 4: 0.41; 8: 0.41 | 0.518 |
+| [`message_prepass`](settings.md#message_prepass) | false: 5/32; true: 8/48 | 1.000 | false: 0.41; true: 0.41 | 0.774 |
+| [`mix_at_birth`](settings.md#mix_at_birth) | false: 8/57; true: 6/27 | 0.533 | false: 0.42; true: 0.38 | 0.095 |
+| [`mutate_on_replication`](settings.md#mutate_on_replication) | false: 7/48; true: 7/36 | 0.773 | false: 0.41; true: 0.39 | 0.264 |
+| [`mutation_noise_std`](settings.md#mutation_noise_std) | 0.1: 0/12; 0.2: 11/59; 0.4: 3/13 | 0.279 | 0.1: 0.41; 0.2: 0.40; 0.4: 0.45 | 0.471 |
+| [`mutation_probability`](settings.md#mutation_probability) | 0.1: 0/5; 0.2: 14/66; 0.4: 0/6; 0.8: 0/7 | 0.192 | 0.1: 0.33; 0.2: 0.40; 0.4: 0.40; 0.8: 0.42 | 0.953 |
+| [`mutation_sparsity`](settings.md#mutation_sparsity) | 0.05: 2/8; 0.1: 11/66; 0.3: 1/10 | 0.669 | 0.05: 0.40; 0.1: 0.41; 0.3: 0.38 | 0.834 |
+| [`n_nodes`](settings.md#n_nodes) | 0: 6/33; 150: 5/30; 600: 3/21 | 1.000 | 0: 0.40; 150: 0.41; 600: 0.41 | 0.689 |
+| [`random_input_amount`](settings.md#random_input_amount) | 0: 2/12; 10: 3/22; 2: 6/27; 5: 3/23 | 0.847 | 0: 0.41; 10: 0.40; 2: 0.42; 5: 0.41 | 0.988 |
+| [`redistribution`](settings.md#redistribution) | children: 3/16; local: 4/13; newborns: 0/10; parents: 2/11; poorest: 3/27; uniform: 2/7 | 0.397 | children: 0.41; local: 0.45; newborns: 0.44; parents: 0.42; poorest: 0.35; uniform: 0.49 | 0.002 |
+| [`self_message`](settings.md#self_message) | largest: 7/31; own: 6/49 | 0.356 | largest: 0.40; own: 0.42 | 0.134 |
+| [`upkeep_to`](settings.md#upkeep_to) | end: 6/27; estate: 3/25 | 0.467 | end: 0.40; estate: 0.39 | 0.695 |
+| [`valence`](settings.md#valence) | 0: 6/59; 16: 1/6; 2: 6/6; 4: 1/8; 8: 0/5 | 0.000 | 0: 0.40; 16: 0.51; 4: 0.38; 8: 0.42 | 0.112 |
 <!-- /table -->
 
 ## What we learned
@@ -449,7 +455,7 @@ only over far longer runs than ours, messages above all
   43 without. The other deaths came where agents search far, the largest stake
   wins and nobody gives: a combination to test, not yet a finding.
 - **Mending deaths spares a world its culls:** a world that mends culls about
-  a third of the tokens in a game that a world that does not culls.
+  a third of the tokens in an iteration that a world that does not culls.
 - **Mending deaths, and brains without noise, make agents act differently.**
   Noise inputs drown the differences between agents; mending raises them.
 - **Mixing brains at birth makes worlds less resilient and more even;** estates
@@ -495,6 +501,13 @@ group below six worlds, at most three times. `python3 book_figures.py
 settingseffects` draws this page.
 
 ## How our view changed
+
+- **10 December 2026: culls of both phases.** Health's criterion for culled
+  tokens now counts both [cleanups](one-iteration.md#cleanup "The end of every phase: only the largest connected piece of the network lives on, and the tokens of the dead are shared out.") of an iteration, and the tests were run
+  again. Mending's effect on culls grew (6% against 21% of the tokens in an
+  iteration, where it was 4% against 11% in a game); the effects on health of
+  estates to the poorest and of links kept by payment alone remain findings,
+  a little weaker; the tree of health's second step changed (above).
 
 - **9 November 2026, later.** Health came to count agents on loops per link
   as well ([Which worlds are healthy?](which-worlds-are-healthy.md)). Since

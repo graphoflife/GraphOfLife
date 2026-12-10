@@ -19,31 +19,31 @@
     ],
     "culled_tokens": {
      "medians": [
-      0.03532952298850575,
-      0.11437285632183908
+      0.06353752873563219,
+      0.2081806264367816
      ],
-     "chance": 0.0004999750012499375
+     "chance": 9.99950002499875e-05
     },
     "culled_agents": {
      "medians": [
-      0.049394440872690584,
-      0.134915616641129
+      0.08372917605763518,
+      0.21789369803028602
      ],
-     "chance": 0.0010999450027498626
+     "chance": 9.99950002499875e-05
     },
     "worst": {
      "medians": [
       0.5545662800841777,
       0.690409235692784
      ],
-     "chance": 0.0013499325033748313
+     "chance": 0.0010999450027498626
     },
     "deaths": {
      "medians": [
       0.4233317719675612,
       0.398427662203701
      ],
-     "chance": 0.7724113794310284
+     "chance": 0.7705114744262787
     },
     "culled": {
      "medians": [
@@ -57,7 +57,7 @@
       0.3026128537255218,
       0.1363444608629375
      ],
-     "chance": 0.026298685065746712
+     "chance": 0.026698665066746664
     },
     "cull_share": {
      "medians": [
@@ -71,99 +71,99 @@
       0.493978306824701,
       0.5302257850761092
      ],
-     "chance": 0.3833308334583271
+     "chance": 0.3809809509524524
     },
     "width": {
      "medians": [
       1.87276583509744,
       2.5300478594096356
      ],
-     "chance": 0.001399930003499825
+     "chance": 0.0009499525023748813
     },
     "dimension": {
      "medians": [
       3.134131483902718,
       2.8962047722901394
      ],
-     "chance": 0.12044397780110995
+     "chance": 0.11969401529923504
     },
     "agent_cut": {
      "medians": [
       0.11327067381886884,
       0.1694297406349474
      ],
-     "chance": 0.1031948402579871
+     "chance": 0.1007949602519874
     },
     "link_cut": {
      "medians": [
       0.07210540016180111,
       0.13347899562052554
      ],
-     "chance": 0.02119894005299735
+     "chance": 0.02064896755162242
     },
     "core": {
      "medians": [
       0.770506956627983,
       0.7444982115360553
      ],
-     "chance": 0.519774011299435
+     "chance": 0.5161241937903105
     },
     "richest": {
      "medians": [
       0.011227310344827587,
       0.0047902586206896546
      ],
-     "chance": 0.04969751512424379
+     "chance": 0.04714764261786911
     },
     "hub": {
      "medians": [
       0.008745503158086036,
       0.009836515977266948
      ],
-     "chance": 0.4453777311134443
+     "chance": 0.43817809109544525
     },
     "gini": {
      "medians": [
       0.44510850290793613,
       0.3720728554448577
      ],
-     "chance": 0.03289835508224589
+     "chance": 0.03184840757962102
     },
     "agents": {
      "medians": [
       3465.25,
       5393.25
      ],
-     "chance": 0.047897605119744016
+     "chance": 0.048347582620868954
     },
     "effects": {
      "culls": {
       "worlds": 70,
-      "chance": 0.0004999750012499375,
-      "fdr": 0.012499375031248438,
+      "chance": 0.000199990000499975,
+      "fdr": 0.004999750012499375,
       "by": {
        "false": {
         "worlds": 28,
-        "median": 0.11437285632183908
+        "median": 0.2081806264367816
        },
        "true": {
         "worlds": 42,
-        "median": 0.03532952298850575
+        "median": 0.06353752873563219
        }
       }
      },
      "health": {
       "worlds": 70,
-      "chance": 0.04544772761361932,
-      "fdr": 0.3787310634468277,
+      "chance": 0.0375481225938703,
+      "fdr": 0.31290102161558586,
       "by": {
        "false": {
         "worlds": 28,
-        "median": 0.377583711180999
+        "median": 0.37997031026644157
        },
        "true": {
         "worlds": 42,
-        "median": 0.41285944142040176
+        "median": 0.41994128662013586
        }
       }
      },
@@ -313,122 +313,122 @@
     ],
     "culled_tokens": {
      "medians": [
-      0.029245988505747125,
-      0.05584333333333333
+      0.06160352873563219,
+      0.1097594827586207
      ],
-     "chance": 0.14999250037498124
+     "chance": 0.4425778711064447
     },
     "culled_agents": {
      "medians": [
-      0.05311636027998771,
-      0.06726592909441188
+      0.10566703372845249,
+      0.1462826551629385
      ],
-     "chance": 0.312384380780961
+     "chance": 0.5524223788810559
     },
     "worst": {
      "medians": [
       0.41425035360678925,
       0.6454025516937968
      ],
-     "chance": 0.103994800259987
+     "chance": 0.10299485025748713
     },
     "deaths": {
      "medians": [
       0.2180731928221054,
       0.42635814622723367
      ],
-     "chance": 0.04794760261986901
+     "chance": 0.04944752762361882
     },
     "culled": {
      "medians": [
       0.11268354328551992,
       0.1634296412569844
      ],
-     "chance": 0.6557172141392931
+     "chance": 0.6498675066246687
     },
     "starved": {
      "medians": [
       0.10009918268586868,
       0.1934133292995988
      ],
-     "chance": 0.043247837608119594
+     "chance": 0.04614769261536923
     },
     "cull_share": {
      "medians": [
       0.5002134574660005,
       0.4197785108916974
      ],
-     "chance": 0.15299235038248088
+     "chance": 0.1511424428778561
     },
     "births": {
      "medians": [
       0.22725006784099158,
       0.5609929855218813
      ],
-     "chance": 0.04184790760461977
+     "chance": 0.04369781510924454
     },
     "width": {
      "medians": [
       1.485746966059624,
       2.1569136292187605
      ],
-     "chance": 0.31088445577721113
+     "chance": 0.3056347182640868
     },
     "dimension": {
      "medians": [
       4.057747925888026,
       3.003957857481549
      ],
-     "chance": 0.1592420378981051
+     "chance": 0.15739213039348032
     },
     "agent_cut": {
      "medians": [
       0.010302858193984504,
       0.16439135406383337
      ],
-     "chance": 0.09104544772761362
+     "chance": 0.09259537023148842
     },
     "link_cut": {
      "medians": [
       0.007986680337542072,
       0.09887557746657442
      ],
-     "chance": 0.17804109794510276
+     "chance": 0.1719914004299785
     },
     "core": {
      "medians": [
       0.8041735961683526,
       0.7437433811806985
      ],
-     "chance": 0.24808759562021898
+     "chance": 0.2445877706114694
     },
     "richest": {
      "medians": [
       0.026573597701149428,
       0.006192172413793103
      ],
-     "chance": 0.005149742512874356
+     "chance": 0.004849757512124394
     },
     "hub": {
      "medians": [
       0.016611582530039706,
       0.008165362888264457
      ],
-     "chance": 0.31323433828308583
+     "chance": 0.31373431328433576
     },
     "gini": {
      "medians": [
       0.5347030178501094,
       0.4094951106061856
      ],
-     "chance": 0.0010999450027498626
+     "chance": 0.0012499375031248437
     },
     "agents": {
      "medians": [
       3345.5,
       4214.5
      ],
-     "chance": 0.28603569821508923
+     "chance": 0.2912854357282136
     },
     "searching": {
      "jump": {
@@ -467,63 +467,63 @@
     "effects": {
      "culls": {
       "worlds": 70,
-      "chance": 0.4371281435928204,
-      "fdr": 0.810653911748857,
+      "chance": 0.5322233888305584,
+      "fdr": 0.7707114644267785,
       "by": {
        "children": {
         "worlds": 13,
-        "median": 0.03648116091954023
+        "median": 0.0471577356321839
        },
        "local": {
         "worlds": 9,
-        "median": 0.029245988505747125
+        "median": 0.06160352873563219
        },
        "newborns": {
         "worlds": 10,
-        "median": 0.06570744252873563
+        "median": 0.14057374712643678
        },
        "parents": {
         "worlds": 9,
-        "median": 0.14437258620689658
+        "median": 0.15748067816091954
        },
        "poorest": {
         "worlds": 24,
-        "median": 0.09309629310344829
+        "median": 0.11877990229885058
        },
        "uniform": {
         "worlds": 5,
-        "median": 0.05584333333333333
+        "median": 0.10788924137931033
        }
       }
      },
      "health": {
       "worlds": 70,
-      "chance": 0.002999850007499625,
-      "fdr": 0.03749812509374532,
+      "chance": 0.0018999050047497626,
+      "fdr": 0.047497625118744065,
       "by": {
        "children": {
         "worlds": 13,
-        "median": 0.40365835212975054
+        "median": 0.4097314414976661
        },
        "local": {
         "worlds": 9,
-        "median": 0.45661046752247825
+        "median": 0.4511908607482271
        },
        "newborns": {
         "worlds": 10,
-        "median": 0.4550198321624266
+        "median": 0.43760340432302824
        },
        "parents": {
         "worlds": 9,
-        "median": 0.41529485004052274
+        "median": 0.4197860472495426
        },
        "poorest": {
         "worlds": 24,
-        "median": 0.34026611433411225
+        "median": 0.3467151541867556
        },
        "uniform": {
         "worlds": 5,
-        "median": 0.4851554260562488
+        "median": 0.4882166978969876
        }
       }
      },
@@ -818,7 +818,7 @@
      "dimension": 2.976327959998575,
      "width": 2.4259298608598914,
      "agent_cut": 0.13946974066294054,
-     "culled_tokens": 0.05584333333333333,
+     "culled_tokens": 0.10788924137931033,
      "deaths": 0.3682367378685126,
      "births": 0.4271984549780571
     },
@@ -831,7 +831,7 @@
      "dimension": 3.2840475411575825,
      "width": 2.1204148600921546,
      "agent_cut": 0.16640926304307135,
-     "culled_tokens": 0.09309629310344829,
+     "culled_tokens": 0.11877990229885058,
      "deaths": 0.5293262369613435,
      "births": 0.5811230705073294
     },
@@ -844,7 +844,7 @@
      "dimension": 2.9214028351959436,
      "width": 2.2995067961024676,
      "agent_cut": 0.1420201748523426,
-     "culled_tokens": 0.06570744252873563,
+     "culled_tokens": 0.14057374712643678,
      "deaths": 0.5315457842315419,
      "births": 0.6118982916068969
     },
@@ -857,7 +857,7 @@
      "dimension": 2.6891717348278283,
      "width": 2.3801623102578797,
      "agent_cut": 0.18716416239063519,
-     "culled_tokens": 0.14437258620689658,
+     "culled_tokens": 0.15748067816091954,
      "deaths": 0.4394274375698617,
      "births": 0.6549357022318232
     },
@@ -870,7 +870,7 @@
      "dimension": 2.890998464677669,
      "width": 2.0192126770686154,
      "agent_cut": 0.12445985800887148,
-     "culled_tokens": 0.03648116091954023,
+     "culled_tokens": 0.0471577356321839,
      "deaths": 0.27338880647954766,
      "births": 0.2843063943183874
     },
@@ -883,18 +883,18 @@
      "dimension": 4.057747925888026,
      "width": 1.485746966059624,
      "agent_cut": 0.010302858193984504,
-     "culled_tokens": 0.029245988505747125,
+     "culled_tokens": 0.06160352873563219,
      "deaths": 0.2180731928221054,
      "births": 0.22725006784099158
     }
    },
    "rule_tests": {
-    "richest": 0.05209739513024349,
-    "dimension": 0.16264186790660468,
-    "width": 0.7212639368031598,
-    "agent_cut": 0.32423378831058447,
-    "deaths": 0.05174741262936853,
-    "births": 0.0727463626818659
+    "richest": 0.054447277636118195,
+    "dimension": 0.15539223038848057,
+    "width": 0.71986400679966,
+    "agent_cut": 0.3231338433078346,
+    "deaths": 0.0503974801259937,
+    "births": 0.07104644767761611
    },
    "died_all": 14
   },
@@ -905,7 +905,7 @@
     "estates of the dead go",
     "mends its dead",
     "search",
-    "tokens culled a game",
+    "tokens culled an iteration",
     "worst game culled",
     "agents",
     "hours for 3,000 iterations"
@@ -920,7 +920,7 @@
      "evenly over all",
      "yes",
      "jump",
-     "5.6%",
+     "7.3%",
      "53%",
      "11,604",
      "9.4"
@@ -934,7 +934,7 @@
      "to the dead's children",
      "yes",
      "reach",
-     "4.2%",
+     "6.9%",
      "47%",
      "3,021",
      "3.8"
@@ -948,7 +948,7 @@
      "to the dead's children",
      "yes",
      "jump",
-     "1.9%",
+     "3.4%",
      "60%",
      "1,900",
      "0.8"
@@ -962,7 +962,7 @@
      "to the newborns",
      "no",
      "reach",
-     "12.7%",
+     "19.4%",
      "66%",
      "5,010",
      "2.5"
@@ -976,7 +976,7 @@
      "to the newborns",
      "yes",
      "off",
-     "12.4%",
+     "14.2%",
      "63%",
      "1,876",
      "1.6"
@@ -990,7 +990,7 @@
      "evenly over all",
      "yes",
      "off",
-     "0.3%",
+     "0.4%",
      "41%",
      "1,610",
      "0.6"
@@ -1002,42 +1002,42 @@
     "hours": 9.353907694444418,
     "agents": 11604.0,
     "worst": 0.5288432267884323,
-    "culled_tokens": 0.05584333333333333,
+    "culled_tokens": 0.07251326436781608,
     "rank": 1
    },
    "s3018": {
     "hours": 3.751428083333329,
     "agents": 3021.0,
     "worst": 0.4729327781082689,
-    "culled_tokens": 0.0419817356321839,
+    "culled_tokens": 0.06873632183908046,
     "rank": 3
    },
    "s3080": {
     "hours": 0.801068416666668,
     "agents": 1900.5,
     "worst": 0.6007005253940455,
-    "culled_tokens": 0.018973793103448277,
+    "culled_tokens": 0.033667666666666665,
     "rank": 4
    },
    "s3057": {
     "hours": 2.5151570833333423,
     "agents": 5010.5,
     "worst": 0.6577385481661847,
-    "culled_tokens": 0.12731501149425287,
+    "culled_tokens": 0.19354260919540225,
     "rank": 5
    },
    "s3026": {
     "hours": 1.6167481944444477,
     "agents": 1875.5,
     "worst": 0.6308029837648091,
-    "culled_tokens": 0.12369226436781611,
+    "culled_tokens": 0.1420133563218391,
     "rank": 27
    },
    "s3004": {
     "hours": 0.6477847222222227,
     "agents": 1610.0,
     "worst": 0.4079397672826831,
-    "culled_tokens": 0.003414793103448276,
+    "culled_tokens": 0.004255528735632184,
     "rank": 16
    }
   },
@@ -1442,8 +1442,8 @@
  "figures": {
   "roundthree": {
    "title": "What round 3 says about a local repair and a local share-out",
-   "caption": "Each dot is one of the 70 worlds of Experiment 40 that lived to the end of their 3,000 iterations, read from iteration 100 on; the short bar is the median of a column. Top left, on a logarithmic axis: the share of all the world's tokens a game culls, the tokens of agents cut off from the largest piece of the network, for the worlds drawn with mending (a dying agent's former neighbours joined up again in a ring) and those without. Top right: the most of its agents a single game culled. Bottom left: how wide the world is, its typical distance over that of a random network with the same links (on the dashed line, no wider than one). Bottom right, on a logarithmic axis: what the richest agent holds, by where each world's rule sends the tokens of the dead: evenly over all, to the poorest, to this iteration's newborns, to their parents, to the dead agent's own children, or to the nearest living. Every other setting of each world was drawn at random too, so each column mixes many kinds of world.",
-   "recipe": "**Runs.** the worlds of round 3 of the screen of random worlds that lived to the end of their 3,000 iterations (Experiment 40: 30,000 tokens, every setting drawn at random)\n\n**Data.** From each world's averages over iterations 100 to the end, `research/screen/health.json` (from the screen's readings, `research/screen/measures.py`), and each run's own statistics, `GraphOfLifeRuns/<run>/stats.jsonl` (`nodes_before`, `starved`, `orphaned`).\n\n1. Read each living world's averages from `health.json`: `culled_tokens` (the share of all tokens a game's cleanup shares out, every one a culled agent's), `width` and `richest`.\n2. From its `stats.jsonl`, for every game from iteration 100 on, `orphaned` over `nodes_before`: the share of the agents the game culled. Keep the largest.\n3. Group the worlds by their drawn `mend_on_death`, and by `redistribution`.\n4. One dot per world; the bar is the median.\n\n**To make it again:** `python3 book_figures.py localrules`."
+   "caption": "Each dot is one of the 70 worlds of Experiment 40 that lived to the end of their 3,000 iterations, read from iteration 100 on; the short bar is the median of a column. Top left, on a logarithmic axis: the share of all the world's tokens an iteration culls (both cleanups), the tokens of agents cut off from the largest piece of the network, for the worlds drawn with mending (a dying agent's former neighbours joined up again in a ring) and those without. Top right: the most of its agents a single game culled. Bottom left: how wide the world is, its typical distance over that of a random network with the same links (on the dashed line, no wider than one). Bottom right, on a logarithmic axis: what the richest agent holds, by where each world's rule sends the tokens of the dead: evenly over all, to the poorest, to this iteration's newborns, to their parents, to the dead agent's own children, or to the nearest living. Every other setting of each world was drawn at random too, so each column mixes many kinds of world.",
+   "recipe": "**Runs.** the worlds of round 3 of the screen of random worlds that lived to the end of their 3,000 iterations (Experiment 40: 30,000 tokens, every setting drawn at random)\n\n**Data.** From each world's averages over iterations 100 to the end, `research/screen/health.json` (from the screen's readings, `research/screen/measures.py`), and each run's own statistics, `GraphOfLifeRuns/<run>/stats.jsonl` (`nodes_before`, `starved`, `orphaned`).\n\n1. Read each living world's averages from `health.json`: `culled_tokens` (the share of all tokens an iteration's two cleanups take from culled agents), `width` and `richest`.\n2. From its `stats.jsonl`, for every game from iteration 100 on, `orphaned` over `nodes_before`: the share of the agents the game culled. Keep the largest.\n3. Group the worlds by their drawn `mend_on_death`, and by `redistribution`.\n4. One dot per world; the bar is the median.\n\n**To make it again:** `python3 book_figures.py localrules`."
   }
  }
 }

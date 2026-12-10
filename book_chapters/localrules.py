@@ -312,7 +312,7 @@ def localrules(ch: F.Chapter) -> None:
     two = [GREEN, ORANGE]
     rule_names = ["evenly", "poorest", "newborns", "parents", "children", "nearest"]
     charts = [
-        {"title": "tokens culled in a game", "x": {"label": "", "categories": pair},
+        {"title": "tokens culled in an iteration", "x": {"label": "", "categories": pair},
          "y": {"label": "share of all tokens", "log": True, "min": 0.0001, "max": 0.5},
          "series": dots(pair, [[avg(w, "culled_tokens") for w in g] for g in (mend, plain)], two),
          "legend": False, "height": 190},
@@ -335,8 +335,8 @@ def localrules(ch: F.Chapter) -> None:
             title="What round 3 says about a local repair and a local share-out",
             caption=f"Each dot is one of the {len(living)} worlds of Experiment 40 that lived to the end of their "
                     "3,000 iterations, read from iteration 100 on; the short bar is the median of a column. "
-                    "Top left, on a logarithmic axis: the share of all the world's tokens a game culls, the "
-                    "tokens of agents cut off from the largest piece of the network, for the worlds drawn with "
+                    "Top left, on a logarithmic axis: the share of all the world's tokens an iteration culls "
+                    "(both cleanups), the tokens of agents cut off from the largest piece of the network, for the worlds drawn with "
                     "mending (a dying agent's former neighbours joined up again in a ring) and those without. "
                     "Top right: the most of its agents a single game culled. Bottom left: how wide the world "
                     "is, its typical distance over that of a random network with the same links (on the "
@@ -347,7 +347,7 @@ def localrules(ch: F.Chapter) -> None:
                     "too, so each column mixes many kinds of world.",
             recipe=recipe(ROUND_RUNS, ROUND_DATA, [
                 "Read each living world's averages from `health.json`: `culled_tokens` (the share of all tokens "
-                "a game's cleanup shares out, every one a culled agent's), `width` and `richest`.",
+                "an iteration's two cleanups take from culled agents), `width` and `richest`.",
                 "From its `stats.jsonl`, for every game from iteration 100 on, `orphaned` over `nodes_before`: "
                 "the share of the agents the game culled. Keep the largest.",
                 "Group the worlds by their drawn `mend_on_death`, and by `redistribution`.",
@@ -365,7 +365,7 @@ def localrules(ch: F.Chapter) -> None:
                      f"{life['agents']:,.0f}", f"{life['hours']:.1f}"])
     ch.number("table:candidates", {
         "head": ["world", "health's place (product)", "estates of the dead go", "mends its dead", "search",
-                 "tokens culled a game", "worst game culled", "agents", "hours for 3,000 iterations"],
+                 "tokens culled an iteration", "worst game culled", "agents", "hours for 3,000 iterations"],
         "rows": rows})
     ch.number("candidates", {f"s{seed}": {"hours": lives[by_seed[seed]["id"]]["hours"],
                                           "agents": lives[by_seed[seed]["id"]]["agents"],

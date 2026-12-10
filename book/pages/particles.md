@@ -15,7 +15,7 @@
 
 We looked for particles, patterns that keep their identity while what carries
 them is replaced, in twelve worlds (five of [B1](b1-and-b2.md "The first baseline: the algorithm exactly as a new run is offered it.") at 100,000 tokens and its
-largest [star](measuring-networks.md#stars-and-hubs "An agent joined to far more agents than most; a star is a world held together by a single hub."), the five healthiest worlds of round 3, and a world that froze),
+largest [star](measuring-networks.md#stars-and-hubs "An agent joined to far more agents than most; a star is a world held together by a single hub."), five of the healthiest worlds of round 3, and a world that froze),
 with three detectors, each set beside a null and tried on a pattern known to
 be there. No ring of tokens lasts: the circulation of one stretch of games
 correlates with the next's at about 0 (−0.05 to 0.04), where rings planted to
@@ -85,8 +85,9 @@ passing: twelve worlds, each over the last 500 games of its run.
   together by one hub, 1, 3, 4, 5 and 6. Beside them stands the largest star,
   seed 28, whose centre was joined to three agents in four in the games read
   ([Stars](b1-lives-and-wealth.md#stars)).
-- **The five healthiest worlds of round 3**, by the product of their six
-  criteria ([Which worlds are healthy?](which-worlds-are-healthy.md)): s3042,
+- **Five of the healthiest worlds of round 3**, those then among the first
+  13 of all three orders of health ([Which worlds are healthy?](which-worlds-are-healthy.md),
+  by health as it stood before 10 December 2026, when it began to count the culls of both phases): s3042,
   s4006 played strongest first, s3018, s3080 and s3057, each of 30,000 tokens
   with its own [settings](settings.md "One number or switch of a run's rules, fixed before it starts.") drawn at random, read over iterations 2,500 to 2,999.
   Four of them allow gifts and mend the network round the dead, four let
@@ -645,8 +646,8 @@ The page reads twelve worlds, each over the last 500 games of its run:
   `B1-100000-s001`, `-s003`, `-s004`, `-s005` and `-s006`, the first five
   seeds whose best-connected agent is joined to less than a tenth of the
   world, and `B1-100000-s028`, the largest star;
-- the five healthiest worlds of round 3 by the product (iterations 2,500 to
-  2,999): `B1-30000-b82ad0-s3042`, `B1-30000-8526cf-s4006` (played strongest
+- five of the healthiest worlds of round 3, those then among the first 13
+  of all three orders of health (iterations 2,500 to 2,999): `B1-30000-b82ad0-s3042`, `B1-30000-8526cf-s4006` (played strongest
   first), `B1-30000-af1e28-s3018`, `B1-30000-625bc7-s3080` and
   `B1-30000-38aee9-s3057`, whose names begin with "B1" only because a drawn
   world's settings are kept as changes from B1's rules (every setting is

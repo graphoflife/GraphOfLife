@@ -157,27 +157,31 @@ def healthorder(ch: F.Chapter) -> None:
     shares = [v for w in living for v in (w["averages"]["culled_agents"], w["averages"]["culled_tokens"]) if v]
     span = _room(shares, True)
     ch.figure("culls", title="Leaves or branches: what the worlds lose in their culls",
-              x={"label": "share of the agents culled in a game", "log": True, **span},
-              y={"label": "share of all tokens culled in a game", "log": True, **span},
+              x={"label": "share of the agents culled in an iteration", "log": True, **span},
+              y={"label": "share of all tokens culled in an iteration", "log": True, **span},
               series=[{"x": [span["min"], span["max"]], "y": [span["min"], span["max"]], "colour": GREY,
                        "dash": [4, 3], "width": 1},
                       {"x": [w["averages"]["culled_agents"] for w in living],
                        "y": [w["averages"]["culled_tokens"] for w in living], "points": True, "size": 6,
                        "colour": BLUE, "alpha": 0.85}],
               legend=False,
-              caption="Each dot is a living world, averaged over the games from iteration 100 to the end of its run. "
-                      "Across, the share of its agents a game culls (cuts off from the largest piece of the network "
-                      "and removes); up, the share of all the world's tokens those agents held. On the dashed "
+              caption="Each dot is a living world, averaged over the iterations from 100 to the end of its run, both "
+                      "cleanups of an iteration (after reproduction and after the game) added together. "
+                      "Across, the share of its agents an iteration culls (cuts off from the largest piece of the "
+                      "network and removes); up, the share of all the world's tokens those agents held. On the dashed "
                       "diagonal the culled hold as much as the average agent does. Below it they hold less: leaves, "
                       "poor agents cut off at the edge. On it and above, they are whole branches, with all they "
                       "held. Agents that starved are not counted: they hold nothing.",
-              recipe=recipe(RUNS, "each run's own statistics, `GraphOfLifeRuns/<run>/stats.jsonl` (the game phase's "
-                                  "cleanup: `orphaned`, `redistributed`, `nodes`, `starved`), read by "
-                                  "`research/screen/health.py` into `research/screen/health.json`", [
-                  "For every game: the agents culled over the agents just before the cleanup (those left, the "
-                  "starved and the culled), and the tokens shared out by the cleanup over all the world's tokens "
-                  "(the starved hold none, so every token shared out was a culled agent's).",
-                  "Average both over the games from iteration 100 to the end of the run."]))
+              recipe=recipe(RUNS, "each run's own statistics, `GraphOfLifeRuns/<run>/stats.jsonl` (both cleanups of an "
+                                  "iteration: `orphaned`, `redistributed`, `nodes`, `starved`), and, where links' "
+                                  "upkeep is paid into the estate, the upkeep paid in each reproduction phase "
+                                  "(`decisions.upkeep` of its frame), read by `research/screen/health.py` into "
+                                  "`research/screen/health.json`", [
+                  "For every cleanup: the agents culled over the agents just before it (those left, the starved "
+                  "and the culled), and the tokens it shared out, less the upkeep paid into the estate, over all "
+                  "the world's tokens (the starved hold none, so the rest was the culled agents').",
+                  "Add the two cleanups of each iteration, and average over the iterations from 100 to the end "
+                  "of the run."]))
     cut = sorted(living, key=lambda w: w["averages"]["culled_tokens"])
     ch.number("culls", {
         "tokens": F.describe([w["averages"]["culled_tokens"] for w in living]),

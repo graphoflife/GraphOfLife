@@ -315,6 +315,36 @@ def test_a_world_is_averaged_with_the_share_of_its_tokens_each_game_culled():
     assert abs(got["gini_random"] - 1.0) < 1e-12                                 # a random deal's Gini at 3 an agent
 
 
+def test_an_iteration_culls_in_both_cleanups_less_what_else_joins_the_pool():
+    # The author, 10 December 2026: the culls of both phases count. A cleanup's pool also takes the upkeep paid
+    # into the estate (read from the reproduction frame) and tokens created there; neither is a cull.
+    stats = [{"iteration": 5, "phase": 1, "redistributed": 30, "nodes": 90, "starved": 0, "orphaned": 10},
+             {"iteration": 5, "phase": 2, "redistributed": 20, "nodes": 80, "starved": 5, "orphaned": 5,
+              "meanTokens": 4.0},
+             {"iteration": 6, "phase": 1, "redistributed": 10, "nodes": 80, "starved": 0, "orphaned": 0},
+             {"iteration": 6, "phase": 2, "redistributed": 10, "nodes": 80, "starved": 0, "orphaned": 0,
+              "meanTokens": 4.0}]
+    frames = {10: {"decisions": {"upkeep": [[1, 2]] * 4}}}                   # iteration 5's reproduction: 4 paid
+    config = {"link_upkeep": "paid_or_used", "upkeep_to": "estate", "tokens_created_per_phase": 2, "max_age": 0}
+    saved = (HEALTH.gol_record.read_stats, HEALTH.gol_store.load_meta, HEALTH.gol_store.read_frame)
+    HEALTH.gol_record.read_stats = lambda run: stats
+    HEALTH.gol_store.load_meta = lambda run: {"config": config}
+    HEALTH.gol_store.read_frame = lambda run, i: (frames[i] if i in frames else (_ for _ in ()).throw(FileNotFoundError(i)))
+    try:
+        got = HEALTH._games("w", 1000)
+        assert abs(got[5]["culled"] - ((30 - 2 - 4) + (20 - 2)) / 1000) < 1e-12
+        assert abs(got[5]["culled_agents"] - (10 / 100 + 5 / 90)) < 1e-12
+        assert "culled" not in got[6] and got[6]["mean"] == 4.0                 # its reproduction frame is gone
+        config["max_age"] = 50                                                  # the old's estates: not told apart
+        try:
+            HEALTH._games("w", 1000)
+            assert False, "a world with max_age is refused"
+        except ValueError:
+            pass
+    finally:
+        HEALTH.gol_record.read_stats, HEALTH.gol_store.load_meta, HEALTH.gol_store.read_frame = saved
+
+
 def test_agents_on_loops_per_link_is_low_for_a_tree_and_for_a_crowd_of_links():
     # The author, 2026-11-09: links an agent should not be too many, but fewer is not simply better, since at
     # some point the world is a tree. The share of agents in the 2-core over half the links an agent holds:

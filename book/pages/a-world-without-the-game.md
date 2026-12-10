@@ -41,9 +41,9 @@ And in all twelve of those worlds fewer agents were cut off late than
 early. Whether the [brains](the-brain.md "The neural network each agent decides with: inputs about itself and its neighbours, outputs that become its decisions.") got better at anything else was not tested.
 
 None of these worlds is healthy by the notebook's six criteria. The best
-is a still world at place 32 among the 82 living worlds of round 3. And
-the reading showed a gap in the measure: its criterion for culled tokens
-counts the game phase only, and so cannot see a world without the game.
+is a still world at place 30 among the 82 living worlds of round 3. The
+reading showed a gap in the measure, which counted culls in the game
+phase only; since 10 December it counts both phases.
 
 ## What is left without the game
 
@@ -269,28 +269,25 @@ resilient, a space, diverse, uneven, and few tokens culled
 many worlds a world does better than: 1 is the best, near 0 the worst. A
 world's place says how many of round 3's 82 are healthier, plus one.
 
-**One criterion cannot see these worlds.** The sixth criterion counts the
-share of all tokens that are culled in a game. A world without the game
-has no game. All its culls happen in the reproduction phase, the criterion
-sees none of them, and so all 18 worlds get its best score. Read that way,
-the world of seed 8123 would stand at place 2. But in that world 27% of
-all tokens are culled in every iteration, more than in any game of any
-world of round 3 (26% at most). So every world was scored a second time,
-with the tokens culled in a whole iteration, both phases together. The
-world of seed 8123 then stands at place 73.
+**Every cull is counted.** The sixth criterion first counted only the
+tokens culled in a game, and a world without the game has no game: all its
+culls happen in the reproduction phase, so all 18 worlds got its best
+score, and the world of seed 8123 stood at place 2. Since 10 December 2026
+the criterion counts both [cleanups](one-iteration.md#cleanup "The end of every phase: only the largest connected piece of the network lives on, and the tokens of the dead are shared out.") of an iteration, for round 3's worlds
+too (Which worlds are healthy?). The places below are read that way.
 
-The middle world of each kind, by the second score:
+The middle world of each kind:
 
 | kind of world | worlds | best place | middle place | decentralised | resilient | space | diverse | uneven | few culls |
 |---|---|---|---|---|---|---|---|---|---|
-| no link dies unused | 7 | 32 | 68 | 0.11 | 0.17 | 0.77 | 0.15 | 0.92 | 0.78 |
-| unused links die | 11 | 45 | 61 | 0.42 | 0.13 | 0.44 | 0.29 | 0.92 | 0.30 |
-| with the game | 2 | 42 | 57.5 | 0.17 | 0.21 | 0.44 | 0.30 | 0.58 | 0.76 |
+| no link dies unused | 7 | 30 | 66 | 0.11 | 0.17 | 0.77 | 0.15 | 0.92 | 0.87 |
+| unused links die | 11 | 33 | 54 | 0.42 | 0.13 | 0.44 | 0.29 | 0.92 | 0.45 |
+| with the game | 2 | 40 | 56.5 | 0.17 | 0.21 | 0.44 | 0.30 | 0.58 | 0.86 |
 
 - **The best world is a still one.** The world of seed 8101 stands at
-  place 32. The two worlds with the game stand at 42 and 73. The worlds
-  where unused links die stand between 45 and 73, and the relay of seed
-  8124 comes last, at place 83, behind all of round 3.
+  place 30. The two worlds with the game stand at 40 and 73. The worlds
+  where unused links die stand between 33 and 63, and the relay of seed
+  8124 comes nearly last, at place 82.
 - **The still worlds are wide, and their agents are alike.** Their
   networks are 2.7 to 4.6 times as wide as a random network of the same
   size, with a [dimension](measuring-space.md#three-ways-to-measure-a-networks-dimension "How fast the number of agents within a distance grows with the distance: as its square in a plane, its cube in space.") of 2.4 to 3.0, which gives them the best
@@ -301,9 +298,11 @@ The middle world of each kind, by the second score:
   But with two to four links an agent they break easily, and in ten of the
   eleven, 5% to 27% of all tokens are culled in every iteration.
 - **A network can look healthy while nobody in it lasts.** The world of
-  seed 8123 scores well on five criteria: no [hub](measuring-networks.md#stars-and-hubs "An agent joined to far more agents than most; a star is a world held together by a single hub."), hard to cut, wide, a
-  dimension of 2.8. A third of its agents are newborn in every iteration.
-  Its shape is kept while its agents are replaced.
+  seed 8123 scores well on four criteria: no [hub](measuring-networks.md#stars-and-hubs "An agent joined to far more agents than most; a star is a world held together by a single hub."), hard to cut, wide, a
+  dimension of 2.8. It culls 27% of all its tokens in every iteration,
+  which round 3's worlds, counted the same way, match (up to 38%); so it
+  stands at place 33. A third of its agents are newborn in every
+  iteration. Its shape is kept while its agents are replaced.
 
 These worlds play 500 iterations and keep two worlds each, where round 3's
 play 3,000 and keep six. The scores say how a world compares, not that it
@@ -339,12 +338,9 @@ would stay so.
 4. **The world of seed 8117, played longer.** Without gifts and without
    the game, a quarter of its agents are older than 10 and the share was
    rising. Does a lasting core form?
-5. **A health score that counts every cull.** The criterion for culled
-   tokens reads the game phase only. For worlds with the game that misses
-   a part (in the two here, 2.1% and 1.8% of all tokens are culled in a
-   game and 2.5% and 2.2% in a whole iteration). For worlds without the
-   game it misses everything. Counting both phases for every world would
-   mean scoring round 3 again, so it waits for the author's word.
+5. **A health score that counts every cull.** Done on 10 December 2026,
+   at the author's word: the criterion counts both cleanups of an
+   iteration for every world.
 
 <!-- runs E81 -->
 > [!info]- The runs behind this page

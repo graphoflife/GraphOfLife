@@ -1206,7 +1206,7 @@ contests, 65 GB.
   ("about three changes" in s4003's most held step) was wrong and is
   replaced by this count.
 - Health (`python3 research/long/health48.py`, each world alone among
-  round 3's 82): places 19 (s4002), 27 (s4008), 29 (s4003); their worlds
+  round 3's 82): places 18 (s4002), 19 (s4008), 28 (s4003); their worlds
   of round 3 at 30,000 tokens stand at 5, 8, 18. A third of the agents,
   the same links an agent; less wide, less decentralised. The frame
   readings start where the frames start (2,899, 3,267, 3,312 of 4,000

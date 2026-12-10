@@ -24,14 +24,16 @@ Its sections:
 ## From 11 November 2026: health as a filter
 
 From 11 November 2026, health is frozen at the version of 9 November and used
-only as a filter. The filter is four rules of the funnel
+only as a filter. One change came at the author's word on 10 December 2026:
+the criterion *few [tokens](the-world.md#agents-and-tokens "The one thing of value in a world: every agent holds a whole number of them, and their total never changes.") culled* counts both cleanups of an iteration, not
+the game's alone ([Few tokens culled](which-worlds-are-healthy.md#few-tokens-culled)). The filter is four rules of the funnel
 (`research/screen/funnel.py`), and a world is left out at the first it meets:
 - **died:** it did not live to the end of its run;
 - **a star:** one agent is linked to more than half the world, on average.
   That is a far stricter line than the star of
   [Stars and hubs](measuring-networks.md#stars-and-hubs), a hub joined to a
   tenth of the world (`STAR` in `book_chapters/common.py`);
-- **one holding:** 80% or more of the agents hold the same number of [tokens](the-world.md#agents-and-tokens "The one thing of value in a world: every agent holds a whole number of them, and their total never changes.");
+- **one holding:** 80% or more of the agents hold the same number of tokens;
 - **standing still:** its line of descent hardly moves from era to era, and
   two agents of one era hardly act differently, both less than 0.05 above the
   noise.
@@ -47,6 +49,9 @@ world is chosen for what the notebook asks, whether it keeps evolving, and not
 for how healthy it looks.
 
 ## The definition in force: health of 9 November 2026
+
+With one change of 10 December 2026: tokens culled are counted in both
+cleanups of an iteration.
 
 Health of 9 November 2026 scores fifteen measures by the share of round 3's
 living worlds a world beats, and combines six criteria in three orders

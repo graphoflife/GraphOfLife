@@ -81,7 +81,7 @@ Their brains are another matter. The five worlds this plan would play show it:
   between 11 and 263, so chance more than merit decides which line goes on
   ([Why it is not obvious](did-evolution-happen.md#why-it-is-not-obvious)).
 - **Yet their health holds.** Scored over the first and the second half of
-  their runs, 41 of round 3's 82 living worlds stayed as healthy as they were,
+  their runs, 42 of round 3's 82 living worlds stayed as healthy as they were,
   and the median change was nil
   ([Healthier or sicker with time?](which-worlds-are-healthy.md#healthier-or-sicker-with-time)).
   And how unequal a world is depends, more than on any other rule drawn, on
@@ -208,16 +208,18 @@ counts agents on [loops](measuring-networks.md#loops "A path through the network
 
 | world | why this one | health's ranks (product, sum, worst) | agents | median tokens | heredity index | effective population | seconds an iteration | 1,500 iterations |
 |---|---|---|---|---|---|---|---|---|
-| seed 3042 | the healthiest by the product, and among the first 13 of all three orders | 1, 2, 2 | 12,390 | 2 | 0.14 | 247 | 12.0 | 5.0 hours |
-| seed 3018 | third by the product; mixes brains at birth, and allows 8 links an agent at most | 3, 6, 3 | 2,853 | 7 | 0.16 | 263 | 4.7 | 2.0 hours |
-| seed 3080 | the healthiest of the fast worlds | 4, 10, 4 | 2,154 | 8 | 0.34 | 11 | 0.9 | 23 minutes |
-| seed 3057 | sixth by the product; the one of the five that does not mend its dead | 6, 13, 5 | 4,915 | 5 | 0.14 | 11 | 3.0 | 1.2 hours |
-| seed 3026 | evolves the most of the round: 2,159 generations, and its line never comes back | 23, 36, 17 | 2,273 | 9 | 0.30 | 78 | 1.9 | 49 minutes |
+| seed 3042 | the healthiest by the product, and among the first 13 of all three orders | 1, 1, 2 | 12,390 | 2 | 0.14 | 247 | 12.0 | 5.0 hours |
+| seed 3018 | second by the product; mixes brains at birth, and allows 8 links an agent at most | 2, 5, 3 | 2,853 | 7 | 0.16 | 263 | 4.7 | 2.0 hours |
+| seed 3080 | the healthiest of the fast worlds | 5, 7, 5 | 2,154 | 8 | 0.34 | 11 | 0.9 | 23 minutes |
+| seed 3057 | eighth by the product; the one of the five that does not mend its dead | 8, 16, 6 | 4,915 | 5 | 0.14 | 11 | 3.0 | 1.2 hours |
+| seed 3026 | evolves the most of the round: 2,159 generations, and its line never comes back | 18, 32, 18 | 2,273 | 9 | 0.30 | 78 | 1.9 | 49 minutes |
 
 The agents and their median tokens are those of the world kept at iteration
 1,500. The seconds are each world's own, averaged over its iterations 1,500 to
 2,999. The ranks come from [Which worlds are healthy?](which-worlds-are-healthy.md),
-the heredity index and the effective population from
+as they stand since 10 December 2026 (culls of both phases counted; the
+worlds were chosen by the ranks of 9 November), the heredity index and the
+effective population from
 [Candidates for open-ended evolution](candidates-for-open-ended-evolution.md#the-shortlist).
 
 Why iteration 1,500, and not the end of the runs?

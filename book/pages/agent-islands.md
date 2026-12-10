@@ -252,29 +252,29 @@ says how many of those 82 are healthier, plus one.
 | world | place | decentralised | resilient | space | diverse | uneven | few culled |
 |---|---|---|---|---|---|---|---|
 | seed 8038, taken: one island holds 98.5% | 1 | 0.87 | 0.84 | 0.57 | 0.23 | 0.65 | 1.00 |
-| seed 8048, taken | 16 | 0.16 | 0.65 | 0.51 | 0.36 | 0.87 | 1.00 |
-| seed 8010, not taken, stakes alone | 35 | 0.15 | 0.31 | 0.72 | 0.48 | 0.53 | 0.77 |
-| seed 8043, nodes leave | 38 | 0.10 | 0.33 | 0.69 | 0.34 | 0.78 | 0.78 |
-| seed 8037, nodes leave | 38 | 0.12 | 0.28 | 0.80 | 0.43 | 0.55 | 0.75 |
-| seed 8050, no islands | 61 | 0.08 | 0.21 | 0.59 | 0.29 | 0.78 | 0.81 |
-| seed 8049, no islands | 70 | 0.08 | 0.27 | 0.34 | 0.24 | 0.72 | 0.78 |
+| seed 8048, taken | 18 | 0.16 | 0.65 | 0.51 | 0.36 | 0.87 | 1.00 |
+| seed 8010, not taken, stakes alone | 33 | 0.15 | 0.31 | 0.72 | 0.48 | 0.53 | 0.86 |
+| seed 8018, nodes leave | 35 | 0.14 | 0.33 | 0.54 | 0.44 | 0.69 | 0.73 |
+| seed 8037, nodes leave | 38 | 0.12 | 0.28 | 0.80 | 0.43 | 0.55 | 0.86 |
+| seed 8050, no islands | 58 | 0.08 | 0.21 | 0.59 | 0.29 | 0.78 | 0.90 |
+| seed 8049, no islands | 68 | 0.08 | 0.27 | 0.34 | 0.24 | 0.72 | 0.87 |
 
 **One world has the healthiest network of all, and almost nothing left
 to evolve.** The world of seed 8038 would be first among round 3's worlds.
 It holds about 4,750 agents. Its best-linked agent is linked to 0.3% of
 the others, 85% of its agents are in the [2-core](measuring-networks.md#core-trees-and-leaves "What is left of a network when agents with one connection or none are peeled away again and again: the agents on loops or between them."), the loss of one agent or one
 link cuts off 1.6% of the world at most, and its typical distance is 1.84
-times its [random twin](measuring-space.md#the-random-twin-is-a-world-a-space "A network with the same agents and as many links each, wired at random: what a world would be if it were no space at all.")'s. Almost no token is culled in its games. But it is one
+times its [random twin](measuring-space.md#the-random-twin-is-a-world-a-space "A network with the same agents and as many links each, wired at random: what a world would be if it were no space at all.")'s. Almost no token is culled in it. But it is one
 island with two brains. Its score for diversity is 0.23: more than half
 its agents hold the same number of tokens. It is the healthy network the
 author describes, and the opposite of the diversity they ask for with it.
 
 **The three worlds of one brain score last or near it.** Seeds 8008 and
-8027 would be place 82, seed 8002 place 76. In them no two agents in the
+8027 would be places 82 and 80, seed 8002 place 76. In them no two agents in the
 same situation act differently at all.
 
 **The worlds that kept their brains apart are in the middle.** The best
-world that was not taken is seed 8010 (place 35). In it two agents in the
+world that was not taken is seed 8010 (place 33). In it two agents in the
 same situation act differently 96 times in 100, and its typical distance
 is 2.38 times its twin's.
 
@@ -283,16 +283,16 @@ The middle world of each kind:
 | kind of world | worlds | place of the middle world | best place | typical distance over the twin's |
 |---|---|---|---|---|
 | taken | 14 | 73.5 | 1 | 1.81 (1.09 to 3.67) |
-| not taken, nodes do not leave | 18 | 70.5 | 35 | 1.97 (1.30 to 3.33) |
-| nodes leave | 12 | 50.5 | 38 | 2.35 (1.90 to 3.03) |
-| no islands | 2 | 61 and 70 | 61 | 1.35 and 1.76 |
+| not taken, nodes do not leave | 18 | 68.5 | 33 | 1.97 (1.30 to 3.33) |
+| nodes leave | 12 | 51 | 35 | 2.35 (1.90 to 3.03) |
+| no islands | 2 | 58 and 68 | 58 | 1.35 and 1.76 |
 
 - **The worlds where nodes leave are the healthiest kind in the middle.**
   All twelve are wider than both worlds without islands, by the typical
   distance over the twin's. Their islands hold one or two nodes, so this
   is not what islands do. It is what happens when neighbours with the
   same brain do not play against each other for a while.
-- **Eighteen of the 44 island worlds place ahead of both worlds without
+- **Seventeen of the 44 island worlds place ahead of both worlds without
   islands.** Two worlds without islands are a thin comparison.
 - **A taken world is not a [healthy world](measuring-health.md#the-definition-in-force-health-of-9-november-2026 "A world scored high by health as the author defined it on 9 November 2026: six criteria from fifteen measures, each against round 3's living worlds. Since 11 November health only filters.") as a rule.** The middle taken
   world is at place 73.5 of 82. Seed 8038 is the exception.

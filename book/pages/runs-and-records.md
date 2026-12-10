@@ -216,7 +216,7 @@ Every page with a box *The runs behind this page* reads the lab's runs.
 <!-- used the-lab-the-engine-and-pilots -->
 - [Welcome](../README.md#graph-of-life--the-research-notebook)
 - [What this notebook is about](what-this-notebook-is-about.md#how-to-read-a-page-and-how-to-make-it-again)
-- [Where the search stands](where-the-search-stands.md#small-mutations-give-order-not-evolution)
+- [Where the search stands](where-the-search-stands.md#in-short)
 - [A video: Graph of Life, built step by step](the-video-script.md#in-short)
 - [How this notebook is written](how-this-notebook-is-written.md#where-to-go-next)
 - [A screen of random worlds](a-screen-of-random-worlds.md#looked-at-as-if-for-the-first-time)
