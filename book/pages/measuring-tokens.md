@@ -146,7 +146,7 @@ In a settled B1 world of 100,000 tokens the Gini stays near 0.47, between
 <!-- used the-gini-coefficient-and-the-lorenz-curve -->
 - [A screen of random worlds](a-screen-of-random-worlds.md#what-round-3-found)
 - [How the drawn settings shape a world](how-the-drawn-settings-shape-a-world.md#what-decides-how-healthy-a-living-world-grows)
-- [A hundred thousand iterations](a-hundred-thousand-iterations.md#experiment-11-as-planned-on-9-october-2026)
+- [A hundred thousand iterations](a-hundred-thousand-iterations.md#in-short)
 - [What keeps wealth spread?](what-keeps-wealth-spread.md#the-question)
 - [Local rules only](local-rules-only.md#in-short)
 - [Do the brains matter?](do-the-brains-matter.md#where-the-worlds-settle)

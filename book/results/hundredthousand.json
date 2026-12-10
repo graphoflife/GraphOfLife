@@ -1,0 +1,74 @@
+{
+ "chapter": "hundredthousand",
+ "numbers": {
+  "thesis": {
+   "checks": 30,
+   "score": 0.5289033333333333,
+   "low": 0.4274781350390132,
+   "high": 0.6303285316276533,
+   "above": 18,
+   "below": 11,
+   "runs_at_the_end": 3,
+   "verdict": "fails"
+  },
+  "pooled": {
+   "5,000 iterations before, checks from 55,000 (the thesis)": {
+    "checks": 30,
+    "score": 0.5289033333333333,
+    "low": 0.4274781350390132,
+    "high": 0.6303285316276533,
+    "above": 18,
+    "below": 11
+   },
+   "5,000 iterations before, checks 10,000 to 50,000": {
+    "checks": 27,
+    "score": 0.5070259259259259,
+    "low": 0.3994638356784083,
+    "high": 0.6145880161734434,
+    "above": 13,
+    "below": 11
+   },
+   "iteration 5,000, checks 15,000 to 50,000": {
+    "checks": 24,
+    "score": 0.4590416666666667,
+    "low": 0.362107722389442,
+    "high": 0.5559756109438914,
+    "above": 11,
+    "below": 12
+   },
+   "iteration 5,000, checks from 55,000": {
+    "checks": 30,
+    "score": 0.49555333333333335,
+    "low": 0.38723298225267283,
+    "high": 0.6038736844139938,
+    "above": 15,
+    "below": 15
+   },
+   "iteration 50,000, checks from 60,000": {
+    "checks": 27,
+    "score": 0.5696962962962963,
+    "low": 0.4541647712728512,
+    "high": 0.6852278213197412,
+    "above": 15,
+    "below": 11
+   }
+  }
+ },
+ "figures": {
+  "scores": {
+   "title": "Every check of the three runs",
+   "caption": "One panel for each world. Each dot is one check: the share of the agents the later brains held at the end, the mean of four coins. Blue, joined by a line: against the brains of 5,000 iterations before. Orange: against the brains of iteration 5,000. Violet: against the brains of iteration 50,000. The dashed line is a tie. The grey field holds the checks from 55,000 to 100,000; the thesis reads the blue dots in it.",
+   "recipe": "**Runs.** The three runs of Experiment 48 (`python3 gol_lab.py run E48`), each 100,000 iterations at 10,000 tokens, and the 1,128 contests of their readout.\n\n**Data.** From `research/long/e48.json`, which `python3 research/long/e48.py` writes.\n\n1. For each contest, the later era's share of the agents at its end; a coin is the mean of its two contests, which play one deal with the two sides in swapped places.\n2. A check's score against one earlier era is the mean of its four coins.\n3. Draw each run's scores against the iteration of the check, one colour for each kind of earlier era.\n\n**To make it again:** `python3 book_figures.py hundredthousand`."
+  },
+  "held": {
+   "title": "How much of a brain lasts",
+   "caption": "A world's mean brain is the average of every weight over its agents. How much of it is still there later is the cosine between the mean brains of two kept worlds: 1 for the same brain, 0 for two brains with nothing in common. Left: the mean over all pairs of kept worlds from iteration 5,000 on that lie so far apart; its scale ends at 0.3. Right: every kept world against the one 2,500 iterations before it. In s4003 one brain is held for a while, again and again, and then lost; in the other two little or nothing is left after 2,500 iterations.",
+   "recipe": "**Runs.** The three runs of Experiment 48 (`python3 gol_lab.py run E48`), each 100,000 iterations at 10,000 tokens, and the 1,128 contests of their readout.\n\n**Data.** From `research/long/e48.json`, which `python3 research/long/e48.py` writes.\n\n1. For each world kept (one every 2,500 iterations, from 5,000 on), write every agent's brain as one row of all its weights, and average the rows: the mean brain.\n2. The cosine between two mean brains is their inner product over the product of their lengths.\n3. Left: average the cosines of all pairs the same number of iterations apart (lags with fewer than four pairs are left out). Right: the cosine of each kept world with the one before.\n\n**To make it again:** `python3 book_figures.py hundredthousand`."
+  },
+  "course": {
+   "title": "The number of agents, in ten stretches of 10,000 iterations",
+   "caption": "Each dot is a world's mean number of agents after the game over 10,000 iterations. The pale band runs from the fewest to the most agents the world had in that stretch. Every stretch has its booms and its busts, and no stretch differs from the others.",
+   "recipe": "**Runs.** The three runs of Experiment 48 (`python3 gol_lab.py run E48`), each 100,000 iterations at 10,000 tokens, and the 1,128 contests of their readout.\n\n**Data.** From `research/long/e48.json`, which `python3 research/long/e48.py` writes.\n\n1. From each run's `stats.jsonl`, the rows after the game (phase 2): `nodes`, the number of agents.\n2. Over each stretch of 10,000 iterations, the mean, the least and the most.\n\n**To make it again:** `python3 book_figures.py hundredthousand`."
+  }
+ }
+}

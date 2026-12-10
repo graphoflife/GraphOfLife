@@ -2,17 +2,17 @@
  "runs": {
   "s4003 strongest first": {
    "run": "B1-10000-085a32-s4801",
-   "iteration": 67903,
-   "status": "running"
+   "iteration": 100000,
+   "status": "stopped"
   },
   "s4002 weakest first": {
    "run": "B1-10000-f511a5-s4801",
-   "iteration": 90000,
+   "iteration": 100000,
    "status": "stopped"
   },
   "s4008 weakest first": {
    "run": "B1-10000-1cfaa4-s4801",
-   "iteration": 80000,
+   "iteration": 100000,
    "status": "stopped"
   }
  },
@@ -24,10 +24,10 @@
    "high": 0.6145880161734434
   },
   "against 5,000 iterations before, checks from 55,000 (the thesis's)": {
-   "checks": 16,
-   "score": 0.50385,
-   "low": 0.38413350851560457,
-   "high": 0.6235664914843955
+   "checks": 30,
+   "score": 0.5289033333333333,
+   "low": 0.4274781350390132,
+   "high": 0.6303285316276533
   },
   "against iteration 5,000, checks 15,000 to 50,000": {
    "checks": 24,
@@ -36,16 +36,16 @@
    "high": 0.5559756109438914
   },
   "against iteration 5,000, checks from 55,000": {
-   "checks": 15,
-   "score": 0.47252,
-   "low": 0.313376574780872,
-   "high": 0.631663425219128
+   "checks": 30,
+   "score": 0.49555333333333335,
+   "low": 0.38723298225267283,
+   "high": 0.6038736844139938
   },
   "against iteration 50,000, checks from 60,000": {
-   "checks": 13,
-   "score": 0.5530153846153846,
-   "low": 0.3979323037445604,
-   "high": 0.7080984654862088
+   "checks": 27,
+   "score": 0.5696962962962963,
+   "low": 0.4541647712728512,
+   "high": 0.6852278213197412
   }
  },
  "against the founders at 5,000": [

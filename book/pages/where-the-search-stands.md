@@ -9,8 +9,8 @@
 ## In short
 
 This page looks back over the whole notebook. It was written on 3 December
-2026, and its counts were brought up to 5 December: 75 experiments planned,
-65 theses judged, and many studies beside them.
+2026, and its counts were brought up to 10 December: 75 experiments planned,
+66 theses judged, and many studies beside them.
 
 Open-ended evolution has not been found. In every kind of world played,
 the [brains](the-brain.md "The neural network each agent decides with: inputs about itself and its neighbours, outputs that become its decisions.") get better early and then stop. The [game](one-iteration.md#phase-2-the-game "The second phase of an iteration: every agent stakes all its tokens on its own node and its neighbours', and every node goes to someone.") is not used up: rules
@@ -43,26 +43,26 @@ how a world is built, and read what was recorded and never looked at.
 ## How the theses fared
 
 A thesis is written before its runs exist and judged by a line it draws
-itself. Of the 65 judged so far, 21 were confirmed, 36 refuted and 8 left
+itself. Of the 66 judged so far, 21 were confirmed, 37 refuted and 8 left
 undecided.
 
 | | confirmed | refuted | undecided | stopped, withdrawn or not played |
 |---|---|---|---|---|
 | B1 and B2 (1 to 24, 28, 31, 32, 36, 37) | 11 | 16 | 0 | 0 |
 | strategies by hand (29, 30, 33 to 35) | 1 | 4 | 0 | 0 |
-| the random screen and long runs (38 to 48) | 0 | 2 | 1 | 5 |
+| the random screen and long runs (38 to 48) | 0 | 3 | 1 | 4 |
 | since 23 November (49 to 77) | 8 | 11 | 7 | 1 |
 | December (78 to 81) | 1 | 3 | 0 | 0 |
-| **all** | **21** | **36** | **8** | **6** |
+| **all** | **21** | **37** | **8** | **5** |
 
 - **Confirmed:** 7, 8, 9, 12, 13, 16, 19, 20, 22, 29, 36, 37, 65, 67, 68,
   70, 71, 73, 75, 76, 78.
 - **Refuted:** 1 to 6, 10, 14, 15, 17, 18, 21, 24, 28, 30 to 35, 38, 45,
-  49, 53, 54, 56, 57, 58, 62, 64, 72, 74, 77, 79, 80, 81.
+  48, 49, 53, 54, 56, 57, 58, 62, 64, 72, 74, 77, 79, 80, 81.
 - **Undecided:** 46, 50 with 51 (one thesis), 52, 59, 60, 61, 63, 66.
 - **Stopped, withdrawn or not played:** 39 and 44 were withdrawn, 47 was
-  never played, 43 and 69 were stopped, and 48 was stopped and is playing
-  again. Experiments 40 to 42 made no prediction.
+  never played, and 43 and 69 were stopped. Experiments 40 to 42 made no
+  prediction.
 
 Three things stand out.
 
@@ -91,7 +91,7 @@ Three things stand out.
 | B2 | gains go on to about iteration 5,000, ever more slowly | the same page |
 | B2 with brains mixed at birth, 50,000 iterations | climb to 20,000 to 25,000, then wander | [Every era against three](every-era-against-three.md) |
 | round 3, pooled over 17 worlds | by iteration 500; the eras after 1,500 beat it in exactly half | [Did the brains get better?](round-3-eras-against-each-other.md) |
-| round 3's first three by the evolution rank, 100,000 iterations | still playing; so far level with 5,000 iterations before | [A hundred thousand iterations](a-hundred-thousand-iterations.md) |
+| round 3's first three by the evolution rank, 100,000 iterations | by iteration 5,000; in the second half level with 5,000 iterations before (0.529, band 0.427 to 0.630), and with iteration 5,000 itself (0.496) | [A hundred thousand iterations](a-hundred-thousand-iterations.md) |
 | the world of equals | for about 2,000 iterations after it forms | [A world of equals](a-world-of-equals.md) |
 | the world of equals under a head count | no gain over four worlds (0.484); one world gained a way to live in a thin world, and that stopped too | the same page |
 
@@ -112,6 +112,13 @@ No world has passed any part of the test of open-ended evolution
   of what a brain decides, and where it was measured it cost a line about
   a third of its copies within three iterations
   ([Are mutants as fit as their parents?](are-mutants-as-fit-as-their-parents.md)).
+- **A world does not keep its brains.** In three worlds played for
+  100,000 iterations, the brains of two moments 20,000 iterations or more
+  apart have no weight in common. Two of the worlds lose a brain within
+  2,500 iterations. The third holds one brain for up to 10,000 iterations,
+  with nearly every mutant losing, and then loses it too. The mutation
+  draws weights afresh faster than selection holds them
+  ([A hundred thousand iterations](a-hundred-thousand-iterations.md#nothing-of-a-brain-lasts)).
 - **A line's success is mostly its place.** The same agents played again
   with their brains swapped: the place counts for far more than the brain
   (Experiment 52, the same page).
@@ -262,7 +269,7 @@ whose links die, fewer agents were cut off late than early
 | brains mixed at birth | steadier worlds; climb to 20,000 to 25,000, then wander | 17 to 19, 28 |
 | the contest: a lottery, alliances | under the lottery evolution stopped; an alliance spreads over the whole world | [pilots](runs-and-records.md#pilot-worlds "A world made by hand to see whether an idea is worth an experiment, without a thesis or many seeds.") ([Another game](another-game.md)) |
 | more tokens | larger worlds live longer; whether they evolve longer was not read | 46 |
-| more time | level with 5,000 iterations before, so far | 48 |
+| more time | nothing: after 100,000 iterations the brains are level with those of iteration 5,000, and share no weight with those of 20,000 iterations before | 48 |
 | the size of a mutation | small steps give the world of equals, which stands still | 50 to 63 |
 | a step each brain inherits | shrinks to a handful of numbers | 58 |
 | a rule wealth cannot break | the order lasts, does not evolve, and thins | 66 to 77 |
@@ -306,7 +313,9 @@ contact, and rules made local.
   [How far does a difference travel?](how-far-does-a-difference-travel.md),
   [Brains replaced by their average](brains-replaced-by-their-average.md) and
   [One agent in a sea of average agents](one-agent-in-a-sea-of-average-agents.md).
-- Experiment 47 was never played, and Experiment 48 is still playing.
+- Experiment 47 was never played.
+- Experiment 48's frames, 65 GB, were not read: the brain-copy tree of a
+  run of 100,000 iterations, from its restart on.
 
 ## What is asked next
 
@@ -323,16 +332,17 @@ On 3 December 2026 the author chose four directions, in this order:
    as a rule. The notebook leaves it there for now.
 2. **An open economy**: tokens that enter at a source and leave at a sink
    ([A source and a sink](a-source-and-a-sink.md)).
-3. **Reading what exists**: the tests never run, the worlds of long lives,
-   and Experiment 48's hundred thousand iterations when they end.
+3. **Reading what exists**: the tests never run and the worlds of long
+   lives. Experiment 48's hundred thousand iterations ended on 7 December
+   and are read: more time changes nothing.
 4. **The second aim**: rules made local, and how far a difference travels.
 
 ## How this was made
 
 The verdicts are those each experiment's page states; the list above was
 gathered from the pages on 3 December 2026 and checked against them one by
-one, and Experiments 78 to 81 were added on 5 December. Experiment 48's state is read by
-`python3 research/efficient/meta/e48_now.py`. Every number in a section is
+one, Experiments 78 to 81 were added on 5 December, and Experiment 48 on
+10 December. Every number in a section is
 from the page that section links to.
 
 ## How our view changed
@@ -343,3 +353,8 @@ from the page that section links to.
   sections: stakes pooled by family (confirmed by its line, the worlds
   disagree), the simplest world, islands of agents, and a world without
   the game (all three refuted by their lines).
+- **10 December 2026.** Experiment 48 ended and is judged: refuted. Until
+  this day the page counted it as still playing and said its brains were
+  level with their recent past "so far". The section on worlds that gain
+  early and then stop now also says why time does not help: a world's
+  brains share nothing with those of 20,000 iterations before.

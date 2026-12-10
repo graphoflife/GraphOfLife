@@ -1153,3 +1153,61 @@ B1 with the game beside them. 18 played to the end, 5 too slow, 1 died.
   resilient 0.13, culls 0.30.
 - Open for the author: count both phases in the culls criterion for every
   world (round 3 would be scored again).
+
+### Experiment 48: a hundred thousand iterations: do the brains keep getting better? (refuted)
+
+Page `a-hundred-thousand-iterations.md`; reader
+`python3 research/long/e48.py` (`e48.json`); figures
+`python3 book_figures.py hundredthousand`. Played 22 and 23 November and
+26 November to 7 December 2026: the rules of round 3's s4003 strongest
+first, s4002 weakest first and s4008 weakest first, fresh at 10,000
+tokens, seed 4801, 100,000 iterations each; a readout every 5,000
+iterations (four coins against 5,000 iterations before, iteration 5,000
+and iteration 50,000). All three lived. 393 worker-hours of runs, 94 of
+contests, 65 GB.
+
+- Thesis (second half, against 5,000 iterations before, pooled, band above
+  a half): 0.529 (0.427 to 0.630), 30 checks, 18 above a half and 11
+  below. Each world: 0.491 (0.243 to 0.739), 0.502 (0.352 to 0.652),
+  0.594 (0.481 to 0.707). First half: 0.507 (0.399 to 0.615).
+- Against iteration 5,000: 0.459 (0.362 to 0.556) first half, 0.496
+  (0.387 to 0.604) second. Against 50,000: 0.570 (0.454 to 0.685); s4003
+  0.726 (0.495 to 0.957), s4002 0.638 (0.492 to 0.784), s4008 0.345
+  (0.220 to 0.470), the one band of fifteen that misses a half.
+- Founders at 5,000: 1.00, 0.87, 1.00. 878 of 1,104 contests end with one
+  side at 99% or more. Later brains at home 0.514, away 0.513.
+- Ten stretches of 10,000 iterations: agents 2,967 to 3,374, 1,653 to
+  1,725, 1,633 to 1,856; the stretch furthest from the mean of the ten
+  differs by 9%, 2%, 7% in agents, 6%, 1%, 2% in links, 3%, 2%, 4% in the
+  Gini, 1%, 3%, 5% in dimension (2.4 to 2.5, 2.4 to 2.5, 2.7 to 2.9).
+  Booms and busts inside every stretch: 205 to 6,750 agents in s4003; 45
+  agents in s4002 at 66,742.
+- Kept worlds (39 a run from 5,000 on): median age 2 in s4003, 2 to 4 in
+  s4002, 2 or 3 in s4008;
+  oldest agent 23, 49, 53; no agent and no brain id of a kept world was
+  there 2,500 iterations before.
+- Brains as rows of weights (9,459, 12,835, 7,123). Two agents of one kept
+  world: cosine 0.76, 0.71, 0.85. Mean brains of two kept worlds, by lag:
+  2,500: 0.214, 0.001, 0.047; 5,000: 0.066, -0.002, 0.003; 10,000: 0.008,
+  0.002, 0.001; 20,000 or more: -0.001, 0.000, 0.000 (two unrelated rows:
+  about 0.01). s4003: steps from -0.015 to 0.765, above a quarter in 14 of
+  38, four in a row from 37,500 to 47,500. Distance between mean brains
+  does not grow with the lag (exponent 0.01, -0.01, 0.01).
+- The mutation redraws weights (`mutation_sparsity` squared of a brain a
+  mutation: 9%, 1%, 1%). s4008 (mutates in place, 0.2 an iteration):
+  mutation alone leaves 0.007 after 2,500 iterations, 0.047 is left, as
+  after about 300 changes against 500 or more by chance. s4003 at its most
+  held step: about 3 changes in 2,500 iterations.
+- What the brains decide (`python3 research/long/e48_play.py`, 30 agents
+  from each of 20 eras and 30 founders, 240 situations of four kept
+  worlds; distance 0 to 1): a brain and itself 0.05, 0.00, 0.00; two
+  agents of one era 0.27, 0.29, 0.28; of eras 5,000 apart 0.34, 0.34,
+  0.34; 80,000 apart 0.32, 0.34, 0.34; an agent and a founder 0.39, 0.38,
+  0.38; two founders 0.39. No trend with the lag. Yes to a link: founders
+  0.46 to 0.54, every era higher (0.80, 0.85, 0.86 on average). Spreading
+  the stake: era means from 0.03 to 0.93; share staked at home 0.15 to
+  0.66. All three worlds play the lottery (card D2: staking is a fair
+  bet).
+- Not shown: more than one seed; rare situations and messages;
+  gains under about 0.1; a world where the largest stake wins; the brain-copy tree (frames before the restart
+  were deleted; from 17,193, 27,509 and 18,301 on they are there, unread).
