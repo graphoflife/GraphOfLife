@@ -501,6 +501,13 @@ brain's average over the 240 situations:
   in s4003, 27,509 in s4002 and 18,301 in s4008. The reader would have to
   be changed to start in the middle of a run.
 
+- **Health was not scored.** The 120 readings of the kept worlds were
+  made, but health also reads each run's frames from the first on
+  (`research/screen/measures.py`, the reading `series`), and the frames
+  before the restart are gone. Scoring these worlds among round 3's needs
+  that reading to start where the frames start, which would be a change
+  to how health is read.
+
 ### What could be asked next
 
 None of these is chosen; they are for the author to pick from. The second
