@@ -1194,10 +1194,24 @@ contests, 65 GB.
   38, four in a row from 37,500 to 47,500. Distance between mean brains
   does not grow with the lag (exponent 0.01, -0.01, 0.01).
 - The mutation redraws weights (`mutation_sparsity` squared of a brain a
-  mutation: 9%, 1%, 1%). s4008 (mutates in place, 0.2 an iteration):
-  mutation alone leaves 0.007 after 2,500 iterations, 0.047 is left, as
-  after about 300 changes against 500 or more by chance. s4003 at its most
-  held step: about 3 changes in 2,500 iterations.
+  mutation: 9%, 1%, 1%). Counted from the frames, from the restart on
+  (`python3 research/long/e48_line.py`): a line of descent goes through
+  2,118, 3,342, 3,283 copies in 2,500 iterations and 121 (49 to 207),
+  1,904, 513 changes, where the world's own rate of change gives 424,
+  1,943, 695: 0.29, 0.98, 0.74 of chance. s4003: changes in a step against
+  what is held of the mean brain, rank correlation -0.90 over 33 steps; 82
+  changes where over a quarter is held, 146 elsewhere; 0.765 held after 60
+  changes where 60 average changes would leave 0.005 (0.24 of all changes
+  redraw no table of weights). An earlier reading from the weights alone
+  ("about three changes" in s4003's most held step) was wrong and is
+  replaced by this count.
+- Health (`python3 research/long/health48.py`, each world alone among
+  round 3's 82): places 19 (s4002), 27 (s4008), 29 (s4003); their worlds
+  of round 3 at 30,000 tokens stand at 5, 8, 18. A third of the agents,
+  the same links an agent; less wide, less decentralised. The frame
+  readings start where the frames start (2,899, 3,267, 3,312 of 4,000
+  frames); `measures.series` now passes over a frame that is gone and
+  counts it.
 - What the brains decide (`python3 research/long/e48_play.py`, 30 agents
   from each of 20 eras and 30 founders, 240 situations of four kept
   worlds; distance 0 to 1): a brain and itself 0.05, 0.00, 0.00; two
@@ -1208,6 +1222,6 @@ contests, 65 GB.
   the stake: era means from 0.03 to 0.93; share staked at home 0.15 to
   0.66. All three worlds play the lottery (card D2: staking is a fair
   bet).
-- Not shown: more than one seed; rare situations and messages;
-  gains under about 0.1; a world where the largest stake wins; the brain-copy tree (frames before the restart
-  were deleted; from 17,193, 27,509 and 18,301 on they are there, unread).
+- Not shown: more than one seed; rare situations and messages; gains
+  under about 0.1; a world where the largest stake wins; the brain-copy
+  tree's own readings (frames before the restart were deleted).

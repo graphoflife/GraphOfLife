@@ -348,32 +348,57 @@ s4002 and s4008. A weight that is drawn afresh keeps nothing of what it
 was. Only selection can hold a weight against this: the copies that keep
 it must leave more copies than those that lose it.
 
-- **In s4008, selection holds a little.** There every brain may change
-  after every game, with a chance of 0.2. A line of descent 2,500
-  iterations long would go through 500 changes or more, and 0.007 of the
-  brain would be left by mutation alone. What is left is 0.047, as much as
-  about 300 changes would leave. So the lines that last are those that
-  changed less often than chance. Selection works against mutants here,
-  and it slows the loss; it does not stop it.
-- **In s4003, selection holds a whole brain, for a time.** There a brain
-  changes only when it is copied, with a chance of 0.2. Where 0.765 of the
-  mean brain is still there after 2,500 iterations, the line went through
-  about three changes that drew weights afresh. Round 3's world of the same
-  rules went through 3,317 generations of copies in 3,000 iterations, about
-  1.1 an iteration ([the table above](#why-a-long-run-and-why-these-worlds));
-  at that pace, chance would give several hundred changes. So for thousands of iterations
-  nearly every mutant lost, and one brain held the world. That fits what
-  Experiment 49 found in a kept world of s4003: a line changed by one
-  mutation leaves 0.69 times the copies of an unchanged one
-  ([Are mutants as fit as their parents?](are-mutants-as-fit-as-their-parents.md)).
-  Then a mutant does win. Each such change can draw up to a third of the
-  brain afresh, and after a few of them the old brain is gone.
-- **In s4002, nothing is held.** Its brains change when copied, with a
-  chance of 0.4, and a child's brain is mixed from two brains. After 2,500
-  iterations nothing of the mean brain is left.
+How often a line of descent really changed was counted from the frames. A
+frame says who was born to whom, who won which node, and which brain got a
+new id. So every living agent can carry a count of the copies and the
+changes its brain's line went through. The living share nearly all of
+their ancestry, so the difference between two kept iterations is what the
+line went through in between. The frames before the stop of 23 November
+are gone, so the count starts at iteration 17,193 in s4003, 27,509 in
+s4002 and 18,301 in s4008.
 
-These counts of changes are rough. They are read from mean brains, and
-they take the weights nobody selects for as the whole brain.
+| in 2,500 iterations, on a line of descent | s4003 | s4002 | s4008 |
+|---|---|---|---|
+| copies | 2,118 | 3,342 | 3,283 |
+| of them births | 746 | 1,125 | 975 |
+| of them nodes won | 1,372 | 2,216 | 2,308 |
+| changes of the brain | 121 (49 to 207) | 1,904 | 513 (459 to 550) |
+| changes chance would give | 424 | 1,943 | 695 |
+| the line's changes as a share of chance | 0.29 | 0.98 | 0.74 |
+| of the mean brain still there, over the same steps | 0.221 | 0.000 | 0.044 |
+
+What chance would give is the rate at which all brains of the world
+change, counted in the same frames, times the copies of the line (in
+s4008, where a brain may change after every game, times the games and the
+births).
+
+- **In s4003 mutants lose.** A line of descent changes on 6 copies in 100,
+  where 20 in 100 of all copies change. The lines that last went through
+  0.29 times the changes chance gives. That fits what Experiment 49 found
+  in a kept world of s4003: a line changed by one mutation leaves 0.69
+  times the copies of an unchanged one
+  ([Are mutants as fit as their parents?](are-mutants-as-fit-as-their-parents.md)).
+- **In s4003 the changes that last are the small ones.** About one change
+  in four (0.24) draws none of the brain's four tables of weights afresh
+  and only nudges numbers. The line went through 0.29 times the changes
+  chance gives, 49 to 207 in every 2,500 iterations. Had they been average
+  changes, 60 of them would leave 0.005 of the brain. In the step where
+  most was held, 0.765 was left after 60. So nearly all the changes that
+  got through only nudged.
+- **Where the line changes less, more of the brain is held.** Over s4003's
+  33 steps, the fewer changes a step has, the more of the mean brain is
+  still there ([rank correlation](statistics.md#rank-correlation "How alike two orders are: the correlation of the ranks, 1 when the orders agree and 0 when one says nothing of the other.") −0.90). The steps that hold more than a
+  quarter have 82 changes on average, the others 146. So s4003 holds a
+  brain while selection stops the large changes, and loses it when one
+  gets through.
+- **In s4008 selection holds a little.** The line went through 0.74 times
+  the changes chance gives. As many average changes would leave 0.006 of
+  the brain; 0.044 is left.
+- **In s4002 a mutant is as good as its parent.** The line changed as
+  often as chance gives (0.98). Nothing works against a change there, and
+  nothing of the mean brain is left after 2,500 iterations. Its mutation is
+  the smallest of the three, and a child's brain is mixed from two brains
+  as well.
 
 ### Do brains of different eras decide alike?
 
@@ -438,6 +463,43 @@ brain's average over the 240 situations:
   a way of staking by. So the staking wanders, and what is held is the
   little that pays: links.
 
+### Are these worlds healthy?
+
+Each of the three worlds was scored alone among the 82 living worlds of
+round 3 by the notebook's six criteria of health: decentralised,
+resilient, a space, diverse, uneven, and few tokens culled
+([Round 3 of the screen](a-screen-of-random-worlds.md)). A score says how
+many worlds a world does better than: 1 is the best, near 0 the worst. A
+world's place says how many of round 3's 82 are healthier, plus one. In
+brackets stands the world of round 3 whose rules it plays, which had
+30,000 tokens and 3,000 iterations.
+
+| world | place | health | decentralised | resilient | space | diverse | uneven | few culls |
+|---|---|---|---|---|---|---|---|---|
+| s4002 | 19 (5) | 0.486 (0.544) | 0.31 (0.58) | 0.61 (0.66) | 0.58 (0.67) | 0.70 (0.71) | 0.65 (0.62) | 0.27 (0.23) |
+| s4008 | 27 (8) | 0.475 (0.528) | 0.23 (0.38) | 0.59 (0.60) | 0.69 (0.85) | 0.56 (0.60) | 0.78 (0.78) | 0.29 (0.24) |
+| s4003 | 29 (18) | 0.469 (0.498) | 0.73 (0.91) | 0.50 (0.44) | 0.60 (0.68) | 0.51 (0.54) | 0.48 (0.48) | 0.19 (0.22) |
+
+- **In the upper third, none near the top.** The three stand at places 19,
+  27 and 29 of 83. Each is a little less healthy than its world of round
+  3, which stood at 5, 8 and 18.
+- **A world of 10,000 tokens is a small copy of the world of 30,000.** It
+  has a third of the agents (1,664 against 5,258, 1,741 against 5,205,
+  3,108 against 8,936) and the same links an agent (3.8 and 3.8, 3.9 and
+  3.9, 4.6 and 4.6). Resilience, diversity and unevenness hardly differ.
+- **What it loses is room.** The smaller world is less wide and scores
+  lower as a space, and it is less decentralised. Its dimension is a little
+  lower too: 2.46 against 2.58, 2.79 against 2.90, 2.44 against 2.52.
+- **A hundred thousand iterations did not make a world healthier or
+  sicker.** Health here is an average over the whole run, and the run's ten
+  stretches do not differ.
+
+One thing differs from how round 3 was scored. Some of health's readings
+are made from frames, and the frames up to the stop of 23 November were
+deleted. Those readings start where the frames start: 2,899, 3,267 and
+3,312 of 4,000 frames were read. The statistics, which the other readings
+use, are whole.
+
 ### What this means
 
 - **Time is not what is missing.** That is the first question of this
@@ -494,24 +556,16 @@ brain's average over the 240 situations:
 - **s4002's scores are pulled towards a half**, since a child there carries
   half a neighbour's brain, often of the other era. Its readout is the
   weakest of the three.
-- **The brain-copy tree was not read.** The thesis said its readings would
-  be reported beside. The tree is built from every frame in order, and the
-  frames up to the stop of 23 November were deleted on 25 November to free
-  the disk. The frames from the restart on are there: from iteration 17,193
-  in s4003, 27,509 in s4002 and 18,301 in s4008. The reader would have to
-  be changed to start in the middle of a run.
-
-- **Health was not scored.** The 120 readings of the kept worlds were
-  made, but health also reads each run's frames from the first on
-  (`research/screen/measures.py`, the reading `series`), and the frames
-  before the restart are gone. Scoring these worlds among round 3's needs
-  that reading to start where the frames start, which would be a change
-  to how health is read.
+- **The brain-copy tree's own readings were not made.** The thesis said
+  they would be reported beside: lines that spread beyond chance, novelty,
+  selection on what brains do, heredity. The tree is built from every frame
+  in order, and the frames up to the stop of 23 November were deleted on
+  25 November to free the disk. What was counted instead, from the restart
+  on, is the copies and changes along the lines that last.
 
 ### What could be asked next
 
-None of these is chosen; they are for the author to pick from. The second
-and the third play nothing.
+None of these is chosen; they are for the author to pick from.
 
 1. **A long run where the largest stake wins.** Here no way of staking
    beats another, and staking wanders. The same readout on a world of
@@ -520,14 +574,10 @@ and the third play nothing.
    new worlds, and under the one-day rule it would have to be far shorter:
    the brains here were level from iteration 10,000 on, so 20,000
    iterations with a check every 2,500 would already say much.
-2. **The brain-copy tree from the restart on**: how many copies and
-   changes a line of descent really goes through, counted and not
-   inferred, and whether the stretches where s4003 held one brain are
-   stretches where mutants lost.
-3. **A long run need not keep every frame.** These three kept 65 GB of
-   frames that have not been read. A world every 2,500 iterations and the
+2. **A long run need not keep every frame.** These three kept 65 GB of
+   frames, read once here for a count. A world every 2,500 iterations and the
    statistics were enough for everything on this page.
-4. **A change that does not draw afresh.** The engine's mutation nudges and
+3. **A change that does not draw afresh.** The engine's mutation nudges and
    redraws at once. Whether the redrawing alone is what a world cannot
    keep up with could be asked with the nudge alone, in s4003's rules.
    It is a change of settings, and the notebook's course is now to change
@@ -547,7 +597,10 @@ runs' statistics and their kept worlds, plays nothing, and writes
 `research/long/e48.json`. The figures are drawn from that file by
 `python3 book_figures.py hundredthousand`. `python3
 research/long/e48_play.py` shows the kept brains the same situations and
-writes `research/long/e48_play.json`.
+writes `research/long/e48_play.json`. `python3 research/long/e48_line.py`
+counts the copies and changes along the lines from the frames
+(`e48_line.json`), and `python3 research/long/health48.py` scores the
+three worlds' health (`health48.json`).
 
 ## The plan of 9 November 2026
 
@@ -626,6 +679,17 @@ are in `research/Plans.md`.
 
 ## How our view changed
 
+- **10 December 2026, later: counted, and one reading corrected.** For a
+  few hours this page gave how often a line of descent changed as read from
+  the weights alone: "about three changes" in s4003's most held 2,500
+  iterations, and "about 300" against 500 or more by chance in s4008. Those
+  readings took every change for an average one. Counted from the frames,
+  the line went through 49 to 207 changes in every 2,500 iterations in
+  s4003 and 513 in s4008. What was right is that the lines that last change
+  less often than chance (0.29 and 0.74 of it). What was wrong is how: in
+  s4003 it is not that almost no change gets through, but that only small
+  changes do. The page also said that health was not scored; it is now, with
+  the frame readings started where the frames start.
 - **10 December 2026: read.** The three runs ended on 6 and 7 December
   and the thesis is judged: it fails. Until this day the page said that
   Experiment 48 was being played. What it kept changed on the way: the page

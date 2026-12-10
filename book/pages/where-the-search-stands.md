@@ -116,7 +116,7 @@ No world has passed any part of the test of open-ended evolution
   100,000 iterations, the brains of two moments 20,000 iterations or more
   apart have no weight in common. Two of the worlds lose a brain within
   2,500 iterations. The third holds one brain for up to 10,000 iterations,
-  with nearly every mutant losing, and then loses it too. The mutation
+  while its lines let only small changes through, and then loses it too. The mutation
   draws weights afresh faster than selection holds them
   ([A hundred thousand iterations](a-hundred-thousand-iterations.md#nothing-of-a-brain-lasts)).
 - **A line's success is mostly its place.** The same agents played again

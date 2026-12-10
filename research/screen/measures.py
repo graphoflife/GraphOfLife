@@ -230,8 +230,17 @@ def series(run_id: str, ended_at: int) -> Dict[str, Any]:
             if r.get("_heavy"):
                 row["dimension"] = r.get("dimension")
                 heavy.append((t, int(r["_frame"])))
-    frames = [{"t": t, **frame_row(gol_store.read_frame(run_id, index))} for t, index in heavy]
-    return {"ended_at": ended_at, "rows": [rows[t] for t in sorted(rows)], "frames": frames}
+    frames, missing = [], 0
+    for t, index in heavy:
+        try:
+            frames.append({"t": t, **frame_row(gol_store.read_frame(run_id, index))})
+        except FileNotFoundError:
+            # A run whose early frames were deleted to free the disk (Experiment 48, 25 November 2026): its
+            # statistics are whole, and the frames are read from where they start. `frames_missing` says how many
+            # of the heavy games are not among them.
+            missing += 1
+    return {"ended_at": ended_at, "rows": [rows[t] for t in sorted(rows)], "frames": frames,
+            "frames_missing": missing}
 
 
 def kept_row(run_id: str, at: int) -> Dict[str, Any]:

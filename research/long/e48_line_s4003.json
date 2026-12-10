@@ -1,0 +1,1019 @@
+{
+ "run": "B1-10000-085a32-s4801",
+ "from": 17193,
+ "mixing": false,
+ "in_place": false,
+ "mutation_probability": 0.2,
+ "eras": [
+  {
+   "at": 17500,
+   "agents": 4637,
+   "births": 78.76860038818201,
+   "conquests": 132.46581841708002,
+   "changes": 15.007763640284667,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 202,
+   "copies_most": 228,
+   "whole": {
+    "copies": 1117795,
+    "copies_changed": 223875,
+    "brain_games": 513526,
+    "brain_games_changed": 0,
+    "agent_iterations": 1044238
+   }
+  },
+  {
+   "at": 20000,
+   "agents": 938,
+   "births": 826.5149253731344,
+   "conquests": 1761.3006396588487,
+   "changes": 119.38592750533049,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 2578,
+   "copies_most": 2602,
+   "whole": {
+    "copies": 10164342,
+    "copies_changed": 2034697,
+    "brain_games": 3059267,
+    "brain_games_changed": 0,
+    "agent_iterations": 8341540
+   }
+  },
+  {
+   "at": 22500,
+   "agents": 3249,
+   "births": 1601.6746691289627,
+   "conquests": 3386.7737765466295,
+   "changes": 222.7328408741151,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 4973,
+   "copies_most": 5009,
+   "whole": {
+    "copies": 19060437,
+    "copies_changed": 3815104,
+    "brain_games": 5089049,
+    "brain_games_changed": 0,
+    "agent_iterations": 15114564
+   }
+  },
+  {
+   "at": 25000,
+   "agents": 2583,
+   "births": 2301.58768873403,
+   "conquests": 4435.6627951993805,
+   "changes": 330.3120402632598,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 6728,
+   "copies_most": 6779,
+   "whole": {
+    "copies": 27865276,
+    "copies_changed": 5577272,
+    "brain_games": 9289392,
+    "brain_games_changed": 0,
+    "agent_iterations": 23261129
+   }
+  },
+  {
+   "at": 27500,
+   "agents": 3277,
+   "births": 3126.043332316143,
+   "conquests": 5914.130302105585,
+   "changes": 517.9093683246872,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 9027,
+   "copies_most": 9061,
+   "whole": {
+    "copies": 37001741,
+    "copies_changed": 7405746,
+    "brain_games": 12304100,
+    "brain_games_changed": 0,
+    "agent_iterations": 30760843
+   }
+  },
+  {
+   "at": 30000,
+   "agents": 3722,
+   "births": 3945.763299301451,
+   "conquests": 7940.312197743149,
+   "changes": 724.4570123589468,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 11875,
+   "copies_most": 11901,
+   "whole": {
+    "copies": 46897987,
+    "copies_changed": 9385800,
+    "brain_games": 13993940,
+    "brain_games_changed": 0,
+    "agent_iterations": 38011260
+   }
+  },
+  {
+   "at": 32500,
+   "agents": 1845,
+   "births": 4485.586991869919,
+   "conquests": 9346.252032520326,
+   "changes": 813.5078590785907,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 13821,
+   "copies_most": 13844,
+   "whole": {
+    "copies": 56268073,
+    "copies_changed": 11258907,
+    "brain_games": 17468507,
+    "brain_games_changed": 0,
+    "agent_iterations": 46233976
+   }
+  },
+  {
+   "at": 35000,
+   "agents": 2620,
+   "births": 5317.499236641222,
+   "conquests": 10470.726717557252,
+   "changes": 940.1248091603053,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 15775,
+   "copies_most": 15806,
+   "whole": {
+    "copies": 64991235,
+    "copies_changed": 13002578,
+    "brain_games": 21223085,
+    "brain_games_changed": 0,
+    "agent_iterations": 54053889
+   }
+  },
+  {
+   "at": 37500,
+   "agents": 485,
+   "births": 6120.455670103092,
+   "conquests": 12195.769072164949,
+   "changes": 1101.9195876288659,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 18308,
+   "copies_most": 18326,
+   "whole": {
+    "copies": 74831786,
+    "copies_changed": 14971744,
+    "brain_games": 23842456,
+    "brain_games_changed": 0,
+    "agent_iterations": 61821153
+   }
+  },
+  {
+   "at": 40000,
+   "agents": 2942,
+   "births": 6875.837525492862,
+   "conquests": 12943.576478585996,
+   "changes": 1150.766825288919,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 19807,
+   "copies_most": 19864,
+   "whole": {
+    "copies": 82869795,
+    "copies_changed": 16579674,
+    "brain_games": 29031405,
+    "brain_games_changed": 0,
+    "agent_iterations": 70118899
+   }
+  },
+  {
+   "at": 42500,
+   "agents": 3411,
+   "births": 7525.480211081795,
+   "conquests": 13709.099970683084,
+   "changes": 1216.6792729404867,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 21222,
+   "copies_most": 21264,
+   "whole": {
+    "copies": 91510489,
+    "copies_changed": 18305880,
+    "brain_games": 34222669,
+    "brain_games_changed": 0,
+    "agent_iterations": 78713863
+   }
+  },
+  {
+   "at": 45000,
+   "agents": 4327,
+   "births": 8101.305985671366,
+   "conquests": 14424.024959556275,
+   "changes": 1270.3131499884446,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 22514,
+   "copies_most": 22542,
+   "whole": {
+    "copies": 100311421,
+    "copies_changed": 20066031,
+    "brain_games": 39709910,
+    "brain_games_changed": 0,
+    "agent_iterations": 87946125
+   }
+  },
+  {
+   "at": 47500,
+   "agents": 4672,
+   "births": 8709.173373287671,
+   "conquests": 15386.855522260274,
+   "changes": 1351.2883133561643,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 24087,
+   "copies_most": 24118,
+   "whole": {
+    "copies": 109051807,
+    "copies_changed": 21814687,
+    "brain_games": 44238984,
+    "brain_games_changed": 0,
+    "agent_iterations": 96378702
+   }
+  },
+  {
+   "at": 50000,
+   "agents": 2401,
+   "births": 9451.269471053727,
+   "conquests": 16456.014160766346,
+   "changes": 1443.5993336109955,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 25897,
+   "copies_most": 25924,
+   "whole": {
+    "copies": 117537520,
+    "copies_changed": 23510221,
+    "brain_games": 47916098,
+    "brain_games_changed": 0,
+    "agent_iterations": 103858854
+   }
+  },
+  {
+   "at": 52500,
+   "agents": 3594,
+   "births": 10162.899554813579,
+   "conquests": 17652.822481914303,
+   "changes": 1539.823594880356,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 27806,
+   "copies_most": 27826,
+   "whole": {
+    "copies": 126621020,
+    "copies_changed": 25327725,
+    "brain_games": 51671365,
+    "brain_games_changed": 0,
+    "agent_iterations": 111902446
+   }
+  },
+  {
+   "at": 55000,
+   "agents": 3830,
+   "births": 11018.344647519581,
+   "conquests": 19463.246997389033,
+   "changes": 1728.3587467362925,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 30468,
+   "copies_most": 30499,
+   "whole": {
+    "copies": 136191211,
+    "copies_changed": 27241504,
+    "brain_games": 53775615,
+    "brain_games_changed": 0,
+    "agent_iterations": 119151346
+   }
+  },
+  {
+   "at": 57500,
+   "agents": 1895,
+   "births": 11803.777308707124,
+   "conquests": 20934.69340369393,
+   "changes": 1896.578364116095,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 32727,
+   "copies_most": 32747,
+   "whole": {
+    "copies": 145343527,
+    "copies_changed": 29071674,
+    "brain_games": 56523880,
+    "brain_games_changed": 0,
+    "agent_iterations": 126516799
+   }
+  },
+  {
+   "at": 60000,
+   "agents": 2798,
+   "births": 12752.440314510364,
+   "conquests": 22413.036812008577,
+   "changes": 1993.5393137955682,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 35153,
+   "copies_most": 35189,
+   "whole": {
+    "copies": 155155810,
+    "copies_changed": 31034279,
+    "brain_games": 59607268,
+    "brain_games_changed": 0,
+    "agent_iterations": 134631524
+   }
+  },
+  {
+   "at": 62500,
+   "agents": 2845,
+   "births": 13576.112829525484,
+   "conquests": 23792.389455184533,
+   "changes": 2115.3525483304043,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 37359,
+   "copies_most": 37382,
+   "whole": {
+    "copies": 164562619,
+    "copies_changed": 32913936,
+    "brain_games": 62649148,
+    "brain_games_changed": 0,
+    "agent_iterations": 142303467
+   }
+  },
+  {
+   "at": 65000,
+   "agents": 2581,
+   "births": 14354.460674157302,
+   "conquests": 25672.008523827975,
+   "changes": 2297.103835722588,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 40013,
+   "copies_most": 40040,
+   "whole": {
+    "copies": 174813228,
+    "copies_changed": 34963867,
+    "brain_games": 64527555,
+    "brain_games_changed": 0,
+    "agent_iterations": 149894023
+   }
+  },
+  {
+   "at": 67500,
+   "agents": 1226,
+   "births": 15117.251223491028,
+   "conquests": 27637.13784665579,
+   "changes": 2474.6867862969007,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 42746,
+   "copies_most": 42768,
+   "whole": {
+    "copies": 184725173,
+    "copies_changed": 36947148,
+    "brain_games": 66383930,
+    "brain_games_changed": 0,
+    "agent_iterations": 157270349
+   }
+  },
+  {
+   "at": 70000,
+   "agents": 4408,
+   "births": 15936.739337568059,
+   "conquests": 29289.436705989112,
+   "changes": 2622.0494555353903,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 45217,
+   "copies_most": 45243,
+   "whole": {
+    "copies": 193923406,
+    "copies_changed": 38787949,
+    "brain_games": 68991025,
+    "brain_games_changed": 0,
+    "agent_iterations": 164651814
+   }
+  },
+  {
+   "at": 72500,
+   "agents": 4493,
+   "births": 16668.387936790565,
+   "conquests": 30707.645893612287,
+   "changes": 2740.2243489873135,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 47366,
+   "copies_most": 47390,
+   "whole": {
+    "copies": 203172034,
+    "copies_changed": 40640445,
+    "brain_games": 72236385,
+    "brain_games_changed": 0,
+    "agent_iterations": 172439534
+   }
+  },
+  {
+   "at": 75000,
+   "agents": 2592,
+   "births": 17420.137345679013,
+   "conquests": 31913.42361111111,
+   "changes": 2818.630401234568,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 49321,
+   "copies_most": 49350,
+   "whole": {
+    "copies": 212184111,
+    "copies_changed": 42445323,
+    "brain_games": 76027656,
+    "brain_games_changed": 0,
+    "agent_iterations": 180390401
+   }
+  },
+  {
+   "at": 77500,
+   "agents": 3215,
+   "births": 18257.318195956454,
+   "conquests": 33533.20466562986,
+   "changes": 2990.612441679627,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 51776,
+   "copies_most": 51807,
+   "whole": {
+    "copies": 221504062,
+    "copies_changed": 44309474,
+    "brain_games": 78262752,
+    "brain_games_changed": 0,
+    "agent_iterations": 187548433
+   }
+  },
+  {
+   "at": 80000,
+   "agents": 3267,
+   "births": 18955.09335782063,
+   "conquests": 34583.27946127946,
+   "changes": 3083.8441995714725,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 53529,
+   "copies_most": 53558,
+   "whole": {
+    "copies": 229746503,
+    "copies_changed": 45960127,
+    "brain_games": 82624188,
+    "brain_games_changed": 0,
+    "agent_iterations": 195392045
+   }
+  },
+  {
+   "at": 82500,
+   "agents": 2674,
+   "births": 19626.807404637246,
+   "conquests": 35420.973448017954,
+   "changes": 3143.793941660434,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 55036,
+   "copies_most": 55061,
+   "whole": {
+    "copies": 237968146,
+    "copies_changed": 47603181,
+    "brain_games": 87258454,
+    "brain_games_changed": 0,
+    "agent_iterations": 203309738
+   }
+  },
+  {
+   "at": 85000,
+   "agents": 2802,
+   "births": 20355.68558172734,
+   "conquests": 36863.28443968594,
+   "changes": 3283.7234118486795,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 57205,
+   "copies_most": 57240,
+   "whole": {
+    "copies": 247449786,
+    "copies_changed": 49498798,
+    "brain_games": 90393755,
+    "brain_games_changed": 0,
+    "agent_iterations": 211099142
+   }
+  },
+  {
+   "at": 87500,
+   "agents": 1731,
+   "births": 21108.841132293473,
+   "conquests": 38236.251877527444,
+   "changes": 3411.265164644714,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 59327,
+   "copies_most": 59360,
+   "whole": {
+    "copies": 256720412,
+    "copies_changed": 51350926,
+    "brain_games": 93130750,
+    "brain_games_changed": 0,
+    "agent_iterations": 218529892
+   }
+  },
+  {
+   "at": 90000,
+   "agents": 3689,
+   "births": 21874.40010843047,
+   "conquests": 40091.992680943345,
+   "changes": 3554.681214421252,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 61955,
+   "copies_most": 61980,
+   "whole": {
+    "copies": 266980217,
+    "copies_changed": 53402391,
+    "brain_games": 95208480,
+    "brain_games_changed": 0,
+    "agent_iterations": 226168046
+   }
+  },
+  {
+   "at": 92500,
+   "agents": 2319,
+   "births": 22561.50409659336,
+   "conquests": 41159.09788702027,
+   "changes": 3625.2820181112547,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 63710,
+   "copies_most": 63737,
+   "whole": {
+    "copies": 275986504,
+    "copies_changed": 55202326,
+    "brain_games": 99212756,
+    "brain_games_changed": 0,
+    "agent_iterations": 234304091
+   }
+  },
+  {
+   "at": 95000,
+   "agents": 3323,
+   "births": 23228.455913331327,
+   "conquests": 42524.314775804996,
+   "changes": 3718.048751128498,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 65740,
+   "copies_most": 65767,
+   "whole": {
+    "copies": 285750840,
+    "copies_changed": 57153859,
+    "brain_games": 102710706,
+    "brain_games_changed": 0,
+    "agent_iterations": 242565769
+   }
+  },
+  {
+   "at": 97500,
+   "agents": 1547,
+   "births": 23978.870717517777,
+   "conquests": 43884.50226244344,
+   "changes": 3874.875888817065,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 67855,
+   "copies_most": 67875,
+   "whole": {
+    "copies": 295080791,
+    "copies_changed": 59017762,
+    "brain_games": 105907248,
+    "brain_games_changed": 0,
+    "agent_iterations": 250406470
+   }
+  },
+  {
+   "at": 100000,
+   "agents": 3198,
+   "births": 24706.055034396497,
+   "conquests": 45410.064727954974,
+   "changes": 4002.296435272045,
+   "mixes": 0.0,
+   "either": 0.0,
+   "copies_least": 70097,
+   "copies_most": 70130,
+   "whole": {
+    "copies": 304397031,
+    "copies_changed": 60879315,
+    "brain_games": 108637810,
+    "brain_games_changed": 0,
+    "agent_iterations": 257918008
+   }
+  }
+ ],
+ "steps": [
+  {
+   "from": 17500,
+   "to": 20000,
+   "copies": 2376.581146226721,
+   "births": 747.7463249849524,
+   "conquests": 1628.8348212417686,
+   "changes": 104.37816386504582,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.2001672019169303,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 20000,
+   "to": 22500,
+   "copies": 2400.6328806436095,
+   "births": 775.1597437558283,
+   "conquests": 1625.4731368877808,
+   "changes": 103.34691336878463,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.20013354173938117,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 22500,
+   "to": 25000,
+   "copies": 1748.802038257818,
+   "births": 699.9130196050673,
+   "conquests": 1048.889018652751,
+   "changes": 107.57919938914469,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.20013631140785199,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 25000,
+   "to": 27500,
+   "copies": 2302.9231504883173,
+   "births": 824.4556435821128,
+   "conquests": 1478.467506906204,
+   "changes": 187.5973280614274,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.2001292622474885,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 27500,
+   "to": 30000,
+   "copies": 2845.9018626228717,
+   "births": 819.719966985308,
+   "conquests": 2026.1818956375646,
+   "changes": 206.54764403425963,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.20008132376660806,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 30000,
+   "to": 32500,
+   "copies": 1945.7635273456453,
+   "births": 539.8236925684682,
+   "conquests": 1405.9398347771767,
+   "changes": 89.05084671964391,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.19990286108366562,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 32500,
+   "to": 35000,
+   "copies": 1956.38692980823,
+   "births": 831.9122447713025,
+   "conquests": 1124.4746850369265,
+   "changes": 126.61695008171455,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.1998897876710303,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 35000,
+   "to": 37500,
+   "copies": 2527.998788069566,
+   "births": 802.9564334618708,
+   "conquests": 1725.0423546076963,
+   "changes": 161.7947784685606,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.20010729074012218,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 37500,
+   "to": 40000,
+   "copies": 1503.1892618108177,
+   "births": 755.38185538977,
+   "conquests": 747.8074064210468,
+   "changes": 48.847237660053224,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.2000408310067829,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 40000,
+   "to": 42500,
+   "copies": 1415.16617768602,
+   "births": 649.6426855889322,
+   "conquests": 765.5234920970888,
+   "changes": 65.91244765156762,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.19977631426364595,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 42500,
+   "to": 45000,
+   "copies": 1290.7507634627618,
+   "births": 575.8257745895717,
+   "conquests": 714.9249888731902,
+   "changes": 53.63387704795787,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.19999597769872554,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 45000,
+   "to": 47500,
+   "copies": 1570.6979503203038,
+   "births": 607.8673876163048,
+   "conquests": 962.830562703999,
+   "changes": 80.97516336771969,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.2000662213316437,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 47500,
+   "to": 50000,
+   "copies": 1811.254736272127,
+   "births": 742.0960977660561,
+   "conquests": 1069.1586385060727,
+   "changes": 92.31102025483119,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.19981043431471227,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 50000,
+   "to": 52500,
+   "copies": 1908.4384049078108,
+   "births": 711.6300837598519,
+   "conquests": 1196.808321147957,
+   "changes": 96.22426126936057,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.20008851213739198,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 52500,
+   "to": 55000,
+   "copies": 2665.869608180732,
+   "births": 855.4450927060025,
+   "conquests": 1810.4245154747296,
+   "changes": 188.53515185593642,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.1999729159010515,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 55000,
+   "to": 57500,
+   "copies": 2256.8790674924385,
+   "births": 785.4326611875422,
+   "conquests": 1471.4464063048981,
+   "changes": 168.21961737980246,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.19996796439283784,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 57500,
+   "to": 60000,
+   "copies": 2427.006414117888,
+   "births": 948.6630058032406,
+   "conquests": 1478.3434083146458,
+   "changes": 96.96094967947329,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.20001512390133877,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 60000,
+   "to": 62500,
+   "copies": 2203.025158191078,
+   "births": 823.6725150151196,
+   "conquests": 1379.3526431759565,
+   "changes": 121.81323453483606,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.19981876957425201,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 62500,
+   "to": 65000,
+   "copies": 2657.9669132752606,
+   "births": 778.3478446318186,
+   "conquests": 1879.619068643442,
+   "changes": 181.7512873921837,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.19998138647176963,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 65000,
+   "to": 67500,
+   "copies": 2727.9198721615394,
+   "births": 762.7905493337257,
+   "conquests": 1965.1293228278155,
+   "changes": 177.5829505743127,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.20008999242832765,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 67500,
+   "to": 70000,
+   "copies": 2471.7869734103515,
+   "births": 819.4881140770303,
+   "conquests": 1652.2988593333212,
+   "changes": 147.36266923848962,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.2001255023655087,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 70000,
+   "to": 72500,
+   "copies": 2149.857786845685,
+   "births": 731.6485992225062,
+   "conquests": 1418.2091876231752,
+   "changes": 118.17489345192325,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.20029954713282877,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 72500,
+   "to": 75000,
+   "copies": 1957.527126387271,
+   "births": 751.7494088884487,
+   "conquests": 1205.7777174988223,
+   "changes": 78.40605224725459,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.2002732555436444,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 75000,
+   "to": 77500,
+   "copies": 2456.9619047961896,
+   "births": 837.1808502774402,
+   "conquests": 1619.781054518753,
+   "changes": 171.98204044505883,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.20001725330959358,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 77500,
+   "to": 80000,
+   "copies": 1747.8499575137757,
+   "births": 697.7751618641778,
+   "conquests": 1050.074795649598,
+   "changes": 93.23175789184552,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.200262640642499,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 80000,
+   "to": 82500,
+   "copies": 1509.4080335551043,
+   "births": 671.7140468166144,
+   "conquests": 837.6939867384935,
+   "changes": 59.94974208896156,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.19984497015985733,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 82500,
+   "to": 85000,
+   "copies": 2171.189168758079,
+   "births": 728.8781770900932,
+   "conquests": 1442.3109916679823,
+   "changes": 139.92947018824543,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.19992501297243936,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 85000,
+   "to": 87500,
+   "copies": 2126.1229884076456,
+   "births": 753.1555505661345,
+   "conquests": 1372.9674378415075,
+   "changes": 127.54175279603442,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.199784566867437,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 87500,
+   "to": 90000,
+   "copies": 2621.2997795528936,
+   "births": 765.5589761369956,
+   "conquests": 1855.7408034159016,
+   "changes": 143.41604977653833,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.19995165600125928,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 90000,
+   "to": 92500,
+   "copies": 1754.209194239811,
+   "births": 687.1039881628894,
+   "conquests": 1067.1052060769216,
+   "changes": 70.60080369000252,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.19985316923611252,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 92500,
+   "to": 95000,
+   "copies": 2032.168705522694,
+   "births": 666.9518167379683,
+   "conquests": 1365.2168887847292,
+   "changes": 92.7667330172435,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.19986335988437923,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 95000,
+   "to": 97500,
+   "copies": 2110.6022908248997,
+   "births": 750.41480418645,
+   "conquests": 1360.187486638446,
+   "changes": 156.82713768856684,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.199776290357795,
+   "chance_a_brain_changes_in_place": 0.0
+  },
+  {
+   "from": 97500,
+   "to": 100000,
+   "copies": 2252.7467823902552,
+   "births": 727.18431687872,
+   "conquests": 1525.5624655115316,
+   "changes": 127.42054645498001,
+   "mixes": 0.0,
+   "either": 0.0,
+   "chance_a_copy_changes": 0.19981805964638094,
+   "chance_a_brain_changes_in_place": 0.0
+  }
+ ]
+}
