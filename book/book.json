@@ -829,9 +829,12 @@
         "rules"
       ],
       "kind": "experiment",
-      "status": "draft",
+      "status": "ready",
       "added": "2026-10-09",
-      "summary": "A plan: tokens enter at one node, which passes to a neighbour only when it dies, and every agent pays a token an iteration that leaves the world, so the inflow replaces the total tokens as a world's one number. Tried on three candidate worlds in the local world, it expects a gradient around the source and a world that holds together without any cull."
+      "summary": "Experiment 82: tokens enter at one node, which passes to a neighbour only when it dies, and every agent pays a token each game that leaves the world. Three worlds of round 3 with no cull and estates to the nearest living, each played closed, fed at one node, and fed the same tokens everywhere. The thesis expects a gradient around the source and a world that holds together without any cull.",
+      "experiments": [
+        "E82"
+      ]
     },
     {
       "id": "strategies-written-by-hand",

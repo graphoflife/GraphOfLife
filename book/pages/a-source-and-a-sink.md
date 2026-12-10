@@ -232,16 +232,24 @@ its gradient out through long links. And whether a flow makes evolution last
 longer, which is why the notebook asks, the thesis leaves open: the
 measurements above will say.
 
-> [!quote] Draft thesis (to be fixed before any run)
+<!-- thesis E82 -->
+> [!quote] The thesis of Experiment 82, written down before any of its runs existed
 > **The claim.** A world fed at one node and drained everywhere arranges itself around its source, and holds together. Tokens, births and the turnover of brains are highest near the source and fall away from it, and the world stays in one piece without any cull, since a piece cut off from the source runs down and dies.
 >
 > **Why it would be so.** The game spreads tokens as heat spreads, from where they are many to where they are few, and every agent on the way pays away a token an iteration, so fewer reach the edge. Births need tokens, so they follow them. A node taken copies its winner's brain, and the rich near the source take nodes in every game. A piece cut off from the source loses a token per agent an iteration with none coming in, so it starves, while in the closed local world an island that holds a token can never die. Against this, the source's holder may copy one brain over its whole neighbourhood, and a world whose agents jump to strangers (seed 3080) may wash its gradient out through long links.
 >
-> **It holds if:** over iterations 500 to 3,000, in at least two of the three worlds, all of: (1) the median agent within two steps of the source holds at least three times the tokens of the median agent eight steps away or more; (2) births per agent within two steps are at least twice those eight steps away or more; (3) the share of nodes taken in a game is higher within two steps than at any greater distance; (4) the largest piece holds at least 90% of the agents in every game.
+> **It holds if:** Three worlds of round 3 (seeds 3026, 3004, 3080), each with its drawn rules made local (no cull, estates to the nearest living) and played from its own founders for 3,000 iterations: closed; fed at one node with tokens_created_per_phase equal to half the agents it held in round 3 (938, 805, 950) and every agent paying a token each game; and the same inflow dealt out to everyone with the same sink. The thesis holds if, over iterations 500 to 3,000, in at least two of the three worlds fed at one node, all of: (1) the median agent within two steps of the source holds at least three times the tokens of the median agent eight steps away or more; (2) births per agent within two steps are at least twice those eight steps away or more; (3) the share of nodes taken in a game is higher within two steps than at any greater distance; (4) the largest piece holds at least 90% of the agents in every game.
 >
-> **It fails if:** in two of the three worlds the ratio of (1) is below 1.5, so that no gradient forms; or the open world breaks into pieces, its largest holding less than 90% of the agents in a tenth of the games or more; or it dies, its agents falling to 20, or its source lost with no neighbour to pass to.
+> **It fails if:** In two of the three worlds fed at one node the ratio of (1) is below 1.5, so that no gradient forms; or the world breaks into pieces, its largest holding less than 90% of the agents in a tenth of the games or more; or it dies, its agents falling to 20, or its source lost with no neighbour to pass to. Reported beside it, with no line drawn: the same readings in the worlds fed everywhere, the closed worlds' pieces, the tokens held, health among round 3's worlds, and later brains against earlier ones.
+<!-- /thesis -->
 
 ## What has to be built first
+
+> [!note] Built on 3 December 2026
+> Steps 2, 3 and 4 below were built: the settings `source`, `sink` and
+> `cull`, and books that add up what came in and went out. Step 1 is played
+> as two of its three rules (see Experiment 82 below). Steps 5 and 6, the
+> measures and the viewer, wait for the runs.
 
 1. **The local world** of [Local rules only](local-rules-only.md), which is
    also the closed control. In a world with the cull and a share-out over
@@ -269,6 +277,50 @@ measurements above will say.
 
 The names need care: `token_colours`, reserved in `research/strains.md`, is
 the other road to a gradient, tokens with a quality, and is not this.
+
+## Experiment 82: how it is played
+
+<!-- experiment E82 -->
+
+On 10 December 2026 the plan became Experiment 82. The source, the sink and
+the switch that lets cut-off pieces live on (`cull` = off) were built on
+3 December. Three things differ from the plan above:
+
+- **The local world is two of its three rules.** Every world plays with no
+  cull and with each estate flowing to the nearest living agent. The third
+  rule, a random stream of each agent's own, is not built. It changes the
+  luck of the draw, not where tokens go, so it cannot make or hide a
+  gradient.
+- **The closed control is played here**, in the same three worlds, since
+  [Local rules only](local-rules-only.md) was never played.
+- **The choices were taken as the plan proposed them,** the author having
+  asked for the work to go on on its own: one source node, every agent
+  paying one token a game, an inflow of half the agents each world held in
+  round 3 in each phase (938, 805, 950), and the local world.
+
+Nine runs, three in each world, each from the world's own founders and seed,
+for 3,000 iterations: closed; fed at one node; fed the same tokens dealt out
+to everyone, with the same sink. Every agent's decisions are recorded, as
+in round 3. The plan asks for no contests of later brains against earlier
+ones: they would make the experiment last two days. If the worlds call for
+them, they are played afterwards as trials.
+
+<!-- runs E82 -->
+> [!info]- The runs behind this page
+> **9 runs.** Every condition below is run once for each of its seeds, for 3,000 iterations — or until its world dies out, or until 8 hours of playing have gone by: a world that slow stops as too slow. Every setting is that of the baseline **B1** (the algorithm exactly as a new run is offered it) unless the condition changes it ([At a glance](settings.md#at-a-glance)).
+>
+> - **s3026 closed** — the settings of world 26 of [Experiment 40](a-screen-of-random-worlds.md#the-worlds-of-round-3) (seed 3026), as drawn but with `cull` = off, `redistribution` = local; 30,000 tokens; seeds 3026. Run `B1-30000-2828dc-s3026`.
+> - **s3026 open: fed at one node** — the settings of world 26 of [Experiment 40](a-screen-of-random-worlds.md#the-worlds-of-round-3) (seed 3026), as drawn but with `cull` = off, `redistribution` = local, `sink` = agents, `source` = node, `tokens_created_per_phase` = 938; 30,000 tokens; seeds 3026. Run `B1-30000-ab3230-s3026`.
+> - **s3026 fed everywhere** — the settings of world 26 of [Experiment 40](a-screen-of-random-worlds.md#the-worlds-of-round-3) (seed 3026), as drawn but with `cull` = off, `redistribution` = local, `sink` = agents, `tokens_created_per_phase` = 938; 30,000 tokens; seeds 3026. Run `B1-30000-671377-s3026`.
+> - **s3004 closed** — the settings of world 4 of [Experiment 40](a-screen-of-random-worlds.md#the-worlds-of-round-3) (seed 3004), as drawn but with `cull` = off, `redistribution` = local; 30,000 tokens; seeds 3004. Run `B1-30000-d6f2e1-s3004`.
+> - **s3004 open: fed at one node** — the settings of world 4 of [Experiment 40](a-screen-of-random-worlds.md#the-worlds-of-round-3) (seed 3004), as drawn but with `cull` = off, `redistribution` = local, `sink` = agents, `source` = node, `tokens_created_per_phase` = 805; 30,000 tokens; seeds 3004. Run `B1-30000-227846-s3004`.
+> - **s3004 fed everywhere** — the settings of world 4 of [Experiment 40](a-screen-of-random-worlds.md#the-worlds-of-round-3) (seed 3004), as drawn but with `cull` = off, `redistribution` = local, `sink` = agents, `tokens_created_per_phase` = 805; 30,000 tokens; seeds 3004. Run `B1-30000-ad14ee-s3004`.
+> - **s3080 closed** — the settings of world 80 of [Experiment 40](a-screen-of-random-worlds.md#the-worlds-of-round-3) (seed 3080), as drawn but with `cull` = off, `redistribution` = local; 30,000 tokens; seeds 3080. Run `B1-30000-de3581-s3080`.
+> - **s3080 open: fed at one node** — the settings of world 80 of [Experiment 40](a-screen-of-random-worlds.md#the-worlds-of-round-3) (seed 3080), as drawn but with `cull` = off, `redistribution` = local, `sink` = agents, `source` = node, `tokens_created_per_phase` = 950; 30,000 tokens; seeds 3080. Run `B1-30000-06fd79-s3080`.
+> - **s3080 fed everywhere** — the settings of world 80 of [Experiment 40](a-screen-of-random-worlds.md#the-worlds-of-round-3) (seed 3080), as drawn but with `cull` = off, `redistribution` = local, `sink` = agents, `tokens_created_per_phase` = 950; 30,000 tokens; seeds 3080. Run `B1-30000-45097a-s3080`.
+>
+> To make these runs again: `python3 gol_lab.py run E82`, or ▶ in the Research Notebook tab of a computer running `gol_server.py`. Each run writes its settings, seed and engine version beside its frames, in `GraphOfLifeRuns/<run>/meta.json` and `provenance.json`.
+<!-- /runs -->
 
 ## What it would cost
 
@@ -321,6 +373,10 @@ table again: `python3 book_figures.py localrules`
 under *A source and a sink*.
 
 ## How our view changed
+
+- **10 December 2026: to be played.** The plan became Experiment 82, with
+  its thesis as drafted and the choices as proposed. The closed control is
+  played beside it, and the local world has no random streams of its own.
 
 - **11 November 2026.** Moved from Space and [dimension](measuring-space.md#three-ways-to-measure-a-networks-dimension "How fast the number of agents within a distance grows with the distance: as its square in a plane, its cube in space.") to Does evolution keep
   going?. It is the open-economy plan of the evolution track: a closed,

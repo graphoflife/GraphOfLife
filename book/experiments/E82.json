@@ -1,0 +1,270 @@
+{
+  "id": "E82",
+  "title": "A source and a sink: does a world fed at one node gather around it and hold together?",
+  "thesis": {
+    "claim": "A world fed at one node and drained everywhere arranges itself around its source, and holds together. Tokens, births and the turnover of brains are highest near the source and fall away from it, and the world stays in one piece without any cull, since a piece cut off from the source runs down and dies.",
+    "why": "The game spreads tokens as heat spreads, from where they are many to where they are few, and every agent on the way pays away a token an iteration, so fewer reach the edge. Births need tokens, so they follow them. A node taken copies its winner's brain, and the rich near the source take nodes in every game. A piece cut off from the source loses a token per agent an iteration with none coming in, so it starves, while in the closed local world an island that holds a token can never die. Against this, the source's holder may copy one brain over its whole neighbourhood, and a world whose agents jump to strangers (seed 3080) may wash its gradient out through long links.",
+    "confirm": "Three worlds of round 3 (seeds 3026, 3004, 3080), each with its drawn rules made local (no cull, estates to the nearest living) and played from its own founders for 3,000 iterations: closed; fed at one node with tokens_created_per_phase equal to half the agents it held in round 3 (938, 805, 950) and every agent paying a token each game; and the same inflow dealt out to everyone with the same sink. The thesis holds if, over iterations 500 to 3,000, in at least two of the three worlds fed at one node, all of: (1) the median agent within two steps of the source holds at least three times the tokens of the median agent eight steps away or more; (2) births per agent within two steps are at least twice those eight steps away or more; (3) the share of nodes taken in a game is higher within two steps than at any greater distance; (4) the largest piece holds at least 90% of the agents in every game.",
+    "refute": "In two of the three worlds fed at one node the ratio of (1) is below 1.5, so that no gradient forms; or the world breaks into pieces, its largest holding less than 90% of the agents in a tenth of the games or more; or it dies, its agents falling to 20, or its source lost with no neighbour to pass to. Reported beside it, with no line drawn: the same readings in the worlds fed everywhere, the closed worlds' pieces, the tokens held, health among round 3's worlds, and later brains against earlier ones."
+  },
+  "runs": {
+    "baseline": "B1",
+    "world": {
+      "total_tokens": 30000
+    },
+    "seeds": "3026",
+    "iterations": 3000,
+    "budget_hours": 8,
+    "record": {
+      "heavy_every": 25,
+      "checkpoint_every": 50,
+      "archive_every": 250
+    },
+    "workers": 3,
+    "conditions": [
+      {
+        "name": "s3026 closed",
+        "set": {
+          "hidden_layers": [
+            50,
+            50,
+            50
+          ],
+          "hidden_activation": "tanh",
+          "message_amount": 16,
+          "random_input_amount": 0,
+          "allow_revolutions": false,
+          "redistribution": "local",
+          "mutate_on_replication": true,
+          "mend_on_death": true,
+          "valence": 16,
+          "mutation_noise_std": 0.4,
+          "cull": "off"
+        },
+        "seeds": "3026",
+        "world": {
+          "n_nodes": 150
+        }
+      },
+      {
+        "name": "s3026 open: fed at one node",
+        "set": {
+          "hidden_layers": [
+            50,
+            50,
+            50
+          ],
+          "hidden_activation": "tanh",
+          "message_amount": 16,
+          "random_input_amount": 0,
+          "allow_revolutions": false,
+          "redistribution": "local",
+          "mutate_on_replication": true,
+          "mend_on_death": true,
+          "valence": 16,
+          "mutation_noise_std": 0.4,
+          "cull": "off",
+          "source": "node",
+          "sink": "agents",
+          "tokens_created_per_phase": 938
+        },
+        "seeds": "3026",
+        "world": {
+          "n_nodes": 150
+        }
+      },
+      {
+        "name": "s3026 fed everywhere",
+        "set": {
+          "hidden_layers": [
+            50,
+            50,
+            50
+          ],
+          "hidden_activation": "tanh",
+          "message_amount": 16,
+          "random_input_amount": 0,
+          "allow_revolutions": false,
+          "redistribution": "local",
+          "mutate_on_replication": true,
+          "mend_on_death": true,
+          "valence": 16,
+          "mutation_noise_std": 0.4,
+          "cull": "off",
+          "sink": "agents",
+          "tokens_created_per_phase": 938
+        },
+        "seeds": "3026",
+        "world": {
+          "n_nodes": 150
+        }
+      },
+      {
+        "name": "s3004 closed",
+        "set": {
+          "hidden_layers": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "hidden_activation": "tanh",
+          "message_prepass": false,
+          "allow_handover": false,
+          "allow_revolutions": false,
+          "contest": "lottery",
+          "allow_gifting": true,
+          "mutate_on_replication": true,
+          "mend_on_death": true,
+          "link_token": true,
+          "mutation_probability": 0.1,
+          "cull": "off",
+          "redistribution": "local"
+        },
+        "seeds": "3004",
+        "world": {
+          "n_nodes": 150
+        }
+      },
+      {
+        "name": "s3004 open: fed at one node",
+        "set": {
+          "hidden_layers": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "hidden_activation": "tanh",
+          "message_prepass": false,
+          "allow_handover": false,
+          "allow_revolutions": false,
+          "contest": "lottery",
+          "allow_gifting": true,
+          "mutate_on_replication": true,
+          "mend_on_death": true,
+          "link_token": true,
+          "mutation_probability": 0.1,
+          "cull": "off",
+          "redistribution": "local",
+          "source": "node",
+          "sink": "agents",
+          "tokens_created_per_phase": 805
+        },
+        "seeds": "3004",
+        "world": {
+          "n_nodes": 150
+        }
+      },
+      {
+        "name": "s3004 fed everywhere",
+        "set": {
+          "hidden_layers": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "hidden_activation": "tanh",
+          "message_prepass": false,
+          "allow_handover": false,
+          "allow_revolutions": false,
+          "contest": "lottery",
+          "allow_gifting": true,
+          "mutate_on_replication": true,
+          "mend_on_death": true,
+          "link_token": true,
+          "mutation_probability": 0.1,
+          "cull": "off",
+          "redistribution": "local",
+          "sink": "agents",
+          "tokens_created_per_phase": 805
+        },
+        "seeds": "3004",
+        "world": {
+          "n_nodes": 150
+        }
+      },
+      {
+        "name": "s3080 closed",
+        "set": {
+          "hidden_layers": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "hidden_activation": "tanh",
+          "message_amount": 4,
+          "random_input_amount": 0,
+          "allow_gifting": true,
+          "redistribution": "local",
+          "mend_on_death": true,
+          "valence": 16,
+          "link_token": true,
+          "link_search": "jump",
+          "mutation_probability": 0.4,
+          "mutation_noise_std": 0.4,
+          "cull": "off"
+        },
+        "seeds": "3080"
+      },
+      {
+        "name": "s3080 open: fed at one node",
+        "set": {
+          "hidden_layers": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "hidden_activation": "tanh",
+          "message_amount": 4,
+          "random_input_amount": 0,
+          "allow_gifting": true,
+          "redistribution": "local",
+          "mend_on_death": true,
+          "valence": 16,
+          "link_token": true,
+          "link_search": "jump",
+          "mutation_probability": 0.4,
+          "mutation_noise_std": 0.4,
+          "cull": "off",
+          "source": "node",
+          "sink": "agents",
+          "tokens_created_per_phase": 950
+        },
+        "seeds": "3080"
+      },
+      {
+        "name": "s3080 fed everywhere",
+        "set": {
+          "hidden_layers": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "hidden_activation": "tanh",
+          "message_amount": 4,
+          "random_input_amount": 0,
+          "allow_gifting": true,
+          "redistribution": "local",
+          "mend_on_death": true,
+          "valence": 16,
+          "link_token": true,
+          "link_search": "jump",
+          "mutation_probability": 0.4,
+          "mutation_noise_std": 0.4,
+          "cull": "off",
+          "sink": "agents",
+          "tokens_created_per_phase": 950
+        },
+        "seeds": "3080"
+      }
+    ]
+  }
+}
