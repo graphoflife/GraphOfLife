@@ -59,7 +59,7 @@ def place(ids, query, what):
     return at
 
 
-def line(run_id):
+def line(run_id, every=EVERY):
     cfg = BT.config_of(run_id)
     mixing = bool(cfg.mix_at_birth)
     first, last = first_frame(run_id)
@@ -83,7 +83,7 @@ def line(run_id):
         now = np.asarray(frame["ids"], np.int64)
         g = np.asarray(frame["brain_ids"], np.int64)
         if f % 2 == 0:                                                   # reproduction
-            if f // 2 % EVERY == 0:
+            if f // 2 % every == 0:
                 snapshot(f // 2)                                         # the world as iteration f // 2 finds it
             births = frame["decisions"]["births"]
             parent = np.array([b["agent"] for b in births], np.int64)
