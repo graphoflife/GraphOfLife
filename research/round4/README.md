@@ -1,8 +1,8 @@
 # Round 4 (the plan of 10 December 2026, Track E)
 
-An open round of worlds drawn by sampler 4 (`gol_screen.SPACES[4]`). `E86.draft.json` is its plan, kept
-here, outside `book/experiments/`, so that the lab does not play it before the tournaments of step 4
-(Experiments 83 to 85) have played. It moves there, with its page, when they have.
+An open round of worlds drawn by sampler 4 (`gol_screen.SPACES[4]`): Experiment 86
+(`book/experiments/E86.json`, page `book/pages/round-4-an-open-round.md`), placed in the lab on
+11 December 2026 once the tournaments of step 4 (Experiments 83 to 85) had played.
 
 ## What the author asked for (11 December 2026)
 

@@ -361,3 +361,4 @@ settings in its `meta.json`.
 | `E40` | 100 drawn at 30,000 tokens, no reference worlds; 16 of them given up unplayed on 2026-10-28 (`skip`), so 84 are played | 2, round seed 3 | the book's lab |
 | `E41` | 8 drawn at 30,000 tokens, every world's stakes placed a token at a time, weakest first (`fixed`: `allocation=weakest_first`); the same draws and seeds as E42 | 2, round seed 4 | the book's lab |
 | `E42` | 8 drawn at 30,000 tokens, every world's stakes placed a token at a time, strongest first (`fixed`: `allocation=strongest_first`); the same draws and seeds as E41 | 2, round seed 4 | the book's lab |
+| `E86` | an open round: 899 drawn, each at its own size from 30,000 to 50,000 tokens (`tokens`: from, to), played in turn (`in_turn`) for as long as the lab plays, each ending itself once settled from iteration 1,000 (`settle`; every tenth to 3,000); no reference worlds | 4, round seed 4 | the book's lab |

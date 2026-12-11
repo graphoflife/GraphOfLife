@@ -72,6 +72,7 @@ view shows how the pages hang together.
 #### Round 3 of the random screen
 
 - [A screen of random worlds](pages/a-screen-of-random-worlds.md)
+- [Round 4: an open round of random worlds](pages/round-4-an-open-round.md)
 - [Which worlds are healthy? Three orders](pages/which-worlds-are-healthy.md)
 - [How the drawn settings shape a world](pages/how-the-drawn-settings-shape-a-world.md)
 - [Candidates for open-ended evolution](pages/candidates-for-open-ended-evolution.md)

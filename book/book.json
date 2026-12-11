@@ -177,6 +177,22 @@
       "summary": "Rounds of worlds with every setting drawn at random. Round 1 found no healthy world in fifty, round 2 was withdrawn unplayed, and round 3 drew a hundred worlds from the author's settings, of which 82 lived through their 3,000 iterations."
     },
     {
+      "id": "round-4-an-open-round",
+      "title": "Round 4: an open round of random worlds",
+      "file": "pages/round-4-an-open-round.md",
+      "topics": [
+        "screen",
+        "evolution"
+      ],
+      "kind": "experiment",
+      "experiments": [
+        "E86"
+      ],
+      "status": "ready",
+      "added": "2026-12-11",
+      "summary": "Experiment 86, planned on 11 December 2026: an open round of worlds drawn over every setting (sampler 4), each drawing its own size from 30,000 to 50,000 tokens, played in the order of the draw for as long as the author lets the lab play, and read whenever more have finished. A world plays to iteration 1,000 and then on, up to 3,000, while its lasting lines change faster than chance; every tenth plays to 3,000 to check that rule. The thesis is the notebook's guess: later brains no longer beat earlier ones by 1,000, the lasting lines change no faster than chance, and neither grows with size."
+    },
+    {
       "id": "which-worlds-are-healthy",
       "title": "Which worlds are healthy? Three orders",
       "file": "pages/which-worlds-are-healthy.md",
@@ -864,12 +880,12 @@
         "evolution"
       ],
       "kind": "experiment",
-      "status": "ready",
+      "status": "analysed",
       "added": "2026-12-11",
       "experiments": [
         "E84"
       ],
-      "summary": "Experiment 84, planned on 11 December 2026: a grammar of rules written by hand (how a rule breeds, whom its children link to, how it stakes, gives, cuts and revolts; every threshold read from what its agent sees), and a hundred of its 1,800 rules dealt in equal numbers to every agent of twelve of round 3's worlds, drawn by lot, and played for 500 iterations. Rules now answer every decision a world asks for and play in worlds of any settings. The thesis: how a rule breeds decides who lasts, and the rules that have a child whenever they can end with most of the world."
+      "summary": "Experiment 84: a grammar of rules written by hand (how a rule breeds, whom its children link to, how it stakes, gives, cuts and revolts; every threshold read from what its agent sees), and a hundred of its 1,800 rules dealt in equal numbers to every agent of twelve of round 3's worlds and played for 500 iterations. The thesis, that the rules having a child whenever they can end with most of the world, fails: they held more than half in 2 of 12 worlds. The rules that last breed half when richer than their neighbours' median, spread their stakes, give nothing and never revolt; most worlds end with one rule, and which one is partly chance."
     },
     {
       "id": "rules-that-remember",
@@ -880,12 +896,12 @@
         "evolution"
       ],
       "kind": "experiment",
-      "status": "ready",
+      "status": "analysed",
       "added": "2026-12-11",
       "experiments": [
         "E85"
       ],
-      "summary": "The senses, three new settings off by default (the phase and an agent's age; the last game as its node lived it; the last gifts), and Experiment 85, planned on 11 December 2026: the hundred rules of the grammar share Experiment 84's twelve worlds with a hundred rules that stake by the last game (echo, grudge, forgive, stay-or-shift, bully). The thesis: the rules that remember end with most of the world."
+      "summary": "The senses, three new settings off by default (the phase and an agent's age; the last game as its node lived it; the last gifts), and Experiment 85: the hundred rules of the grammar share Experiment 84's twelve worlds with a hundred rules that stake by the last game (echo, grudge, forgive, stay-or-shift, bully). The thesis, that the rules that remember end with most of the world, fails: they held more than half in 2 of 12 worlds and a quarter pooled. Spread stakes win again; stay-or-shift is the best of the five that remember."
     },
     {
       "id": "what-a-brain-can-compute",
@@ -1257,12 +1273,12 @@
         "evolution"
       ],
       "kind": "experiment",
-      "status": "ready",
+      "status": "analysed",
       "added": "2026-12-10",
       "experiments": [
         "E83"
       ],
-      "summary": "Experiment 83, planned on 10 December 2026: the notebook's claim that brains gain early and then stop rests on about twenty worlds of a few kinds. Thirty worlds never used in a contest, drawn by lot from sixteen experiments, play their middle brains against their early ones and their last against their middle. The thesis: the middle beats the early, and the last does not beat the middle."
+      "summary": "Experiment 83: thirty worlds never used in a contest, drawn by lot from sixteen experiments, play their middle brains against their early ones and their last against their middle. The thesis, that the last do not beat the middle, fails the other way round: brains gain early (0.637 of the agents) and still gain at the end (0.578, band wholly above a half, with worlds as the unit too). Round 3's worlds gained nothing late, as before; B2's worlds went on gaining slowly up to the 20,000 iterations they were played."
     }
   ],
   "parts": [

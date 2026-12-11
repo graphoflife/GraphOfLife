@@ -638,7 +638,7 @@ replaced it as simpler, read straight from what each run recorded.
 <!-- turns -->
 ---
 
-← [A screen of random worlds](a-screen-of-random-worlds.md) · [Round 3 of the random screen](../README.md#round-3-of-the-random-screen) · [How the drawn settings shape a world](how-the-drawn-settings-shape-a-world.md) →
+← [Round 4: an open round of random worlds](round-4-an-open-round.md) · [Round 3 of the random screen](../README.md#round-3-of-the-random-screen) · [How the drawn settings shape a world](how-the-drawn-settings-shape-a-world.md) →
 
 **Also about:** [Methods and statistics](../README.md#methods-and-statistics).
 

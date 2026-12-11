@@ -220,6 +220,7 @@ Every page with a box *The runs behind this page* reads the lab's runs.
 - [A video: Graph of Life, built step by step](the-video-script.md#in-short)
 - [How this notebook is written](how-this-notebook-is-written.md#where-to-go-next)
 - [A screen of random worlds](a-screen-of-random-worlds.md#looked-at-as-if-for-the-first-time)
+- [Round 4: an open round of random worlds](round-4-an-open-round.md#in-short)
 - [Candidates for open-ended evolution](candidates-for-open-ended-evolution.md#how-our-view-changed)
 - [Did evolution happen? Fourteen ways to find out](did-evolution-happen.md#how-this-was-made)
 - [Did the brains get better? Round 3's eras against each other](round-3-eras-against-each-other.md#two-more-things-the-contests-show)

@@ -362,12 +362,26 @@ def screen(md: str, name: str, plan: Dict[str, Any]) -> str:
     budget = (f", or until {sc['budget_hours']:g} hours of playing have gone by: a world that slow stops "
               "as too slow" if sc.get("budget_hours") else "")
     how, only = gol_screen.WORDS[int(sc["sampler"])]
+    tokens = sc["tokens"]
+    size = (f"{number(tokens['from'])} to {number(tokens['to'])} tokens (each world draws its own, in whole "
+            f"thousands, each as likely)" if isinstance(tokens, dict) else f"{number(tokens)} tokens")
+    settle = sc.get("settle")
+    length = (f"played for {number(settle['after'])} iterations and then on, kept world by kept world, while "
+              f"its lasting lines change faster than chance, up to {number(sc['iterations'])} (`gol_settle.py`)"
+              if settle else f"played for {number(sc['iterations'])} iterations")
     lines = [f"**{number(len(found))} worlds**, each with its settings drawn at random (sampler "
              f"{sc['sampler']}, round seed {sc['seed']}): B1's rules, changed as the draw says, at "
-             f"{number(sc['tokens'])} tokens, played for {number(sc['iterations'])} iterations — or until "
-             f"the world dies out{budget}.\n",
+             f"{size}, {length} — or until the world dies out{budget}.\n",
              f"- **How a setting is drawn:** {how} (`gol_screen.py`).",
              f"- **Only where it can matter:** {only}."]
+    if settle and settle.get("audit"):
+        lines.append(f"- **The audit:** every world whose number is a multiple of {settle['audit']} plays to "
+                     f"{number(sc['iterations'])} whatever its lines do, to measure how often the rule stops a "
+                     "world too early.")
+    if sc.get("in_turn"):
+        lines.append(f"- **In turn:** the worlds are played in the order of the draw, {number(sc['workers'])} at "
+                     "a time, for as long as the lab plays; the round is read over the worlds finished by then, "
+                     "which are always the first of the draw.")
     refs = gol_screen.references(sc)
     if refs:
         lines.append(f"- **Beside them, for reference:** " + ", ".join(
@@ -385,13 +399,13 @@ def screen(md: str, name: str, plan: Dict[str, Any]) -> str:
         lines.append(f"- **Given up unplayed:** {number(len(skip))} of the {number(sc['worlds'])} worlds drawn, "
                      f"world{'s' if len(skip) > 1 else ''} " + ", ".join(str(i) for i in skip)
                      + "; every other world keeps its number, seed and name.")
-    if archived(md):                                   # the Archive keeps the summary; the draws are a call away
+    if archived(md) or sc.get("in_turn"):    # the Archive, or an open round, keeps the summary; the draws a call away
         lines.append(f"- **Every world's settings:** `gol_plan.screen_draws(\"{name}\")` lists each world's "
                      "number, seed and what was drawn for it.")
     lines.append("")
     lines.append(made_again("make these worlds", name, WRITES))
     summary = quote("\n".join(lines), "[!info]- The worlds behind this page")
-    if archived(md):
+    if archived(md) or sc.get("in_turn"):
         return summary
     rows = ["| world | seed | run | what differs from B1 |", "|---|---|---|---|"]
     for d in found:
