@@ -93,6 +93,10 @@ RULES = {
     "senses, islands": dict(sense_last_game=True, islands=True),
     "senses, weakest first, lottery": dict(sense_time=True, sense_last_game=True, allocation="weakest_first",
                                            contest="lottery", allow_revolutions=False),
+    "a fixed network": dict(network="fixed", prune_after="never"),
+    "a fixed network, lottery, senses, mutation on replication": dict(
+        network="fixed", prune_after="never", contest="lottery", allow_revolutions=False, sense_time=True,
+        sense_last_game=True, mutate_on_replication=True),
     "genotype pools": dict(pool="genotype"),
     "family pools": dict(pool="family", tag_rate=0.2),
     "weakest first": dict(allocation="weakest_first"),
@@ -145,6 +149,9 @@ def test_what_each_new_rule_needs():
     _refused(dict(islands=True, proto={"came_from": True}), "islands")
     _refused(dict(source="node", proto={"came_from": True}), "proto")
     _refused(dict(sense_gifts=True), "allow_gifting")
+    _refused(dict(network="fixed"), "prune_after")
+    _refused(dict(network="fixed", prune_after="never", allow_gifting=True), "allow_gifting")
+    _refused(dict(network="fixed", prune_after="never", game=False), "game")
     _refused(dict(sense_time=True, proto={"came_from": True}), "proto")
     _refused(dict(cull="off", proto={"came_from": True}), "proto")
     small(source="node").validate()                     # a source with no inflow is allowed
@@ -728,6 +735,32 @@ def test_the_senses_add_rows_only_when_on():
         assert on.n_inputs() > plain.n_inputs(), sense
         assert set(plain.input_layout()) < set(on.input_layout()), sense
     assert small(sense_gifts=True, allow_gifting=True).n_inputs() == small(allow_gifting=True).n_inputs() + 2
+
+
+# ---------------------------------------------------------------------------
+# A fixed network
+# ---------------------------------------------------------------------------
+
+def test_a_fixed_network_never_changes_and_an_empty_node_waits_to_be_taken():
+    cfg = small(seed=43, network="fixed", prune_after="never")
+    world = new_world(cfg)
+    nodes, edges = set(world.G.nodes()), {world._edge_key(*e) for e in world.G.edges()}
+    # Empty one node, its tokens given to a neighbour, so that the world's total stays.
+    v = min(nodes)
+    u = min(world.G.neighbors(v))
+    world.tokens[u] += world.tokens[v]
+    world.tokens[v] = 0
+    taken = False
+    for _ in range(12):
+        for frame in world.step(record_decisions=True):
+            assert set(world.G.nodes()) == nodes, "a node was born or removed"
+            assert {world._edge_key(*e) for e in world.G.edges()} == edges, "a link was made or lost"
+            assert frame["summary"]["tokens"] == cfg.total_tokens
+            if frame["phase"] == 1:
+                assert not frame["decisions"]["births"] and not frame["decisions"]["gifts"]
+            else:
+                taken = taken or any(w["node"] == v for w in frame["decisions"]["winners"])
+    assert taken, "the empty node was never taken"
 
 
 if __name__ == "__main__":

@@ -71,7 +71,8 @@
     "upkeep_to": "end",
     "sense_time": false,
     "sense_last_game": false,
-    "sense_gifts": false
+    "sense_gifts": false,
+    "network": "free"
   },
   "why": {
     "mechanics": "As the new-simulation form offers them since 2026-10-02 (gol_config.NEW_RUN_DEFAULTS), chosen by the author: every mechanic at its frozen gol-1 value but the brain's precision. No gifts; a link that carried no tokens during a phase is cut at the end of the game; the tokens of the dead are shared out evenly.",

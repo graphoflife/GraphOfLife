@@ -305,6 +305,18 @@
               Unused links must then die after the reproduction phase or
               never.</small>
           </div>
+          <div class="field">
+            <label for="cfg_network">The network</label>
+            <select id="cfg_network" data-cfg="network">
+              <option value="free">Changes — births, deaths, links made and lost</option>
+              <option value="fixed">Fixed — the game alone, on the starting network</option>
+            </select>
+            <small>Fixed: nobody is born or removed and no link is made or
+              lost. A node that holds nothing stays, an empty place that any
+              neighbour takes with one token. It needs links that never lapse
+              (Links) and no gifts, mixing at birth, link search, upkeep, link
+              tokens, islands, longest life, source, sink or created tokens.</small>
+          </div>
         </fieldset>
         <fieldset>
           <legend>What an agent is</legend>

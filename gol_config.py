@@ -148,6 +148,13 @@ MECHANICS: Dict[str, Any] = {
     "sense_last_game": False,
     "sense_gifts": False,
 
+    # ---- a fixed network (2026-12-11) ----------------------------------------------
+    #
+    # The game alone, on the network the world started with (the plan of 10
+    # December 2026, Track D): no births, no node removed, no link made or lost.
+    # Off here (`free`), so that `gol-1` keeps naming what it always named.
+    "network": "free",
+
     # ---- stakes pooled by kin (2026-11-11) ---------------------------------------
     #
     # The pilots' pools (research/oee/pilots/proto.py, `pool`), in the engine so
@@ -405,6 +412,8 @@ class SimConfig:
     SOURCES: ClassVar[Tuple[str, ...]] = ("off", "node")
     # Where tokens leave: nowhere, or a token from every agent in every game.
     SINKS: ClassVar[Tuple[str, ...]] = ("off", "agents")
+    # Whether the network changes (births, deaths, links made and lost), or stays the one the world began with.
+    NETWORKS: ClassVar[Tuple[str, ...]] = ("free", "fixed")
     # Whose stakes on a node count as one side's: nobody's, one genotype's, or
     # one family's.
     POOLS: ClassVar[Tuple[str, ...]] = ("off", "genotype", "family")
@@ -434,6 +443,7 @@ class SimConfig:
         "cull": CULLS,
         "source": SOURCES,
         "sink": SINKS,
+        "network": NETWORKS,
         "pool": POOLS,
         "link_upkeep": LINK_UPKEEPS,
         "upkeep_to": UPKEEP_TO,
@@ -615,6 +625,16 @@ class SimConfig:
     # sense_gifts: for each candidate, what it gave this node and this node
     # gave it in the last reproduction (log-scaled). Needs allow_gifting.
     sense_gifts: bool = False
+
+    # network: `free` (the rule since the simple engine) lets the network
+    # change; `fixed` keeps the one the world began with. Under `fixed` the
+    # reproduction phase is empty (nobody looks, nobody has a child or gives),
+    # and the cleanup removes nobody: a node that holds no tokens stays, an
+    # empty place with the brain it last had, which stakes nothing and which
+    # any neighbour takes with a single token staked on it. Only the game moves
+    # tokens and brains. It needs every rule that would make or lose a link or
+    # a node, or bring tokens in or out, off.
+    network: str = "free"
 
     # Stakes pooled by kin. `genotype`: every stake on a node by agents of one
     # genotype counts as one side's; `family`: by family, every genotype
@@ -1403,6 +1423,21 @@ class SimConfig:
         if self.wealth_guard != "off" and (self.allocation != "full" or self.proto):
             raise ValueError("wealth_guard is a rule of the game whose stakes are placed all at once: it needs "
                              "allocation = full and no prototype (proto)")
+        if self.network == "fixed":
+            changes = {"game": not self.game, "prune_after": self.prune_after != "never",
+                       "link_cut": self.link_cut != "off", "link_search": self.link_search != "off",
+                       "link_upkeep": self.link_upkeep != "off", "link_token": self.link_token,
+                       "islands": bool(self.islands), "max_age": self.max_age > 0,
+                       "allow_gifting": self.allow_gifting, "mix_at_birth": self.mix_at_birth,
+                       "source": self.source != "off", "sink": self.sink != "off",
+                       "tokens_created_per_phase": self.tokens_created_per_phase != 0,
+                       "proto": bool(self.proto)}
+            wrong = [k for k, bad in changes.items() if bad]
+            if wrong:
+                raise ValueError("network = fixed is the game alone on the network the world began with: it "
+                                 "needs game on, prune_after = never, no link_cut, link_search, link_upkeep, "
+                                 "link_token, islands, max_age, gifts, mixing at birth, source, sink, created "
+                                 f"tokens or prototype; not {', '.join(wrong)}")
         if self.sense_gifts and not self.allow_gifting:
             raise ValueError("sense_gifts shows what was given in the last reproduction: it needs allow_gifting")
         if (self.sense_time or self.sense_last_game or self.sense_gifts) and self.proto:

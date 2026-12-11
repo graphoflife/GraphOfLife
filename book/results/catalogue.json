@@ -354,6 +354,15 @@
     ],
     [
      {
+      "text": "`network`",
+      "href": "pages/settings.md#network"
+     },
+     "free",
+     "free",
+     "the network never changes"
+    ],
+    [
+     {
       "text": "`link_cut`",
       "href": "pages/settings.md#link_cut"
      },
@@ -1963,6 +1972,22 @@
       {
        "text": "A hundred rules in one world",
        "href": "pages/a-hundred-rules-in-one-world.md"
+      }
+     ]
+    ],
+    [
+     "E85",
+     "Rules that remember the last game: do they beat rules that do not?",
+     "trials",
+     "24 ecologys from 12 worlds: *world 91 (B1-30000-42d88d-s3091), dealt at 3,000*; *world 41 (B1-30000-965f1e-s3041), dealt at 3,000*; *world 19 (B1-30000-b1209a-s3019), dealt at 3,000*; *world 51 (B1-30000-b5a76a-s3051), dealt at 3,000*; *world 47 (B1-30000-10c9f1-s3047), dealt at 3,000*; *world 63 (B1-30000-924e70-s3063), dealt at 3,000*; *world 56 (B1-30000-43985b-s3056), dealt at 3,000*; *world 65 (B1-30000-ba3afe-s3065), dealt at 3,000*; *world 83 (B1-30000-0d7e0c-s3083), dealt at 3,000*; *world 21 (B1-30000-4aff7d-s3021), dealt at 3,000*; *world 85 (B1-30000-801b34-s3085), dealt at 3,000*; *world 66 (B1-30000-dfd51b-s3066), dealt at 3,000*",
+     "\u2014",
+     "as their worlds",
+     "500 each",
+     "0 played",
+     [
+      {
+       "text": "Rules that remember",
+       "href": "pages/rules-that-remember.md"
       }
      ]
     ]
@@ -4890,6 +4915,15 @@
      ""
     ],
     [
+     "E85",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
      "A3k",
      "8",
      "0",
@@ -5090,7 +5124,7 @@
    ]
   },
   "totals": {
-   "lab experiments": 78,
+   "lab experiments": 79,
    "lab runs on disk": 995,
    "pilot batches": 22,
    "pilot worlds": 484

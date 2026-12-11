@@ -25,6 +25,7 @@
   "pool",
   "islands",
   "game",
+  "network",
   "link_cut",
   "allow_gifting",
   "random_decisions",
@@ -313,6 +314,10 @@
   "game": {
    "meaning": "Whether the game is played. Off, an iteration is only its reproduction phase: nobody stakes, no node changes hands, and brains change at births only. What is left to die of is being cut off from the largest piece of the network, giving a child one's last token, and age. Unused links are then cut after reproduction or never (`prune_after`).",
    "glance": "whether the game is played"
+  },
+  "network": {
+   "meaning": "Whether the network changes (`free`: births, deaths, links made and lost) or stays the one the world began with (`fixed`): the reproduction phase is empty, the cleanup removes nobody, and a node that holds no tokens stays, an empty place with the brain it last had, which any neighbour takes with one token staked on it. Only the game moves tokens and brains. Statistics then count every node, empty ones too. It needs `prune_after` = never and no rule that makes or loses a link or a node or brings tokens in or out.",
+   "glance": "the network never changes"
   },
   "link_cut": {
    "meaning": "Whether an agent may cut a link by its own choice, each brain deciding for each neighbour in the reproduction phase, at no cost: `either` cuts a link if one of its ends says so, `both` only if both do; `off`, no agent can cut a link.",

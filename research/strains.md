@@ -70,6 +70,7 @@ which it is.
 | `sense_last_game` | `false` | five more inputs, a memory of the last game kept by the node: its tokens before it; for each candidate what it staked on this node and this node on it (log-scaled), whether it took this node, whether this node took its |
 | `sense_gifts` | `false` | two more inputs: what each candidate gave this node and this node gave it in the last reproduction (log-scaled); needs `allow_gifting` |
 | `game` | `true` | whether the game is played; `false`: an iteration is only its reproduction phase, nobody stakes, no node changes hands, brains change at births only, and `prune_after` has to be `reproduction` or `never` |
+| `network` | `free` | `fixed`: the network the world began with never changes: the reproduction phase is empty, nobody is removed, a node at 0 tokens stays as an empty place with its last brain, taken by any neighbour's stake; needs `prune_after=never` and every rule that makes or loses links or nodes or moves tokens in or out off |
 | `link_cut` | `off` | an agent's own choice to cut a link, each brain deciding for each neighbour in the reproduction phase (its CUT head) at no cost: `either` cuts a link if one end says so, `both` only if both do |
 
 The nine from `mutate_on_replication` to `min_child` were added together on

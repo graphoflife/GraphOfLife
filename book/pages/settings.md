@@ -62,6 +62,7 @@ Every setting, with its value in each baseline. A name leads to its entry.
 | [`pool`](settings.md#pool) | off | off | stakes pooled by kin |
 | [`islands`](settings.md#islands) | off | off | an agent is an island of nodes |
 | [`game`](settings.md#game) | on | on | whether the game is played |
+| [`network`](settings.md#network) | free | free | the network never changes |
 | [`link_cut`](settings.md#link_cut) | off | off | links an agent cuts by choice |
 | [`allow_gifting`](settings.md#allow_gifting) | off | off | gifts of tokens |
 | [`random_decisions`](settings.md#random_decisions) | off | off | the control without brains |
@@ -574,6 +575,23 @@ It is refused together with rules that belong to the game or its cleanup:
 [`islands`](#islands), [`wealth_guard`](#wealth_guard),
 [`source`](#source) and [`sink`](#sink). The brain keeps its outputs for
 the stakes; they are not read.
+
+### network
+
+Whether the network changes, as it always has (`free`), or stays the one the
+world began with (`fixed`). Under `fixed` the reproduction phase is empty:
+nobody looks, has a child, gives or hands a link over. The cleanup removes
+nobody, so a node that holds no tokens stays: an empty place with the brain it
+last had, which stakes nothing and which any neighbour takes by staking a
+single token on it. Only the game moves tokens and brains, and brains change
+by mutation after every game (and when copied to a node won, under
+`mutate_on_replication`). The statistics then count every node as an agent,
+empty ones too; the frames say what each node holds. It is the world of a
+spatial game on a fixed graph, the kind that can be studied exactly
+([Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md)).
+It needs `prune_after` = never, and no `link_cut`, `link_search`,
+`link_upkeep`, `link_token`, islands, `max_age`, gifts, mixing at birth,
+source, sink or created tokens.
 
 ### link_cut
 

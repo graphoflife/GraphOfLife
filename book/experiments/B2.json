@@ -67,7 +67,8 @@
     "upkeep_to": "end",
     "sense_time": false,
     "sense_last_game": false,
-    "sense_gifts": false
+    "sense_gifts": false,
+    "network": "free"
   },
   "why": {
     "hidden_layers": "One hidden layer of 16: brains whose decisions follow what they see. Founders' gain about 0.2, against 0.0006 for the five layers of B1 (Chapter 47).",

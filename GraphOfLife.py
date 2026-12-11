@@ -2055,6 +2055,8 @@ class GraphOfLife:
         Agents spend their own tokens to spawn children and choose the newborn's
         connections. No other topology change happens here.
         """
+        if self.cfg.network == "fixed":
+            return self._no_reproduction(record_decisions)
         decisions: List[Dict[str, Any]] = []
         handovers: List[Tuple[int, int, int]] = []
         gifts: List[Tuple[int, int, int]] = []
@@ -2748,9 +2750,10 @@ class GraphOfLife:
                 # Nobody wanted this node, not even itself. It starves, but its
                 # lineage gets one last copy before cleanup decides its fate.
                 # Under islands it stays its island's node, with the island's
-                # brain, until the cleanup removes it.
+                # brain, until the cleanup removes it. Under network = fixed it
+                # stays, an empty place with the brain it had.
                 new_tokens[v] = 0
-                if not islands:
+                if not islands and self.cfg.network != "fixed":
                     new_brains[v] = self._copy_brain(self.brains[v])
                 continue
 
@@ -2885,6 +2888,25 @@ class GraphOfLife:
                 "pruned_edges": [[int(a), int(b)] for a, b in dead_edges],
             }
         return self._frame(phase=2, cleanup=cleanup, nodes_before=nodes_before,
+                           tokens_before=tokens_before, decisions=decisions)
+
+    def _no_reproduction(self, record_decisions: bool) -> Dict[str, Any]:
+        """
+        network = fixed: the first phase of an iteration, in which nothing
+        happens. Nobody looks, nobody has a child, gives or hands a link over,
+        and no link is judged. The cleanup is run as after any phase, so that
+        the frame says what every frame says; under this rule it removes nobody.
+        """
+        nodes_before = self.G.number_of_nodes()
+        tokens_before = dict(self.tokens)
+        self.phase_count += 1
+        self._lapsed = []
+        self._in_game = False
+        cleanup = self._cleanup_and_redistribute()
+        self._prune_stale_messages()
+        decisions = ({key: [] for key in decision_keys(self.cfg)["reproduction"]}
+                     if record_decisions else None)
+        return self._frame(phase=1, cleanup=cleanup, nodes_before=nodes_before,
                            tokens_before=tokens_before, decisions=decisions)
 
     def _no_game(self, record_decisions: bool) -> Dict[str, Any]:
@@ -3113,7 +3135,10 @@ class GraphOfLife:
         ids_before = list(self.G.nodes())
         report["cutRiskBefore"] = worst_cut_share(ids_before, self.G.adj)
 
-        starved = [u for u in self.G.nodes() if self.tokens.get(u, 0) <= 0]
+        # Under network = fixed nobody is removed: a node that holds nothing
+        # stays, an empty place.
+        fixed = self.cfg.network == "fixed"
+        starved = [] if fixed else [u for u in self.G.nodes() if self.tokens.get(u, 0) <= 0]
         # Old age, under max_age. An agent whose birth was never recorded has
         # no age to reach, and is spared rather than guessed at.
         limit = self.cfg.max_age
@@ -3183,7 +3208,7 @@ class GraphOfLife:
 
         # Under cull = off every piece lives on, so none is orphaned.
         orphaned: set[int] = set()
-        if G_active.number_of_nodes() > 0 and self.cfg.cull == "largest":
+        if G_active.number_of_nodes() > 0 and self.cfg.cull == "largest" and not fixed:
             components = sorted(nx.connected_components(G_active), key=len, reverse=True)
             for c in components[1:]:
                 orphaned.update(c)
