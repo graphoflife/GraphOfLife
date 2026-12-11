@@ -1,0 +1,22 @@
+{
+  "id": "E86",
+  "title": "Round 4, batch 1: 75 worlds drawn over every setting",
+  "screen": {
+    "sampler": 4,
+    "seed": 4,
+    "worlds": 75,
+    "tokens": 10000,
+    "iterations": 1000,
+    "budget_hours": 2,
+    "workers": 2,
+    "references": {"B1": 2, "B2": 2},
+    "record": {
+      "heavy_every": 25,
+      "frames_every": 25,
+      "checkpoint_every": 50,
+      "archive_every": 250,
+      "lines": true
+    },
+    "readout": {"every": 1000, "lags": [250, 500], "coins": 1, "T": 100}
+  }
+}
