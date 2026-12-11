@@ -108,6 +108,17 @@ Three things stand out.
 | the world of equals | for about 2,000 iterations after it forms | [A world of equals](a-world-of-equals.md) |
 | the world of equals under a head count | no gain over four worlds (0.484); one world gained a way to live in a thin world, and that stopped too | the same page |
 
+> [!note] Read, 11 December 2026
+> Thirty worlds drawn by lot from sixteen experiments, never contested
+> before ([Experiment 83](do-brains-gain-early-everywhere.md)), say the
+> heading above is too broad. Their brains gained early (0.637 of the agents)
+> and were still gaining at the end of their runs (last against middle 0.578,
+> band 0.527 to 0.630, wholly above a half; with each world one value, 0.522
+> to 0.635). The stop holds for round 3's worlds, which gained nothing late
+> here either (0.382). B2's worlds went on gaining slowly, in several past
+> 5,000 iterations, up to the 20,000 they were played. It is a slow climb
+> at the same game, not yet a sign of anything open-ended.
+
 No world has passed any part of the test of open-ended evolution
 ([What would count](measuring-evolution.md#what-would-count-as-open-ended-evolution)).
 

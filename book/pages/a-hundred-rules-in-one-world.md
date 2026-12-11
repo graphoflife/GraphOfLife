@@ -127,6 +127,66 @@ alone may decide much of who is left.
 > To play these trials again: `python3 gol_lab.py run E84`, or ▶ in the Research Notebook tab of a computer running `gol_server.py`. Each writes its settings and engine beside its result, in `GraphOfLifeRuns/<trial>/meta.json` and `result.json`.
 <!-- /runs -->
 
+## What happened
+
+All 24 deals were played; none died out. The numbers are read by
+`python3 research/strategies/e84.py` (`research/strategies/e84.json`).
+
+### The thesis fails
+
+The rules that breed least held more than half of the agents in 2 of the 12
+worlds, and both barely (0.500 and 0.501); in 9 they held less, in 7 of them
+under a tenth. By its own line the thesis fails: how often a rule has a
+child, at the least size, does not decide who lasts.
+
+### One kind of rule wins
+
+A breeder still wins, but a different one. Pooled over the 24 deals, here is
+the share of the agents each choice held at the end, beside the share of the
+rules dealt that made it (what it would hold if no choice mattered):
+
+| part | choice | holds at the end | was dealt |
+|---|---|---|---|
+| breed | a child of half when richer than the neighbours' median | 0.56 | 0.25 |
+| breed | a child of the least whenever it can | 0.17 | 0.25 |
+| breed | a child of a third when richer than every neighbour | 0.14 | 0.25 |
+| breed | never | 0.13 | 0.25 |
+| stake | spread in proportion to what each holds | 0.58 | 0.20 |
+| stake | at home; on the weakest it can take | 0.15 each | 0.20 |
+| stake | on the richest it can take | 0.07 | 0.20 |
+| gift | nothing | 0.51 | 0.34 |
+| revolt | never | 0.64 | 0.50 |
+
+So the rules that last breed only when they are richer than most around
+them, and then give the child half; they stake as the world's own spread
+of tokens is spread, not all on one node; they give nothing away and do not
+revolt. One rule made of these choices, a child of half when above the
+median, children linked to the poorer, stakes spread, no gifts, links to the
+richer cut, never a revolt, led 4 of the 24 deals, more than any other.
+
+### Most worlds go to one rule
+
+A world rarely stays mixed. In 20 of the 24 deals one rule held more than
+half of the agents at the end, in 10 it held all of them, and 8 deals ended
+before 500 iterations because only one rule was left (the median leader held
+0.98). Which rule takes a world is partly chance: the two deals of one world
+had the same leader in only 2 of the 12 worlds.
+
+This is why the share of the variation each part "explains" is so small
+(1.3% for staking, 0.7% for breeding, less for the rest): nearly every rule
+ends with nothing, a few with everything, and the part a winner has is
+shared by a fifth to a quarter of the losers too. The choices' pooled
+shares above say more.
+
+### What it means
+
+Written by hand, the rules that last are cautious breeders and even
+stakers, and a world of them ends as a world of one, as evolved worlds so
+often do ([the hoarder that spreads](a-world-of-equals.md) ended 25 of 30
+worlds of equals the same way). [Experiment 85](rules-that-remember.md)
+played the same worlds with a hundred more rules that remember the last
+game.
+
 ## Where to go next
 
 - [Strategies written by hand](strategies-written-by-hand.md): rules planted
@@ -144,5 +204,9 @@ in `gol_strategies.py` and `gol_trial.py`, tested in `tests/test_engine.py`
 
 ## How our view changed
 
+- **11 December 2026, later: played and read.** The thesis fails: the least
+  breeders held more than half in 2 of 12 worlds. The rules that last breed
+  half when richer than the median and spread their stakes; most worlds end
+  with one rule, and which one is partly chance.
 - **11 December 2026.** Planned, with its thesis, before any ecology was
   played.

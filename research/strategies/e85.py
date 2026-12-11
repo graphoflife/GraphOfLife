@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import os
 import sys
-from typing import Any, Dict
+from typing import Any, Dict, List
 
 import numpy as np
 
@@ -20,7 +20,35 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import e84  # noqa: E402
-from e84 import S, gol_plan  # noqa: E402
+from e84 import S, gol_plan, gol_store  # noqa: E402
+
+
+def same_order(deals: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """
+    Whether the grammar's rules end as in Experiment 84's deal of the same world and seed: is that deal's leading
+    rule also the leader here, and what share does it hold here. (Most rules end with nothing in both, so a rank
+    correlation of all hundred would mostly compare zeros.)
+    """
+    path = os.path.join(HERE, "e84.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path) as f:
+        before = {(e84_world(d), d["seed"]): d for d in json.load(f)["deals"] if not d.get("missing")}
+    rows = []
+    for d in deals:
+        other = before.get((e84_world(d), d["seed"])) if not d.get("missing") else None
+        if other is None:
+            continue
+        rows.append({"world": e84_world(d), "seed": d["seed"], "leader_before": other["lead"],
+                     "leader_here": d["lead"], "its_share_here": d["shares"].get(other["lead"], 0.0)})
+    return {"pairs": len(rows), "same_leader": sum(r["leader_before"] == r["leader_here"] for r in rows),
+            "leader_before_holds_here_median": float(np.median([r["its_share_here"] for r in rows])) if rows else None,
+            "each": rows}
+
+
+def e84_world(d: Dict[str, Any]) -> str:
+    """The world a deal was dealt in, read from its trial's settings."""
+    return json.load(open(os.path.join(gol_store.run_dir(d["run"]), "result.json")))["trial"]["run"]
 
 
 def main() -> None:
@@ -46,7 +74,9 @@ def main() -> None:
     above, below = sum(s > 0.5 for s in shares), sum(s < 0.5 for s in shares)
     verdict = ("confirmed" if above >= 9 else "refuted" if below >= 4 else "undecided") if len(shares) == 12 \
         else "not all played"
-    out = {"worlds": table, "deals": deals, "explained": e84.explained(deals),
+    out = {"worlds": table, "deals": deals, "explained": e84.explained(deals), "pooled": e84.pooled(deals),
+           "remember_pooled": float(np.mean([d["remember"] for d in deals if not d.get("missing")])),
+           "same_order": same_order(deals),
            "thesis": {"above_half": above, "below_half": below, "verdict": verdict}}
     with open(os.path.join(HERE, "e85.json"), "w") as f:
         json.dump(out, f, indent=1)

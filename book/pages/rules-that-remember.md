@@ -106,6 +106,64 @@ decides more than staking, the two hundreds will end about even.
 > To play these trials again: `python3 gol_lab.py run E85`, or ▶ in the Research Notebook tab of a computer running `gol_server.py`. Each writes its settings and engine beside its result, in `GraphOfLifeRuns/<trial>/meta.json` and `result.json`.
 <!-- /runs -->
 
+## What happened
+
+All 24 deals were played; none died out. The numbers are read by
+`python3 research/strategies/e85.py` (`research/strategies/e85.json`).
+
+### The thesis fails
+
+The rules that remember held more than half of the agents in 2 of the 12
+worlds (0.60 and 0.75), and less in 10; in 5 worlds they held nothing at
+the end. Pooled over the 24 deals they held 0.25 of the agents, where half
+were dealt. Remembering the last game, in these five ways, does not help a
+rule; on the whole it costs.
+
+### How each way of staking did
+
+Each way of staking was dealt to a tenth of the rules. At the end:
+
+| way of staking | remembers? | holds at the end | was dealt |
+|---|---|---|---|
+| spread in proportion to what each holds | no | 0.56 | 0.10 |
+| at home while a stranger is richer, else on the weakest (cautious) | no | 0.11 | 0.10 |
+| stay-or-shift | yes | 0.10 | 0.10 |
+| echo | yes | 0.07 | 0.10 |
+| forgive | yes | 0.05 | 0.10 |
+| on the weakest it can take | no | 0.04 | 0.10 |
+| at home; on the richest it can take | no | 0.02 each | 0.10 |
+| bully | yes | 0.02 | 0.10 |
+| grudge | yes | 0.01 | 0.10 |
+
+Spreading the stakes, as in [Experiment 84](a-hundred-rules-in-one-world.md),
+beats everything, now by more: five times its dealt share. Of the rules that
+remember, stay-or-shift held its own and echo nearly did; grudge and bully,
+which put everything on one stranger, did worst. What helps is not knowing
+who staked on you but not betting everything on one node. The other parts
+end as in Experiment 84: the rules that last breed half when richer than
+the neighbours' [median](statistics.md#many-worlds-at-once-the-median-bands-the-settled-life-and-the-spread "The middle value: half of the numbers lie below it and half above.") (0.57, dealt 0.25) and never revolt (0.70).
+
+### The same worlds, different winners
+
+Every part but the stake was shared by both hundreds in the same numbers,
+and each world was dealt with Experiment 84's two seeds. Yet Experiment
+84's leading rule led again in only 5 of the 24 deals, and in most it held
+nothing. As in Experiment 84, one rule took most worlds (in 20 of 24 deals
+one rule held more than half; in 9 it held them all), and which one depends
+on who else is in the world. The kind of rule that wins repeats; the rule
+does not. The same rule as in Experiment 84 led the most deals again: a
+child of half when above the median, children linked to the poorer, stakes
+spread, no gifts, links to the richer cut, never a revolt (5 of 24).
+
+### What it means
+
+Memory of the last game, as these rules use it, is not an advantage in
+these worlds. The two worlds where the remembering rules held most (worlds
+21 and 85) are a world that stayed mixed, where no rule held a fifth, and a
+world one stay-or-shift rule took whole in one deal. Whether evolved brains
+make better use of the sense is another question: `sense_last_game` is a
+setting now, and round 4 draws it.
+
 ## Where to go next
 
 - [A hundred rules in one world](a-hundred-rules-in-one-world.md): the same
@@ -123,5 +181,8 @@ resume and conservation tests). The rules that remember are
 
 ## How our view changed
 
+- **11 December 2026, later: played and read.** The thesis fails: the rules
+  that remember held more than half in 2 of 12 worlds, 0.25 pooled. Spread
+  stakes win again; stay-or-shift is the best of the five that remember.
 - **11 December 2026.** Planned, with its thesis, before any ecology was
   played.

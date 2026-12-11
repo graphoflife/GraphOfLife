@@ -1,0 +1,908 @@
+{
+ "what": "share",
+ "pooled": {
+  "middle against early": {
+   "coins": 60,
+   "score": 0.6370106643930725,
+   "low": 0.5893661569068588,
+   "high": 0.6846551718792863,
+   "won": 52,
+   "lost": 8
+  },
+  "last against middle": {
+   "coins": 60,
+   "score": 0.5781638117357797,
+   "low": 0.5266301090547776,
+   "high": 0.6296975144167818,
+   "won": 42,
+   "lost": 18
+  }
+ },
+ "by_kind": {
+  "first experiments (1 to 39)": {
+   "middle against early": {
+    "coins": 44,
+    "score": 0.6548822313872441,
+    "low": 0.6105519331262921,
+    "high": 0.6992125296481961,
+    "won": 40,
+    "lost": 4
+   },
+   "last against middle": {
+    "coins": 44,
+    "score": 0.5712381714464898,
+    "low": 0.5254033786600193,
+    "high": 0.6170729642329603,
+    "won": 33,
+    "lost": 11
+   }
+  },
+  "long runs (43 to 48)": {
+   "middle against early": {
+    "coins": 4,
+    "score": 0.8114540325920634,
+    "low": 0.6089647701494416,
+    "high": 1.0139432950346852,
+    "won": 4,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 4,
+    "score": 0.6074840991146344,
+    "low": 0.17720606590626709,
+    "high": 1.0377621323230017,
+    "won": 3,
+    "lost": 1
+   }
+  },
+  "round 3 (40 to 42)": {
+   "middle against early": {
+    "coins": 4,
+    "score": 0.572078334935741,
+    "low": 0.5250119640028528,
+    "high": 0.6191447058686292,
+    "won": 4,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 4,
+    "score": 0.38210641286074276,
+    "low": 0.3012705486853827,
+    "high": 0.4629422770361028,
+    "won": 0,
+    "lost": 4
+   }
+  },
+  "since (79 on)": {
+   "middle against early": {
+    "coins": 4,
+    "score": 0.28998180241672133,
+    "low": 0.07108161743611507,
+    "high": 0.5088819873973276,
+    "won": 1,
+    "lost": 3
+   },
+   "last against middle": {
+    "coins": 4,
+    "score": 0.7139578361836675,
+    "low": 0.3682696558670598,
+    "high": 1.0596460165002752,
+    "won": 3,
+    "lost": 1
+   }
+  },
+  "worlds of equals and head counts (49 to 78)": {
+   "middle against early": {
+    "coins": 4,
+    "score": 0.6779412506918772,
+    "low": 0.4434485322126124,
+    "high": 0.912433969171142,
+    "won": 3,
+    "lost": 1
+   },
+   "last against middle": {
+    "coins": 4,
+    "score": 0.6852889419662637,
+    "low": 0.46609767368227384,
+    "high": 0.9044802102502535,
+    "won": 3,
+    "lost": 1
+   }
+  }
+ },
+ "worlds": [
+  {
+   "run": "B2-10000-bcc1bc-s006",
+   "experiment": "E19",
+   "kind": "first experiments (1 to 39)",
+   "played": 20000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.6979798789500491,
+    "low": 0.6969947478105591,
+    "high": 0.698965010089539,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.557584945610336,
+    "low": 0.5539346179078787,
+    "high": 0.5612352733127933,
+    "won": 2,
+    "lost": 0
+   }
+  },
+  {
+   "run": "B2-10000-4af4a3-s008",
+   "experiment": "E17",
+   "kind": "first experiments (1 to 39)",
+   "played": 10000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.6561187404948741,
+    "low": 0.601433526693075,
+    "high": 0.7108039542966731,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.6741643097154484,
+    "low": 0.5466239390906932,
+    "high": 0.8017046803402036,
+    "won": 2,
+    "lost": 0
+   }
+  },
+  {
+   "run": "B1-50000-8d0936-s4301",
+   "experiment": "E43",
+   "kind": "long runs (43 to 48)",
+   "played": 3343,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.9831604270034582,
+    "low": 0.9494812810103744,
+    "high": 1.0168395729965418,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.5,
+    "low": -0.5,
+    "high": 1.5,
+    "won": 1,
+    "lost": 1
+   }
+  },
+  {
+   "run": "B2-10000-86df9e-s002",
+   "experiment": "E32",
+   "kind": "first experiments (1 to 39)",
+   "played": 3000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.5576808116719272,
+    "low": 0.546909447683099,
+    "high": 0.5684521756607553,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.49457170868654377,
+    "low": 0.42982259698324926,
+    "high": 0.5593208203898383,
+    "won": 1,
+    "lost": 1
+   }
+  },
+  {
+   "run": "B2-10000-bcc1bc-s009",
+   "experiment": "E19",
+   "kind": "first experiments (1 to 39)",
+   "played": 20000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.630177035645575,
+    "low": 0.6059819631437074,
+    "high": 0.6543721081474426,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.501719853265067,
+    "low": 0.4930445632689163,
+    "high": 0.5103951432612176,
+    "won": 1,
+    "lost": 1
+   }
+  },
+  {
+   "run": "B1-30000-0d7e0c-s3083",
+   "experiment": "E40",
+   "kind": "round 3 (40 to 42)",
+   "played": 3000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.5760160092298139,
+    "low": 0.5558380987771395,
+    "high": 0.5961939196824882,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.31487181343932336,
+    "low": 0.259715992504052,
+    "high": 0.37002763437459474,
+    "won": 0,
+    "lost": 2
+   }
+  },
+  {
+   "run": "B1-20000-f777c0-s1050",
+   "experiment": "E38",
+   "kind": "first experiments (1 to 39)",
+   "played": 2000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.4145140823544401,
+    "low": 0.34842351970859997,
+    "high": 0.4806046450002802,
+    "won": 0,
+    "lost": 2
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.47736724239911404,
+    "low": 0.4276089393042232,
+    "high": 0.5271255454940048,
+    "won": 1,
+    "lost": 1
+   }
+  },
+  {
+   "run": "B1-30000-7fc03f-s3092",
+   "experiment": "E40",
+   "kind": "round 3 (40 to 42)",
+   "played": 3000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.5681406606416681,
+    "low": 0.45517929850510563,
+    "high": 0.6811020227782306,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.4493410122821621,
+    "low": 0.4486156406877451,
+    "high": 0.4500663838765791,
+    "won": 0,
+    "lost": 2
+   }
+  },
+  {
+   "run": "B2-10000-054b50-s002",
+   "experiment": "E15",
+   "kind": "first experiments (1 to 39)",
+   "played": 1000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.5836334242462086,
+    "low": 0.4849884255601774,
+    "high": 0.6822784229322397,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.5394407159281971,
+    "low": 0.5342303265870546,
+    "high": 0.5446511052693396,
+    "won": 2,
+    "lost": 0
+   }
+  },
+  {
+   "run": "B2-10000-3ec24f-s003",
+   "experiment": "E15",
+   "kind": "first experiments (1 to 39)",
+   "played": 1000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.590431119980972,
+    "low": 0.5144892602218474,
+    "high": 0.6663729797400966,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.4967884097206228,
+    "low": 0.45109987754673425,
+    "high": 0.5424769418945113,
+    "won": 1,
+    "lost": 1
+   }
+  },
+  {
+   "run": "B1-10000-60e522-s001",
+   "experiment": "E37",
+   "kind": "first experiments (1 to 39)",
+   "played": 3000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.3356797585924372,
+    "low": -0.12109011184554191,
+    "high": 0.7924496290304164,
+    "won": 1,
+    "lost": 1
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.41428571428571426,
+    "low": -0.41428571428571415,
+    "high": 1.2428571428571427,
+    "won": 1,
+    "lost": 1
+   }
+  },
+  {
+   "run": "B2-10000-bad270-s003",
+   "experiment": "E16",
+   "kind": "first experiments (1 to 39)",
+   "played": 2000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.7718671593527285,
+    "low": 0.6941417959494066,
+    "high": 0.8495925227560505,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.530393063649488,
+    "low": 0.5081725325215091,
+    "high": 0.552613594777467,
+    "won": 2,
+    "lost": 0
+   }
+  },
+  {
+   "run": "B2-10000-e10e0d-s001",
+   "experiment": "E20",
+   "kind": "first experiments (1 to 39)",
+   "played": 10000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.751387147877046,
+    "low": 0.7316565250179252,
+    "high": 0.7711177707361667,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.5706403177526383,
+    "low": 0.552499980257101,
+    "high": 0.5887806552481757,
+    "won": 2,
+    "lost": 0
+   }
+  },
+  {
+   "run": "B1-10000-7bfc52-s7903",
+   "experiment": "E79",
+   "kind": "since (79 on)",
+   "played": 3000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.15212792930422603,
+    "low": -0.14671374413909327,
+    "high": 0.45096960274754533,
+    "won": 0,
+    "lost": 2
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "won": 2,
+    "lost": 0
+   }
+  },
+  {
+   "run": "B2-10000-fe3009-s001",
+   "experiment": "E09",
+   "kind": "first experiments (1 to 39)",
+   "played": 1500,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.7820009319692708,
+    "low": 0.6978289673350434,
+    "high": 0.8661728966034982,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.7130980252349262,
+    "low": 0.7076120240857997,
+    "high": 0.7185840263840526,
+    "won": 2,
+    "lost": 0
+   }
+  },
+  {
+   "run": "B2-10000-fe3009-s005",
+   "experiment": "E09",
+   "kind": "first experiments (1 to 39)",
+   "played": 1500,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.7702184579724112,
+    "low": 0.6801103436506098,
+    "high": 0.8603265722942125,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.6508190844181745,
+    "low": 0.640770634326369,
+    "high": 0.6608675345099799,
+    "won": 2,
+    "lost": 0
+   }
+  },
+  {
+   "run": "B1-50000-4318af-s4301",
+   "experiment": "E43",
+   "kind": "long runs (43 to 48)",
+   "played": 5000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.6397476381806687,
+    "low": 0.544813784901521,
+    "high": 0.7346814914598164,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.7149681982292687,
+    "low": 0.5792756683313823,
+    "high": 0.8506607281271551,
+    "won": 2,
+    "lost": 0
+   }
+  },
+  {
+   "run": "B1-20000-26aeaf-s1034",
+   "experiment": "E38",
+   "kind": "first experiments (1 to 39)",
+   "played": 2000,
+   "middle against early": {
+    "coins": 2,
+    "score": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "won": 2,
+    "lost": 0
+   }
+  },
+  {
+   "run": "B2-10000-bad270-s006",
+   "experiment": "E16",
+   "kind": "first experiments (1 to 39)",
+   "played": 2000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.5924121094228598,
+    "low": 0.570825508058461,
+    "high": 0.6139987107872587,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.5484938018429312,
+    "low": 0.5378049476093222,
+    "high": 0.5591826560765402,
+    "won": 2,
+    "lost": 0
+   }
+  },
+  {
+   "run": "B2-10000-12215f-s001",
+   "experiment": "E32",
+   "kind": "first experiments (1 to 39)",
+   "played": 3000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.599189899058348,
+    "low": 0.5611404267706639,
+    "high": 0.637239371346032,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.4826114359216703,
+    "low": 0.4727397387202212,
+    "high": 0.49248313312311937,
+    "won": 0,
+    "lost": 2
+   }
+  },
+  {
+   "run": "B1-10000-0c6029-s7901",
+   "experiment": "E79",
+   "kind": "since (79 on)",
+   "played": 3000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.42783567552921664,
+    "low": 0.21296855970194378,
+    "high": 0.6427027913564896,
+    "won": 1,
+    "lost": 1
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.42791567236733496,
+    "low": 0.17803379583802775,
+    "high": 0.6777975488966421,
+    "won": 1,
+    "lost": 1
+   }
+  },
+  {
+   "run": "B1-40000-2d4867-s5801",
+   "experiment": "E58",
+   "kind": "worlds of equals and head counts (49 to 78)",
+   "played": 5000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.5465172121539162,
+    "low": 0.11115657473335377,
+    "high": 0.9818778495744787,
+    "won": 1,
+    "lost": 1
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.5261263605454014,
+    "low": 0.27221313194043245,
+    "high": 0.7800395891503704,
+    "won": 1,
+    "lost": 1
+   }
+  },
+  {
+   "run": "B2-10000-0df8be-s006",
+   "experiment": "E21",
+   "kind": "first experiments (1 to 39)",
+   "played": 10000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.7154922496135754,
+    "low": 0.712814794422167,
+    "high": 0.7181697048049838,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.5992631953592936,
+    "low": 0.5462038216828674,
+    "high": 0.6523225690357198,
+    "won": 2,
+    "lost": 0
+   }
+  },
+  {
+   "run": "B2-10000-06b876-s001",
+   "experiment": "E31",
+   "kind": "first experiments (1 to 39)",
+   "played": 3000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.5702859756055579,
+    "low": 0.5511918581763958,
+    "high": 0.58938009303472,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.5755692723477916,
+    "low": 0.5554337920437855,
+    "high": 0.5957047526517978,
+    "won": 2,
+    "lost": 0
+   }
+  },
+  {
+   "run": "B1-40000-2d4867-s5802",
+   "experiment": "E58",
+   "kind": "worlds of equals and head counts (49 to 78)",
+   "played": 5000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.8093652892298382,
+    "low": 0.7624195518459566,
+    "high": 0.8563110266137198,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.8444515233871259,
+    "low": 0.69907227351066,
+    "high": 0.9898307732635918,
+    "won": 2,
+    "lost": 0
+   }
+  },
+  {
+   "run": "B2-10000-89f5b1-s002",
+   "experiment": "E31",
+   "kind": "first experiments (1 to 39)",
+   "played": 3000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.5449944230206297,
+    "low": 0.4517690610311252,
+    "high": 0.6382197850101343,
+    "won": 1,
+    "lost": 1
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.4986890887997484,
+    "low": 0.4962828041143124,
+    "high": 0.5010953734851844,
+    "won": 0,
+    "lost": 2
+   }
+  },
+  {
+   "run": "B2-10000-4af4a3-s001",
+   "experiment": "E17",
+   "kind": "first experiments (1 to 39)",
+   "played": 10000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.6989179944038835,
+    "low": 0.6423656042949695,
+    "high": 0.7554703845127975,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.5761319417356264,
+    "low": 0.4921704892694089,
+    "high": 0.660093394201844,
+    "won": 2,
+    "lost": 0
+   }
+  },
+  {
+   "run": "B2-10000-1109f3-s005",
+   "experiment": "E21",
+   "kind": "first experiments (1 to 39)",
+   "played": 10000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.6761579663760009,
+    "low": 0.6665862657998128,
+    "high": 0.685729666952189,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.4345336003397582,
+    "low": 0.31822636908882607,
+    "high": 0.5508408315906903,
+    "won": 0,
+    "lost": 2
+   }
+  },
+  {
+   "run": "B2-10000-60e522-s001",
+   "experiment": "E36",
+   "kind": "first experiments (1 to 39)",
+   "played": 3000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.743986510993524,
+    "low": 0.709595448673542,
+    "high": 0.778377573313506,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.6428278578027837,
+    "low": 0.6116879833440734,
+    "high": 0.6739677322614941,
+    "won": 2,
+    "lost": 0
+   }
+  },
+  {
+   "run": "B2-10000-60e522-s002",
+   "experiment": "E36",
+   "kind": "first experiments (1 to 39)",
+   "played": 3000,
+   "middle against early": {
+    "coins": 2,
+    "score": 0.724283412917053,
+    "low": 0.7199208805909324,
+    "high": 0.7286459452431736,
+    "won": 2,
+    "lost": 0
+   },
+   "last against middle": {
+    "coins": 2,
+    "score": 0.5882461870069002,
+    "low": 0.5470193359298291,
+    "high": 0.6294730380839714,
+    "won": 2,
+    "lost": 0
+   }
+  }
+ ],
+ "thesis": {
+  "verdict": "refuted"
+ },
+ "tokens": {
+  "middle against early": {
+   "coins": 60,
+   "score": 0.6618731733603984,
+   "low": 0.612669378086604,
+   "high": 0.7110769686341928,
+   "won": 53,
+   "lost": 7
+  },
+  "last against middle": {
+   "coins": 60,
+   "score": 0.5813476093221711,
+   "low": 0.5298413518125639,
+   "high": 0.6328538668317784,
+   "won": 45,
+   "lost": 15
+  }
+ },
+ "beside": {
+  "middle against early ~ half_life": {
+   "worlds": 24,
+   "rank_correlation": 0.23391304347826083
+  },
+  "last against middle ~ half_life": {
+   "worlds": 24,
+   "rank_correlation": 0.37478260869565216
+  },
+  "middle against early ~ held_first_last": {
+   "worlds": 30,
+   "rank_correlation": 0.05272525027808676
+  },
+  "last against middle ~ held_first_last": {
+   "worlds": 30,
+   "rank_correlation": 0.2912124582869855
+  },
+  "middle against early ~ share_of_chance": {
+   "worlds": 30,
+   "rank_correlation": 0.2164627363737486
+  },
+  "last against middle ~ share_of_chance": {
+   "worlds": 30,
+   "rank_correlation": 0.11768631813125695
+  },
+  "middle against early ~ median_age": {
+   "worlds": 30,
+   "rank_correlation": 0.015350389321468297
+  },
+  "last against middle ~ median_age": {
+   "worlds": 30,
+   "rank_correlation": -0.028253615127919914
+  },
+  "middle against early ~ agents": {
+   "worlds": 30,
+   "rank_correlation": 0.17018909899888765
+  },
+  "last against middle ~ agents": {
+   "worlds": 30,
+   "rank_correlation": -0.009566184649610678
+  }
+ },
+ "by_world": {
+  "middle against early": {
+   "all": {
+    "worlds": 30,
+    "score": 0.6370106643930724,
+    "low": 0.5745140737136749,
+    "high": 0.6995072550724699,
+    "above": 26,
+    "below": 4
+   },
+   "none taken whole": {
+    "worlds": 29,
+    "score": 0.6244937907514544,
+    "low": 0.5652201937911309,
+    "high": 0.6837673877117779,
+    "above": 25,
+    "below": 4
+   },
+   "B1": {
+    "worlds": 11,
+    "score": 0.5866458802017894,
+    "low": 0.42833493483493523,
+    "high": 0.7449568255686436,
+    "above": 7,
+    "below": 4
+   },
+   "B2": {
+    "worlds": 19,
+    "score": 0.6661692236617103,
+    "low": 0.6292966001547639,
+    "high": 0.7030418471686567,
+    "above": 19,
+    "below": 0
+   }
+  },
+  "last against middle": {
+   "all": {
+    "worlds": 30,
+    "score": 0.5781638117357796,
+    "low": 0.5215158906762175,
+    "high": 0.6348117327953416,
+    "above": 19,
+    "below": 10
+   },
+   "none taken whole": {
+    "worlds": 28,
+    "score": 0.5480326554311926,
+    "low": 0.5071015415252446,
+    "high": 0.5889637693371407,
+    "above": 17,
+    "below": 10
+   },
+   "B1": {
+    "worlds": 11,
+    "score": 0.6063025033577677,
+    "low": 0.4596882996819843,
+    "high": 0.7529167070335511,
+    "above": 5,
+    "below": 5
+   },
+   "B2": {
+    "worlds": 19,
+    "score": 0.5618729902704181,
+    "low": 0.5288799621126298,
+    "high": 0.5948660184282065,
+    "above": 14,
+    "below": 5
+   }
+  }
+ }
+}

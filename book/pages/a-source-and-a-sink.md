@@ -334,9 +334,10 @@ them, they are played afterwards as trials.
 
 ## What happened
 
-Eight of the nine worlds are played to the end. The ninth, seed 3080
-closed, is still playing; it is read here as far as it got (iteration 905),
-and it is already like the other closed worlds. All numbers are over
+Eight of the nine worlds were played to the end. The ninth, seed 3080
+closed, stopped as too slow at iteration 2,625, when it had used its
+budget (its 24,668 lone agents made every iteration slow); it is read to
+there, and it is like the other closed worlds. All numbers are over
 iterations 500 to the end, as the thesis fixed it.
 
 ### The thesis fails
@@ -374,7 +375,7 @@ into dust: agents alone, without a single link.
 |---|---|---|---|---|---|---|
 | s3026 closed | 14,561 | 0.001 | 2.1 | 0.01% | 0 | 1 |
 | s3004 closed | 27,787 | 0.000 | 1.1 | 0.004% | 0.006 | 0 |
-| s3080 closed (to iteration 905) | 24,436 | 0.002 | 1.2 | 0.008% | 0.10 | 20 |
+| s3080 closed (to iteration 2,625) | 24,668 | 0.001 | 1.2 | 0.008% | 0.09 | 17 |
 | s3004 fed at one node | 1,088 | 0.010 | 16.7 | 0.4% | 0.75 | 544 |
 | s3026 fed everywhere | 1,835 | 0.005 | 13.8 | 0.1% | 0.89 | 1,627 |
 | s3004 fed everywhere | 1,481 | 0.043 | 6.2 | 0.3% | 0.77 | 678 |
@@ -491,6 +492,10 @@ under *A source and a sink*.
 
 ## How our view changed
 
+- **11 December 2026, later: the last world read.** Seed 3080 closed
+  stopped as too slow at iteration 2,625 and was read to there: dust like
+  the other closed worlds (24,668 agents, 0.001 links an agent). Nothing
+  else changed.
 - **11 December 2026: played and read.** The thesis fails: two of three
   sources were lost, by a flaw of the rule that passes a source on, and the
   third world formed no gradient. Every world, closed or open, became dust,

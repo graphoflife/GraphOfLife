@@ -111,7 +111,84 @@ draw and the trials are made by `python3 research/atlas/e83_pick.py`.
 > To play these trials again: `python3 gol_lab.py run E83`, or ▶ in the Research Notebook tab of a computer running `gol_server.py`. Each writes its settings and engine beside its result, in `GraphOfLifeRuns/<trial>/meta.json` and `result.json`.
 <!-- /runs -->
 
+## What happened
+
+All 240 contests were played. The numbers below are read by
+`python3 research/atlas/e83.py` (`research/atlas/e83.json`).
+
+### The thesis fails, the other way round
+
+The first half of the claim holds: the brains of the middle of a run beat
+those of its first tenth, 0.637 of the [agents](the-world.md#agents-and-tokens "One member of a world: it lives on a node of the network, holds tokens and has a brain that takes all its decisions.") (band 0.589 to 0.685; 52 of 60
+coins above a half). The second half does not. The brains of the end of a
+run still beat those of its middle: 0.578 (band 0.527 to 0.630; 42 of 60
+coins above a half, 18 below). The band lies wholly above a half, so by its
+own line the thesis fails. In these thirty worlds the brains were still
+gaining at the end, more slowly than at first, but gaining.
+
+| pair | later brains' share of the agents | band | coins above a half | share of the tokens |
+|---|---|---|---|---|
+| middle against early | 0.637 | 0.589 to 0.685 | 52 of 60 | 0.662 |
+| last against middle | 0.578 | 0.527 to 0.630 | 42 of 60 | 0.581 |
+
+### Is it more than a few worlds?
+
+Two coins of one world are not two worlds. Read with each world as one
+value, the mean of its two coins, the late gain holds: 0.578 (band 0.522 to
+0.635), 19 worlds above a half and 10 below. Two worlds were taken whole by
+one era; without them it is 0.548 (band 0.507 to 0.589), small but above a
+half. The nineteen B2 worlds alone give 0.562 (band 0.529 to 0.595); the
+eleven B1 worlds are too few and too varied to say (0.606, band 0.46 to
+0.75).
+
+So the gain at the end is small, about one agent in twenty more than an
+[even split](measuring-tokens.md#the-even-split "What the rules do when a brain scores no candidate above zero: the stake is spread evenly."), and it is there in most kinds of world. The early gain is
+larger and more even: every one of the nineteen B2 worlds gained in its
+first half.
+
+### Why the earlier readings said "it stops"
+
+The earlier readings and this one do not disagree; they read different
+worlds. Most of the stop was seen in round 3's random worlds (Experiments
+45 and 47), whose last brains, at 3,000, did not beat those of 1,500. The two
+round-3 worlds drawn here agree: their last brains took 0.382 of the agents
+against their middle ones (4 coins, all below a half). The late gain comes
+from the kinds never read this way: the B2 worlds of the first experiments
+(nineteen of the thirty, many played 10,000 or 20,000 iterations), and the
+long and equal worlds, two each. So the stop is true of some kinds of world,
+not of every kind: in the kind B2 makes, brains go on gaining slowly for as
+long as these runs were played.
+
+### No reading of the scorecard tells which worlds gain
+
+Beside the thesis, each world's gains were set against its readings on the
+scorecard of [What the recorded worlds show](what-the-recorded-worlds-show.md):
+the half-life of its mean brain, how much of it lasts, its lines against
+chance, the age of its agents and their number. No [rank correlation](statistics.md#rank-correlation "How alike two orders are: the correlation of the ranks, 1 when the orders agree and 0 when one says nothing of the other.") is
+larger than 0.37, over 24 to 30 worlds, which is within what chance gives
+so few. The worlds that keep gaining do not look different on any of them.
+
+### What it means
+
+The guess on [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md)
+says the gain of later brains goes to nothing within a time that grows
+slowly with the size of a world. In the worlds drawn here it had not gone
+to nothing by the end of runs of 1,000 to 20,000 iterations. That does not
+make the evolution open-ended: a slow gain of the same kind (later brains
+a little better at the same [game](one-iteration.md#phase-2-the-game "The second phase of an iteration: every agent stakes all its tokens on its own node and its neighbours', and every node goes to someone.")) is what a long climb towards a best
+answer looks like too, and wherever it was measured, the room for a
+better reply did not shrink as runs went on
+([test 7](what-the-recorded-worlds-show.md#is-there-less-room-for-a-better-reply-as-a-run-goes-on-test-7)). But it is the first measured sign, in many kinds
+of world, that selection keeps acting late in a run, and the length of a
+run decides whether it is seen. Round 4 reads its brains at iteration
+1,000 against 750 and 500; this result says to expect little there, and to
+read the worlds that play to 3,000 at the larger distances as well.
+
 ## How our view changed
 
+- **11 December 2026: played and read.** The thesis fails the other way
+  round: brains gain early (0.637) and still gain at the end (0.578, band
+  wholly above a half, with worlds as the unit too). The stop seen before
+  belongs to round 3's worlds; B2's worlds go on gaining slowly.
 - **10 December 2026.** Planned, with its thesis, before any contest was
   played.

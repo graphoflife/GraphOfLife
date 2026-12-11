@@ -356,6 +356,19 @@ changes to chance. One world whose later brains keep beating earlier ones in
 three seeds out of three, or whose lasting lines change clearly faster than
 chance in its second half, refutes it.
 
+> [!note] 11 December 2026
+> Two things since the guess was written. Round 4 became an open round at
+> the author's word: worlds of 30,000 to 50,000 tokens, played in turn for as
+> long as the author likes, each to iteration 1,000 and then on while its
+> lasting lines change faster than chance (`research/round4/README.md`). And
+> [Experiment 83](do-brains-gain-early-everywhere.md) found later brains
+> still beating earlier ones at the end of runs of 1,000 to 20,000
+> iterations, in thirty worlds drawn by lot (0.578, band wholly above a
+> half), mostly B2 worlds; round 3's worlds gained nothing late, as before.
+> The guess stands as written, but "goes to nothing within a time" may be
+> long in some kinds of world, and round 4's worlds that play to 3,000 are
+> read at the larger distances too.
+
 ## Where a proof would have to stop
 
 Every rung rests on assumptions that are settings, or could become settings:

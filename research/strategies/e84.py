@@ -65,6 +65,33 @@ def explained(deals: List[Dict[str, Any]]) -> Dict[str, float]:
     return out
 
 
+def pooled(deals: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """
+    Over every deal: each choice's mean end share of the agents beside the share of the rules dealt that make it
+    (what it would hold if no choice mattered), how many deals ended early with one rule left, how many one rule
+    took whole or held above a half, and which rules led most often.
+    """
+    done = [d for d in deals if not d.get("missing")]
+    names = list(done[0]["shares"]) if done else []
+    choices = {}
+    for part in S.PARTS:
+        dealt = {}
+        for n in names:
+            dealt[CHOICE[n][part]] = dealt.get(CHOICE[n][part], 0) + 1
+        choices[part] = {x: {"share": float(np.mean([d["parts"][part].get(x, 0.0) for d in done])),
+                             "dealt": k / len(names)} for x, k in dealt.items()}
+    leads: Dict[str, int] = {}
+    for d in done:
+        leads[d["lead"]] = leads.get(d["lead"], 0) + 1
+    return {"deals": len(done), "choices": choices,
+            "one_rule_left": sum(d["rules_left"] == 1 for d in done),
+            "ended_early": sum(d["t"] < 500 for d in done),
+            "taken_whole": sum(d["lead_share"] >= 0.999 for d in done),
+            "lead_above_half": sum(d["lead_share"] > 0.5 for d in done),
+            "lead_share_median": float(np.median([d["lead_share"] for d in done])),
+            "leads": sorted(leads.items(), key=lambda kv: -kv[1])[:6]}
+
+
 def main() -> None:
     worlds: Dict[str, Any] = {}
     deals = []
@@ -88,7 +115,7 @@ def main() -> None:
     above, below = sum(s > 0.5 for s in least), sum(s < 0.5 for s in least)
     verdict = ("confirmed" if above >= 9 else "refuted" if below >= 4 else "undecided") if len(least) == 12 \
         else "not all played"
-    out = {"worlds": table, "deals": deals, "explained": explained(deals),
+    out = {"worlds": table, "deals": deals, "explained": explained(deals), "pooled": pooled(deals),
            "thesis": {"above_half": above, "below_half": below, "verdict": verdict}}
     with open(os.path.join(HERE, "e84.json"), "w") as f:
         json.dump(out, f, indent=1)
