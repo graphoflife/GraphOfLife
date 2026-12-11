@@ -40,6 +40,9 @@ import braintree as BT                                                   # noqa:
 
 EVERY, END = 2500, 100000
 COUNTS = ("births", "conquests", "changes", "mixes", "either")
+# Each agent also carries the counts its own ancestor had at the last kept iteration; they are copied with the line
+# and never added to, so a step can be read along every living agent's own line (no shared ancestry assumed).
+CARRIED = COUNTS + tuple("base_" + k for k in COUNTS)
 
 
 def first_frame(run_id):
@@ -66,7 +69,7 @@ def line(run_id, every=EVERY):
     frame = BT.lean_frame(run_id, first, False)
     ids = np.asarray(frame["ids"], np.int64)
     geno = np.asarray(frame["brain_ids"], np.int64)
-    c = {k: np.zeros(ids.size, np.int64) for k in COUNTS}
+    c = {k: np.zeros(ids.size, np.int64) for k in CARRIED}
     whole = {k: 0 for k in ("copies", "copies_changed", "brain_games", "brain_games_changed", "agent_iterations")}
     out = {"run": run_id, "from": first // 2, "mixing": mixing, "in_place": not cfg.mutate_on_replication,
            "mutation_probability": float(cfg.mutation_probability), "eras": []}
@@ -74,9 +77,12 @@ def line(run_id, every=EVERY):
     def snapshot(at):
         out["eras"].append({"at": at, "agents": int(ids.size),
                             **{k: float(c[k].mean()) for k in COUNTS},
+                            **{"own_" + k: float((c[k] - c["base_" + k]).mean()) for k in COUNTS},
                             "copies_least": int((c["births"] + c["conquests"]).min()),
                             "copies_most": int((c["births"] + c["conquests"]).max()),
                             "whole": dict(whole)})
+        for k in COUNTS:
+            c["base_" + k] = c[k].copy()
 
     for f in range(first + 1, last + 1):
         frame = BT.lean_frame(run_id, f, False)
@@ -96,8 +102,8 @@ def line(run_id, every=EVERY):
                                   else np.zeros(now.size, bool))
             src = np.where(carried, np.minimum(q, ids.size - 1), 0)
             par = pp[np.minimum(kq, max(child.size - 1, 0))] if child.size else np.zeros(now.size, np.int64)
-            new = {k: np.where(carried, c[k][src], 0) for k in COUNTS}
-            for k in COUNTS:
+            new = {k: np.where(carried, c[k][src], 0) for k in CARRIED}
+            for k in CARRIED:
                 new[k][newborn] = c[k][par[newborn]]
             new["births"][newborn] += 1
             pg = np.asarray(frame["parent_brain_ids"], np.int64)
@@ -123,8 +129,8 @@ def line(run_id, every=EVERY):
             taken = node != winner
             pn = place(ids, node[taken], f"frame {f} nodes won")
             pw = place(ids, winner[taken], f"frame {f} winners")
-            new = {k: c[k].copy() for k in COUNTS}
-            for k in COUNTS:
+            new = {k: c[k].copy() for k in CARRIED}
+            for k in CARRIED:
                 new[k][pn] = c[k][pw]
             new["conquests"][pn] += 1
             expected = geno.copy()
@@ -138,7 +144,7 @@ def line(run_id, every=EVERY):
             whole["copies_changed"] += int((conquered[q] & changed).sum())
             whole["brain_games"] += int((~conquered[q]).sum())
             whole["brain_games_changed"] += int((~conquered[q] & changed).sum())
-            ids, geno, c = now, g, {k: new[k][q] for k in COUNTS}
+            ids, geno, c = now, g, {k: new[k][q] for k in CARRIED}
     snapshot((last + 1) // 2)
     return out
 
@@ -147,12 +153,11 @@ def steps(run):
     """What the line went through between two kept iterations, and the whole population's chance beside it."""
     out = []
     for a, b in zip(run["eras"], run["eras"][1:]):
-        copies = (b["births"] + b["conquests"]) - (a["births"] + a["conquests"])
+        # Along each living agent's own line where the pass carried it; else (files written before 11 December
+        # 2026) the difference of the two averages, which assumes the living at b descend from all living at a.
+        d = ({k: b["own_" + k] for k in COUNTS} if "own_births" in b else {k: b[k] - a[k] for k in COUNTS})
         w = {k: b["whole"][k] - a["whole"][k] for k in b["whole"]}
-        out.append({"from": a["at"], "to": b["at"], "copies": copies,
-                    "births": b["births"] - a["births"], "conquests": b["conquests"] - a["conquests"],
-                    "changes": b["changes"] - a["changes"], "mixes": b["mixes"] - a["mixes"],
-                    "either": b["either"] - a["either"],
+        out.append({"from": a["at"], "to": b["at"], "copies": d["births"] + d["conquests"], **d,
                     "chance_a_copy_changes": w["copies_changed"] / w["copies"] if w["copies"] else None,
                     "chance_a_brain_changes_in_place": (w["brain_games_changed"] / w["brain_games"]
                                                         if w["brain_games"] else None)})

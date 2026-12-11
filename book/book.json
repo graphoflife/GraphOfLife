@@ -829,9 +829,9 @@
         "rules"
       ],
       "kind": "experiment",
-      "status": "ready",
+      "status": "analysed",
       "added": "2026-10-09",
-      "summary": "Experiment 82: tokens enter at one node, which passes to a neighbour only when it dies, and every agent pays a token each game that leaves the world. Three worlds of round 3 with no cull and estates to the nearest living, each played closed, fed at one node, and fed the same tokens everywhere. The thesis expects a gradient around the source and a world that holds together without any cull.",
+      "summary": "Experiment 82: tokens enter at one node, which passes to a neighbour only when it dies, and every agent pays a token each game that leaves the world. Three worlds of round 3 with no cull and estates to the nearest living, each played closed, fed at one node, and fed the same tokens everywhere, for 3,000 iterations. The thesis, a gradient around the source and a world that holds together, fails: two of the three sources were lost (their holders starved after handing their only neighbour to a child) and the worlds died; the third formed no gradient. Every world, closed or open, broke into dust within about 50 iterations: a newborn's one link lapses when nobody stakes across it, and without the cull the lone child lives on. Closed worlds fill with lone agents of a token or two; open worlds become a rush of short lives, about as many agents as tokens fed an iteration. The cull is what holds round 3's worlds together.",
       "experiments": [
         "E82"
       ]

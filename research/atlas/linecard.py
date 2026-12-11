@@ -4,9 +4,10 @@ The third card for every recorded world: how often the lines of descent that las
 Step 2 of the plan of 10 December 2026 (research/plan-2026-12-10.md, Track A): Experiment 48's count
 (research/long/e48_line.py) made for every run that kept every frame from the start and three worlds or more.
 One pass over a run's frames, in order: every living agent carries how many copies (births and nodes won) and how
-many changes of its brain its line went through. At each kept iteration the counts are averaged over the living,
-who share nearly all their ancestry; the difference between two such averages is what the line went through in
-between. Beside it, from the whole population in the same stretch, the chance that a copy is changed (and, where
+many changes of its brain its line went through, and the counts its own ancestor had at the last kept iteration.
+What each living agent's line went through between two kept iterations is the difference, averaged over the living
+(since 11 December 2026; before, the difference of the two averages, which went wrong where the living did not all
+descend from those alive a step before). Beside it, from the whole population in the same stretch, the chance that a copy is changed (and, where
 brains mutate in place, that a brain changes in a game): what a line would go through if no change were kept or
 lost for what it does.
 
@@ -45,7 +46,7 @@ import e48_line as LINE  # noqa: E402
 
 MIN_KEPT = 3
 CACHE = os.path.join(gol_store.BASE_DIR, ".pilots", "atlas", "linecard")
-VERSION = 1
+VERSION = 2
 
 
 def step_of(run_id: str) -> int:

@@ -1,0 +1,242 @@
+{
+ "from": 500,
+ "worlds": {
+  "s3026 closed": {
+   "run": "B1-30000-2828dc-s3026",
+   "status": "stopped",
+   "iterations": 3000,
+   "fed_at_node": false,
+   "games_read": 2500,
+   "largest_median": 0.0001373532037634778,
+   "largest_least": 0.00013731548232063164,
+   "games_below_0_9": 1.0,
+   "agents_median": 14561.0,
+   "agents_least": 14546,
+   "source_lost": false,
+   "books": {
+    "agents": 14561.0,
+    "links_an_agent": 0.0012361788338713,
+    "tokens": 30000.0,
+    "tokens_an_agent": 2.060298056452167,
+    "births_an_agent": 6.867188572998215e-05,
+    "starved_in_a_game": 1.0,
+    "inflow_an_iteration": 0
+   }
+  },
+  "s3026 open: fed at one node": {
+   "run": "B1-30000-ab3230-s3026",
+   "status": "extinct",
+   "iterations": 165,
+   "fed_at_node": true,
+   "games_read": 0,
+   "largest_median": null,
+   "largest_least": null,
+   "games_below_0_9": null,
+   "agents_median": null,
+   "agents_least": null,
+   "source_lost": false,
+   "books": {}
+  },
+  "s3026 fed everywhere": {
+   "run": "B1-30000-671377-s3026",
+   "status": "stopped",
+   "iterations": 3000,
+   "fed_at_node": false,
+   "games_read": 2500,
+   "largest_median": 0.001092896174863388,
+   "largest_least": 0.0010610079575596816,
+   "games_below_0_9": 1.0,
+   "agents_median": 1835.0,
+   "agents_least": 1714,
+   "source_lost": false,
+   "books": {
+    "agents": 1835.0,
+    "links_an_agent": 0.0048205677557579,
+    "tokens": 25452.5,
+    "tokens_an_agent": 13.844997116713465,
+    "births_an_agent": 0.8894296043699284,
+    "starved_in_a_game": 1627.0,
+    "inflow_an_iteration": 1876
+   }
+  },
+  "s3004 closed": {
+   "run": "B1-30000-d6f2e1-s3004",
+   "status": "stopped",
+   "iterations": 3000,
+   "fed_at_node": false,
+   "games_read": 2500,
+   "largest_median": 3.6034737486937405e-05,
+   "largest_least": 3.551893159053776e-05,
+   "games_below_0_9": 1.0,
+   "agents_median": 27787.0,
+   "agents_least": 25136,
+   "source_lost": false,
+   "books": {
+    "agents": 27787.0,
+    "links_an_agent": 0.0,
+    "tokens": 30000.0,
+    "tokens_an_agent": 1.0796235649764276,
+    "births_an_agent": 0.005940701004643562,
+    "starved_in_a_game": 0.0,
+    "inflow_an_iteration": 0
+   }
+  },
+  "s3004 open: fed at one node": {
+   "run": "B1-30000-227846-s3004",
+   "status": "stopped",
+   "iterations": 3000,
+   "fed_at_node": true,
+   "games_read": 2500,
+   "largest_median": 0.003663003663003663,
+   "largest_least": 0.0009049773755656109,
+   "games_below_0_9": 1.0,
+   "agents_median": 1088.0,
+   "agents_least": 207,
+   "source_lost": false,
+   "books": {
+    "agents": 1088.0,
+    "links_an_agent": 0.010290718761830884,
+    "tokens": 18209.0,
+    "tokens_an_agent": 16.67409476515622,
+    "births_an_agent": 0.7504798464491362,
+    "starved_in_a_game": 544.0,
+    "inflow_an_iteration": 1610
+   },
+   "by_distance": {
+    "near": {
+     "tokens_median": 16.0,
+     "agent_games": 9923,
+     "births_per_agent": 0.8806692199153396,
+     "taken_share": 0.5554212011285772
+    },
+    "3": {
+     "tokens_median": 4.0,
+     "agent_games": 4844,
+     "births_per_agent": 0.736168455821635,
+     "taken_share": 0.6348279128512788
+    },
+    "4": {
+     "tokens_median": 4.0,
+     "agent_games": 2341,
+     "births_per_agent": 0.7368645877829987,
+     "taken_share": 0.631378763866878
+    },
+    "5": {
+     "tokens_median": 5.0,
+     "agent_games": 987,
+     "births_per_agent": 0.7659574468085106,
+     "taken_share": 0.6304034582132565
+    },
+    "6": {
+     "tokens_median": 5.0,
+     "agent_games": 415,
+     "births_per_agent": 0.763855421686747,
+     "taken_share": 0.5765550239234449
+    },
+    "7": {
+     "tokens_median": 18.0,
+     "agent_games": 137,
+     "births_per_agent": 0.7591240875912408,
+     "taken_share": 0.5939086294416244
+    },
+    "far": {
+     "tokens_median": 14.0,
+     "agent_games": 46,
+     "births_per_agent": 0.6956521739130435,
+     "taken_share": 0.47560975609756095
+    }
+   },
+   "tests": {
+    "tokens_ratio": 1.1428571428571428,
+    "births_ratio": 1.2659620036283008,
+    "taken_highest_near": false,
+    "one_piece": false
+   }
+  },
+  "s3004 fed everywhere": {
+   "run": "B1-30000-ad14ee-s3004",
+   "status": "stopped",
+   "iterations": 3000,
+   "fed_at_node": false,
+   "games_read": 2500,
+   "largest_median": 0.0026702269692923898,
+   "largest_least": 0.0012828736369467607,
+   "games_below_0_9": 1.0,
+   "agents_median": 1481.0,
+   "agents_least": 1410,
+   "source_lost": false,
+   "books": {
+    "agents": 1481.0,
+    "links_an_agent": 0.043132050431320505,
+    "tokens": 9128.0,
+    "tokens_an_agent": 6.1650465623018045,
+    "births_an_agent": 0.7712376099399694,
+    "starved_in_a_game": 678.0,
+    "inflow_an_iteration": 1610
+   }
+  },
+  "s3080 closed": {
+   "run": "B1-30000-de3581-s3080",
+   "status": "running",
+   "iterations": 905,
+   "fed_at_node": false,
+   "games_read": 405,
+   "largest_median": 8.185985592665357e-05,
+   "largest_least": 8.133718329334255e-05,
+   "games_below_0_9": 1.0,
+   "agents_median": 24436.0,
+   "agents_least": 24311,
+   "source_lost": false,
+   "books": {
+    "agents": 24436.0,
+    "links_an_agent": 0.0018446025075353058,
+    "tokens": 29955.0,
+    "tokens_an_agent": 1.2260124073444678,
+    "births_an_agent": 0.10119717539010481,
+    "starved_in_a_game": 20.0,
+    "inflow_an_iteration": 0
+   }
+  },
+  "s3080 open: fed at one node": {
+   "run": "B1-30000-06fd79-s3080",
+   "status": "extinct",
+   "iterations": 213,
+   "fed_at_node": true,
+   "games_read": 0,
+   "largest_median": null,
+   "largest_least": null,
+   "games_below_0_9": null,
+   "agents_median": null,
+   "agents_least": null,
+   "source_lost": false,
+   "books": {}
+  },
+  "s3080 fed everywhere": {
+   "run": "B1-30000-45097a-s3080",
+   "status": "stopped",
+   "iterations": 3000,
+   "fed_at_node": false,
+   "games_read": 2500,
+   "largest_median": 0.0037290242386575512,
+   "largest_least": 0.002396644697423607,
+   "games_below_0_9": 1.0,
+   "agents_median": 1624.0,
+   "agents_least": 1553,
+   "source_lost": false,
+   "books": {
+    "agents": 1624.0,
+    "links_an_agent": 0.117864862518222,
+    "tokens": 8017.5,
+    "tokens_an_agent": 4.93866731545797,
+    "births_an_agent": 0.46801968019680196,
+    "starved_in_a_game": 366.0,
+    "inflow_an_iteration": 1900
+   }
+  }
+ },
+ "thesis": {
+  "held_in": 0,
+  "failed_in": 3,
+  "verdict": "refuted"
+ }
+}

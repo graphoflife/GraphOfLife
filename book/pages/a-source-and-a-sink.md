@@ -24,6 +24,16 @@ itself around its source, with tokens, births and the turnover of [brains](the-b
 falling away from it, and holds together, since a piece cut off from the
 source runs down and dies.
 
+> [!note] Played and read on 11 December 2026: the thesis fails
+> Two of the three worlds fed at one node lost their source and died out;
+> the third formed no gradient. But the larger finding is that every world,
+> the closed ones too, broke into dust: agents alone, without a link. A
+> newborn's one link, to its parent, lapses when nobody stakes across it, and
+> without the cull nothing removes the lone child. Closed worlds fill with
+> lone agents holding a token or two; open worlds become a rush of short
+> lives. The cull is what holds round 3's worlds together, and a flow cannot
+> be tested in this local world ([What happened](#what-happened)).
+
 ## Why a flow
 
 Order can grow where a flow runs through, as on Earth
@@ -322,6 +332,89 @@ them, they are played afterwards as trials.
 > To make these runs again: `python3 gol_lab.py run E82`, or ▶ in the Research Notebook tab of a computer running `gol_server.py`. Each run writes its settings, seed and engine version beside its frames, in `GraphOfLifeRuns/<run>/meta.json` and `provenance.json`.
 <!-- /runs -->
 
+## What happened
+
+Eight of the nine worlds are played to the end. The ninth, seed 3080
+closed, is still playing; it is read here as far as it got (iteration 905),
+and it is already like the other closed worlds. All numbers are over
+iterations 500 to the end, as the thesis fixed it.
+
+### The thesis fails
+
+| world fed at one node | what became of it | tokens near the source over tokens 8 steps away (3 needed) | births near over far (2 needed) | nodes taken most often near the source | agents in the largest piece |
+|---|---|---|---|---|---|
+| s3026 | source lost at iteration 7; died out at iteration 165 | – | – | – | – |
+| s3004 | lived 3,000 iterations | 1.14 | 1.27 | no: 56% near, 63% three steps away | 0.4% |
+| s3080 | source lost at iteration 147; died out at iteration 213 | – | – | – | – |
+
+Two of the three worlds fed at one node died, and the third formed no
+gradient and broke into pieces. The thesis fails by all three of its lines.
+
+### How the sources were lost
+
+Both sources were lost the same way. The agent on the source node had come
+to have a single neighbour. In one reproduction it put every token it held
+into one child and handed its one neighbour over to that child. It was left
+with no tokens and no neighbour, and starved. The rule built for the source
+passes it only to a living neighbour of the dying node, and there was none.
+The child that had just received every token was not one: it was linked to
+the neighbour, not to its parent.
+
+So the two deaths say more about the rule as built than about a flow. The
+thesis counted a lost source as a death, and its line stands. But a source
+that follows the tokens (to the agent the dying holder gave the most) would
+not have been lost here.
+
+### Every world became dust
+
+The surprise is not the source. Every world, the closed ones too, broke
+into dust: agents alone, without a single link.
+
+| world | agents | links an agent | tokens an agent | agents in the largest piece | births an agent in a reproduction | starved in a game |
+|---|---|---|---|---|---|---|
+| s3026 closed | 14,561 | 0.001 | 2.1 | 0.01% | 0 | 1 |
+| s3004 closed | 27,787 | 0.000 | 1.1 | 0.004% | 0.006 | 0 |
+| s3080 closed (to iteration 905) | 24,436 | 0.002 | 1.2 | 0.008% | 0.10 | 20 |
+| s3004 fed at one node | 1,088 | 0.010 | 16.7 | 0.4% | 0.75 | 544 |
+| s3026 fed everywhere | 1,835 | 0.005 | 13.8 | 0.1% | 0.89 | 1,627 |
+| s3004 fed everywhere | 1,481 | 0.043 | 6.2 | 0.3% | 0.77 | 678 |
+| s3080 fed everywhere | 1,624 | 0.118 | 4.9 | 0.4% | 0.47 | 366 |
+
+Why? A newborn starts with one link, to its parent. In these worlds a link
+that nobody stakes across in a game lapses (`prune_after` = blotto). In
+round 3 the cull then removes the child, now cut off from the largest piece.
+Here there is no cull, so the child lives on alone. In the closed world of
+seed 3004, 96% of the agents had no link at iteration 100, 99% at iteration
+500, and none at iteration 2,000. In most worlds the dust forms within 25 to
+50 iterations; in seed 3004 fed at one node, by iteration 1,000.
+
+A closed world of dust is still. An agent alone holds its own node, cannot
+be staked on, and keeps what it has. Its children start alone too. So the
+world fills with lone agents until each holds one or two tokens and births
+all but stop: 14,561 to 27,787 agents for 30,000 tokens, where round 3's
+same worlds held about 1,600 to 1,900.
+
+An open world of dust is a rush. Every agent pays a token a game, and an
+agent alone cannot win one in the game. So a
+quarter to nine tenths of the agents starve in every game, and about as many
+are born in every reproduction: lives are short. The size the plan foresaw holds where the flow is dealt out to
+everyone: fed *J* tokens an iteration, the worlds held 1,835, 1,481 and
+1,624 agents for *J* of 1,876, 1,610 and 1,900.
+
+### What it means
+
+- **The cull is what holds round 3's worlds together.** It removes every
+  agent whose links lapse. Without it, nothing joins two pieces again
+  (as [Local rules only](local-rules-only.md) expected), and links lapse
+  faster than pieces can last. The local world of that page, played here as
+  the closed control, is not islands but dust.
+- **A flow cannot be tested in this local world.** A gradient needs a
+  network to run along, and here there is almost none after the first
+  hundreds of iterations.
+- **Not scored:** health among round 3's worlds needs a network to read, and
+  contests of later brains against earlier ones need longer lives, or a
+  world where anything still happens. Neither is played.
+
 ## What it would cost
 
 In round 3 the three worlds took 3.1 hours of one worker for 3,000 iterations:
@@ -335,6 +428,21 @@ worlds' mean tokens, if they are needed, cost about as much again. Each
 condition fills about 2.3 GB of disk.
 
 ## Choices for the author
+
+> [!note] After Experiment 82 (11 December 2026)
+> Two new choices, if the flow is to be tried again:
+>
+> - **A source that follows the tokens.** When its node dies, the source
+>   passes to whoever the dying holder gave the most in its last phase (a
+>   child it invested in, or its estate's heir), and only then to its richest
+>   neighbour. It has no number in it.
+> - **A world that keeps a network without the cull.** Links that never lapse
+>   unused (`prune_after` = never, as in
+>   [A world without the game](a-world-without-the-game.md)), or a child
+>   always linked to its parent's neighbours (`birth_links`), or the cull kept
+>   only for agents that hold nothing. Each keeps the flow local.
+>
+> The six choices below were taken as proposed for Experiment 82.
 
 1. **The sink:** every agent pays, as proposed; every link pays; friction;
    estates that leave; or tokens that leave at the edge.
@@ -364,7 +472,16 @@ condition fills about 2.3 GB of disk.
 
 ## How this was made
 
-No run of this experiment exists. The sizes, holdings, shares and times of
+Experiment 82 is read by `python3 research/source/e82.py`, which writes
+`research/source/e82.json`: from every frame of every world after iteration
+500, the distance of each agent from the source (in links, breadth first),
+tokens, births and nodes taken by distance, and the largest piece after each
+game; from each run's statistics, the medians of the second table. The causes
+told in [How the sources were lost](#how-the-sources-were-lost) and
+[Every world became dust](#every-world-became-dust) were read from single
+frames: the births, hand-overs and lapsed links each frame records.
+
+Before the runs, the sizes, holdings, shares and times of
 the three worlds come from their own statistics in round 3 (`stats.jsonl`,
 from iteration 500 on for sizes and holdings, the whole run for the time),
 and the inflow is half the median number of agents, rounded. To make the
@@ -373,6 +490,12 @@ table again: `python3 book_figures.py localrules`
 under *A source and a sink*.
 
 ## How our view changed
+
+- **11 December 2026: played and read.** The thesis fails: two of three
+  sources were lost, by a flaw of the rule that passes a source on, and the
+  third world formed no gradient. Every world, closed or open, became dust,
+  since a newborn's link lapses unused and no cull removes the lone child.
+  The flow waits for a world that keeps a network without the cull.
 
 - **10 December 2026: to be played.** The plan became Experiment 82, with
   its thesis as drafted and the choices as proposed. The closed control is
