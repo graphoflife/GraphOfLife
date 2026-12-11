@@ -19,15 +19,21 @@ to solve. What can be done is a ladder. Each rung is a statement that holds
 for a stated set of rules, proven or measured, and together they say why
 evolution stops here and where it might not.
 
-Four rungs stand now. **A finite world must repeat**, so open-ended evolution
+The rungs are climbed from the simplest worlds up, simplest meaning the
+fewest lines of the [engine](runs-and-records.md#the-lab-the-engine-and-pilots "The program that runs an experiment's plan as runs, each on a frozen copy of the engine, the code that plays a world.") a combination of settings runs (the author's rule
+of thumb). **Without the [game](one-iteration.md#phase-2-the-game "The second phase of an iteration: every agent stakes all its tokens on its own node and its neighbours', and every node goes to someone."), no line can gain**: where [tokens](the-world.md#agents-and-tokens "The one thing of value in a world: every agent holds a whole number of them, and their total never changes.") pass only
+from parent to newborn, every line keeps forever the tokens its [founder](rules-in-detail.md#the-starting-ring "One of the agents a world starts with, each holding the same tokens, on a ring with a few shortcuts.") had.
+**Under the lottery, every line's tokens settle for good**: the fair bet,
+followed over time, is a bounded martingale, so every line ends holding a
+fixed amount. Four more rungs stand. **A finite world must repeat**, so open-ended evolution
 can only mean evolution that goes on for longer, and grows richer, the larger
-the world is. **Under the lottery no way of staking wins or loses [tokens](the-world.md#agents-and-tokens "The one thing of value in a world: every agent holds a whole number of them, and their total never changes.") on
+the world is. **Under the lottery no way of staking wins or loses tokens on
 average**, whatever everyone else does, so selection on staking can only see
 risk and the number of [nodes](the-world.md#agents-and-tokens "One member of a world: it lives on a node of the network, holds tokens and has a brain that takes all its decisions.") held. **A line that its brain does not help
 changes at the rate of [mutation](rules-in-detail.md#how-a-brain-changes "A random change to a brain, made with a set probability when it is copied, and in B1 also after every game: a changed brain is a new genotype.")**, and the lines that last in recorded worlds
 change at that rate or more slowly. **A brain is a fixed function of a fixed
 size**, so anything that grows without bound would have to grow in groups of
-agents, and the [game](one-iteration.md#phase-2-the-game "The second phase of an iteration: every agent stakes all its tokens on its own node and its neighbours', and every node goes to someone.") as it stands gives a group nothing for being a group.
+agents, and the game as it stands gives a group nothing for being a group.
 
 From these comes the guess, written so that round 4 can refute it: in every
 combination of the present settings, later brains stop beating earlier ones
@@ -58,7 +64,79 @@ To show that open-ended evolution cannot happen in a world is to show that
 all three end. So far every world played has shown the first end within a
 few thousand [iterations](one-iteration.md "One step of a world's time: a phase of reproduction, then a phase of the game.") ([Where the search stands](where-the-search-stands.md)).
 
+## The simplest worlds first
+
+On 11 December 2026 the author proposed a rule of thumb for where to start:
+the fewer lines of code a combination of settings needs, the simpler it is,
+and the more likely a proof. The engine can measure that itself. A world of a
+combination is made and played for a few iterations, and every line of the
+repository's own code that runs is counted: the engine and the modules it
+calls (`research/simple/lines.py`). Code the combination never reaches is
+code it would not need.
+
+| world | lines it runs |
+|---|---|
+| the engine file alone, for scale | 4,060 in all |
+| [B1](b1-and-b2.md), the first baseline | 867 |
+| the smallest game: the smallest world with the game under the lottery | 779 |
+| the same under the largest stake | 785 |
+| the smallest world sampler 4 can draw: no game, no messages, no [coalitions](rules-in-detail.md#how-a-coalition-takes-a-node "A node taken by stakers who each marked part of their stake revolutionary and together staked more than the largest single stake."), no cull of cut-off pieces, no handing over of links | 649 |
+
+Every setting that is only a number (the size of a brain, how often and how
+much it mutates, the noise inputs) adds no line at all: it changes what a
+world does, not how much algorithm it is. Of the switches, most add a few
+lines to the smallest world: a limit to links (3), telling agents the time
+(4), cutting links (8), messages (16), handing links over (20). The game is
+by far the largest step, 136 lines, and the lottery is the smaller of its
+two contests. Placing stakes a token at a time, weakest or strongest
+first, adds about 90 more, in a module of its own. So the rungs below start
+without the game, then take the lottery, and climb.
+
 ## What can be proven now
+
+### Without the game, no line can gain
+
+The smallest world has no game. In each iteration every agent gives a share
+of its tokens to a newborn, a share its brain chooses, and links the newborn
+to some of its [neighbours](the-world.md#the-network "An agent joined to another by a connection."); an agent left with nothing dies. Nothing else
+moves a token.
+
+**Claim.** In a world where a token changes hands only at a birth, from a
+parent to its newborn, every founder's line holds, forever, exactly the
+tokens its founder held at the start. So does the line that begins at any
+later birth: forever, it holds what that newborn was given.
+
+**Proof.** A birth moves tokens from an agent to its own newborn, inside its
+line. No tokens are made or lost, and an agent is removed only when it holds
+nothing, so none leave with it. So the tokens of a line never change. ∎
+
+What it says: no brain can make its line richer or poorer. Selection on
+tokens is exactly zero, whatever the brains do. What a brain can still
+change is into how many agents its line splits its tokens, but every living
+agent holds a token or more, so a line never has more agents than its
+founder had tokens, a ceiling fixed at the start. In the three senses above:
+there is no contest to win, and the one thing a line can gain stops at its
+ceiling; a line's tokens cannot move at all; and variety is bounded by the
+tokens, as everywhere. [Experiment 81](a-world-without-the-game.md) played
+such worlds and found what the ceiling predicts: they stopped with one token
+an agent, or rushed through lives of one iteration.
+
+**Where it holds.** Played for 40 iterations of 10,000 tokens, the smallest
+world and each of its 57 single changes were checked after every iteration
+(`research/simple/frozen.py`). 49 keep every line's tokens exactly, mixing
+brains at birth among them. Eight break it in the first iteration, each one
+a rule that moves tokens between agents: the game, gifts, the cull of
+cut-off pieces (whose tokens are shared out), searches for strangers that
+cost tokens (`jump`, `walk`; `reach` is free and keeps it), tokens held by
+links, and both kinds of link upkeep. Tested in `tests/test_engine.py`,
+`test_where_tokens_pass_only_to_newborns_every_line_keeps_its_tokens`.
+
+**What it does not cover.** Where brains are mixed at birth, the mate is a
+neighbour drawn at random, under `mix_mates` = parents one with a child of
+its own. A brain that breeds more, or is linked to more often, is drawn as a
+mate more often, and its numbers spread into other lines while the tokens
+stay put. Selection on brains can act there, through mating alone. Whether
+it can go on is the open question of this rung.
 
 ### A finite world must repeat
 
@@ -109,9 +187,52 @@ in its own way and eras tie when they meet
 ([A hundred thousand iterations](a-hundred-thousand-iterations.md)).
 
 The proof fails as soon as an owner's stake counts more than once
-(`incumbency` above 1, as in [B2](b1-and-b2.md "The second baseline: B1 with the rules that keep its network from breaking and its agents from staking or breeding themselves to death.")), or stakes are pooled: then the owner, or
+(`incumbency` above 1, as in B2), or stakes are pooled: then the owner, or
 the pool, wins more than its share, and some ways of staking are better
 than others.
+
+### Under the lottery, every line's tokens settle for good
+
+The fair bet is about one game. Over many games it says more.
+
+**Claim.** Under the lottery (`incumbency` = 1, no pools), in a world where
+tokens pass between lines only in the game, every founder's line comes, with
+probability one, to an iteration after which its tokens never change again.
+So there comes a time after which no token ever passes between two
+founders' lines.
+
+**Proof.** Take a line, and its tokens after each phase. In a phase of
+reproduction they do not change: births stay inside the line, and an agent
+dies only with nothing. In a game they change, but by the fair bet the line
+holds on average, afterwards, exactly what it held before. So the line's
+tokens are what probability calls a martingale: a fair game played over
+time. They are whole numbers between 0 and the world's tokens. A martingale
+that stays within bounds converges with probability one (Doob's martingale
+convergence theorem), and whole numbers that converge are, from some point
+on, constant. There are finitely many founders, so all their lines settle. ∎
+
+The same holds for the line that begins at any birth, so for any finite set
+of lines one cares to follow. What it says: under the lottery selection on
+tokens not only has no direction (the fair bet), it stops. In the end
+either one line holds every token, as a neutral allele fixes in population
+genetics, or the lines that are left no longer stake where the others
+stake. What a line's brain is like decides neither its expected share,
+which never moves, nor whether it ends with everything. The nodes a line
+holds are not bound by this (they are not a fair bet), and lines that begin
+later can still exchange tokens until they settle in turn.
+
+**Where it holds.** The proof needs the fair bet and nothing else that moves
+tokens between lines. The second is checked the same way as the rung
+before, with the game under the lottery added to the smallest world: each
+reproduction phase is compared with the world just before it
+(`research/simple/frozen.py --lottery`). Of 63 single changes the engine
+accepts, 56 keep it. The seven that break it are the rules that broke the
+rung before, but for the game: gifts, the cull of cut-off pieces, searches
+that cost, tokens held by links and both kinds of upkeep. The fair bet
+itself needs `incumbency` = 1, no pools and no wealth guard. With those,
+the proof holds in each of the 56; for combinations of several changes, it
+holds wherever none of them moves tokens between agents outside the game,
+which is what the proof needs, not what was played.
 
 ### A line its brain does not help changes at the rate of mutation
 
@@ -128,24 +249,25 @@ In Experiment 48 the ratio was 0.29, 0.98 and 0.74 in its three worlds:
 changes cost, or did nothing; in no world were they favoured.
 
 The same count for every recorded world that kept all its [frames](runs-and-records.md#what-a-run-records "A whole world as a run records it after one phase: every agent, its tokens and connections.") and
-three kept worlds or more, 403 runs from Experiment 1 on
-(`research/atlas/linecard.py`, [What the recorded worlds show](what-the-recorded-worlds-show.md)):
+three kept worlds or more, 404 runs from Experiment 1 on
+(`research/atlas/linecard.py`, [What the recorded worlds show](what-the-recorded-worlds-show.md)),
+with a line's births and its nodes won each counted against the world's own
+chance of a birth, and of a node won, being changed:
 
-- **The [median](statistics.md#many-worlds-at-once-the-median-bands-the-settled-life-and-the-spread "The middle value: half of the numbers lie below it and half above.") ratio is 0.97**; half the runs lie between 0.92 and 0.99,
-  and 289 of the 403 within a tenth of 1. 90 are below 0.9, where changes
+- **The [median](statistics.md#many-worlds-at-once-the-median-bands-the-settled-life-and-the-spread "The middle value: half of the numbers lie below it and half above.") ratio is 0.96**; half the runs lie between 0.92 and 0.98,
+  and 320 of the 404 within a tenth of 1. 82 are below 0.9, where changes
   cost.
-- **Changed brains were favoured, above 1.1, in 24 runs, and 23 of them mix
-  brains at birth.** Of the 308 runs that only copy brains, one reaches 1.1
-  (exactly), and the median is 0.96. Where brains mix, a birth whose mate is
-  of another [genotype](measuring-evolution.md#genotypes-families-and-the-common-ancestor "The identity of a brain: a number that a copy keeps and a change replaces, and that remembers the genotype it came from.") counts as a change, so a line that lasts because it
-  mixes with strangers looks the same as one that lasts because its changes
-  help. The highest ratios, 1.4 to 2.1, are in Experiments 31 and 32, whose
-  [estate](measuring-lives.md#the-estate-of-the-dead "The tokens a dead agent leaves, and who gets them.") goes to the parents or the newborns; they are worth a closer look,
-  not yet a finding.
+- **Only two runs are above 1.1**, at 1.14 and 1.10, one that mixes brains
+  at birth and one that copies them. No world favours changed brains.
+- A first count (11 December 2026) gave chance one rate for every copy and
+  found 24 runs above 1.1, 23 of them mixing brains at birth, up to 2.1.
+  Where brains mix, a birth is changed far more often than a node won, so a
+  line that bred more than it conquered looked favoured. Counted apart, the
+  lead is gone.
 
 So in the worlds played, a lasting line changes about as often as chance
 makes it, or a little less: the neutral picture, with mild costs. The
-rung holds in every world that copies brains; worlds that mix leave it open.
+rung holds in the worlds that copy brains and in those that mix them.
 
 ### A brain is a fixed function of a fixed size
 
@@ -174,11 +296,11 @@ stakes are pooled and it surrounds a poorer agent (card D2,
 The simplest world of all is the game alone, on a network that never
 changes: setting `network` = fixed (since 11 December 2026), where nobody is
 born or removed, no link is made or lost, and a node that holds nothing stays
-as an empty place that any [neighbour](the-world.md#the-network "An agent joined to another by a connection.") takes with one token. Take the largest
-stake as the contest (`contest` = largest), no [coalitions](rules-in-detail.md#how-a-coalition-takes-a-node "A node taken by stakers who each marked part of their stake revolutionary and together staked more than the largest single stake.")
+as an empty place that any neighbour takes with one token. Take the largest
+stake as the contest (`contest` = largest), no coalitions
 (`allow_revolutions` off), no pools (`pool` off), no wealth guard
 (`wealth_guard` off), and `incumbency` 1 or more. Then three things can
-be proven, and the [engine](runs-and-records.md#the-lab-the-engine-and-pilots "The program that runs an experiment's plan as runs, each on a frozen copy of the engine, the code that plays a world.") is tested against each.
+be proven, and the engine is tested against each.
 
 **A world of turtles stands still.** If every agent stakes everything on its
 own node, every node goes to its owner with the tokens it had, so nothing
@@ -267,6 +389,16 @@ world in `research/atlas/linecard.py`.
 - **11 December 2026.** A rung added: on a fixed network under the largest
   stake, a world of turtles stands still, and an agent with more than half
   of all tokens that stays home keeps its node forever (Track C 3).
+- **11 December 2026, later still.** The lines rung corrected: chance
+  counts births and nodes won each at their own rate. The 23 mixing runs
+  that seemed to favour changed brains were the error of one rate for both;
+  two runs stay above 1.1, at 1.14 and 1.10.
+- **11 December 2026, later.** At the author's word, the rungs ordered by
+  the lines of the engine a combination runs (`research/simple/lines.py`),
+  and two rungs added from the bottom: without the game no line can gain,
+  and under the lottery every line's tokens settle for good, each checked
+  for which single changes of the smallest world keep its premise
+  (`research/simple/frozen.py`).
 - **11 December 2026.** The lines rung read in 403 runs, not three: lasting
   lines change at 0.97 of chance (median), and the only ones above 1.1
   but one mix brains at birth.

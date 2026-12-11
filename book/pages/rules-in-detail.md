@@ -1007,7 +1007,7 @@ with and without them was the same world in every measure
 - [A hundred rules in one world](a-hundred-rules-in-one-world.md#the-grammar)
 - [Other contests: a lottery, and alliances](another-game.md#the-contest-worlds)
 - [How runs are made, recorded and costed](runs-and-records.md#the-statistics-file)
-- [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md#on-a-fixed-network-under-the-largest-stake-wealth-decides)
+- [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md#the-simplest-worlds-first)
 
 > [!info]- And in the Archive (6)
 > [B1: lives and wealth](b1-lives-and-wealth.md#the-bookkeeping-of-a-game) · [B1: the game and its flows](b1-the-game-and-its-flows.md#the-game-and-what-the-rules-leave-open) · [B1: brains, lineages and messages](b1-brains-lineages-and-messages.md#the-experiment) · [What the switches did in pilots (indicative)](what-the-switches-did-in-pilots.md#three-switches-and-two-more) · [Crews, breeders and B1 raiders: Experiments 33 to 35](crews-breeders-and-b1-raiders.md#raiders-that-pool-their-stakes) · [Cooperation, help and gliders (side study)](cooperation-help-and-gliders.md#what-an-agent-can-give)

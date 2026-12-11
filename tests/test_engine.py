@@ -4891,6 +4891,25 @@ def test_on_a_fixed_network_a_kingdom_that_stays_home_is_forever():
     assert held > cfg.total_tokens // 2 + 1 and moved, "nothing was staked on it, so nothing was shown"
 
 
+def test_where_tokens_pass_only_to_newborns_every_line_keeps_its_tokens():
+    """
+    The page Can open-ended evolution happen here at all?, the simplest worlds:
+    without the game, gifts, links that cost and the cull of cut-off pieces, a
+    token changes hands only at a birth, so every founder's line holds forever
+    what its founder held (research/simple/frozen.py), whether brains are
+    copied or mixed at birth. Gifts break it in their first phase.
+    """
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "research", "simple"))
+    import frozen
+
+    plain = dict(game=False, cull="off", allow_gifting=False, link_token=False, link_upkeep="off",
+                 link_search="off", prune_after="reproduction")
+    for extra in ({}, dict(mix_at_birth=True), dict(allow_handover=True, mend_on_death=True)):
+        cfg = small(seed=29, **plain, **extra)
+        assert frozen.broken_at(cfg.to_dict(), 15) is None, f"{extra}: a line's tokens changed"
+    assert frozen.broken_at(small(seed=29, **{**plain, "allow_gifting": True}).to_dict(), 15) is not None
+
+
 def test_lines_counted_as_the_world_plays_agree_with_the_frames():
     """
     record_lines: a run that keeps a world every third iteration, stopped and

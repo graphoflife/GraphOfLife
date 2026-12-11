@@ -1,0 +1,487 @@
+{
+ "iterations": 40,
+ "tokens": 10000,
+ "rows": [
+  {
+   "set": null,
+   "broken_at": null
+  },
+  {
+   "set": [
+    "n_nodes",
+    50
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "n_nodes",
+    200
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "islands",
+    true
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "brain_kind",
+    "float"
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "hidden_activation",
+    "sigmoid"
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "hidden_layers",
+    [
+     4
+    ]
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "hidden_layers",
+    [
+     16
+    ]
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "hidden_layers",
+    [
+     50
+    ]
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "hidden_layers",
+    [
+     4,
+     4,
+     4
+    ]
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "hidden_layers",
+    [
+     16,
+     16,
+     16
+    ]
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "hidden_layers",
+    [
+     50,
+     50,
+     50
+    ]
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "hidden_layers",
+    [
+     4,
+     4,
+     4,
+     4,
+     4
+    ]
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "hidden_layers",
+    [
+     16,
+     16,
+     16,
+     16,
+     16
+    ]
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "hidden_layers",
+    [
+     50,
+     50,
+     50,
+     50,
+     50
+    ]
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "message_amount",
+    4
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "message_amount",
+    8
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "message_amount",
+    16
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "message_amount",
+    30
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "random_input_amount",
+    0
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "random_input_amount",
+    2
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "random_input_amount",
+    10
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "message_prepass",
+    false
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "sense_time",
+    true
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "sense_last_game",
+    true
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "mutation_probability",
+    0.1
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "mutation_probability",
+    0.4
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "mutation_probability",
+    0.8
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "mutation_noise_std",
+    0.1
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "mutation_noise_std",
+    0.4
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "mutation_sparsity",
+    0.05
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "mutation_sparsity",
+    0.3
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "mutation_numbers",
+    0
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "mutation_numbers",
+    4
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "mutation_numbers",
+    16
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "mutate_on_replication",
+    true
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "contest",
+    "largest"
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "allocation",
+    "weakest_first"
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "allocation",
+    "strongest_first"
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "wealth_guard",
+    "limit"
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "wealth_guard",
+    "level"
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "pool",
+    "genotype"
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "allow_handover",
+    true
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "allow_gifting",
+    true
+   ],
+   "broken_at": 1
+  },
+  {
+   "set": [
+    "mend_on_death",
+    true
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "mix_at_birth",
+    true
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "redistribution",
+    "poorest"
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "redistribution",
+    "newborns"
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "redistribution",
+    "parents"
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "redistribution",
+    "children"
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "redistribution",
+    "local"
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "cull",
+    "largest"
+   ],
+   "broken_at": 1
+  },
+  {
+   "set": [
+    "link_search",
+    "jump"
+   ],
+   "broken_at": 1
+  },
+  {
+   "set": [
+    "link_search",
+    "walk"
+   ],
+   "broken_at": 1
+  },
+  {
+   "set": [
+    "link_search",
+    "reach"
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "valence",
+    2
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "valence",
+    4
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "valence",
+    8
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "valence",
+    16
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "link_token",
+    true
+   ],
+   "broken_at": 1
+  },
+  {
+   "set": [
+    "link_upkeep",
+    "paid_or_used"
+   ],
+   "broken_at": 1
+  },
+  {
+   "set": [
+    "link_upkeep",
+    "paid_only"
+   ],
+   "broken_at": 1
+  },
+  {
+   "set": [
+    "link_cut",
+    "either"
+   ],
+   "broken_at": null
+  },
+  {
+   "set": [
+    "link_cut",
+    "both"
+   ],
+   "broken_at": null
+  }
+ ]
+}

@@ -255,7 +255,7 @@ Every page with a box *The runs behind this page* reads the lab's runs.
 - [Rules without numbers](rules-without-numbers.md#b3-b2-without-its-numbers)
 - [Measuring health: criteria, the health bar and diversity](measuring-health.md#two-examples)
 - [Every simulation: what was run, and what was measured](every-simulation.md#where-to-go-next)
-- [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md#on-a-fixed-network-under-the-largest-stake-wealth-decides)
+- [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md#in-short)
 - [What the recorded worlds show](what-the-recorded-worlds-show.md#what-the-recorded-worlds-show)
 
 > [!info]- And in the Archive (5)

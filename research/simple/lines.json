@@ -1,0 +1,607 @@
+{
+ "iterations": 5,
+ "tokens": 10000,
+ "engine_lines": 4060,
+ "b1": 867,
+ "minimal": {
+  "n_nodes": 0,
+  "game": false,
+  "network": "free",
+  "islands": false,
+  "brain_kind": "float16",
+  "hidden_activation": "tanh",
+  "hidden_layers": [
+   50,
+   45,
+   40,
+   35,
+   30
+  ],
+  "message_amount": 0,
+  "random_input_amount": 5,
+  "message_prepass": true,
+  "self_message": "own",
+  "sense_time": false,
+  "sense_last_game": false,
+  "mutation_probability": 0.2,
+  "mutation_noise_std": 0.2,
+  "mutation_sparsity": 0.1,
+  "mutation_numbers": 1,
+  "inherited_step": false,
+  "mutate_on_replication": false,
+  "contest": "largest",
+  "allow_revolutions": false,
+  "revolt_tokens": "both",
+  "allocation": "full",
+  "wealth_guard": "off",
+  "pool": "off",
+  "tag_rate": 0.0,
+  "allow_handover": false,
+  "allow_gifting": false,
+  "sense_gifts": false,
+  "mend_on_death": false,
+  "mix_at_birth": false,
+  "mix_mates": "any",
+  "mate_pays": false,
+  "redistribution": "uniform",
+  "cull": "off",
+  "link_search": "off",
+  "link_steering": "random",
+  "link_consent": "mutual",
+  "valence": 0,
+  "link_token": false,
+  "link_upkeep": "off",
+  "upkeep_to": "end",
+  "link_cut": "off"
+ },
+ "minimal_lines": 649,
+ "steps": [
+  {
+   "set": null,
+   "lines": 867
+  },
+  {
+   "set": [
+    "game",
+    false
+   ],
+   "lines": 712
+  },
+  {
+   "set": [
+    "hidden_activation",
+    "tanh"
+   ],
+   "lines": 709
+  },
+  {
+   "set": [
+    "message_amount",
+    0
+   ],
+   "lines": 693
+  },
+  {
+   "set": [
+    "mutation_numbers",
+    1
+   ],
+   "lines": 684
+  },
+  {
+   "set": [
+    "allow_revolutions",
+    false
+   ],
+   "lines": 682
+  },
+  {
+   "set": [
+    "allow_handover",
+    false
+   ],
+   "lines": 662
+  },
+  {
+   "set": [
+    "cull",
+    "off"
+   ],
+   "lines": 649
+  }
+ ],
+ "ladder": [
+  {
+   "set": [
+    "n_nodes",
+    50
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "n_nodes",
+    200
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "brain_kind",
+    "float"
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "hidden_layers",
+    [
+     4
+    ]
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "hidden_layers",
+    [
+     16
+    ]
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "hidden_layers",
+    [
+     50
+    ]
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "hidden_layers",
+    [
+     4,
+     4,
+     4
+    ]
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "hidden_layers",
+    [
+     16,
+     16,
+     16
+    ]
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "hidden_layers",
+    [
+     50,
+     50,
+     50
+    ]
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "hidden_layers",
+    [
+     4,
+     4,
+     4,
+     4,
+     4
+    ]
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "hidden_layers",
+    [
+     16,
+     16,
+     16,
+     16,
+     16
+    ]
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "hidden_layers",
+    [
+     50,
+     50,
+     50,
+     50,
+     50
+    ]
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "random_input_amount",
+    0
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "random_input_amount",
+    2
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "random_input_amount",
+    10
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "message_prepass",
+    false
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "mutation_probability",
+    0.1
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "mutation_probability",
+    0.4
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "mutation_probability",
+    0.8
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "mutation_noise_std",
+    0.1
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "mutation_noise_std",
+    0.4
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "mutation_sparsity",
+    0.05
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "mutation_sparsity",
+    0.3
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "mutation_numbers",
+    4
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "mutation_numbers",
+    16
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "mutate_on_replication",
+    true
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "redistribution",
+    "poorest"
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "redistribution",
+    "newborns"
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "redistribution",
+    "parents"
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "redistribution",
+    "children"
+   ],
+   "lines": 649,
+   "adds": 0
+  },
+  {
+   "set": [
+    "allow_revolutions",
+    true
+   ],
+   "lines": 651,
+   "adds": 2
+  },
+  {
+   "set": [
+    "valence",
+    16
+   ],
+   "lines": 651,
+   "adds": 2
+  },
+  {
+   "set": [
+    "hidden_activation",
+    "sigmoid"
+   ],
+   "lines": 652,
+   "adds": 3
+  },
+  {
+   "set": [
+    "valence",
+    2
+   ],
+   "lines": 652,
+   "adds": 3
+  },
+  {
+   "set": [
+    "valence",
+    4
+   ],
+   "lines": 652,
+   "adds": 3
+  },
+  {
+   "set": [
+    "valence",
+    8
+   ],
+   "lines": 652,
+   "adds": 3
+  },
+  {
+   "set": [
+    "sense_time",
+    true
+   ],
+   "lines": 653,
+   "adds": 4
+  },
+  {
+   "set": [
+    "link_cut",
+    "either"
+   ],
+   "lines": 657,
+   "adds": 8
+  },
+  {
+   "set": [
+    "link_cut",
+    "both"
+   ],
+   "lines": 657,
+   "adds": 8
+  },
+  {
+   "set": [
+    "mutation_numbers",
+    0
+   ],
+   "lines": 658,
+   "adds": 9
+  },
+  {
+   "set": [
+    "cull",
+    "largest"
+   ],
+   "lines": 662,
+   "adds": 13
+  },
+  {
+   "set": [
+    "message_amount",
+    4
+   ],
+   "lines": 665,
+   "adds": 16
+  },
+  {
+   "set": [
+    "message_amount",
+    8
+   ],
+   "lines": 665,
+   "adds": 16
+  },
+  {
+   "set": [
+    "message_amount",
+    16
+   ],
+   "lines": 665,
+   "adds": 16
+  },
+  {
+   "set": [
+    "message_amount",
+    30
+   ],
+   "lines": 665,
+   "adds": 16
+  },
+  {
+   "set": [
+    "allow_handover",
+    true
+   ],
+   "lines": 669,
+   "adds": 20
+  },
+  {
+   "set": [
+    "redistribution",
+    "local"
+   ],
+   "lines": 671,
+   "adds": 22
+  },
+  {
+   "set": [
+    "mix_at_birth",
+    true
+   ],
+   "lines": 675,
+   "adds": 26
+  },
+  {
+   "set": [
+    "link_token",
+    true
+   ],
+   "lines": 678,
+   "adds": 29
+  },
+  {
+   "set": [
+    "mend_on_death",
+    true
+   ],
+   "lines": 686,
+   "adds": 37
+  },
+  {
+   "set": [
+    "allow_gifting",
+    true
+   ],
+   "lines": 696,
+   "adds": 47
+  },
+  {
+   "set": [
+    "link_upkeep",
+    "paid_only"
+   ],
+   "lines": 696,
+   "adds": 47
+  },
+  {
+   "set": [
+    "link_upkeep",
+    "paid_or_used"
+   ],
+   "lines": 698,
+   "adds": 49
+  },
+  {
+   "set": [
+    "link_search",
+    "reach"
+   ],
+   "lines": 699,
+   "adds": 50
+  },
+  {
+   "set": [
+    "link_search",
+    "jump"
+   ],
+   "lines": 701,
+   "adds": 52
+  },
+  {
+   "set": [
+    "link_search",
+    "walk"
+   ],
+   "lines": 706,
+   "adds": 57
+  },
+  {
+   "set": [
+    "game",
+    true
+   ],
+   "lines": 785,
+   "adds": 136
+  }
+ ]
+}
