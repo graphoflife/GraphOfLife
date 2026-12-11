@@ -259,7 +259,8 @@ def recorded(ch: F.Chapter) -> None:
               "change_agents": "agents, second half over first", "change_genotypes":
               "kinds of brain, second half over first", "spread_ratio": "spread changes over chance",
               "heed": "messages heeded over noise", "late_novelty": "late novelty",
-              "roles_over_chance": "roles over chance", "gifts_over_chance": "gifts to kin over chance"}
+              "roles_over_chance": "roles over chance", "gifts_over_chance": "gifts to kin over chance",
+              "shrinks": "room for a better reply, last over first"}
     by_run = {r["run"]: r for r in d["table"]}
     table = []
     for key, text in labels.items():

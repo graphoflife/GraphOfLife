@@ -23,6 +23,10 @@ way: what chance alone makes of a change.
                     beside its child is mostly a change just made, which selection has hardly seen, so the
                     spread changes are where it shows: below the single ones, behaviour is held in place
 
+In a run played on from another run's world, only the changes made in the run itself are read (11 December 2026;
+before, the world it began with was read too, whose changes the other run's mutation had made: in Experiment 57,
+changes of some 1,400 numbers against fresh ones of 10, read as a ratio of 18 to 24).
+
 Left out: worlds that mix at birth (a mix and a change have the same parent there), rules written by hand (they
 never change), and the pilots' growing brains. A run is read over up to KEPT of its kept worlds, spread evenly.
 Plays nothing.
@@ -59,7 +63,7 @@ SITUATIONS = 40     # situations each pair is shown
 MUTANTS = 4         # fresh changes of each parent
 KEPT = 5            # kept worlds read in a run, at most
 CACHE = os.path.join(gol_store.BASE_DIR, ".pilots", "atlas", "expressed")
-VERSION = 2
+VERSION = 3
 
 
 def situations(world: Any, count: int, rng: np.random.RandomState) -> List[Dict[str, Any]]:
@@ -96,7 +100,7 @@ def readable(cfg: SimConfig) -> bool:
     return not cfg.mix_at_birth and not (cfg.proto or {}).get("grow")
 
 
-def world_reading(run_id: str, at: int, cfg: SimConfig, seed: int) -> Dict[str, Any]:
+def world_reading(run_id: str, at: int, cfg: SimConfig, seed: int, born_after: int = -1) -> Dict[str, Any]:
     rng = np.random.RandomState(seed)
     world, _, _ = probe.world_at(run_id, at)
     world.rng = np.random.RandomState(seed + 1)             # the noise inputs, the same for every brain
@@ -104,7 +108,8 @@ def world_reading(run_id: str, at: int, cfg: SimConfig, seed: int) -> Dict[str, 
     carriers: Dict[int, int] = {}
     for b in world.brains.values():
         carriers[b.brain_id] = carriers.get(b.brain_id, 0) + 1
-    pairs = sorted((p, c) for c, b in by_id.items() if (p := b.parent_brain_id) in by_id and p != c)
+    pairs = sorted((p, c) for c, b in by_id.items()
+                   if (p := b.parent_brain_id) in by_id and p != c and c > born_after)
     if not pairs:
         return {"at": at, "pairs": 0}
     # Half of the pairs among the changes that spread, where there are so many, and the rest among the others.
@@ -137,10 +142,18 @@ def card(run_id: str) -> Dict[str, Any]:
     cfg = probe.config(run_id)
     if not readable(cfg):
         return {"run": run_id, "skipped": "mixes at birth" if cfg.mix_at_birth else "grows its brains"}
-    kept = [a for a in gol_store.archived(run_id) if a > 0]
+    # A run played on from another run's world (Experiments 50, 57, 60, 63 and others) keeps that world as its
+    # first, with changes made under the other run's mutation: only the changes made in this run are compared
+    # with this run's mutation (brain ids only grow, so those born after the largest id of the world it began with).
+    start = ((gol_store.load_meta(run_id).get("lab") or {}).get("from") or {}).get("at", 0)
+    born_after = -1
+    if start:
+        first, _, _ = probe.world_at(run_id, start)
+        born_after = max(b.brain_id for b in first.brains.values() if b.brain_id < GraphOfLife.STRATEGY_BASE)
+    kept = [a for a in gol_store.archived(run_id) if a > start]
     if len(kept) > KEPT:
         kept = [kept[i] for i in np.linspace(0, len(kept) - 1, KEPT).round().astype(int)]
-    worlds = [world_reading(run_id, at, cfg, 1000 + k) for k, at in enumerate(kept)]
+    worlds = [world_reading(run_id, at, cfg, 1000 + k, born_after) for k, at in enumerate(kept)]
     read = [w for w in worlds if w["pairs"]]
     out: Dict[str, Any] = {"run": run_id, "worlds": worlds, "pairs": sum(w["pairs"] for w in worlds)}
     if read:
