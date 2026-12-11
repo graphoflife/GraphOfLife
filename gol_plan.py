@@ -556,8 +556,14 @@ def readout_of(name: str) -> Optional[Dict[str, Any]]:
     return _once(("readout", name), lambda: _readout_of(name))
 
 
+def _played(name: str) -> Dict[str, Any]:
+    """What a plan plays: its runs, or its screen of random worlds (either may carry a readout)."""
+    plan = read_plan(name)
+    return plan["runs"] if isinstance(plan.get("runs"), dict) else plan.get("screen") or {}
+
+
 def _readout_of(name: str) -> Optional[Dict[str, Any]]:
-    runs = read_plan(name).get("runs")
+    runs = _played(name)
     if not isinstance(runs, dict) or "readout" not in runs:
         return None
     readout = dict(runs["readout"])
@@ -584,7 +590,7 @@ def readout_checks(name: str) -> List[int]:
     readout = readout_of(name)
     if readout is None:
         return []
-    return list(range(readout["every"], int(read_plan(name)["runs"]["iterations"]) + 1, readout["every"]))
+    return list(range(readout["every"], int(_played(name)["iterations"]) + 1, readout["every"]))
 
 
 def deal_seed(run_id: str, era: int, other: int, coin: int) -> int:
@@ -627,7 +633,8 @@ def _readout_trials(name: str) -> List[RunSpec]:
                 run_id=trial_id_for(trial),
                 name=(f"contest · {run.run_id} · era {trial['b']:,} against {trial['a']:,} on the world of "
                       f"{trial['home']:,}, deal {trial['seed']} · readout at {era:,}"),
-                config={**run.config, "export_decisions": False, "checkpoint_every": 0, "archive_every": 0},
+                config={**run.config, "export_decisions": False, "checkpoint_every": 0, "archive_every": 0,
+                        **({"record_lines": False} if run.config.get("record_lines") else {})},
                 lab={"seed": trial["seed"], "trial": "contest"},
                 record={"heavy_every": 0},
                 targets=[trial["T"]],
@@ -705,6 +712,10 @@ def _experiment_screen(name: str) -> List[RunSpec]:
         condition = {"name": f"{ref}, for reference", "seeds": [seed]}
         specs.extend(_condition_runs(name, ref, baseline(ref), world, record, iterations, condition, None,
                                      budget))
+    # As an ordinary plan's runs, a screen's worlds stop at every check of its readout.
+    checks = readout_checks(name)
+    for spec in specs:
+        spec.targets = sorted(set(spec.targets) | set(checks))
     return specs
 
 

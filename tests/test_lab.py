@@ -1112,6 +1112,38 @@ def screen_lab(*plans):
         yield tmp
 
 
+def test_a_screen_may_keep_few_frames_count_its_lines_and_read_out_its_worlds():
+    """
+    Round 4's way of recording (the plan of 10 December 2026): a frame only every so many games, the
+    lines of descent counted by the engine, and a readout of contests between each world's kept eras,
+    as an ordinary plan has. Each world stops at every check; its contests count no lines; a readout
+    that asks for worlds not kept is refused.
+    """
+    plan = screen_plan("E91", worlds=2, iterations=8)
+    plan["screen"]["record"] = {"checkpoint_every": 2, "heavy_every": 2, "archive_every": 2, "frames_every": 2,
+                                "lines": True}
+    plan["screen"]["readout"] = READOUT
+    with screen_lab(plan):
+        runs = gol_plan.experiment_runs("E91")
+        assert len(runs) == 2
+        for run in runs:
+            assert run.config["record_lines"] is True and run.config["export_every"] == 2
+            assert run.record.get("frames_every") == 2
+            assert run.targets == [4, 8]
+        trials = gol_plan.readout_trials("E91")
+        assert trials and all("record_lines" in t.config and not t.config["record_lines"] for t in trials)
+        assert {t.after for t in trials} == {4, 8}
+    plan["screen"]["readout"] = {**READOUT, "every": 3}
+    with screen_lab(plan):
+        try:
+            gol_plan.experiment_runs("E91")
+            gol_plan.readout_trials("E91")
+        except gol_plan.LabError as e:
+            assert "not a world the runs keep" in str(e)
+        else:
+            raise AssertionError("a readout of worlds not kept was let through")
+
+
 def test_a_screen_draws_its_worlds_by_its_rules():
     """
     Switches on in half the worlds, numbers at their default in three of four, messages and noise
@@ -1180,6 +1212,55 @@ def test_the_third_sampler_keeps_every_worlds_links_in_check():
     # The second sampler is as it was: round 3 can be drawn again world for world.
     assert any(not w["link_token"] and w["link_upkeep"] != "off"
                for w in (gol_screen.full(gol_screen.draw(2, 7, i)[0], 2) for i in range(1, n + 1)))
+
+
+def test_the_fourth_sampler_draws_every_setting_but_those_it_names():
+    """
+    Round 4 (the plan of 10 December 2026): every rule the engine has is drawn, but those the sampler's
+    comment names as left at B1's value, so that a setting added later has to be decided on here. Each
+    world is one the engine runs; every value of every drawn setting comes up; what applies only beside
+    another keeps B1's value elsewhere; the lapsing of links follows the game and the network; and the
+    earlier samplers draw what they drew.
+    """
+    import gol_config
+    import gol_screen
+    left = {"exchange_messages", "random_decisions", "tokens_created_per_phase", "source", "sink",
+            "prune_after", "inactive_window", "incumbency", "birth_links", "prune_needs", "keep_home",
+            "max_age", "min_child", "child_floor", "buy_life", "proto"}
+    drawn = {s[0] for s in gol_screen.space(4)}
+    assert set(gol_config.MECHANICS) - left <= drawn, sorted(set(gol_config.MECHANICS) - left - drawn)
+    assert not left & drawn
+    base = gol_plan.baseline("B1")
+    n = 400
+    worlds = [gol_screen.draw(4, 11, i)[0] for i in range(1, n + 1)]
+    full = [gol_screen.full(w, 4) for w in worlds]
+    for w in worlds:
+        SimConfig.from_dict({**base, **w, "seed": 1}, stored=False)
+    for setting in gol_screen.space(4):
+        name = setting[0]
+        seen = {json.dumps(f[name]) for f in full}
+        every = {json.dumps(v) for v in gol_screen.values_of(setting)}
+        if setting[1] == "level":
+            every.discard(json.dumps(gol_screen.values_of(setting)[0]))
+        elif setting[1] == "fixed":
+            every = {json.dumps(gol_screen.values_of(setting)[-1])}
+        if name == "islands":                       # true, or the table of the switches that differ
+            seen = {"false" if v == "false" else "true" for v in seen}
+        assert every <= seen, f"{name}: {sorted(every - seen)} never drawn"
+    assert all(w["prune_after"] == "never" for w in worlds if w.get("network") == "fixed")
+    assert all(w["prune_after"] == "reproduction" for w in worlds if w.get("game") is False)
+    assert all("prune_after" not in w for w in worlds if w.get("game", True) and w.get("network", "free") == "free")
+    for f in full:
+        if not f["game"]:
+            assert f["contest"] == "largest" and f["pool"] == "off" and not f["islands"] and not f["sense_last_game"]
+        if f["network"] == "fixed":
+            assert not f["allow_gifting"] and f["link_search"] == "off" and f["cull"] == "largest"
+        if f["islands"] is False:
+            assert all(f[f"islands.{k}"] == v[0] for k, v in gol_config.ISLAND_SWITCHES.items())
+    assert 0.05 < sum(not f["game"] for f in full) / n < 0.16
+    assert {w["n_nodes"] for w in full} == {0, 50, 200}
+    # The second and third samplers draw what they drew.
+    assert gol_screen.draw(3, 7, 5) == gol_screen.draw(3, 7, 5) and "islands.births" not in gol_screen.full({}, 3)
 
 
 def test_the_second_sampler_draws_the_authors_choices():

@@ -20,6 +20,14 @@ How a setting is drawn:
             a message and the number of noise inputs)
   fixed     always its second value, where it applies (B1's value, first, is
             what it keeps where it does not)
+  rare      its second value in one world of ten
+  level     one of its levels, never its first value, where it applies (the
+            first is what it keeps where it does not)
+
+A setting may need more than one thing of the others (a list of needs), or one
+of several values of another (a tuple). The switches of a world of islands are
+drawn as settings of their own, `islands.births` and so on, and come back as
+the table `islands` (true where none differs from its first value).
 
 A setting that can matter only beside another is drawn only there and keeps its
 default elsewhere: buying life only with old age, the mate's kind only with
@@ -52,7 +60,7 @@ from gol_config import SimConfig
 #: What a screen plan may say. `skip` names worlds of the draw that are never played (each other world
 #: keeps its number, seed and name); `fixed` gives settings every world of the screen takes beside its draw.
 SCREEN_PLAN = ("sampler", "seed", "worlds", "tokens", "iterations", "forced", "budget_hours", "record",
-               "references", "workers", "skip", "fixed")
+               "references", "workers", "skip", "fixed", "readout")
 #: Each round's worlds have seeds 1000·seed + i; its reference worlds 1000·seed + 900 + j.
 SEED_STRIDE = 1000
 REFERENCE_OFFSET = 900
@@ -138,6 +146,67 @@ SPACES: Dict[int, List[Setting]] = {
         ("upkeep_to", "switch", ("end", "estate"), ("link_upkeep", True)),
     ],
 }
+# The fourth sampler (the plan of 10 December 2026, Track E) draws every setting the engine has, but
+# those the author's walkthrough of 24 October 2026 left at B1's value (old age, home advantage, the share
+# kept at home, the child's least share and the neighbours' floor, links given at birth and the links a prune
+# needs, when a link is judged), a control (random decisions), the pilots' prototype (its rules are settings
+# now), and the open economy (Experiment 82: every open world became dust, and how many tokens come in is a
+# number no rule gives). It keeps round 3's rules: a link kept by payment holds a token, and an unused link
+# lapses after the game; without the game after the reproduction, and on a fixed network never.
+SPACE_4: List[Setting] = [
+    # The kind of world first: much below applies only where there is a game, or a network that changes.
+    ("n_nodes", "choice", (0, 50, 200), None),
+    ("game", "rare", (True, False), None),
+    ("network", "rare", ("free", "fixed"), ("game", True)),
+    ("islands", "rare", (False, True), [("game", True), ("network", "free")]),
+    *((f"islands.{switch}", "choice", options, ("islands", True))
+      for switch, options in __import__("gol_config").ISLAND_SWITCHES.items()),
+    # What a brain is and hears.
+    ("brain_kind", "choice", ("float16", "float", "binary"), None),
+    ("hidden_activation", "fixed", ("sigmoid", "tanh"), ("brain_kind", ("float16", "float"))),
+    ("hidden_layers", "choice", tuple([width] * depth for depth in (1, 3, 5) for width in (4, 16, 50)), None),
+    ("message_amount", "zero", (4, 8, 16, 30), None),
+    ("random_input_amount", "zero", (2, 5, 10), None),
+    ("message_prepass", "switch", (False, True), ("messages", True)),
+    ("self_message", "switch", ("own", "largest"), ("messages", True)),
+    ("sense_time", "switch", (False, True), None),
+    ("sense_last_game", "switch", (False, True), ("game", True)),
+    # How a brain changes.
+    ("mutation_probability", "number", (0.2, 0.1, 0.4, 0.8), None),
+    ("mutation_noise_std", "number", (0.2, 0.1, 0.4), None),
+    ("mutation_sparsity", "number", (0.1, 0.05, 0.3), None),
+    ("mutation_numbers", "number", (0, 1, 4, 16), None),
+    ("inherited_step", "switch", (False, True), [("mutation_numbers", 0), ("brain_kind", ("float16", "float"))]),
+    ("mutate_on_replication", "switch", (False, True), ("islands", False)),
+    # The game.
+    ("contest", "switch", ("largest", "lottery"), ("game", True)),
+    ("allow_revolutions", "switch", (False, True), [("game", True), ("contest", "largest")]),
+    ("revolt_tokens", "switch", ("both", "separate"), ("allow_revolutions", True)),
+    ("allocation", "choice", ("full", "weakest_first", "strongest_first"), [("game", True), ("islands", False)]),
+    ("wealth_guard", "choice", ("off", "heads", "limit", "level"), [("game", True), ("allocation", "full")]),
+    ("pool", "choice", ("off", "genotype", "family"), [("game", True), ("allocation", "full"), ("islands", False)]),
+    ("tag_rate", "level", (0.0, 0.01, 0.05, 0.2), ("pool", "family")),
+    # Births, deaths and gifts.
+    ("allow_handover", "switch", (False, True), None),
+    ("allow_gifting", "switch", (False, True), ("network", "free")),
+    ("sense_gifts", "switch", (False, True), ("allow_gifting", True)),
+    ("mend_on_death", "switch", (False, True), None),
+    ("mix_at_birth", "third", (False, True), ("network", "free")),
+    ("mix_mates", "fixed", ("any", "parents"), ("mix_at_birth", True)),
+    ("mate_pays", "switch", (False, True), ("mix_at_birth", True)),
+    ("redistribution", "choice", ("uniform", "poorest", "newborns", "parents", "children", "local"), None),
+    ("cull", "switch", ("largest", "off"), ("network", "free")),
+    # Links.
+    ("link_search", "choice", ("off", "jump", "walk", "reach"), ("network", "free")),
+    ("link_steering", "switch", ("random", "looking"), ("link_search", True)),
+    ("link_consent", "switch", ("mutual", "forced"), ("link_search", True)),
+    ("valence", "number", (0, 2, 4, 8, 16), None),
+    ("link_token", "switch", (False, True), ("network", "free")),
+    ("link_upkeep", "choice", ("off", "paid_or_used", "paid_only"), ("network", "free")),
+    ("upkeep_to", "switch", ("end", "estate"), ("link_upkeep", True)),
+    ("link_cut", "choice", ("off", "either", "both"), ("network", "free")),
+]
+
 # The third sampler draws what the second does (the author, 2026-11-09: "draw the rules, but one of the
 # rules that makes a limit for edges must be enabled"), with RULES below.
 SPACES[3] = list(SPACES[2])
@@ -150,7 +219,11 @@ SPACES[3] = list(SPACES[2])
 #: every newborn's links that way.
 RULES: Dict[int, List[Tuple[str, Any, Tuple[str, Any]]]] = {
     3: [("link_token", True, ("link_upkeep", True))],
+    4: [("link_token", True, ("link_upkeep", True)),
+        ("prune_after", "reproduction", ("game", False)),
+        ("prune_after", "never", ("network", "fixed"))],
 }
+SPACES[4] = SPACE_4
 
 
 #: How each sampler draws, in words, for the notebook's box of a round's worlds: what a draw
@@ -172,6 +245,23 @@ WORDS: Dict[int, Tuple[str, str]] = {
 }
 WORDS[3] = (WORDS[2][0], WORDS[2][1] + "; and a link kept by payment always holds a token, so that no world "
                                         "holds more links than tokens")
+WORDS[4] = ("an on/off switch is on in half the worlds, and a choice among several options takes each "
+            "equally often, but mixing at birth is on in one world of three, and a world without the game, "
+            "on a fixed network or of islands is one world of ten each; a number keeps its default in three "
+            "worlds of four, and otherwise takes one of a few levels; the size of a message and the number of "
+            "noise inputs are 0 in one world of ten; a brain is of 16-bit or 32-bit numbers or of bits, of "
+            "one, three or five hidden layers of 4, 16 or 50 units, tanh where it has numbers; a world has one "
+            "founder per 50, 100 or 200 tokens at 10,000 tokens",
+            "every rule of the game only with the game; links made, cut or paid for, gifts, mixing and the "
+            "cull only on a network that changes; islands only with the game on such a network, and their "
+            "switches only with islands; a search's steering and consent only with a search, messages before "
+            "the game and the pooled self-message only with messages, coalitions only in the largest-stake "
+            "game and what their tokens count for only with coalitions, a guard and pools only with stakes "
+            "placed all at once, the rate of new families only with family pools, the sense of gifts only "
+            "with gifts, the step a brain inherits only where a mutation is not a count of numbers and the "
+            "brain is of numbers, the mate a parent and paying only with mixing, and where upkeep goes only "
+            "with upkeep; a link kept by payment always holds a token, an unused link lapses after the game, "
+            "after the reproduction where there is none, and never on a fixed network")
 
 
 def space(version: int) -> List[Setting]:
@@ -204,9 +294,14 @@ def _pick(setting: Setting, u: float, barred: Sequence[Any]) -> Any:
         raise ValueError(f"every value of {name} is forced off: a setting keeps at least one")
     if kind == "fixed":
         return allowed[-1]
+    if kind == "rare" and len(allowed) == 2:
+        return allowed[1] if u >= 0.9 else allowed[0]
+    if kind == "level":
+        rest = [v for v in allowed if v != every[0]] or allowed
+        return rest[min(int(u * len(rest)), len(rest) - 1)]
     if kind == "third" and len(allowed) == 2:
         return allowed[1] if u >= 2 / 3 else allowed[0]
-    if kind in ("switch", "choice", "third") or allowed[0] != every[0]:
+    if kind in ("switch", "choice", "third", "rare") or allowed[0] != every[0]:
         # Options, and a number whose default is forced off, are drawn evenly from what is left.
         return allowed[min(int(u * len(allowed)), len(allowed) - 1)]
     first = 0.75 if kind == "number" else 0.1          # the default's share: 3 in 4, or 0 in 1 of 10
@@ -216,10 +311,14 @@ def _pick(setting: Setting, u: float, barred: Sequence[Any]) -> Any:
     return rest[min(int((u - first) / (1 - first) * len(rest)), len(rest) - 1)]
 
 
-def _applies(needs: Optional[Tuple[str, Any]], drawn: Dict[str, Any]) -> bool:
+def _applies(needs: Any, drawn: Dict[str, Any]) -> bool:
     if needs is None:
         return True
+    if isinstance(needs, list):
+        return all(_applies(one, drawn) for one in needs)
     other, value = needs
+    if isinstance(value, tuple):
+        return drawn[other] in value
     if other == "messages":
         return drawn["message_amount"] > 0
     if other == "max_age":
@@ -258,6 +357,7 @@ def draw(version: int, seed: int, world: int, forced: Optional[Dict[str, Sequenc
         for name, value, needs in RULES.get(version, []):
             if _applies(needs, drawn):
                 drawn[name] = value
+        _table_of_islands(drawn)
         changed = {k: (list(v) if isinstance(v, list) else v) for k, v in drawn.items() if base.get(k) != v}
         try:
             SimConfig.from_dict({**base, **changed, "seed": 1}, stored=False)
@@ -265,6 +365,25 @@ def draw(version: int, seed: int, world: int, forced: Optional[Dict[str, Sequenc
             continue
         return changed, attempt
     raise ValueError(f"no world {world} of sampler {version}, seed {seed}, after {ATTEMPTS} attempts")
+
+
+def _table_of_islands(drawn: Dict[str, Any]) -> None:
+    """The switches of islands drawn one by one (`islands.births`, ...) become the table `islands`."""
+    from gol_config import ISLAND_SWITCHES
+    switches = {name.split(".", 1)[1]: drawn.pop(name) for name in list(drawn) if name.startswith("islands.")}
+    if drawn.get("islands") is True:
+        table = {k: v for k, v in switches.items() if v != ISLAND_SWITCHES[k][0]}
+        drawn["islands"] = table or True
+
+
+def value_in(config: Dict[str, Any], name: str) -> Any:
+    """A drawn setting's value in a world's settings, a switch of islands (`islands.births`) included."""
+    if name.startswith("islands."):
+        from gol_config import ISLAND_SWITCHES
+        switch, table = name.split(".", 1)[1], config.get("islands")
+        return table.get(switch, ISLAND_SWITCHES[switch][0]) if isinstance(table, dict) \
+            else ISLAND_SWITCHES[switch][0]
+    return config[name]
 
 
 def check(screen: Dict[str, Any]) -> None:
@@ -317,4 +436,5 @@ def full(changed: Dict[str, Any], version: int = 1, base: Optional[Dict[str, Any
     """A world's value of every drawn setting, B1's where the draw left it out."""
     import gol_plan
     base = gol_plan.baseline("B1") if base is None else base
-    return {name: changed.get(name, base[name]) for name, *_ in space(version)}
+    world = {**base, **changed}
+    return {name: value_in(world, name) for name, *_ in space(version)}

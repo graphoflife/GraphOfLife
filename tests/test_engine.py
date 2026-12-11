@@ -4924,6 +4924,16 @@ def test_lines_counted_as_the_world_plays_agree_with_the_frames():
                                          "agent_iterations")):
                     assert whole[k] - whole_before[k] == read["whole"][key] - by_frames[at - 3]["whole"][key], key
             whole_before = whole
+        # The line card reads the counts off the kept worlds alone, and gets what it gets off the frames.
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "research",
+                                        "atlas"))
+        import linecard
+        config = gol_store.load_meta(run)["config"]
+        from_kept = linecard.summary(linecard.counted(run, config), 3, config)
+        from_frames = linecard.summary(frames, 3, config)
+        assert from_kept["steps"] == from_frames["steps"] == 2
+        for key in ("copies", "births", "conquests", "changes", "changes_by_chance", "share_of_chance"):
+            assert np.isclose(from_kept[key], from_frames[key], equal_nan=True), (key, from_kept, from_frames)
 
 
 if __name__ == "__main__":
