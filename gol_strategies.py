@@ -91,6 +91,16 @@ class View:
             self.mate = np.zeros(self.n, bool)
         self.word = np.round(heard[SIGN, :] * 20) if heard.shape[0] > SIGN else np.zeros(self.n)
         self.enemy = ~self.mate & ~self.is_self
+        # The last game, where the world remembers it (sense_last_game): what each candidate staked on my
+        # node and I on its (my own column: what I kept at home), whether it took my node or I its, and
+        # what I held before that game.
+        self.remembers = "its_stake_on_me" in lay
+        if self.remembers:
+            self.hit_me = np.expm1(row("its_stake_on_me")[0, :])
+            self.hit_it = np.expm1(row("my_stake_on_it")[0, :])
+            self.took_me = row("it_took_me")[0, :] > 0.5
+            self.i_took = row("i_took_it")[0, :] > 0.5
+            self.before = float(np.expm1(row("own_tokens_before")[0, 0]))
 
 
 class Writer:
@@ -375,6 +385,17 @@ PARTS: Dict[str, tuple] = {
 GRAMMAR_SIZE = 100
 GRAMMAR_SEED = 1210
 
+#: The ways of staking that remember the last game (Track B 4). Each needs a world with sense_last_game.
+#: echo: on each stranger what it staked on my node, my own tokens at home (tit for tat, in proportion);
+#: grudge: everything on the stranger that staked most on my node, else at home;
+#: forgive: echo, but only on a stranger that took my node, a stake that failed forgiven;
+#: stay-or-shift: where my tokens did not fall since the last game, stake as I staked then; where they fell,
+#: shift: if I kept most at home, on the weakest stranger I can take, else all at home (win-stay, lose-shift);
+#: bully: on the weakest stranger I can take that did not stake on my node, else at home.
+MEMORY_STAKES = ("echo", "grudge", "forgive", "stay-or-shift", "bully")
+MEMORY_PARTS: Dict[str, tuple] = {**PARTS, "stake": MEMORY_STAKES}
+MEMORY_SEED = 1211
+
 
 def grammar_name(choice: Dict[str, str]) -> str:
     return "g:" + "/".join(choice[part] for part in PARTS)
@@ -401,7 +422,9 @@ def grammar_rule(choice: Dict[str, str]) -> Callable:
 
         stake, amounts = choice["stake"], np.eye(v.n)[0]
         takeable = v.enemy & ((1.0 - cfg.keep_home) * mine > cfg.incumbency * v.tokens)     # _takes, at once
-        if stake == "spread":
+        if stake in MEMORY_STAKES:
+            amounts = _remembered(stake, v, mine, takeable)
+        elif stake == "spread":
             amounts = np.where(v.is_self, mine, v.tokens)
         elif takeable.any() and (stake in ("weakest", "richest-takeable")
                                  or (stake == "cautious" and not (v.enemy & richer).any())):
@@ -421,7 +444,27 @@ def grammar_rule(choice: Dict[str, str]) -> Callable:
     return rule
 
 
-def grammar_choices(size: int = GRAMMAR_SIZE, seed: int = GRAMMAR_SEED) -> List[Dict[str, str]]:
+def _remembered(stake: str, v: View, mine: float, takeable: np.ndarray) -> np.ndarray:
+    """What a way of staking that remembers the last game stakes on each candidate (in proportion)."""
+    home = v.is_self.astype(float)
+    weakest = lambda among: np.eye(v.n)[int(np.argmin(np.where(among, v.tokens, np.inf)))]
+    if stake in ("echo", "forgive"):
+        hit = v.enemy & (v.hit_me > 0) & (v.took_me if stake == "forgive" else True)
+        return np.where(v.is_self, mine, np.where(hit, v.hit_me, 0.0)) if hit.any() else home
+    if stake == "grudge":
+        hit = v.enemy & (v.hit_me > 0)
+        return np.eye(v.n)[int(np.argmax(np.where(hit, v.hit_me, -np.inf)))] if hit.any() else home
+    if stake == "stay-or-shift":
+        if mine >= v.before:
+            return v.hit_it if v.hit_it.sum() > 0 else home
+        kept = float(v.hit_it[v.is_self].sum())
+        return weakest(takeable) if kept * 2 >= v.hit_it.sum() and takeable.any() else home
+    passive = takeable & (v.hit_me <= 0)                                      # bully
+    return weakest(passive) if passive.any() else home
+
+
+def grammar_choices(size: int = GRAMMAR_SIZE, seed: int = GRAMMAR_SEED,
+                    parts: Dict[str, tuple] = PARTS) -> List[Dict[str, str]]:
     """
     `size` rules of the grammar, every choice of every part used as evenly as `size` allows: each part's
     choices repeated in turn and shuffled, the shuffles drawn again until no two rules are the same.
@@ -429,15 +472,19 @@ def grammar_choices(size: int = GRAMMAR_SIZE, seed: int = GRAMMAR_SEED) -> List[
     while True:
         rng = np.random.RandomState(seed)
         columns = {part: rng.permutation(np.tile(np.array(choices), -(-size // len(choices)))[:size])
-                   for part, choices in PARTS.items()}
-        picks = [{part: str(columns[part][i]) for part in PARTS} for i in range(size)]
+                   for part, choices in parts.items()}
+        picks = [{part: str(columns[part][i]) for part in parts} for i in range(size)]
         if len({grammar_name(c) for c in picks}) == size:
             return picks
         seed += 1
 
 
 GRAMMAR: Dict[str, Callable] = {grammar_name(c): grammar_rule(c) for c in grammar_choices()}
+#: A hundred rules whose way of staking remembers the last game, drawn as the grammar's were.
+MEMORY: Dict[str, Callable] = {grammar_name(c): grammar_rule(c)
+                               for c in grammar_choices(seed=MEMORY_SEED, parts=MEMORY_PARTS)}
 RULES.update(GRAMMAR)
+RULES.update(MEMORY)
 
 
 # ---------------------------------------------------------------------------
@@ -577,6 +624,7 @@ MASKS: Dict[str, Callable] = {"home-hoarder": home_hoarder, "moving-hoarder": mo
 STRATEGY_ORDER = ["resident", "turtle", "raider", "lone", "factory", "raider-weights", "crew", "breeding-turtle",
                   "breeding-raider", "home-hoarder", "moving-hoarder", "home-spreader", "moving-spreader"]
 STRATEGY_ORDER += list(GRAMMAR)                       # the grammar's rules, in the order they were drawn
+STRATEGY_ORDER += list(MEMORY)                        # then the rules that remember, likewise
 assert set(STRATEGY_ORDER) == {"resident", *RULES, *WEIGHTS, *MASKS}, "a strategy without an id"
 STRATEGY_IDS: Dict[str, int] = {name: STRATEGY_BASE + k for k, name in enumerate(STRATEGY_ORDER)}
 
@@ -631,6 +679,8 @@ def brain_for(cfg, strategy: str, resident: Any = None) -> StrategyBrain:
     sid = STRATEGY_IDS[strategy]
     if strategy == "resident" or strategy in MASKS:
         return StrategyBrain(cfg, sid, policy=MASKS.get(strategy), frozen=resident.copy())
+    if strategy in MEMORY and not cfg.sense_last_game:
+        raise ValueError(f"{strategy} stakes by the last game: it needs a world with sense_last_game")
     if strategy in RULES:
         return StrategyBrain(cfg, sid, policy=RULES[strategy])
     return StrategyBrain(cfg, sid, frozen=WEIGHTS[strategy](cfg))
@@ -721,17 +771,38 @@ TRIAL_MAY = {"contest": ("plant", "a_run", "b_run"), "invasion": ("background", 
 
 def strategies_of(spec: Any) -> List[str]:
     """
-    The strategies an ecology deals: "grammar", the grammar's rules, or a list of names. Each must stand
-    on its own, so not the resident or a mask, which are made of a brain the world already holds.
+    The strategies an ecology deals: "grammar", the grammar's rules; "memory", the rules that remember;
+    "both", the two hundred; or a list of names. Each must stand on its own, so not the resident or a mask,
+    which are made of a brain the world already holds.
     """
-    names = list(GRAMMAR) if spec == "grammar" else spec
+    names = {"grammar": list(GRAMMAR), "memory": list(MEMORY),
+             "both": list(GRAMMAR) + list(MEMORY)}.get(spec, spec) if isinstance(spec, str) else spec
     if not isinstance(names, list) or len(names) < 2 or len(set(names)) != len(names):
-        raise ValueError(f"an ecology deals \"grammar\" or a list of two strategies or more, each once, "
+        raise ValueError(f"an ecology deals \"grammar\", \"memory\", \"both\" or a list of two strategies or more, each once, "
                          f"not {spec!r}")
     wrong = [n for n in names if n not in RULES and n not in WEIGHTS]
     if wrong:
         raise ValueError(f"an ecology deals rules and brains with weights of their own, not {wrong[0]!r}")
     return names
+
+
+def blank_brains(blob: Dict[str, Any], cfg) -> Dict[str, Any]:
+    """
+    A kept world's arrays with every brain's weights set to zeros of the shape `cfg` describes, for a world
+    whose every brain is about to be dealt a strategy: its own brains are not played, so rules that change
+    what a brain sees (a sense switched on) may load it. Nothing else of the world changes.
+    """
+    from GraphOfLife import BRAIN_KINDS, make_brain
+    shape = make_brain(cfg, 0)
+    sizes = list(zip(shape.layer_sizes()[:-1], shape.layer_sizes()[1:]))
+    n = len(blob["ids"])
+    out = {k: v for k, v in blob.items() if not (k[:1] in "Wb" and k[1:].isdigit()) and k != "brain_steps"}
+    out["n_layers"] = np.array([len(sizes)], dtype=np.int64)
+    for layer, (fan_in, fan_out) in enumerate(sizes):
+        out[f"W{layer}"] = np.zeros((n, fan_out, fan_in), shape.dtype)
+        out[f"b{layer}"] = np.zeros((n, fan_out, 1), shape.dtype)
+    out.update(BRAIN_KINDS[cfg.brain_kind].checkpoint_extras(cfg))
+    return out
 
 
 def deal(world, names: List[str], seed: int) -> None:

@@ -4639,6 +4639,70 @@ def test_the_grammar_of_rules_does_what_its_parts_say():
     kept.step(record_decisions=False)
 
 
+def test_the_rules_that_remember_stake_as_their_names_say():
+    """
+    One look, an agent of 10 tokens among strangers of 3, 20, 6 and 9, after
+    a game in which the one of 20 staked 8 on its node and took it, the one of
+    6 staked 2 and did not, and it kept 4 at home and staked 3 on the one of 3,
+    holding 12 before. Each way of staking that remembers answers as its name
+    says; none is dealt where the world does not remember; and a world of the
+    hundred plays and is kept.
+    """
+    import numpy as np
+    import gol_strategies as S
+    from GraphOfLife import build_heads
+
+    cfg = small(sense_last_game=True, seed=9)
+    lay, h = cfg.input_layout(), build_heads(cfg)
+    X = np.zeros((cfg.n_inputs(), 5))
+    X[lay["self"][0], 0] = 1
+    X[lay["own_tokens"][0], :] = np.log1p(10)
+    X[lay["its_tokens"][0], :] = np.log1p([10, 3, 20, 6, 9])
+    X[lay["its_stake_on_me"][0], :] = np.log1p([4, 0, 8, 2, 0])
+    X[lay["my_stake_on_it"][0], :] = np.log1p([4, 3, 0, 0, 0])
+    X[lay["it_took_me"][0], 2] = 1
+    X[lay["own_tokens_before"][0], :] = np.log1p(12)
+
+    def stakes(stake, x=X):
+        choice = {"breed": "never", "links": "parent", "stake": stake, "gift": "none", "cut": "none",
+                  "revolt": "never"}
+        return list(S.grammar_rule(choice)(cfg, x)[h["BLOTTO"], :])
+
+    assert np.allclose(stakes("echo"), [10, 0, 8, 2, 0])
+    assert stakes("grudge") == [0, 0, 1, 0, 0]
+    assert np.allclose(stakes("forgive"), [10, 0, 8, 0, 0])
+    assert stakes("bully") == [0, 1, 0, 0, 0]                      # the one of 3 staked nothing on it
+    assert stakes("stay-or-shift") == [0, 1, 0, 0, 0]              # fell from 12, kept 4 of 7 home: raids
+    raided = X.copy()
+    raided[lay["my_stake_on_it"][0], :] = np.log1p([2, 5, 0, 0, 0])
+    assert stakes("stay-or-shift", raided) == [1, 0, 0, 0, 0]       # fell, and had staked most away: home
+    won = X.copy()
+    won[lay["own_tokens_before"][0], :] = np.log1p(9)
+    assert np.allclose(stakes("stay-or-shift", won), [4, 3, 0, 0, 0])    # rose from 9: as before
+    calm = X.copy()
+    calm[lay["its_stake_on_me"][0], 1:] = 0
+    assert stakes("echo", calm) == [1, 0, 0, 0, 0] and stakes("grudge", calm) == [1, 0, 0, 0, 0]
+
+    assert len(S.MEMORY) == S.GRAMMAR_SIZE and not set(S.MEMORY) & set(S.GRAMMAR)
+    assert S.strategies_of("both") == list(S.GRAMMAR) + list(S.MEMORY)
+    try:
+        S.brain_for(small(), list(S.MEMORY)[0])
+        raise AssertionError("a rule that remembers was dealt where nothing is remembered")
+    except ValueError as e:
+        assert "sense_last_game" in str(e)
+
+    world = new_world(cfg)
+    names = list(S.MEMORY)
+    for k, u in enumerate(sorted(world.brains)):
+        world.brains[u] = S.brain_for(cfg, names[k % len(names)])
+    for _ in range(3):
+        world.step(record_decisions=False)
+        assert sum(world.tokens.values()) == cfg.total_tokens
+    kept = GraphOfLife.from_checkpoint(world.to_checkpoint(), cfg)
+    assert {u: b.brain_id for u, b in kept.brains.items()} == {u: b.brain_id for u, b in world.brains.items()}
+    kept.step(record_decisions=False)
+
+
 # ---------------------------------------------------------------------------
 # A world without the game, and links an agent cuts
 # ---------------------------------------------------------------------------

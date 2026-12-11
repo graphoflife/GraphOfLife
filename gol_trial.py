@@ -123,7 +123,9 @@ def ecology(trial: Dict[str, Any], stop: Callable[[Any, int], bool]) -> Optional
     """
     cfg = SimConfig.from_dict({**store.source_config(trial["run"]), **trial.get("rules", {})})
     cfg.extinction_threshold = 0
-    world = GraphOfLife.GraphOfLife.from_checkpoint(store.kept_world(trial["run"], int(trial["era"])), cfg)
+    # Every brain is dealt a strategy, so the world's own are loaded blank, in the shape the trial's rules give.
+    kept = gol_strategies.blank_brains(store.kept_world(trial["run"], int(trial["era"])), cfg)
+    world = GraphOfLife.GraphOfLife.from_checkpoint(kept, cfg)
     world.rng = np.random.RandomState(int(trial["seed"]))
     names = gol_strategies.strategies_of(trial["strategies"])
     gol_strategies.deal(world, names, int(trial["seed"]))

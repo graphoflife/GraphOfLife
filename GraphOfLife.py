@@ -1100,6 +1100,18 @@ class GraphOfLife:
         # it cannot be compared between two runs.
         self.born_at: Dict[int, int] = {}
 
+        # What the senses remember (sense_time, sense_last_game, sense_gifts):
+        # whether the phase under way is the game; of the last game, each node's
+        # tokens before it, every stake as (staker, node) -> tokens, and each
+        # node's winner; of the last reproduction, every gift paid as
+        # (giver, taker) -> tokens. Kept by node, like tokens, and filled only
+        # under the sense that reads it.
+        self._in_game = False
+        self.last_before: Dict[int, int] = {}
+        self.last_stakes: Dict[Tuple[int, int], int] = {}
+        self.last_won: Dict[int, int] = {}
+        self.last_gifts: Dict[Tuple[int, int], int] = {}
+
         # Phases run, counted straight through rather than per iteration, so
         # "the last two phases" is arithmetic rather than a special case at the
         # boundary between one iteration and the next.
@@ -1854,6 +1866,22 @@ class GraphOfLife:
                 X[rows[name]] = self._island_view[mine][k]
                 X[rows["its_" + name]] = theirs[:, k]
 
+        # The senses, where they are on (gol_config, sense_*).
+        if cfg.sense_time:
+            X[rows["in_game"]] = float(self._in_game)
+            X[rows["own_age"]] = np.log1p(max(0, self._age_of(u)))
+        if cfg.sense_last_game:
+            stakes, won = self.last_stakes, self.last_won
+            X[rows["it_took_me"]] = [v != u and won.get(u) == v for v in candidates]
+            X[rows["i_took_it"]] = [v != u and won.get(v) == u for v in candidates]
+            X[rows["own_tokens_before"]] = np.log1p(self.last_before.get(u, 0))
+            X[rows["its_stake_on_me"]] = np.log1p([stakes.get((v, u), 0) for v in candidates])
+            X[rows["my_stake_on_it"]] = np.log1p([stakes.get((u, v), 0) for v in candidates])
+        if cfg.sense_gifts:
+            gifts = self.last_gifts
+            X[rows["its_gift_to_me"]] = np.log1p([gifts.get((v, u), 0) for v in candidates])
+            X[rows["my_gift_to_it"]] = np.log1p([gifts.get((u, v), 0) for v in candidates])
+
         # Tokens and degree, the observer's then the candidate's, then the six
         # quantiles of each over their neighbourhoods.
         X[rows["own_tokens"]] = log_tok.get(u, 0.0)
@@ -2037,6 +2065,7 @@ class GraphOfLife:
         self.phase_count += 1
         self._lapsed = []
         self._islands_born = 0
+        self._in_game = False
         # Captured before anything changes, so the viewer can express births and
         # deaths as a share of the population that actually faced this phase,
         # and show how much each agent gained or lost across it.
@@ -2138,6 +2167,10 @@ class GraphOfLife:
             self.tokens[taker] = int(self.tokens.get(taker, 0)) + amount
             self._mark_flow(giver, taker)
             paid.append((int(giver), int(taker), amount))
+        if self.cfg.sense_gifts:
+            self.last_gifts = {}
+            for giver, taker, amount in paid:
+                self.last_gifts[(giver, taker)] = self.last_gifts.get((giver, taker), 0) + amount
         self._note("repro.gifts", lambda: {"gifts": [[g, t, a] for g, t, a in paid]})
 
         # A mate pays its child once every birth of the phase is made, as the
@@ -2559,6 +2592,7 @@ class GraphOfLife:
         tokens_before = dict(self.tokens)
         self.phase_count += 1
         self._lapsed = []
+        self._in_game = True
         came_in = self._feed_source()
         features = self._precompute_features()
         self._message_prepass("game.messages", features)
@@ -2705,6 +2739,8 @@ class GraphOfLife:
         # Under islands, the nodes that pass to another island in this game,
         # applied once every node is decided so that all are decided alike.
         taken: Dict[int, int] = {}
+        # Each node's winner, for sense_last_game.
+        won: Dict[int, int] = {}
 
         for v in list(self.G.nodes()):
             offers = allocations_to[v]
@@ -2722,6 +2758,7 @@ class GraphOfLife:
                 # The node goes to an island, and holds its brain: no copy is
                 # made, so nothing mutates here under mutate_on_replication.
                 winner, max_amount, by_revolt, island = self._island_winner(v, offers, revolution_to[v])
+                won[v] = int(winner)
                 if island != self.island_of[v]:
                     taken[v] = island
                     new_brains[v] = self.brains[winner]
@@ -2740,6 +2777,7 @@ class GraphOfLife:
                 winner, max_amount, by_revolt = self._resolve_winner(
                     self._weighed(v, self._claims(offers, revolution_to[v])), revolution_to[v], self.rng,
                     heads=self.cfg.wealth_guard == "heads")
+            won[v] = int(winner)
             new_brains[v] = self._copy_brain(self.brains[winner])
             # A won node is a copy of its winner's brain made somewhere new, so
             # under mutate_on_replication it is a replication like a birth.
@@ -2774,6 +2812,11 @@ class GraphOfLife:
         self.tokens = new_tokens
         self.brains = new_brains
         self.island_of.update(taken)
+        if self.cfg.sense_last_game:
+            self.last_before = {int(u): int(t) for u, t in tokens_before.items()}
+            self.last_stakes = {(int(who), int(v)): int(amount) for v, offers in allocations_to.items()
+                                for who, amount in offers.items() if amount > 0}
+            self.last_won = won
         self._note("game.conquer", lambda: {
             "taken": [[int(x["node"]), int(x["winner"])] for x in winners
                       if int(x["winner"]) != int(x["node"])]})
@@ -3678,6 +3721,18 @@ class GraphOfLife:
             blob["islands"] = np.array([self.island_of[u] for u in nodes], dtype=np.int64)
             blob["next_island"] = np.array([self.next_island_id], dtype=np.int64)
 
+        # What the senses remember, as rows of whole numbers. Written only under
+        # the sense that reads it, so that every other world's checkpoint holds
+        # what it always held.
+        if self.cfg.sense_last_game:
+            blob["last_before"] = np.array(sorted(self.last_before.items()), dtype=np.int64).reshape(-1, 2)
+            blob["last_stakes"] = np.array(sorted((w, v, a) for (w, v), a in self.last_stakes.items()),
+                                           dtype=np.int64).reshape(-1, 3)
+            blob["last_won"] = np.array(sorted(self.last_won.items()), dtype=np.int64).reshape(-1, 2)
+        if self.cfg.sense_gifts:
+            blob["last_gifts"] = np.array(sorted((g, t, a) for (g, t), a in self.last_gifts.items()),
+                                          dtype=np.int64).reshape(-1, 3)
+
         # Preserve the world's stream so a resumed run is not merely similar.
         state = self.rng.get_state()
         blob["rng_keys"] = state[1].astype(np.uint32)
@@ -3816,6 +3871,14 @@ class GraphOfLife:
                 world.brains[u] = shared.setdefault(int(island), world.brains[u])
             world.next_island_id = (int(blob["next_island"][0]) if "next_island" in blob
                                     else max(marks, default=-1) + 1)
+
+        # What the senses remember; a checkpoint written without them remembers nothing.
+        if "last_before" in blob:
+            world.last_before = {int(u): int(t) for u, t in blob["last_before"].tolist()}
+            world.last_stakes = {(int(w), int(v)): int(a) for w, v, a in blob["last_stakes"].tolist()}
+            world.last_won = {int(v): int(w) for v, w in blob["last_won"].tolist()}
+        if "last_gifts" in blob:
+            world.last_gifts = {(int(g), int(t)): int(a) for g, t, a in blob["last_gifts"].tolist()}
 
         scalars = blob["rng_scalars"].tolist()
         world.rng.set_state((

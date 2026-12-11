@@ -50,6 +50,9 @@ Every setting, with its value in each baseline. A name leads to its entry.
 | [`random_input_amount`](settings.md#random_input_amount) | 5 | 5 | random inputs per look |
 | [`exchange_messages`](settings.md#exchange_messages) | on | on | messages at all |
 | [`message_prepass`](settings.md#message_prepass) | on | off | a look that only talks |
+| [`sense_time`](settings.md#sense_time) | off | off | a brain sees the phase and its age |
+| [`sense_last_game`](settings.md#sense_last_game) | off | off | a brain remembers the last game |
+| [`sense_gifts`](settings.md#sense_gifts) | off | off | a brain remembers the last gifts |
 | [`allow_handover`](settings.md#allow_handover) | on | off | parents hand connections to children |
 | [`allow_revolutions`](settings.md#allow_revolutions) | on | on | coalitions can take nodes |
 | [`contest`](settings.md#contest) | largest | largest | who takes a contested node |
@@ -255,6 +258,32 @@ the world as it now is. Off, it reads those of the phase before, written
 before the births, deaths and conquests since ([Messages](rules-in-detail.md#messages)). The
 extra look costs a second pass of every brain in every phase. It needs
 `exchange_messages`.
+
+### sense_time
+
+Two more inputs. A flag, set when the agent looks in the game and not when it
+looks in reproduction: without it one brain answers both phases the same way,
+and has to read the phase from its messages or not at all. And the agent's own
+age in iterations, log-scaled as tokens are ([What an agent sees](rules-in-detail.md)).
+Off by default; a brain of a world with it cannot play in a world without it,
+since its inputs differ.
+
+### sense_last_game
+
+Five more inputs, a memory of the last game. The agent's tokens before that
+game, so that it can tell what the game cost or brought it; and for each
+candidate, what the candidate staked on this node and what this node staked on
+the candidate (log-scaled), whether the candidate took this node, and whether
+this node's agent took the candidate's. The memory is kept by the node, as its
+tokens are: a node that is won keeps it, though its brain is the winner's now.
+Without it a brain sees only the world as it stands, and its only memory is the
+message it writes to itself ([What a brain can compute](what-a-brain-can-compute.md)).
+Rules such as "stake on whoever staked on me" need it.
+
+### sense_gifts
+
+Two more inputs: what each candidate gave this node, and what this node gave
+it, in the last reproduction (log-scaled). It needs `allow_gifting`.
 
 ### allow_handover
 
@@ -1144,6 +1173,6 @@ A plan asks for it in its `record` block.
 
 ← [Is a run reproducible?](is-a-run-reproducible.md) · [How the simulation works](../README.md#how-the-simulation-works)
 
-> [!info]- Pages that link here (38)
-> [What this notebook is about](what-this-notebook-is-about.md) · [A screen of random worlds](a-screen-of-random-worlds.md) · [How the drawn settings shape a world](how-the-drawn-settings-shape-a-world.md) · [The world: tokens, agents and a network](the-world.md) · [The brain](the-brain.md) · [Questioning the mechanics](questioning-the-mechanics.md) · [Is a run reproducible?](is-a-run-reproducible.md) · [Glossary](glossary.md) · [The rules in detail](rules-in-detail.md) · [B1 and B2: the two baselines](b1-and-b2.md) · [Measuring lives: births, deaths, ages and estates](measuring-lives.md) · [Measuring tokens: inequality and flow](measuring-tokens.md) · [Measuring a network: connections, hubs, distances and cuts](measuring-networks.md) · [Physical inspiration](physical-inspiration.md) · [Measuring space: dimension and the random twin](measuring-space.md) · [Do the brains matter?](do-the-brains-matter.md) · [Brains replaced by their average](brains-replaced-by-their-average.md) · [Measuring evolution: genotypes, eras and the open-ended test](measuring-evolution.md) · [Why does evolution level off?](why-does-evolution-level-off.md) · [Does a smaller step restart evolution?](does-a-smaller-step-restart-evolution.md) · [A world of equals](a-world-of-equals.md) · [Agent islands: does one island take the world?](agent-islands.md) · [A world without the game](a-world-without-the-game.md) · [A source and a sink](a-source-and-a-sink.md) · [What a brain can compute](what-a-brain-can-compute.md) · [Rules without numbers](rules-without-numbers.md) · [How runs are made, recorded and costed](runs-and-records.md) · [Every simulation: what was run, and what was measured](every-simulation.md) · [What B1 is, and what stood in its way](what-the-baseline-world-is.md) · [B1: lives and wealth](b1-lives-and-wealth.md) · [B1: the game and its flows](b1-the-game-and-its-flows.md) · [B1: the network, size and scaling](b1-the-network-size-and-scaling.md) · [B1: brains, lineages and messages](b1-brains-lineages-and-messages.md) · [Building B2, and the search for a healthy, rich world](building-b2-and-the-search-for-a-healthy-rich-world.md) · [Rounds 1 and 2 of the screen, and the criteria they were judged by](rounds-1-and-2-of-the-screen.md) · [What the switches did in pilots (indicative)](what-the-switches-did-in-pilots.md) · [Crews, breeders and B1 raiders: Experiments 33 to 35](crews-breeders-and-b1-raiders.md) · [Measures, atlases and assembly (side studies)](measures-atlases-and-assembly.md)
+> [!info]- Pages that link here (39)
+> [What this notebook is about](what-this-notebook-is-about.md) · [A screen of random worlds](a-screen-of-random-worlds.md) · [How the drawn settings shape a world](how-the-drawn-settings-shape-a-world.md) · [The world: tokens, agents and a network](the-world.md) · [The brain](the-brain.md) · [Questioning the mechanics](questioning-the-mechanics.md) · [Is a run reproducible?](is-a-run-reproducible.md) · [Glossary](glossary.md) · [The rules in detail](rules-in-detail.md) · [B1 and B2: the two baselines](b1-and-b2.md) · [Measuring lives: births, deaths, ages and estates](measuring-lives.md) · [Measuring tokens: inequality and flow](measuring-tokens.md) · [Measuring a network: connections, hubs, distances and cuts](measuring-networks.md) · [Physical inspiration](physical-inspiration.md) · [Measuring space: dimension and the random twin](measuring-space.md) · [Do the brains matter?](do-the-brains-matter.md) · [Brains replaced by their average](brains-replaced-by-their-average.md) · [Measuring evolution: genotypes, eras and the open-ended test](measuring-evolution.md) · [Why does evolution level off?](why-does-evolution-level-off.md) · [Does a smaller step restart evolution?](does-a-smaller-step-restart-evolution.md) · [A world of equals](a-world-of-equals.md) · [Agent islands: does one island take the world?](agent-islands.md) · [A world without the game](a-world-without-the-game.md) · [A source and a sink](a-source-and-a-sink.md) · [Rules that remember](rules-that-remember.md) · [What a brain can compute](what-a-brain-can-compute.md) · [Rules without numbers](rules-without-numbers.md) · [How runs are made, recorded and costed](runs-and-records.md) · [Every simulation: what was run, and what was measured](every-simulation.md) · [What B1 is, and what stood in its way](what-the-baseline-world-is.md) · [B1: lives and wealth](b1-lives-and-wealth.md) · [B1: the game and its flows](b1-the-game-and-its-flows.md) · [B1: the network, size and scaling](b1-the-network-size-and-scaling.md) · [B1: brains, lineages and messages](b1-brains-lineages-and-messages.md) · [Building B2, and the search for a healthy, rich world](building-b2-and-the-search-for-a-healthy-rich-world.md) · [Rounds 1 and 2 of the screen, and the criteria they were judged by](rounds-1-and-2-of-the-screen.md) · [What the switches did in pilots (indicative)](what-the-switches-did-in-pilots.md) · [Crews, breeders and B1 raiders: Experiments 33 to 35](crews-breeders-and-b1-raiders.md) · [Measures, atlases and assembly (side studies)](measures-atlases-and-assembly.md)
 <!-- /turns -->

@@ -87,6 +87,12 @@ RULES = {
     "no game, both ends cut, local estate, no cull": dict(game=False, prune_after="never", link_cut="both",
                                                          redistribution="local", cull="off"),
     "the game, either end cuts, no link lapses": dict(link_cut="either", prune_after="never"),
+    "senses": dict(sense_time=True, sense_last_game=True),
+    "senses with gifts, binary brains": dict(sense_time=True, sense_last_game=True, sense_gifts=True,
+                                             allow_gifting=True, brain_kind="binary"),
+    "senses, islands": dict(sense_last_game=True, islands=True),
+    "senses, weakest first, lottery": dict(sense_time=True, sense_last_game=True, allocation="weakest_first",
+                                           contest="lottery", allow_revolutions=False),
     "genotype pools": dict(pool="genotype"),
     "family pools": dict(pool="family", tag_rate=0.2),
     "weakest first": dict(allocation="weakest_first"),
@@ -138,6 +144,8 @@ def test_what_each_new_rule_needs():
     _refused(dict(islands=True, allocation="strongest_first"), "islands")
     _refused(dict(islands=True, proto={"came_from": True}), "islands")
     _refused(dict(source="node", proto={"came_from": True}), "proto")
+    _refused(dict(sense_gifts=True), "allow_gifting")
+    _refused(dict(sense_time=True, proto={"came_from": True}), "proto")
     _refused(dict(cull="off", proto={"came_from": True}), "proto")
     small(source="node").validate()                     # a source with no inflow is allowed
     for setting in ("hidden_activation", "contest", "link_upkeep", "upkeep_to", "allocation", "revolt_tokens", "pool",
@@ -660,6 +668,66 @@ def test_a_brain_inherits_its_step_and_a_mutation_doubles_or_halves_it():
     assert all(b.step == first for b in on.brains.values())
     _refused(dict(inherited_step=True, brain_kind="binary"), "binary")
     _refused(dict(inherited_step=True, mutation_numbers=3), "mutation_numbers")
+
+
+# ---------------------------------------------------------------------------
+# Senses
+# ---------------------------------------------------------------------------
+
+def test_the_senses_show_the_last_game_and_gifts_as_they_were():
+    cfg = small(seed=41, sense_time=True, sense_last_game=True, sense_gifts=True, allow_gifting=True)
+    world = new_world(cfg)
+    rows = {name: slice(a, b) for name, (a, b, _) in cfg.input_layout().items()}
+    for _ in range(3):
+        frames = world.step(record_decisions=True)
+    game = frames[-1]["decisions"]
+    staked = {}
+    for entry in game["allocations"]:
+        for v, amount in zip(entry["targets"], entry["alloc"]):
+            staked[(entry["agent"], v)] = staked.get((entry["agent"], v), 0) + amount
+    assert world.last_stakes == {k: v for k, v in staked.items() if v > 0}, "the stakes remembered are not the stakes"
+    won = {w["node"]: w["winner"] for w in game["winners"]}
+    assert all(world.last_won[v] == w for v, w in won.items())
+    gifts = {}
+    for g, t, a in frames[0]["decisions"]["gifts"]:
+        gifts[(g, t)] = gifts.get((g, t), 0) + a
+    assert world.last_gifts == gifts
+
+    features = world._precompute_features()
+    log_deg, neighs, q_tok, q_deg, log_tok, at_risk = features
+    u = next(u for u in world.G.nodes() if world.G.degree[u] > 0)
+    cands = [u] + sorted(world.G.neighbors(u))
+    X = world._inputs(u, cands, log_deg, q_tok, q_deg, log_tok, at_risk)
+    assert np.isclose(X[rows["own_age"]][0, 0], np.log1p(world._age_of(u)))
+    for j, v in enumerate(cands):
+        assert np.isclose(X[rows["its_stake_on_me"]][0, j], np.log1p(world.last_stakes.get((v, u), 0)))
+        assert np.isclose(X[rows["my_stake_on_it"]][0, j], np.log1p(world.last_stakes.get((u, v), 0)))
+        assert X[rows["it_took_me"]][0, j] == (v != u and world.last_won.get(u) == v)
+        assert X[rows["i_took_it"]][0, j] == (v != u and world.last_won.get(v) == u)
+        assert np.isclose(X[rows["its_gift_to_me"]][0, j], np.log1p(world.last_gifts.get((v, u), 0)))
+
+    # The phase flag, as each phase's looks see it.
+    seen = []
+    inputs = world._inputs
+
+    def looking(*args):
+        X = inputs(*args)
+        seen.append((world._in_game, set(X[rows["in_game"]].ravel().tolist())))
+        return X
+    world._inputs = looking
+    world.step(record_decisions=False)
+    assert {False, True} == {phase for phase, _ in seen}
+    assert all(flags == {float(phase)} for phase, flags in seen)
+    assert seen[0][0] is False, "an iteration begins with reproduction"
+
+
+def test_the_senses_add_rows_only_when_on():
+    plain = small()
+    for sense in ("sense_time", "sense_last_game"):
+        on = small(**{sense: True})
+        assert on.n_inputs() > plain.n_inputs(), sense
+        assert set(plain.input_layout()) < set(on.input_layout()), sense
+    assert small(sense_gifts=True, allow_gifting=True).n_inputs() == small(allow_gifting=True).n_inputs() + 2
 
 
 if __name__ == "__main__":

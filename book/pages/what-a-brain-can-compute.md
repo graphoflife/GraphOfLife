@@ -533,10 +533,10 @@ them, so this page has no box of runs. They were made with
 <!-- turns -->
 ---
 
-← [A hundred rules in one world](a-hundred-rules-in-one-world.md) · [Strategies written by hand](../README.md#strategies-written-by-hand) · [One agent in a sea of average agents](one-agent-in-a-sea-of-average-agents.md) →
+← [Rules that remember](rules-that-remember.md) · [Strategies written by hand](../README.md#strategies-written-by-hand) · [One agent in a sea of average agents](one-agent-in-a-sea-of-average-agents.md) →
 
 **Also about:** [Brains: what they are, and whether they matter](../README.md#brains-what-they-are-and-whether-they-matter).
 
-> [!info]- Pages that link here (9)
-> [What this notebook is about](what-this-notebook-is-about.md) · [Where the search stands](where-the-search-stands.md) · [Every setting](settings.md) · [Measuring evolution: genotypes, eras and the open-ended test](measuring-evolution.md) · [Every era against three](every-era-against-three.md) · [Why does evolution level off?](why-does-evolution-level-off.md) · [Can a strategy written by hand beat evolution?](strategies-written-by-hand.md) · [Crews, breeders and B1 raiders: Experiments 33 to 35](crews-breeders-and-b1-raiders.md) · [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md)
+> [!info]- Pages that link here (10)
+> [What this notebook is about](what-this-notebook-is-about.md) · [Where the search stands](where-the-search-stands.md) · [Every setting](settings.md) · [Measuring evolution: genotypes, eras and the open-ended test](measuring-evolution.md) · [Every era against three](every-era-against-three.md) · [Why does evolution level off?](why-does-evolution-level-off.md) · [Can a strategy written by hand beat evolution?](strategies-written-by-hand.md) · [Rules that remember](rules-that-remember.md) · [Crews, breeders and B1 raiders: Experiments 33 to 35](crews-breeders-and-b1-raiders.md) · [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md)
 <!-- /turns -->

@@ -1,0 +1,355 @@
+{
+ "id": "E85",
+ "title": "Rules that remember the last game: do they beat rules that do not?",
+ "thesis": {
+  "claim": "When the hundred rules of the grammar share a world with a hundred rules that remember the last game, the rules that remember end with most of the world.",
+  "why": "A rule that remembers can answer whoever staked on its node, so a raider among rules that remember meets its stake returned; and a rule that remembers stakes where its tokens did not fall before, or on a neighbour that did not stake on it. A rule that does not remember answers only the world as it stands. Against this: the memory is one game long, kept by the node, and blind to everything but stakes and takings; the two hundred share every other part (how a rule breeds, links, gives, cuts and revolts) in the same numbers, so only the way of staking differs, and in Experiment 84's worlds the way of staking may matter less than breeding; every way of staking that remembers stays at home when nothing happened, so in a calm world they are turtles; and with two hundred rules a rule starts with about 4 to 69 agents, so chance may decide much.",
+  "confirm": "Experiment 84's twelve worlds of round 3, each dealt at the same kept world with the same two seeds and played the same 500 iterations (or until one rule or none is left), now under sense_last_game (which only adds what a brain sees; every brain is a rule here): every agent given one of two hundred rules, the hundred of gol_strategies.GRAMMAR and the hundred of gol_strategies.MEMORY (the grammar's parts, with five ways of staking that read the last game: echo, grudge, forgive, stay-or-shift, bully, each used by twenty rules), in equal numbers. At its end, the hundred that remember hold a share of the agents; a world's share is the mean of its two deals (a deal that died counts as nought). The thesis holds if that share is above one half in at least 9 of the 12 worlds.",
+  "refute": "The share of the rules that remember is below one half in 4 or more of the 12 worlds. Reported beside it, with no line drawn: the share of each way of staking over time, the five of the grammar and the five that remember, pooled and world by world; the same for every other part; how much of the variation in the rules' end shares each part explains; the leading rule of each deal; whether the rules of the grammar end in the same order as in Experiment 84's deals of the same world and seed; whether the two deals of one world agree; and the world's agents and links over time."
+ },
+ "trials": {
+  "kind": "ecology",
+  "T": 500,
+  "workers": 2,
+  "sets": [
+   {
+    "name": "world 91 (B1-30000-42d88d-s3091), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-42d88d-s3091",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-42d88d-s3091",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 41 (B1-30000-965f1e-s3041), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-965f1e-s3041",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-965f1e-s3041",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 19 (B1-30000-b1209a-s3019), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-b1209a-s3019",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-b1209a-s3019",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 51 (B1-30000-b5a76a-s3051), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-b5a76a-s3051",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-b5a76a-s3051",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 47 (B1-30000-10c9f1-s3047), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-10c9f1-s3047",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-10c9f1-s3047",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 63 (B1-30000-924e70-s3063), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-924e70-s3063",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-924e70-s3063",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 56 (B1-30000-43985b-s3056), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-43985b-s3056",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-43985b-s3056",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 65 (B1-30000-ba3afe-s3065), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-ba3afe-s3065",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-ba3afe-s3065",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 83 (B1-30000-0d7e0c-s3083), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-0d7e0c-s3083",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-0d7e0c-s3083",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 21 (B1-30000-4aff7d-s3021), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-4aff7d-s3021",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-4aff7d-s3021",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 85 (B1-30000-801b34-s3085), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-801b34-s3085",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-801b34-s3085",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 66 (B1-30000-dfd51b-s3066), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-dfd51b-s3066",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-dfd51b-s3066",
+      "era": 3000,
+      "strategies": "both",
+      "rules": {
+       "sense_last_game": true
+      },
+      "seed": 8402
+     }
+    ]
+   }
+  ]
+ },
+ "panel": [
+  {
+   "run": "B1-30000-42d88d-s3091",
+   "condition": "world 91",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-965f1e-s3041",
+   "condition": "world 41",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-b1209a-s3019",
+   "condition": "world 19",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-b5a76a-s3051",
+   "condition": "world 51",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-10c9f1-s3047",
+   "condition": "world 47",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-924e70-s3063",
+   "condition": "world 63",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-43985b-s3056",
+   "condition": "world 56",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-ba3afe-s3065",
+   "condition": "world 65",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-0d7e0c-s3083",
+   "condition": "world 83",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-4aff7d-s3021",
+   "condition": "world 21",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-801b34-s3085",
+   "condition": "world 85",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-dfd51b-s3066",
+   "condition": "world 66",
+   "era": 3000
+  }
+ ]
+}

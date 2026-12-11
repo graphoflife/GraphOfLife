@@ -251,6 +251,7 @@
     <div class="config-tabs" role="tablist" aria-label="Groups of settings">
       <button type="button" class="config-tab active" role="tab" id="cfgTab_world" aria-controls="cfgPanel_world" aria-selected="true">World<span class="config-tab-count" hidden></span></button>
       <button type="button" class="config-tab" role="tab" id="cfgTab_brain" aria-controls="cfgPanel_brain" aria-selected="false" tabindex="-1">Brain<span class="config-tab-count" hidden></span></button>
+      <button type="button" class="config-tab" role="tab" id="cfgTab_senses" aria-controls="cfgPanel_senses" aria-selected="false" tabindex="-1">Senses<span class="config-tab-count" hidden></span></button>
       <button type="button" class="config-tab" role="tab" id="cfgTab_mutation" aria-controls="cfgPanel_mutation" aria-selected="false" tabindex="-1">Mutation<span class="config-tab-count" hidden></span></button>
       <button type="button" class="config-tab" role="tab" id="cfgTab_births" aria-controls="cfgPanel_births" aria-selected="false" tabindex="-1">Births<span class="config-tab-count" hidden></span></button>
       <button type="button" class="config-tab" role="tab" id="cfgTab_game" aria-controls="cfgPanel_game" aria-selected="false" tabindex="-1">Game<span class="config-tab-count" hidden></span></button>
@@ -421,6 +422,29 @@
               this beside an ordinary simulation isolates one question &mdash;
               whether attending to the world is doing anything at all. Any
               measurement that looks the same here is not measuring evolution.</small>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+    <section class="config-panel" role="tabpanel" id="cfgPanel_senses" aria-labelledby="cfgTab_senses" hidden>
+      <p class="config-panel-note">What a brain may see beyond the world as it stands. Each sense adds inputs, so a brain of a world with a sense cannot play in a world without it.</p>
+      <div class="config-columns">
+        <fieldset>
+          <legend>Time</legend>
+          <div class="field checkbox">
+            <label><input type="checkbox" id="cfg_sense_time" data-cfg="sense_time"> Phase and age</label>
+            <small>Whether the look is in the game or in reproduction, and the agent's own age in iterations. Without it one brain answers both phases alike, young or old.</small>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Memory</legend>
+          <div class="field checkbox">
+            <label><input type="checkbox" id="cfg_sense_last_game" data-cfg="sense_last_game"> The last game</label>
+            <small>The agent's tokens before the last game; and for each neighbour, what it staked on this node and this node on it, whether it took this node, and whether this node took its. Kept by the node: a node taken keeps the memory with its new brain.</small>
+          </div>
+          <div class="field checkbox">
+            <label><input type="checkbox" id="cfg_sense_gifts" data-cfg="sense_gifts"> The last gifts</label>
+            <small>For each neighbour, what it gave and was given in the last reproduction. Needs gifting (Links).</small>
           </div>
         </fieldset>
       </div>

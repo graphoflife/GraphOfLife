@@ -839,6 +839,7 @@ of the messages' variety.
 - [The simplest world, and one setting that may end it](the-simplest-world.md#in-short)
 - [Can a strategy written by hand beat evolution?](strategies-written-by-hand.md#the-invasion-test)
 - [A hundred rules in one world](a-hundred-rules-in-one-world.md#rules-that-play-in-any-world)
+- [Rules that remember](rules-that-remember.md#in-short)
 - [What a brain can compute](what-a-brain-can-compute.md#where-to-go-next)
 - [Other contests: a lottery, and alliances](another-game.md#stakes-counted-by-genotype)
 - [Measuring health: criteria, the health bar and diversity](measuring-health.md#the-same-position-share)

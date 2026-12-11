@@ -28,7 +28,9 @@ import gol_plan  # noqa: E402
 import gol_store  # noqa: E402
 import gol_strategies as S  # noqa: E402
 
-CHOICE = {name: c for c in S.grammar_choices() for name in [S.grammar_name(c)]}
+#: Each rule's choices, for the grammar's rules and the rules that remember (Experiment 85 reads them too).
+CHOICE = {S.grammar_name(c): c for c in S.grammar_choices()
+          + S.grammar_choices(seed=S.MEMORY_SEED, parts=S.MEMORY_PARTS)}
 
 
 def deal(run_id: str) -> Dict[str, Any]:
@@ -40,8 +42,9 @@ def deal(run_id: str) -> Dict[str, Any]:
     names, end = got["strategies"], got["series"][-1]
     total = sum(end["agents"])
     shares = {n: (a / total if total else 0.0) for n, a in zip(names, end["agents"])}
-    parts = {part: {x: sum(s for n, s in shares.items() if CHOICE[n][part] == x) for x in choices}
-             for part, choices in S.PARTS.items()}
+    parts = {part: {x: sum(s for n, s in shares.items() if CHOICE[n][part] == x)
+                    for x in dict.fromkeys(CHOICE[n][part] for n in shares)}
+             for part in S.PARTS}
     lead = max(shares, key=shares.get)
     return {"run": run_id, "t": end["t"], "agents": total, "links": end["links"], "shares": shares,
             "parts": parts, "lead": lead, "lead_share": shares[lead],

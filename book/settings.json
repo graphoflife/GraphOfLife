@@ -13,6 +13,9 @@
   "random_input_amount",
   "exchange_messages",
   "message_prepass",
+  "sense_time",
+  "sense_last_game",
+  "sense_gifts",
   "allow_handover",
   "allow_revolutions",
   "contest",
@@ -106,6 +109,18 @@
   "message_prepass": {
    "meaning": "Whether every phase begins with an extra look in which agents only write messages, so the look that acts reads messages written this phase.",
    "glance": "a look that only talks"
+  },
+  "sense_time": {
+   "meaning": "Two more inputs: whether the look is in the game or in reproduction (a flag), and the agent's own age in iterations (log-scaled, like tokens).",
+   "glance": "a brain sees the phase and its age"
+  },
+  "sense_last_game": {
+   "meaning": "A memory of the last game, kept by the node: its tokens before that game; and for each candidate, what the candidate staked on this node and this node on it (log-scaled), whether the candidate took this node, and whether this node's agent took the candidate's. Five more inputs.",
+   "glance": "a brain remembers the last game"
+  },
+  "sense_gifts": {
+   "meaning": "For each candidate, what it gave this node and this node gave it in the last reproduction (log-scaled). Two more inputs; needs `allow_gifting`.",
+   "glance": "a brain remembers the last gifts"
   },
   "allow_handover": {
    "meaning": "Whether a parent may move some of its own connections to its newborn child.",

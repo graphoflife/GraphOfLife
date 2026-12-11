@@ -157,6 +157,7 @@ view shows how the pages hang together.
 
 - [Can a strategy written by hand beat evolution?](pages/strategies-written-by-hand.md)
 - [A hundred rules in one world](pages/a-hundred-rules-in-one-world.md)
+- [Rules that remember](pages/rules-that-remember.md)
 - [What a brain can compute](pages/what-a-brain-can-compute.md)
 - [One agent in a sea of average agents](pages/one-agent-in-a-sea-of-average-agents.md)
 

@@ -137,6 +137,17 @@ MECHANICS: Dict[str, Any] = {
     "source": "off",
     "sink": "off",
 
+    # ---- senses (2026-12-11) -------------------------------------------------------
+    #
+    # What a brain may see beyond the world as it stands: the time (which phase,
+    # and its own age), the last game (its tokens before it, and for each
+    # neighbour what the two staked on each other and who took whose node), and
+    # the last gifts. Each adds input rows; each off here, so that `gol-1` keeps
+    # naming what it always named and every old brain keeps its shape.
+    "sense_time": False,
+    "sense_last_game": False,
+    "sense_gifts": False,
+
     # ---- stakes pooled by kin (2026-11-11) ---------------------------------------
     #
     # The pilots' pools (research/oee/pilots/proto.py, `pool`), in the engine so
@@ -589,6 +600,22 @@ class SimConfig:
     # agent left with none starves in that cleanup. No payment in reproduction.
     sink: str = "off"
 
+    # Senses (the plan of 10 December 2026, Track B 3). Each adds rows to what a
+    # brain sees, and nothing else; none has a number of its own.
+    #
+    # sense_time: a flag, set in the game and not in reproduction, and the
+    # agent's own age in iterations (log-scaled like tokens).
+    sense_time: bool = False
+    # sense_last_game: a memory of the last game, kept by the node (a node won
+    # keeps it, though its brain is new): its tokens before that game; and for
+    # each candidate, what the candidate staked on this node and this node on
+    # it (log-scaled), whether the candidate took this node, and whether this
+    # node's agent took the candidate's.
+    sense_last_game: bool = False
+    # sense_gifts: for each candidate, what it gave this node and this node
+    # gave it in the last reproduction (log-scaled). Needs allow_gifting.
+    sense_gifts: bool = False
+
     # Stakes pooled by kin. `genotype`: every stake on a node by agents of one
     # genotype counts as one side's; `family`: by family, every genotype
     # descended from one family tag (tag_rate). The side with most takes the
@@ -1037,6 +1064,12 @@ class SimConfig:
         # moves tokens to from one it fights for.
         if self.islands:
             blocks.append(("same_island", 1, "flag"))
+        # Senses: which phase it is; whether the candidate took this node in the
+        # last game, and whether this node's agent took the candidate's.
+        if self.sense_time:
+            blocks.append(("in_game", 1, "flag"))
+        if self.sense_last_game:
+            blocks += [("it_took_me", 1, "flag"), ("i_took_it", 1, "flag")]
         blocks += [
             ("own_tokens", 1, "magnitude"), ("its_tokens", 1, "magnitude"),
             ("own_degree", 1, "magnitude"), ("its_degree", 1, "magnitude"),
@@ -1050,6 +1083,16 @@ class SimConfig:
         if self.islands:
             blocks += [(name, 1, "magnitude") for name in ISLAND_VIEW]
             blocks += [("its_" + name, 1, "magnitude") for name in ISLAND_VIEW]
+        # Senses: the agent's age; its tokens before the last game, and what it
+        # and the candidate staked on each other there; what the two gave each
+        # other in the last reproduction.
+        if self.sense_time:
+            blocks.append(("own_age", 1, "magnitude"))
+        if self.sense_last_game:
+            blocks += [("own_tokens_before", 1, "magnitude"), ("its_stake_on_me", 1, "magnitude"),
+                       ("my_stake_on_it", 1, "magnitude")]
+        if self.sense_gifts:
+            blocks += [("its_gift_to_me", 1, "magnitude"), ("my_gift_to_it", 1, "magnitude")]
         # The game as it stands, read before each token under a step allocation (BOARD).
         if self.allocation != "full":
             blocks.append(("board", len(BOARD), "magnitude"))
@@ -1360,6 +1403,11 @@ class SimConfig:
         if self.wealth_guard != "off" and (self.allocation != "full" or self.proto):
             raise ValueError("wealth_guard is a rule of the game whose stakes are placed all at once: it needs "
                              "allocation = full and no prototype (proto)")
+        if self.sense_gifts and not self.allow_gifting:
+            raise ValueError("sense_gifts shows what was given in the last reproduction: it needs allow_gifting")
+        if (self.sense_time or self.sense_last_game or self.sense_gifts) and self.proto:
+            raise ValueError("the senses are rows of the engine's input; the prototype's brain (proto) "
+                             "reads its own")
         if (self.cull, self.source, self.sink) != ("largest", "off", "off") and self.proto:
             raise ValueError("cull, source and sink are rules of the engine's cleanup; the prototype's world "
                              "(proto) cleans up its own way")

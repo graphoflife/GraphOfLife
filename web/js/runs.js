@@ -572,6 +572,15 @@ const RunsView = {
       mates.closest('.field').classList.toggle('disabled', mates.disabled);
       mates.title = mates.disabled ? 'Needs "Mix brains at birth".' : '';
     }
+    // The last gifts can only be seen where there are gifts.
+    const gifting = document.getElementById('cfg_allow_gifting');
+    const seeGifts = document.getElementById('cfg_sense_gifts');
+    if (gifting && seeGifts) {
+      seeGifts.disabled = !gifting.checked;
+      if (seeGifts.disabled) seeGifts.checked = false;
+      seeGifts.closest('.field').classList.toggle('disabled', seeGifts.disabled);
+      seeGifts.title = seeGifts.disabled ? 'Needs "Allow gifting" (Links).' : '';
+    }
     // A life past the longest life can only be bought where there is a longest life.
     const age = document.getElementById('cfg_max_age');
     const buy = document.getElementById('cfg_buy_life');
