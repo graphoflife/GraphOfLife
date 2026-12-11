@@ -152,16 +152,18 @@ def recorded(ch: F.Chapter) -> None:
                caption="Each dot is a run that kept every frame and three worlds or more. Between two kept "
                        "worlds, every living agent's line of descent went through so many copies (births and "
                        "nodes won) and so many changes of brain. Chance is what those copies would bring if no "
-                       "change were kept or lost for what it does: the copies times the share of all copies in "
-                       "the world that were changed in the same stretch. Up is the line's changes over chance, "
+                       "change were kept or lost for what it does: the line's births times the share of all "
+                       "births in the world that were changed in the same stretch, plus its nodes won times the "
+                       "same share of all nodes won. Up is the line's changes over chance, "
                        "averaged over the stretches after the first: below 1, the lines that last were changed "
                        "less often than chance gives, so changes cost; near 1, changes neither help nor cost; "
                        "above 1, changed brains were favoured.",
                steps=["One pass over the frames: every agent carries its line's copies and changes, and its "
                       "ancestor's counts at the last kept world.",
                       "At each kept world, the difference averaged over the living, and the whole world's share "
-                      "of changed copies in the same stretch.",
-                      "The line's changes over its copies times that share, averaged over the stretches."])
+                      "of changed births and of changed nodes won in the same stretch.",
+                      "The line's changes over its births and nodes won times those shares, averaged over the "
+                      "stretches."])
 
     shares = np.array([r["share_of_chance"] for r in lines if np.isfinite(r["share_of_chance"])])
     ch.number("lines_summary", {

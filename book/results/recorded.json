@@ -6,7 +6,7 @@
    "named": 789,
    "statistics": 689,
    "kept": 453,
-   "lines": 403,
+   "lines": 404,
    "groups": {
     "1\u201339": 481,
     "40\u201342": 100,
@@ -200,80 +200,80 @@
   "lines": {
    "1\u201339": {
     "n": 268,
-    "mean": 0.9924552287663672,
-    "median": 0.9729458531966801,
-    "sd": 0.1563446297470419,
-    "min": 0.5960319889888123,
-    "max": 2.0700972742496693,
-    "q25": 0.9523162122008962,
-    "q75": 0.9909273135775283
+    "mean": 0.9650167194524784,
+    "median": 0.9690322457127014,
+    "sd": 0.04375644541178935,
+    "min": 0.5962504310794338,
+    "max": 1.10054339536466,
+    "q25": 0.9494726391347953,
+    "q75": 0.9855210070376974
    },
    "40\u201342": {
     "n": 87,
-    "mean": 0.8603242873437889,
-    "median": 0.8802466809019737,
-    "sd": 0.24801013605086056,
-    "min": 0.1112640483748905,
-    "max": 1.3669373406334606,
-    "q25": 0.8055165774170456,
-    "q75": 0.9736869389393392
+    "mean": 0.8255652658402157,
+    "median": 0.8854432607521346,
+    "sd": 0.20190353630564706,
+    "min": 0.11127218508931201,
+    "max": 1.135523126363209,
+    "q25": 0.8054747962599564,
+    "q75": 0.9341513561790669
    },
    "43\u201348": {
     "n": 22,
-    "mean": 0.8553212970667041,
-    "median": 0.7820626222510088,
-    "sd": 0.2049158268790196,
-    "min": 0.5345280997572799,
-    "max": 1.3961986180855477,
-    "q25": 0.7535485730206863,
-    "q75": 0.9434929579167428
+    "mean": 0.822228080823381,
+    "median": 0.78223929801607,
+    "sd": 0.12672467461290177,
+    "min": 0.534864754949486,
+    "max": 1.0156792882624182,
+    "q25": 0.7530440871988205,
+    "q75": 0.9570088471257892
    },
    "49\u201378": {
     "n": 4,
-    "mean": 0.9818537023169926,
-    "median": 0.987461244452565,
-    "sd": 0.04322076106026996,
-    "min": 0.9293482129709714,
-    "max": 1.0231441073918695,
-    "q25": 0.9555086807709149,
-    "q75": 1.0138062659986427
+    "mean": 0.9818734307153337,
+    "median": 0.9873194053335356,
+    "sd": 0.04312522862808902,
+    "min": 0.9296941133894172,
+    "max": 1.0231607988048466,
+    "q25": 0.9553823971969824,
+    "q75": 1.013810438851887
    },
    "79 on": {
-    "n": 22,
-    "mean": 0.9114142427925486,
-    "median": 0.9480727463033899,
-    "sd": 0.18309402889332932,
-    "min": 0.13348001784456945,
-    "max": 1.0746527833486321,
-    "q25": 0.9246048161724396,
-    "q75": 0.982148329070756
+    "n": 23,
+    "mean": 0.9141104569376929,
+    "median": 0.9464435038896892,
+    "sd": 0.17951688165347773,
+    "min": 0.13357507581235323,
+    "max": 1.0740209821965474,
+    "q25": 0.9263680454531079,
+    "q75": 0.9897512058158955
    }
   },
   "lines_summary": {
-   "runs": 403,
-   "median": 0.9669053402422907,
+   "runs": 404,
+   "median": 0.9611290057258532,
    "quartiles": [
-    0.9212989184944766,
-    0.9893117224142092
+    0.9207327499659718,
+    0.9830137916903756
    ],
-   "within_tenth": 289,
-   "above": 24,
-   "below": 90
+   "within_tenth": 320,
+   "above": 2,
+   "below": 82
   },
   "lines_by_mixing": {
    "mixing": {
     "runs": 95,
-    "median": 1.007982182368235,
-    "above": 23,
-    "below": 19,
-    "max": 2.0700972742496693
+    "median": 0.9578071090298292,
+    "above": 1,
+    "below": 12,
+    "max": 1.135523126363209
    },
    "copying": {
-    "runs": 308,
-    "median": 0.9618523547759121,
+    "runs": 309,
+    "median": 0.9621655740582739,
     "above": 1,
-    "below": 71,
-    "max": 1.1048505389443428
+    "below": 70,
+    "max": 1.10054339536466
    }
   },
   "test_expressed": {
@@ -1068,28 +1068,28 @@
      "line changes over chance",
      "highest",
      {
-      "text": "E32: estate to the parents, a child as rich as its neighbours",
-      "href": "run:B2-10000-86df9e-s001"
+      "text": "E40: world 1",
+      "href": "run:B1-30000-68cda7-s3001"
      },
-     2.0700972742496693
+     1.135523126363209
     ],
     [
      "line changes over chance",
      "highest",
      {
-      "text": "E31: estate to the parents",
-      "href": "run:B2-10000-b8e9fc-s001"
+      "text": "E14: no mending",
+      "href": "run:B2-5000-d6b607-s006"
      },
-     1.9404434930598282
+     1.10054339536466
     ],
     [
      "line changes over chance",
      "highest",
      {
-      "text": "E31: estate to the parents",
-      "href": "run:B2-10000-b8e9fc-s002"
+      "text": "E14: no mending",
+      "href": "run:B2-5000-d6b607-s009"
      },
-     1.9113325361086664
+     1.0909183609975834
     ],
     [
      "line changes over chance",
@@ -1098,7 +1098,7 @@
       "text": "E42: world 5",
       "href": "run:B1-30000-6f6c09-s4005"
      },
-     0.1112640483748905
+     0.11127218508931201
     ],
     [
      "line changes over chance",
@@ -1107,7 +1107,7 @@
       "text": "E40: world 20",
       "href": "run:B1-30000-511930-s3020"
      },
-     0.11609784078786668
+     0.11609779514334118
     ],
     [
      "line changes over chance",
@@ -1116,7 +1116,7 @@
       "text": "E79: B1's brain, the highest bidder",
       "href": "run:B1-10000-7bfc52-s7903"
      },
-     0.13348001784456945
+     0.13357507581235323
     ],
     [
      "agents, second half over first",
@@ -1576,8 +1576,8 @@
   },
   "lines": {
    "title": "Are the lines that last changed more or less than chance?",
-   "caption": "Each dot is a run that kept every frame and three worlds or more. Between two kept worlds, every living agent's line of descent went through so many copies (births and nodes won) and so many changes of brain. Chance is what those copies would bring if no change were kept or lost for what it does: the copies times the share of all copies in the world that were changed in the same stretch. Up is the line's changes over chance, averaged over the stretches after the first: below 1, the lines that last were changed less often than chance gives, so changes cost; near 1, changes neither help nor cost; above 1, changed brains were favoured.",
-   "recipe": "**Runs.** every run of the lab that played past iteration 100 (the statistics), that kept three worlds or more after the first (the kept worlds), or that kept every frame as well (the lines); for the evolution tests, every run with a kept world after the first, or with every frame\n\n**Data.** From `research/atlas/outliers.json`, which joins three cards a run: `scorecard.json` (`research/atlas/scorecard.py`, each run's `stats.jsonl`), `keptcard.json` (`keptcard.py`, the run's kept worlds in `archive/`) and `linecard.json` (`linecard.py`, every frame), and the cards of the evolution tests, `expressed.json`, `messages.json`, `kinds.json`, `roles.json` and `kin.json` (each by the script of its name).\n\n1. One pass over the frames: every agent carries its line's copies and changes, and its ancestor's counts at the last kept world.\n2. At each kept world, the difference averaged over the living, and the whole world's share of changed copies in the same stretch.\n3. The line's changes over its copies times that share, averaged over the stretches.\n\n**To make it again:** `python3 book_figures.py recorded`."
+   "caption": "Each dot is a run that kept every frame and three worlds or more. Between two kept worlds, every living agent's line of descent went through so many copies (births and nodes won) and so many changes of brain. Chance is what those copies would bring if no change were kept or lost for what it does: the line's births times the share of all births in the world that were changed in the same stretch, plus its nodes won times the same share of all nodes won. Up is the line's changes over chance, averaged over the stretches after the first: below 1, the lines that last were changed less often than chance gives, so changes cost; near 1, changes neither help nor cost; above 1, changed brains were favoured.",
+   "recipe": "**Runs.** every run of the lab that played past iteration 100 (the statistics), that kept three worlds or more after the first (the kept worlds), or that kept every frame as well (the lines); for the evolution tests, every run with a kept world after the first, or with every frame\n\n**Data.** From `research/atlas/outliers.json`, which joins three cards a run: `scorecard.json` (`research/atlas/scorecard.py`, each run's `stats.jsonl`), `keptcard.json` (`keptcard.py`, the run's kept worlds in `archive/`) and `linecard.json` (`linecard.py`, every frame), and the cards of the evolution tests, `expressed.json`, `messages.json`, `kinds.json`, `roles.json` and `kin.json` (each by the script of its name).\n\n1. One pass over the frames: every agent carries its line's copies and changes, and its ancestor's counts at the last kept world.\n2. At each kept world, the difference averaged over the living, and the whole world's share of changed births and of changed nodes won in the same stretch.\n3. The line's changes over its births and nodes won times those shares, averaged over the stretches.\n\n**To make it again:** `python3 book_figures.py recorded`."
   },
   "test_expressed": {
    "title": "Do changes that spread alter behaviour as chance does? (test 5)",

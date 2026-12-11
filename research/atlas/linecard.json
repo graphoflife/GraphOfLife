@@ -26,9 +26,10 @@
 "births": 2.33557362468725,
 "conquests": 375.89743390467925,
 "changes": 70.79928280408926,
-"changes_by_chance": 75.63134260739835,
-"share_of_chance": 0.9361103527092958,
+"changes_by_chance": 75.64027059810664,
+"share_of_chance": 0.9359998615058027,
 "chance_a_copy_changes": 0.19995965741177738,
+"chance_a_birth_changes": 0.1996367060114656,
 "only_nudge": 0.6561
 },
 {
@@ -41,9 +42,10 @@
 "births": 24.494451922197367,
 "conquests": 409.721302057029,
 "changes": 93.36025648666296,
-"changes_by_chance": 86.87481010913235,
-"share_of_chance": 1.0746527833486321,
+"changes_by_chance": 86.92591488829768,
+"share_of_chance": 1.0740209821965474,
 "chance_a_copy_changes": 0.2000729114800579,
+"chance_a_birth_changes": 0.1990031139504318,
 "only_nudge": 0.6561
 },
 {
@@ -56,9 +58,10 @@
 "births": 20.531894207092115,
 "conquests": 407.758289675984,
 "changes": 79.0500847771744,
-"changes_by_chance": 85.69194033816478,
-"share_of_chance": 0.9224914789561337,
+"changes_by_chance": 85.70095524078008,
+"share_of_chance": 0.9223944418715078,
 "chance_a_copy_changes": 0.2000791602582207,
+"chance_a_birth_changes": 0.1996783557507928,
 "only_nudge": 0.6561
 },
 {
@@ -71,9 +74,10 @@
 "births": 0.13032581453634084,
 "conquests": 344.6265664160401,
 "changes": 23.854636591478698,
-"changes_by_chance": 34.05647602112398,
-"share_of_chance": 0.7004434803143621,
+"changes_by_chance": 34.05686006876858,
+"share_of_chance": 0.7004355816511193,
 "chance_a_copy_changes": 0.09878403242580198,
+"chance_a_birth_changes": 0.09876899403731487,
 "only_nudge": 0.531441
 },
 {
@@ -86,9 +90,10 @@
 "births": 4.935975287324763,
 "conquests": 378.77628912264004,
 "changes": 56.110577171434905,
-"changes_by_chance": 77.27170787978606,
-"share_of_chance": 0.7261464604707305,
+"changes_by_chance": 77.18305742495353,
+"share_of_chance": 0.726980493432671,
 "chance_a_copy_changes": 0.2013793017499895,
+"chance_a_birth_changes": 0.20450678744389084,
 "only_nudge": 0.531441
 },
 {
@@ -101,9 +106,10 @@
 "births": 3.0074764509473515,
 "conquests": 407.6842153386017,
 "changes": 81.01877620411534,
-"changes_by_chance": 82.09117982010281,
-"share_of_chance": 0.9869364331425426,
+"changes_by_chance": 82.08749578255163,
+"share_of_chance": 0.9869807262574155,
 "chance_a_copy_changes": 0.1998851728955083,
+"chance_a_birth_changes": 0.19993883933274792,
 "only_nudge": 0.6561
 },
 {
@@ -116,9 +122,10 @@
 "births": 2.795859366042528,
 "conquests": 369.82658184058243,
 "changes": 69.85091026920401,
-"changes_by_chance": 74.51573456584752,
-"share_of_chance": 0.9373981304241007,
+"changes_by_chance": 74.56250557781644,
+"share_of_chance": 0.93681012632153,
 "chance_a_copy_changes": 0.19997650792193533,
+"chance_a_birth_changes": 0.19857629953461597,
 "only_nudge": 0.6561
 },
 {
@@ -131,9 +138,10 @@
 "births": 1.5526490878837411,
 "conquests": 401.17935700834005,
 "changes": 74.27058414326183,
-"changes_by_chance": 80.68466325944051,
-"share_of_chance": 0.9205043578659516,
+"changes_by_chance": 80.70810892710671,
+"share_of_chance": 0.9202369517831341,
 "chance_a_copy_changes": 0.20034331028600372,
+"chance_a_birth_changes": 0.19981908285008865,
 "only_nudge": 0.6561
 },
 {
@@ -146,9 +154,10 @@
 "births": 47.757167489051795,
 "conquests": 352.64302003075574,
 "changes": 69.85719267269475,
-"changes_by_chance": 80.13849093309302,
-"share_of_chance": 0.8717058664233889,
+"changes_by_chance": 80.19250367725458,
+"share_of_chance": 0.8711187389016352,
 "chance_a_copy_changes": 0.20014598751687304,
+"chance_a_birth_changes": 0.1997947894085046,
 "only_nudge": 0.6561
 },
 {
@@ -161,9 +170,10 @@
 "births": 4.629069999450756,
 "conquests": 0.8781683788309815,
 "changes": 0.586681853541557,
-"changes_by_chance": 1.0975697139363847,
-"share_of_chance": 0.5345280997572799,
+"changes_by_chance": 1.096878880338572,
+"share_of_chance": 0.534864754949486,
 "chance_a_copy_changes": 0.19929584277026105,
+"chance_a_birth_changes": 0.19903278471073713,
 "only_nudge": 0.531441
 },
 {
@@ -180,9 +190,10 @@
 "births": 4.92958574299809,
 "conquests": 2.2093168321883554,
 "changes": 1.087843931967532,
-"changes_by_chance": 1.4204391434340518,
-"share_of_chance": 0.7658504322385554,
+"changes_by_chance": 1.424417348305516,
+"share_of_chance": 0.7637115156324296,
 "chance_a_copy_changes": 0.1989716386341012,
+"chance_a_birth_changes": 0.1984423335111227,
 "only_nudge": 0.531441
 },
 {
@@ -195,9 +206,10 @@
 "births": 0.25148423484847515,
 "conquests": 372.9661449856576,
 "changes": 74.32284205348878,
-"changes_by_chance": 74.56975108816074,
-"share_of_chance": 0.9966888848216746,
+"changes_by_chance": 74.55933893319393,
+"share_of_chance": 0.9968280716662865,
 "chance_a_copy_changes": 0.19980232778367263,
+"chance_a_birth_changes": 0.20197765337066464,
 "only_nudge": 0.531441
 },
 {
@@ -210,9 +222,10 @@
 "births": 3.148336449889421,
 "conquests": 396.04182118776,
 "changes": 75.45435781324282,
-"changes_by_chance": 79.73093666353405,
-"share_of_chance": 0.9463623653596537,
+"changes_by_chance": 79.7241013363617,
+"share_of_chance": 0.9464435038896892,
 "chance_a_copy_changes": 0.19973171967808626,
+"chance_a_birth_changes": 0.1996112623711554,
 "only_nudge": 0.531441
 },
 {
@@ -225,9 +238,10 @@
 "births": 0.5803301683917722,
 "conquests": 377.63181700076655,
 "changes": 72.69318448243256,
-"changes_by_chance": 75.6349123244498,
-"share_of_chance": 0.9611062173325704,
+"changes_by_chance": 75.63560471414907,
+"share_of_chance": 0.9610974190946598,
 "chance_a_copy_changes": 0.19998012462201933,
+"chance_a_birth_changes": 0.19990092683801725,
 "only_nudge": 0.531441
 },
 {
@@ -240,9 +254,10 @@
 "births": 120.66591273209188,
 "conquests": 343.90416041872345,
 "changes": 117.00172714833715,
-"changes_by_chance": 123.73837228536881,
-"share_of_chance": 0.9455573480351316,
+"changes_by_chance": 123.8362793020668,
+"share_of_chance": 0.9448097747102163,
 "chance_a_copy_changes": 0.19999586971986266,
+"chance_a_birth_changes": 0.200807258905766,
 "only_nudge": 0.531441
 },
 {
@@ -255,9 +270,10 @@
 "births": 97.50799760110506,
 "conquests": 319.53548105982213,
 "changes": 114.49975081385975,
-"changes_by_chance": 119.43387948211873,
-"share_of_chance": 0.9586873616627541,
+"changes_by_chance": 119.4600954850877,
+"share_of_chance": 0.9584769738289121,
 "chance_a_copy_changes": 0.20007263427278457,
+"chance_a_birth_changes": 0.20034149430082268,
 "only_nudge": 0.531441
 },
 {
@@ -270,9 +286,10 @@
 "births": 116.90216010165184,
 "conquests": 408.1105463786531,
 "changes": 99.14993646759848,
-"changes_by_chance": 105.0034545135095,
-"share_of_chance": 0.9442540431357149,
+"changes_by_chance": 105.0065143792432,
+"share_of_chance": 0.9442265277895712,
 "chance_a_copy_changes": 0.20000173941970784,
+"chance_a_birth_changes": 0.19995400102613095,
 "only_nudge": 0.531441
 },
 {
@@ -285,9 +302,10 @@
 "births": 75.85871632945458,
 "conquests": 377.52757096401035,
 "changes": 86.3325604709201,
-"changes_by_chance": 90.89713008605284,
-"share_of_chance": 0.9497831272471261,
+"changes_by_chance": 90.87517076938771,
+"share_of_chance": 0.9500126353545425,
 "chance_a_copy_changes": 0.20048495650071907,
+"chance_a_birth_changes": 0.20073429523751327,
 "only_nudge": 0.531441
 },
 {
@@ -300,9 +318,10 @@
 "births": 15.878690940855337,
 "conquests": 383.2393320599491,
 "changes": 10.63751941206955,
-"changes_by_chance": 79.69372183075663,
-"share_of_chance": 0.13348001784456945,
+"changes_by_chance": 79.63700823208349,
+"share_of_chance": 0.13357507581235323,
 "chance_a_copy_changes": 0.19967457553425497,
+"chance_a_birth_changes": 0.20057282317140956,
 "only_nudge": 0.531441
 },
 {
@@ -315,9 +334,10 @@
 "births": 0.2535723259483275,
 "conquests": 394.3498917897299,
 "changes": 62.78527139615527,
-"changes_by_chance": 78.99365016568933,
-"share_of_chance": 0.7948141561310693,
+"changes_by_chance": 78.99906516339509,
+"share_of_chance": 0.7947596755264817,
 "chance_a_copy_changes": 0.2001848877396887,
+"chance_a_birth_changes": 0.19816694283233538,
 "only_nudge": 0.531441
 },
 {
@@ -330,9 +350,10 @@
 "births": 0.6491496829369722,
 "conquests": 415.5759172247426,
 "changes": 62.33513953210595,
-"changes_by_chance": 83.17474116671696,
-"share_of_chance": 0.7494479532813967,
+"changes_by_chance": 83.1702661469971,
+"share_of_chance": 0.7494882777209508,
 "chance_a_copy_changes": 0.19983116774935963,
+"chance_a_birth_changes": 0.20014845829255984,
 "only_nudge": 0.531441
 },
 {
@@ -345,9 +366,10 @@
 "births": 0.41806351751545906,
 "conquests": 406.11381596262123,
 "changes": 63.22394948219566,
-"changes_by_chance": 81.27109611495885,
-"share_of_chance": 0.777938929146036,
+"changes_by_chance": 81.27002332308747,
+"share_of_chance": 0.7779491982037463,
 "chance_a_copy_changes": 0.19991321767652365,
+"chance_a_birth_changes": 0.20091981549300292,
 "only_nudge": 0.531441
 },
 {
@@ -360,9 +382,10 @@
 "births": 0.22334587548245494,
 "conquests": 79.16697600663063,
 "changes": 14.77189395824249,
-"changes_by_chance": 15.894896823462119,
-"share_of_chance": 0.9293482129709714,
+"changes_by_chance": 15.88898299504995,
+"share_of_chance": 0.9296941133894172,
 "chance_a_copy_changes": 0.20021202139808045,
+"chance_a_birth_changes": 0.1696737260424097,
 "only_nudge": 0.531441
 },
 {
@@ -375,9 +398,10 @@
 "births": 0.1513188551762475,
 "conquests": 391.13180549775313,
 "changes": 74.87903510104104,
-"changes_by_chance": 78.33796237379717,
-"share_of_chance": 0.9558460908613946,
+"changes_by_chance": 78.34296376499286,
+"share_of_chance": 0.9557850699350277,
 "chance_a_copy_changes": 0.20020787378281596,
+"chance_a_birth_changes": 0.20010160475561437,
 "only_nudge": 0.531441
 },
 {
@@ -390,9 +414,10 @@
 "births": 0.9439335340537822,
 "conquests": 375.1385546132112,
 "changes": 72.76817640578719,
-"changes_by_chance": 75.19051269541687,
-"share_of_chance": 0.967784016855396,
+"changes_by_chance": 75.19352367551396,
+"share_of_chance": 0.9677452638049923,
 "chance_a_copy_changes": 0.19993090629089338,
+"chance_a_birth_changes": 0.1998298560886138,
 "only_nudge": 0.531441
 },
 {
@@ -405,9 +430,10 @@
 "births": 0.43208649405142596,
 "conquests": 355.72458343143103,
 "changes": 71.66131543395748,
-"changes_by_chance": 71.34858603630721,
-"share_of_chance": 1.004383119764856,
+"changes_by_chance": 71.36128923105498,
+"share_of_chance": 1.0042043271097734,
 "chance_a_copy_changes": 0.20032921481222082,
+"chance_a_birth_changes": 0.19898601086525136,
 "only_nudge": 0.531441
 },
 {
@@ -420,9 +446,10 @@
 "births": 144.44852769505343,
 "conquests": 375.8305965224534,
 "changes": 191.43158977914953,
-"changes_by_chance": 251.08634278222496,
-"share_of_chance": 0.7624133899834773,
+"changes_by_chance": 193.56798593379256,
+"share_of_chance": 0.9889630708077226,
 "chance_a_copy_changes": 0.482599303133401,
+"chance_a_birth_changes": 0.8205399304460348,
 "only_nudge": 0.81
 },
 {
@@ -435,9 +462,10 @@
 "births": 189.25737879340898,
 "conquests": 453.1121857445968,
 "changes": 138.30658644496987,
-"changes_by_chance": 137.7368822101056,
-"share_of_chance": 1.0041361778030902,
+"changes_by_chance": 137.7568403761432,
+"share_of_chance": 1.0039906988816352,
 "chance_a_copy_changes": 0.19991806611977164,
+"chance_a_birth_changes": 0.2000235212738314,
 "only_nudge": 0.9025
 },
 {
@@ -450,9 +478,10 @@
 "births": 97.27051073231014,
 "conquests": 371.40150323551234,
 "changes": 113.22316944998545,
-"changes_by_chance": 119.44169114978718,
-"share_of_chance": 0.9479367577607108,
+"changes_by_chance": 119.37623859331394,
+"share_of_chance": 0.948456500088845,
 "chance_a_copy_changes": 0.19946170333720653,
+"chance_a_birth_changes": 0.1987888112553159,
 "only_nudge": 0.81
 },
 {
@@ -465,9 +494,10 @@
 "births": 122.39214543221841,
 "conquests": 153.69623031991898,
 "changes": 106.96543576070519,
-"changes_by_chance": 124.52395957487073,
-"share_of_chance": 0.8589948161453348,
+"changes_by_chance": 124.50234324310591,
+"share_of_chance": 0.8591439564462029,
 "chance_a_copy_changes": 0.1998962693619319,
+"chance_a_birth_changes": 0.19971965401060787,
 "only_nudge": 0.81
 },
 {
@@ -480,9 +510,10 @@
 "births": 378.91409074533794,
 "conquests": 61.16859521510451,
 "changes": 83.83484388497034,
-"changes_by_chance": 87.89936256329982,
-"share_of_chance": 0.9537594066691615,
+"changes_by_chance": 87.8933927673635,
+"share_of_chance": 0.9538241868403541,
 "chance_a_copy_changes": 0.19973374406099859,
+"chance_a_birth_changes": 0.19968500057167748,
 "only_nudge": 0.81
 },
 {
@@ -495,9 +526,10 @@
 "births": 21.889623645882494,
 "conquests": 321.4245233835651,
 "changes": 121.42391423648078,
-"changes_by_chance": 111.5859273912354,
-"share_of_chance": 1.0881651214919965,
+"changes_by_chance": 121.71692655094884,
+"share_of_chance": 0.9975926740612744,
 "chance_a_copy_changes": 0.5296016155437638,
+"chance_a_birth_changes": 0.9924236047934106,
 "only_nudge": 0.7290000000000001
 },
 {
@@ -510,9 +542,10 @@
 "births": 0.003222071187635302,
 "conquests": 0.002920002013794492,
 "changes": 0.0013089664199768414,
-"changes_by_chance": 0.001290351512905419,
-"share_of_chance": 1.0144262295081967,
+"changes_by_chance": 0.0013094507791501383,
+"share_of_chance": 0.9996301050936706,
 "chance_a_copy_changes": 0.21008403361344538,
+"chance_a_birth_changes": 0.24561403508771928,
 "only_nudge": 0.48999999999999994
 },
 {
@@ -525,9 +558,10 @@
 "births": 272.5382809621,
 "conquests": 278.34486409936596,
 "changes": 49.26514058971379,
-"changes_by_chance": 54.99987595293593,
-"share_of_chance": 0.8957318491385431,
+"changes_by_chance": 54.977626975162394,
+"share_of_chance": 0.896094344195151,
 "chance_a_copy_changes": 0.09983946041187955,
+"chance_a_birth_changes": 0.09963849056664645,
 "only_nudge": 0.9025
 },
 {
@@ -540,9 +574,10 @@
 "births": 106.27233989378485,
 "conquests": 68.02952923616297,
 "changes": 130.9245787687505,
-"changes_by_chance": 139.47995085512804,
-"share_of_chance": 0.9386623523027791,
+"changes_by_chance": 139.4868652028185,
+"share_of_chance": 0.9386158229191103,
 "chance_a_copy_changes": 0.8002206261548528,
+"chance_a_birth_changes": 0.8001433417123693,
 "only_nudge": 0.81
 },
 {
@@ -555,9 +590,10 @@
 "births": 14.892126978363837,
 "conquests": 402.9753181060519,
 "changes": 48.598930569537735,
-"changes_by_chance": 51.94702733503645,
-"share_of_chance": 0.9355478660231142,
+"changes_by_chance": 51.95955151575545,
+"share_of_chance": 0.9353223642586929,
 "chance_a_copy_changes": 0.09935961096062312,
+"chance_a_birth_changes": 0.10020060437527739,
 "only_nudge": 0.81
 },
 {
@@ -570,9 +606,10 @@
 "births": 216.86131979412758,
 "conquests": 34.01846172594167,
 "changes": 138.71735936783875,
-"changes_by_chance": 136.00238617469984,
-"share_of_chance": 1.019962687931456,
+"changes_by_chance": 128.77279173587453,
+"share_of_chance": 1.0772256895102614,
 "chance_a_copy_changes": 0.5421018200457108,
+"chance_a_birth_changes": 0.5623488588053887,
 "only_nudge": 0.81
 },
 {
@@ -585,9 +622,10 @@
 "births": 49.150895631894315,
 "conquests": 10.651759092902667,
 "changes": 18.509179016654798,
-"changes_by_chance": 20.752612249440052,
-"share_of_chance": 0.8918963451049019,
+"changes_by_chance": 19.51854114463882,
+"share_of_chance": 0.9482870097460503,
 "chance_a_copy_changes": 0.34701824433949496,
+"chance_a_birth_changes": 0.3538709489143129,
 "only_nudge": 0.81
 },
 {
@@ -600,9 +638,10 @@
 "births": 58.62577118229852,
 "conquests": 95.30788488395063,
 "changes": 137.34445770026701,
-"changes_by_chance": 139.54545577852338,
-"share_of_chance": 0.9842273754743427,
+"changes_by_chance": 153.58799427343024,
+"share_of_chance": 0.894239542289711,
 "chance_a_copy_changes": 0.6754662916801502,
+"chance_a_birth_changes": 0.9149947142784849,
 "only_nudge": 0.81
 },
 {
@@ -615,9 +654,10 @@
 "births": 51.442425557303245,
 "conquests": 33.272604002820415,
 "changes": 199.20963280360147,
-"changes_by_chance": 220.61994204053698,
-"share_of_chance": 0.9029538806015933,
+"changes_by_chance": 220.62968702905457,
+"share_of_chance": 0.9029139980485387,
 "chance_a_copy_changes": 0.3999984012476082,
+"chance_a_birth_changes": 0.4001878361043826,
 "only_nudge": 0.81
 },
 {
@@ -630,9 +670,10 @@
 "births": 112.14958452994884,
 "conquests": 421.91488744094124,
 "changes": 169.17453724433602,
-"changes_by_chance": 230.74528410387578,
-"share_of_chance": 0.7331657411822894,
+"changes_by_chance": 167.66198861504301,
+"share_of_chance": 1.0090214164927143,
 "chance_a_copy_changes": 0.4320551098490837,
+"chance_a_birth_changes": 0.7431595798998534,
 "only_nudge": 0.48999999999999994
 },
 {
@@ -645,9 +686,10 @@
 "births": 444.49245711273386,
 "conquests": 442.8261457703002,
 "changes": 733.579242823042,
-"changes_by_chance": 755.5978321706956,
-"share_of_chance": 0.9708593799370783,
+"changes_by_chance": 755.5299033673623,
+"share_of_chance": 0.9709466687599165,
 "chance_a_copy_changes": 0.8001184806391071,
+"chance_a_birth_changes": 0.7999656573408795,
 "only_nudge": 0.81
 },
 {
@@ -660,9 +702,10 @@
 "births": 144.32226670233075,
 "conquests": 395.37708410419106,
 "changes": 276.61471136053365,
-"changes_by_chance": 325.1631802062796,
-"share_of_chance": 0.8506950608154731,
+"changes_by_chance": 293.21472441050923,
+"share_of_chance": 0.9433861546914163,
 "chance_a_copy_changes": 0.6024894781147294,
+"chance_a_birth_changes": 0.9358684284422739,
 "only_nudge": 0.48999999999999994
 },
 {
@@ -675,9 +718,10 @@
 "births": 220.88263065616582,
 "conquests": 426.05403169468434,
 "changes": 86.21426414936565,
-"changes_by_chance": 144.64704200798175,
-"share_of_chance": 0.5960319889888123,
+"changes_by_chance": 144.5940491703896,
+"share_of_chance": 0.5962504310794338,
 "chance_a_copy_changes": 0.20008638643882926,
+"chance_a_birth_changes": 0.19984647242913683,
 "only_nudge": 0.48999999999999994
 },
 {
@@ -690,9 +734,10 @@
 "births": 36.06871887290338,
 "conquests": 213.63268801199945,
 "changes": 92.37127621255502,
-"changes_by_chance": 107.16432195359417,
-"share_of_chance": 0.8619592279280688,
+"changes_by_chance": 107.17645018094342,
+"share_of_chance": 0.8618616874939113,
 "chance_a_copy_changes": 0.1999301974081693,
+"chance_a_birth_changes": 0.20026645075256969,
 "only_nudge": 0.48999999999999994
 },
 {
@@ -705,9 +750,10 @@
 "births": 256.9706337319441,
 "conquests": 72.71840427421265,
 "changes": 142.5177376864788,
-"changes_by_chance": 151.1811776074914,
-"share_of_chance": 0.9426949832107716,
+"changes_by_chance": 151.14915553339674,
+"share_of_chance": 0.9428947001625106,
 "chance_a_copy_changes": 0.19976394395793673,
+"chance_a_birth_changes": 0.1996393302087716,
 "only_nudge": 0.81
 },
 {
@@ -720,9 +766,10 @@
 "births": 114.11136618252327,
 "conquests": 384.2209187223549,
 "changes": 90.95320718211393,
-"changes_by_chance": 123.3634712920582,
-"share_of_chance": 0.7372782739453381,
+"changes_by_chance": 123.44121765540889,
+"share_of_chance": 0.7368139176657627,
 "chance_a_copy_changes": 0.19996480411604667,
+"chance_a_birth_changes": 0.200646124180398,
 "only_nudge": 0.48999999999999994
 },
 {
@@ -735,9 +782,10 @@
 "births": 93.89936200630235,
 "conquests": 181.23638189238744,
 "changes": 114.33755919820288,
-"changes_by_chance": 127.1536936257865,
-"share_of_chance": 0.8992075333234005,
+"changes_by_chance": 121.61490026901632,
+"share_of_chance": 0.9401607775468654,
 "chance_a_copy_changes": 0.46214894445923715,
+"chance_a_birth_changes": 0.9094007102541444,
 "only_nudge": 0.48999999999999994
 },
 {
@@ -750,9 +798,10 @@
 "births": 289.2169491629718,
 "conquests": 145.94146286247616,
 "changes": 152.65289075788382,
-"changes_by_chance": 154.73998310965885,
-"share_of_chance": 0.9865122619905162,
+"changes_by_chance": 154.70810306872409,
+"share_of_chance": 0.9867155483774027,
 "chance_a_copy_changes": 0.3555946037890443,
+"chance_a_birth_changes": 0.4339233999945723,
 "only_nudge": 0.81
 },
 {
@@ -765,9 +814,10 @@
 "births": 17.656700232594353,
 "conquests": 394.97417779071907,
 "changes": 114.90110631863867,
-"changes_by_chance": 104.92101995593094,
-"share_of_chance": 1.0951199899400479,
+"changes_by_chance": 116.7554986775156,
+"share_of_chance": 0.9841173017127112,
 "chance_a_copy_changes": 0.2861341597094903,
+"chance_a_birth_changes": 0.9563884295156997,
 "only_nudge": 0.81
 },
 {
@@ -780,9 +830,10 @@
 "births": 149.46544680892603,
 "conquests": 179.93663341247145,
 "changes": 161.16713436043653,
-"changes_by_chance": 120.61141438116042,
-"share_of_chance": 1.3362510935416985,
+"changes_by_chance": 174.7521113836416,
+"share_of_chance": 0.9222614427050824,
 "chance_a_copy_changes": 0.47182848854419845,
+"chance_a_birth_changes": 0.8340573391473327,
 "only_nudge": 0.16806999999999994
 },
 {
@@ -795,9 +846,10 @@
 "births": 59.71894337537653,
 "conquests": 103.89825226715759,
 "changes": 11.576571815205838,
-"changes_by_chance": 32.7462618296807,
-"share_of_chance": 0.35352346095006837,
+"changes_by_chance": 32.7489730435714,
+"share_of_chance": 0.35349419353711037,
 "chance_a_copy_changes": 0.20013948840208542,
+"chance_a_birth_changes": 0.20033676141014994,
 "only_nudge": 0.11764899999999996
 },
 {
@@ -810,9 +862,10 @@
 "births": 0.6191210896582956,
 "conquests": 197.3190773377063,
 "changes": 47.74834821524621,
-"changes_by_chance": 50.20437616769147,
-"share_of_chance": 0.9510794050255361,
+"changes_by_chance": 50.20492613149672,
+"share_of_chance": 0.9510689865409573,
 "chance_a_copy_changes": 0.19999617860502975,
+"chance_a_birth_changes": 0.20088447624896094,
 "only_nudge": 0.7737809374999998
 },
 {
@@ -825,9 +878,10 @@
 "births": 10.920214954684342,
 "conquests": 183.5259281647771,
 "changes": 53.499437137216916,
-"changes_by_chance": 53.07577660898828,
-"share_of_chance": 1.007982182368235,
+"changes_by_chance": 58.51911128582872,
+"share_of_chance": 0.9142216271177823,
 "chance_a_copy_changes": 0.2815725561525525,
+"chance_a_birth_changes": 0.780036615644849,
 "only_nudge": 0.5904900000000001
 },
 {
@@ -840,9 +894,10 @@
 "births": 5.050684214984693,
 "conquests": 212.8153800211633,
 "changes": 40.973901525258825,
-"changes_by_chance": 68.8784140162745,
-"share_of_chance": 0.594872894657208,
+"changes_by_chance": 46.82968480642781,
+"share_of_chance": 0.8749557400316899,
 "chance_a_copy_changes": 0.31615026533740587,
+"chance_a_birth_changes": 0.8576034287316011,
 "only_nudge": 0.531441
 },
 {
@@ -855,9 +910,10 @@
 "births": 85.16302817812245,
 "conquests": 214.50751946351517,
 "changes": 98.17675661450942,
-"changes_by_chance": 119.87137937046602,
-"share_of_chance": 0.8190174930004873,
+"changes_by_chance": 119.87012880189657,
+"share_of_chance": 0.8190260375607111,
 "chance_a_copy_changes": 0.4000105459606753,
+"chance_a_birth_changes": 0.4000367406058573,
 "only_nudge": 0.531441
 },
 {
@@ -870,9 +926,10 @@
 "births": 0.8807621299924918,
 "conquests": 212.70904207010557,
 "changes": 46.67363679588045,
-"changes_by_chance": 50.104764666356004,
-"share_of_chance": 0.9315209263365832,
+"changes_by_chance": 50.73475212386547,
+"share_of_chance": 0.9199539732042037,
 "chance_a_copy_changes": 0.21536058788471119,
+"chance_a_birth_changes": 0.9306359568595737,
 "only_nudge": 0.6561
 },
 {
@@ -885,9 +942,10 @@
 "births": 43.553914442417245,
 "conquests": 210.97590200439146,
 "changes": 48.241742828903284,
-"changes_by_chance": 58.70235535632393,
-"share_of_chance": 0.8218025075156761,
+"changes_by_chance": 58.697010838723415,
+"share_of_chance": 0.8218773348007934,
 "chance_a_copy_changes": 0.20006043445191918,
+"chance_a_birth_changes": 0.19993772406712518,
 "only_nudge": 0.6561
 },
 {
@@ -900,9 +958,10 @@
 "births": 12.653704837587123,
 "conquests": 157.25396115524774,
 "changes": 65.40125724096768,
-"changes_by_chance": 77.68906926827314,
-"share_of_chance": 0.8418334504063419,
+"changes_by_chance": 71.24164455472442,
+"share_of_chance": 0.9180200379951865,
 "chance_a_copy_changes": 0.45724287255849505,
+"chance_a_birth_changes": 0.661767045298172,
 "only_nudge": 0.6561
 },
 {
@@ -915,9 +974,10 @@
 "births": 106.83048028224877,
 "conquests": 214.45881772451958,
 "changes": 63.452266061223405,
-"changes_by_chance": 71.31446417841414,
-"share_of_chance": 0.8897531067818005,
+"changes_by_chance": 71.33481794057967,
+"share_of_chance": 0.8894992360403547,
 "chance_a_copy_changes": 0.200143188272938,
+"chance_a_birth_changes": 0.20033371219562138,
 "only_nudge": 0.7350918906249998
 },
 {
@@ -930,9 +990,10 @@
 "births": 76.90475919848136,
 "conquests": 190.83001162628952,
 "changes": 47.09899156509614,
-"changes_by_chance": 53.534551733182994,
-"share_of_chance": 0.879786792646331,
+"changes_by_chance": 53.529388927526426,
+"share_of_chance": 0.8798716463747341,
 "chance_a_copy_changes": 0.19995367642487014,
+"chance_a_birth_changes": 0.20011754421876243,
 "only_nudge": 0.7350918906249998
 },
 {
@@ -945,9 +1006,10 @@
 "births": 0.7871282688220387,
 "conquests": 215.03610596047128,
 "changes": 33.97530920108385,
-"changes_by_chance": 44.799831960822004,
-"share_of_chance": 0.7583802821134613,
+"changes_by_chance": 43.60107993593865,
+"share_of_chance": 0.7792309101288876,
 "chance_a_copy_changes": 0.2075765017645231,
+"chance_a_birth_changes": 0.9195886209624587,
 "only_nudge": 0.7350918906249998
 },
 {
@@ -960,9 +1022,10 @@
 "births": 122.25192554287548,
 "conquests": 188.1308607483737,
 "changes": 104.49481571277181,
-"changes_by_chance": 98.45671049738331,
-"share_of_chance": 1.0613275132277447,
+"changes_by_chance": 130.10630924090697,
+"share_of_chance": 0.8031494884639876,
 "chance_a_copy_changes": 0.39651737432592815,
+"chance_a_birth_changes": 0.6554057198712399,
 "only_nudge": 0.16806999999999994
 },
 {
@@ -975,9 +1038,10 @@
 "births": 128.21128931744676,
 "conquests": 225.20036067119537,
 "changes": 199.42337486947517,
-"changes_by_chance": 209.05423476101473,
-"share_of_chance": 0.9539312853310563,
+"changes_by_chance": 203.00281894401718,
+"share_of_chance": 0.9823675154209108,
 "chance_a_copy_changes": 0.59153181500308,
+"chance_a_birth_changes": 0.8808025417385869,
 "only_nudge": 0.6561
 },
 {
@@ -990,9 +1054,10 @@
 "births": 13.03723297440023,
 "conquests": 12.607885289372962,
 "changes": 1.5056789495180385,
-"changes_by_chance": 2.568926698112411,
-"share_of_chance": 0.5861120718720302,
+"changes_by_chance": 2.568822037584952,
+"share_of_chance": 0.5861359516105619,
 "chance_a_copy_changes": 0.1001721525200111,
+"chance_a_birth_changes": 0.10017215091967283,
 "only_nudge": 0.531441
 },
 {
@@ -1005,9 +1070,10 @@
 "births": 42.165874645736025,
 "conquests": 133.82378265928892,
 "changes": 26.21864439056001,
-"changes_by_chance": 41.01433559808788,
-"share_of_chance": 0.6392556165601361,
+"changes_by_chance": 38.501817628664824,
+"share_of_chance": 0.6809716009625498,
 "chance_a_copy_changes": 0.23304969295440991,
+"chance_a_birth_changes": 0.2784774717542879,
 "only_nudge": 0.5904900000000001
 },
 {
@@ -1020,9 +1086,10 @@
 "births": 103.82139525321524,
 "conquests": 233.04936951204544,
 "changes": 50.50486171150677,
-"changes_by_chance": 70.61919657313297,
-"share_of_chance": 0.7151718535795594,
+"changes_by_chance": 70.59546656203295,
+"share_of_chance": 0.7154122519627749,
 "chance_a_copy_changes": 0.20005135264502777,
+"chance_a_birth_changes": 0.19982278693328653,
 "only_nudge": 0.531441
 },
 {
@@ -1035,9 +1102,10 @@
 "births": 8.457592070839357,
 "conquests": 4.163016374291535,
 "changes": 1.1781541312227182,
-"changes_by_chance": 1.2655466747475168,
-"share_of_chance": 0.9309448278213572,
+"changes_by_chance": 1.2663671807503536,
+"share_of_chance": 0.9303416490347081,
 "chance_a_copy_changes": 0.10027620144065023,
+"chance_a_birth_changes": 0.10026105413055544,
 "only_nudge": 0.5904900000000001
 },
 {
@@ -1050,9 +1118,10 @@
 "births": 18.691596452370003,
 "conquests": 201.38854601226328,
 "changes": 101.29306875724178,
-"changes_by_chance": 107.38506121590294,
-"share_of_chance": 0.9432696467303501,
+"changes_by_chance": 107.39069600487538,
+"share_of_chance": 0.9432201533794252,
 "chance_a_copy_changes": 0.4000659706889806,
+"chance_a_birth_changes": 0.4003674317753466,
 "only_nudge": 0.5904900000000001
 },
 {
@@ -1065,9 +1134,10 @@
 "births": 3.1821808490245784,
 "conquests": 190.8248186283914,
 "changes": 33.05627234599003,
-"changes_by_chance": 38.76805918467621,
-"share_of_chance": 0.8526677125755145,
+"changes_by_chance": 38.78703166328205,
+"share_of_chance": 0.8522506345151162,
 "chance_a_copy_changes": 0.19982814686636674,
+"chance_a_birth_changes": 0.1992280948016167,
 "only_nudge": 0.531441
 },
 {
@@ -1080,9 +1150,10 @@
 "births": 129.15656961099793,
 "conquests": 195.28411862072292,
 "changes": 71.01008378463338,
-"changes_by_chance": 75.95984196050452,
-"share_of_chance": 0.9348371712194349,
+"changes_by_chance": 75.948873551193,
+"share_of_chance": 0.9349721788404056,
 "chance_a_copy_changes": 0.20023629677438498,
+"chance_a_birth_changes": 0.20015137341861178,
 "only_nudge": 0.5904900000000001
 },
 {
@@ -1098,6 +1169,7 @@
 "changes_by_chance": 0.0023092477559122507,
 "share_of_chance": 1.0202875276665404,
 "chance_a_copy_changes": 0.19648067451525097,
+"chance_a_birth_changes": 0.18960879649719756,
 "only_nudge": 0.6561
 },
 {
@@ -1110,9 +1182,10 @@
 "births": 17.791937507855497,
 "conquests": 200.6586210741793,
 "changes": 211.30537256826187,
-"changes_by_chance": 214.21322638559815,
-"share_of_chance": 0.9864254235539035,
+"changes_by_chance": 214.21315284609034,
+"share_of_chance": 0.9864257621943613,
 "chance_a_copy_changes": 0.8000599571979439,
+"chance_a_birth_changes": 0.800055823892745,
 "only_nudge": 0.6561
 },
 {
@@ -1125,9 +1198,10 @@
 "births": 130.60645318472933,
 "conquests": 184.9551443548871,
 "changes": 107.31406805530335,
-"changes_by_chance": 100.72775319626894,
-"share_of_chance": 1.0653872904938217,
+"changes_by_chance": 131.68707917532055,
+"share_of_chance": 0.8149172168397145,
 "chance_a_copy_changes": 0.3901141002087801,
+"chance_a_birth_changes": 0.6271569508806596,
 "only_nudge": 0.16806999999999994
 },
 {
@@ -1140,9 +1214,10 @@
 "births": 8.538113939699038,
 "conquests": 185.78813775747867,
 "changes": 49.74284531381146,
-"changes_by_chance": 52.0903606062711,
-"share_of_chance": 0.954933786882308,
+"changes_by_chance": 55.421493405181494,
+"share_of_chance": 0.8975370791643242,
 "chance_a_copy_changes": 0.246400015904163,
+"chance_a_birth_changes": 0.636548568902721,
 "only_nudge": 0.5904900000000001
 },
 {
@@ -1155,9 +1230,10 @@
 "births": 103.09579078250913,
 "conquests": 170.72805018070162,
 "changes": 21.291441486712035,
-"changes_by_chance": 27.376417469842103,
-"share_of_chance": 0.7777292814213808,
+"changes_by_chance": 27.37276525706457,
+"share_of_chance": 0.7778330499954504,
 "chance_a_copy_changes": 0.09997820998179713,
+"chance_a_birth_changes": 0.09999191058322528,
 "only_nudge": 0.6561
 },
 {
@@ -1170,9 +1246,10 @@
 "births": 115.62120116345037,
 "conquests": 214.80449758100576,
 "changes": 61.90615220044613,
-"changes_by_chance": 73.09127268190572,
-"share_of_chance": 0.8469705059024297,
+"changes_by_chance": 73.09912164958476,
+"share_of_chance": 0.8468795630295756,
 "chance_a_copy_changes": 0.200060737600473,
+"chance_a_birth_changes": 0.2001286227945382,
 "only_nudge": 0.531441
 },
 {
@@ -1185,9 +1262,10 @@
 "births": 129.99395286843003,
 "conquests": 131.65487280775315,
 "changes": 62.815759326231344,
-"changes_by_chance": 76.00083681008698,
-"share_of_chance": 0.8265140485649799,
+"changes_by_chance": 76.00019604563202,
+"share_of_chance": 0.8265210169788972,
 "chance_a_copy_changes": 0.20012663559829197,
+"chance_a_birth_changes": 0.20012170641165813,
 "only_nudge": 0.531441
 },
 {
@@ -1200,9 +1278,10 @@
 "births": 73.70339305475005,
 "conquests": 199.67833253018082,
 "changes": 107.6703156951922,
-"changes_by_chance": 80.53432724579056,
-"share_of_chance": 1.3369493404543216,
+"changes_by_chance": 114.18129614833954,
+"share_of_chance": 0.9429768213115347,
 "chance_a_copy_changes": 0.41412055260814995,
+"chance_a_birth_changes": 0.8706391402606147,
 "only_nudge": 0.24009999999999995
 },
 {
@@ -1215,9 +1294,10 @@
 "births": 28.19916348582783,
 "conquests": 83.45433825177679,
 "changes": 8.24059510799114,
-"changes_by_chance": 22.347081949907235,
-"share_of_chance": 0.3687548614384236,
+"changes_by_chance": 22.34399724124179,
+"share_of_chance": 0.36880577002493226,
 "chance_a_copy_changes": 0.20014671821421964,
+"chance_a_birth_changes": 0.20020707331064752,
 "only_nudge": 0.24009999999999995
 },
 {
@@ -1230,9 +1310,10 @@
 "births": 3.1769432281268615,
 "conquests": 182.58612420721187,
 "changes": 30.603876214681186,
-"changes_by_chance": 37.1924124274082,
-"share_of_chance": 0.8228526792773537,
+"changes_by_chance": 37.176467831983196,
+"share_of_chance": 0.8232055921233173,
 "chance_a_copy_changes": 0.20021424571035523,
+"chance_a_birth_changes": 0.20153940739237367,
 "only_nudge": 0.531441
 },
 {
@@ -1245,9 +1326,10 @@
 "births": 107.44154019450392,
 "conquests": 193.54050616897683,
 "changes": 116.94264143889144,
-"changes_by_chance": 95.80382394454612,
-"share_of_chance": 1.220646907649334,
+"changes_by_chance": 126.74509301180521,
+"share_of_chance": 0.9226601098316228,
 "chance_a_copy_changes": 0.4265474318625671,
+"chance_a_birth_changes": 0.7145297989362835,
 "only_nudge": 0.16806999999999994
 },
 {
@@ -1260,9 +1342,10 @@
 "births": 8.732639023461333,
 "conquests": 188.01513177131898,
 "changes": 49.67806158277854,
-"changes_by_chance": 52.16093326282222,
-"share_of_chance": 0.9523997841922558,
+"changes_by_chance": 54.157629536877195,
+"share_of_chance": 0.9172864840576449,
 "chance_a_copy_changes": 0.2454981027874453,
+"chance_a_birth_changes": 0.4741456248813507,
 "only_nudge": 0.531441
 },
 {
@@ -1275,9 +1358,10 @@
 "births": 57.07776274104308,
 "conquests": 46.58800739097531,
 "changes": 121.86954161568141,
-"changes_by_chance": 122.8012156442675,
-"share_of_chance": 0.992413153048216,
+"changes_by_chance": 122.78778732145551,
+"share_of_chance": 0.9925216853743756,
 "chance_a_copy_changes": 0.3996054522780061,
+"chance_a_birth_changes": 0.3993701886277309,
 "only_nudge": 0.531441
 },
 {
@@ -1290,9 +1374,10 @@
 "births": 179.53628364544153,
 "conquests": 207.90345657128063,
 "changes": 83.93288895747285,
-"changes_by_chance": 85.9285033103373,
-"share_of_chance": 0.976775874407388,
+"changes_by_chance": 85.916324805482,
+"share_of_chance": 0.9769143308620366,
 "chance_a_copy_changes": 0.20007083670035017,
+"chance_a_birth_changes": 0.2000030035882459,
 "only_nudge": 0.8145062499999999
 },
 {
@@ -1305,9 +1390,10 @@
 "births": 123.68609740513928,
 "conquests": 182.97625393247432,
 "changes": 65.0380587674311,
-"changes_by_chance": 74.78747417220166,
-"share_of_chance": 0.8696383918205063,
+"changes_by_chance": 74.77732163232211,
+"share_of_chance": 0.8697564628915343,
 "chance_a_copy_changes": 0.19994373459278303,
+"chance_a_birth_changes": 0.19986165148002805,
 "only_nudge": 0.531441
 },
 {
@@ -1320,9 +1406,10 @@
 "births": 208.60707123651437,
 "conquests": 62.79852376488416,
 "changes": 33.55323886469816,
-"changes_by_chance": 54.28360680866156,
-"share_of_chance": 0.6181099753184485,
+"changes_by_chance": 54.28183459305738,
+"share_of_chance": 0.6181301556264939,
 "chance_a_copy_changes": 0.20000916638576238,
+"chance_a_birth_changes": 0.20001103718377644,
 "only_nudge": 0.6561
 },
 {
@@ -1335,9 +1422,10 @@
 "births": 69.74244948315696,
 "conquests": 0.0013414826883822247,
 "changes": 1.6179862205170754,
-"changes_by_chance": 13.93640234423869,
-"share_of_chance": 0.11609784078786668,
+"changes_by_chance": 13.93640782341658,
+"share_of_chance": 0.11609779514334118,
 "chance_a_copy_changes": 0.19982283944191634,
+"chance_a_birth_changes": 0.19982271026500587,
 "only_nudge": 0.6561
 },
 {
@@ -1350,9 +1438,10 @@
 "births": 109.42324426091781,
 "conquests": 220.60352812714618,
 "changes": 185.1043818399403,
-"changes_by_chance": 191.52402782537575,
-"share_of_chance": 0.9664812501161021,
+"changes_by_chance": 186.86725546596932,
+"share_of_chance": 0.9905661715765389,
 "chance_a_copy_changes": 0.5803287607229969,
+"chance_a_birth_changes": 0.9012441726616236,
 "only_nudge": 0.6561
 },
 {
@@ -1365,9 +1454,10 @@
 "births": 14.409303106393413,
 "conquests": 193.63849966703393,
 "changes": 36.15208875820551,
-"changes_by_chance": 41.62288001500917,
-"share_of_chance": 0.8685628852489087,
+"changes_by_chance": 41.625223971550646,
+"share_of_chance": 0.8685139756344415,
 "chance_a_copy_changes": 0.20006402115353367,
+"chance_a_birth_changes": 0.19996340023811482,
 "only_nudge": 0.6561
 },
 {
@@ -1380,9 +1470,10 @@
 "births": 0.7275588983306591,
 "conquests": 181.4831649262938,
 "changes": 86.28249696624587,
-"changes_by_chance": 100.30199580228646,
-"share_of_chance": 0.8602271198703206,
+"changes_by_chance": 100.30218264401572,
+"share_of_chance": 0.8602255174493325,
 "chance_a_copy_changes": 0.39979424170931765,
+"chance_a_birth_changes": 0.40005104803755315,
 "only_nudge": 0.531441
 },
 {
@@ -1395,9 +1486,10 @@
 "births": 76.222582857759,
 "conquests": 177.1865785102312,
 "changes": 201.01790869266227,
-"changes_by_chance": 202.7240868862516,
-"share_of_chance": 0.9915837421206556,
+"changes_by_chance": 202.7303127253329,
+"share_of_chance": 0.9915532906270871,
 "chance_a_copy_changes": 0.7999872056395947,
+"chance_a_birth_changes": 0.7998279894177759,
 "only_nudge": 0.531441
 },
 {
@@ -1410,9 +1502,10 @@
 "births": 125.86113274185466,
 "conquests": 184.04324534618564,
 "changes": 322.94703368462365,
-"changes_by_chance": 311.12283746901807,
-"share_of_chance": 1.0380049125027122,
+"changes_by_chance": 324.2463340777124,
+"share_of_chance": 0.9959928601913589,
 "chance_a_copy_changes": 0.8836319060383999,
+"chance_a_birth_changes": 0.987901558812073,
 "only_nudge": 0.16806999999999994
 },
 {
@@ -1425,9 +1518,10 @@
 "births": 84.66404595269145,
 "conquests": 238.3306444280482,
 "changes": 50.63590435475101,
-"changes_by_chance": 66.98697428205048,
-"share_of_chance": 0.7559067251126638,
+"changes_by_chance": 66.98680936786039,
+"share_of_chance": 0.7559085860722548,
 "chance_a_copy_changes": 0.19988477862971277,
+"chance_a_birth_changes": 0.1998828307640252,
 "only_nudge": 0.531441
 },
 {
@@ -1440,9 +1534,10 @@
 "births": 123.90088655448956,
 "conquests": 154.63218975311378,
 "changes": 86.00777685795083,
-"changes_by_chance": 84.11052186939199,
-"share_of_chance": 1.022556690249823,
+"changes_by_chance": 96.39723249930066,
+"share_of_chance": 0.8922224697537328,
 "chance_a_copy_changes": 0.2763738611298817,
+"chance_a_birth_changes": 0.37553950046939666,
 "only_nudge": 0.6561
 },
 {
@@ -1455,9 +1550,10 @@
 "births": 1.594929968647691,
 "conquests": 0.8998085939239193,
 "changes": 0.404671341219062,
-"changes_by_chance": 0.4990520569027017,
-"share_of_chance": 0.8108800186709966,
+"changes_by_chance": 0.49872054674566946,
+"share_of_chance": 0.8114190278697915,
 "chance_a_copy_changes": 0.2000418257808434,
+"chance_a_birth_changes": 0.20003936513904974,
 "only_nudge": 0.6561
 },
 {
@@ -1470,9 +1566,10 @@
 "births": 153.70051035711808,
 "conquests": 199.9471714564505,
 "changes": 28.494299970318952,
-"changes_by_chance": 35.37890339809007,
-"share_of_chance": 0.8054037076756093,
+"changes_by_chance": 35.38603948835437,
+"share_of_chance": 0.8052412867423746,
 "chance_a_copy_changes": 0.10003996977065062,
+"chance_a_birth_changes": 0.09997868908207515,
 "only_nudge": 0.6561
 },
 {
@@ -1485,9 +1582,10 @@
 "births": 84.90718776627688,
 "conquests": 34.71840745554123,
 "changes": 57.236402105643926,
-"changes_by_chance": 54.2986669041381,
-"share_of_chance": 1.0541032656785527,
+"changes_by_chance": 50.40531608454116,
+"share_of_chance": 1.135523126363209,
 "chance_a_copy_changes": 0.4539050928311264,
+"chance_a_birth_changes": 0.5118142847140525,
 "only_nudge": 0.531441
 },
 {
@@ -1500,9 +1598,10 @@
 "births": 75.8915716429515,
 "conquests": 151.7586013786106,
 "changes": 5.065146876705159,
-"changes_by_chance": 45.52366151228625,
-"share_of_chance": 0.1112640483748905,
+"changes_by_chance": 45.52033262076813,
+"share_of_chance": 0.11127218508931201,
 "chance_a_copy_changes": 0.19997200488828287,
+"chance_a_birth_changes": 0.1997943039396837,
 "only_nudge": 0.11764899999999996
 },
 {
@@ -1515,9 +1614,10 @@
 "births": 33.589921016483515,
 "conquests": 189.77714056776557,
 "changes": 76.15295329670329,
-"changes_by_chance": 60.268166409857976,
-"share_of_chance": 1.2635684447212097,
+"changes_by_chance": 77.98844861149088,
+"share_of_chance": 0.9764645233048379,
 "chance_a_copy_changes": 0.31118980356247183,
+"chance_a_birth_changes": 0.838737403121788,
 "only_nudge": 0.5904900000000001
 },
 {
@@ -1530,9 +1630,10 @@
 "births": 94.52089186458133,
 "conquests": 83.6810647280931,
 "changes": 17.014704978374454,
-"changes_by_chance": 35.63117506076788,
-"share_of_chance": 0.4775229823141222,
+"changes_by_chance": 35.63286250126215,
+"share_of_chance": 0.4775003685929463,
 "chance_a_copy_changes": 0.19994828194963046,
+"chance_a_birth_changes": 0.19987732626899177,
 "only_nudge": 0.531441
 },
 {
@@ -1545,9 +1646,10 @@
 "births": 37.26830753946622,
 "conquests": 128.8360431823252,
 "changes": 101.09251278665865,
-"changes_by_chance": 115.05939618838927,
-"share_of_chance": 0.878611535742267,
+"changes_by_chance": 115.06662712944578,
+"share_of_chance": 0.878556322615881,
 "chance_a_copy_changes": 0.4001960853633455,
+"chance_a_birth_changes": 0.4003901092279614,
 "only_nudge": 0.5904900000000001
 },
 {
@@ -1560,9 +1662,10 @@
 "births": 98.48562173415225,
 "conquests": 87.54707994472747,
 "changes": 7.101419545511801,
-"changes_by_chance": 37.19534674535954,
-"share_of_chance": 0.19092225686530986,
+"changes_by_chance": 37.19400823009468,
+"share_of_chance": 0.19092912765895045,
 "chance_a_copy_changes": 0.1999398299851833,
+"chance_a_birth_changes": 0.1999643711595731,
 "only_nudge": 0.11764899999999996
 },
 {
@@ -1575,9 +1678,10 @@
 "births": 0.12533964708431858,
 "conquests": 210.8772848726782,
 "changes": 18.669877580407814,
-"changes_by_chance": 21.050818862534356,
-"share_of_chance": 0.8868955503501066,
+"changes_by_chance": 21.055745981781172,
+"share_of_chance": 0.8866880136454073,
 "chance_a_copy_changes": 0.0997656731068894,
+"chance_a_birth_changes": 0.09730237207267853,
 "only_nudge": 0.5904900000000001
 },
 {
@@ -1590,9 +1694,10 @@
 "births": 59.71584735284455,
 "conquests": 120.1086813076186,
 "changes": 109.25176810897456,
-"changes_by_chance": 123.91313781103904,
-"share_of_chance": 0.8816802644089097,
+"changes_by_chance": 123.91265226227654,
+"share_of_chance": 0.881683719251926,
 "chance_a_copy_changes": 0.4001407067559632,
+"chance_a_birth_changes": 0.4001325757692317,
 "only_nudge": 0.6561
 },
 {
@@ -1605,9 +1710,10 @@
 "births": 11.212320749807894,
 "conquests": 217.5487164232,
 "changes": 48.7910944846917,
-"changes_by_chance": 52.236747885885386,
-"share_of_chance": 0.9340377504219646,
+"changes_by_chance": 52.234948894576036,
+"share_of_chance": 0.9340699190338072,
 "chance_a_copy_changes": 0.20011966190147518,
+"chance_a_birth_changes": 0.19995921418066062,
 "only_nudge": 0.6561
 },
 {
@@ -1620,9 +1726,10 @@
 "births": 118.65474441589542,
 "conquests": 149.53055542141152,
 "changes": 211.27103683128325,
-"changes_by_chance": 214.52620846921846,
-"share_of_chance": 0.9848262286404867,
+"changes_by_chance": 214.52813221263725,
+"share_of_chance": 0.9848173973839216,
 "chance_a_copy_changes": 0.7999178500811177,
+"chance_a_birth_changes": 0.7997967285431652,
 "only_nudge": 0.531441
 },
 {
@@ -1635,9 +1742,10 @@
 "births": 151.77492899876682,
 "conquests": 171.83658803833353,
 "changes": 132.42903259350368,
-"changes_by_chance": 111.43374923697598,
-"share_of_chance": 1.1884104546449294,
+"changes_by_chance": 135.24542300044408,
+"share_of_chance": 0.9791757063236723,
 "chance_a_copy_changes": 0.40484738286854827,
+"chance_a_birth_changes": 0.5617354402081209,
 "only_nudge": 0.5904900000000001
 },
 {
@@ -1650,9 +1758,10 @@
 "births": 26.542332050545735,
 "conquests": 110.69297583887597,
 "changes": 37.48939852077098,
-"changes_by_chance": 32.137504034758315,
-"share_of_chance": 1.1665311182917106,
+"changes_by_chance": 42.339696039840916,
+"share_of_chance": 0.8854432607521346,
 "chance_a_copy_changes": 0.27035775773240767,
+"chance_a_birth_changes": 0.6547321218860213,
 "only_nudge": 0.6561
 },
 {
@@ -1665,9 +1774,10 @@
 "births": 105.56372549288798,
 "conquests": 161.36479033636982,
 "changes": 19.44705936784581,
-"changes_by_chance": 26.70524393728049,
-"share_of_chance": 0.7282112611859627,
+"changes_by_chance": 26.70469489566699,
+"share_of_chance": 0.7282262330209668,
 "chance_a_copy_changes": 0.10004642574179907,
+"chance_a_birth_changes": 0.09993000436749791,
 "only_nudge": 0.6561
 },
 {
@@ -1680,9 +1790,10 @@
 "births": 148.92631071911586,
 "conquests": 55.35825361491553,
 "changes": 38.16911375531784,
-"changes_by_chance": 40.85615170006358,
-"share_of_chance": 0.9342317415386541,
+"changes_by_chance": 40.856105703053736,
+"share_of_chance": 0.9342327933243265,
 "chance_a_copy_changes": 0.1999962739879776,
+"chance_a_birth_changes": 0.19999917950734108,
 "only_nudge": 0.531441
 },
 {
@@ -1695,9 +1806,10 @@
 "births": 105.91519453606983,
 "conquests": 58.81381145371175,
 "changes": 128.03618204460295,
-"changes_by_chance": 142.355317920794,
-"share_of_chance": 0.8994127083881885,
+"changes_by_chance": 142.35251170491105,
+"share_of_chance": 0.8994304386424522,
 "chance_a_copy_changes": 0.40019346138552364,
+"chance_a_birth_changes": 0.4001669664534674,
 "only_nudge": 0.5904900000000001
 },
 {
@@ -1710,9 +1822,10 @@
 "births": 9.139547149166226,
 "conquests": 172.26188993403224,
 "changes": 51.98702923273637,
-"changes_by_chance": 52.57457419796722,
-"share_of_chance": 0.9888245416307418,
+"changes_by_chance": 57.543350637798504,
+"share_of_chance": 0.9034411214592646,
 "chance_a_copy_changes": 0.2855473400948927,
+"chance_a_birth_changes": 0.8292040835566917,
 "only_nudge": 0.8145062499999999
 },
 {
@@ -1725,9 +1838,10 @@
 "births": 69.14299704027101,
 "conquests": 80.18010459927574,
 "changes": 7.190613975464217,
-"changes_by_chance": 29.841420700044274,
-"share_of_chance": 0.24096084592425415,
+"changes_by_chance": 29.83463615443907,
+"share_of_chance": 0.24101564162679864,
 "chance_a_copy_changes": 0.1998446347041392,
+"chance_a_birth_changes": 0.19995999968911654,
 "only_nudge": 0.24009999999999995
 },
 {
@@ -1740,9 +1854,10 @@
 "births": 32.23019567401606,
 "conquests": 143.0155433670394,
 "changes": 40.79423752040075,
-"changes_by_chance": 56.42952853596138,
-"share_of_chance": 0.7229235929980067,
+"changes_by_chance": 56.43195358159046,
+"share_of_chance": 0.7228925268628104,
 "chance_a_copy_changes": 0.1998694776352064,
+"chance_a_birth_changes": 0.1999447190533351,
 "only_nudge": 0.5904900000000001
 },
 {
@@ -1755,9 +1870,10 @@
 "births": 5.79595114259025,
 "conquests": 205.54065686432222,
 "changes": 47.60456820508573,
-"changes_by_chance": 51.24975629412351,
-"share_of_chance": 0.9288740405297156,
+"changes_by_chance": 51.250363336809386,
+"share_of_chance": 0.9288630383405467,
 "chance_a_copy_changes": 0.19995603522785807,
+"chance_a_birth_changes": 0.2000607708736475,
 "only_nudge": 0.531441
 },
 {
@@ -1770,9 +1886,10 @@
 "births": 86.78805311840435,
 "conquests": 222.81068899280945,
 "changes": 104.75575563093034,
-"changes_by_chance": 123.83810827127773,
-"share_of_chance": 0.845908881306989,
+"changes_by_chance": 123.82766338636638,
+"share_of_chance": 0.8459802338680333,
 "chance_a_copy_changes": 0.3999955149261967,
+"chance_a_birth_changes": 0.40009898622873363,
 "only_nudge": 0.531441
 },
 {
@@ -1785,9 +1902,10 @@
 "births": 87.11433436828374,
 "conquests": 79.85643632990575,
 "changes": 13.948625108550413,
-"changes_by_chance": 16.677965590077406,
-"share_of_chance": 0.8363505148882895,
+"changes_by_chance": 16.676583767350156,
+"share_of_chance": 0.8364198149419181,
 "chance_a_copy_changes": 0.09988553996809366,
+"chance_a_birth_changes": 0.09989976484840243,
 "only_nudge": 0.5904900000000001
 },
 {
@@ -1800,9 +1918,10 @@
 "births": 36.96306770330749,
 "conquests": 233.83846840394722,
 "changes": 49.633404356527855,
-"changes_by_chance": 57.686938137501976,
-"share_of_chance": 0.8603924208669594,
+"changes_by_chance": 57.68346115989581,
+"share_of_chance": 0.8604442826158857,
 "chance_a_copy_changes": 0.20044225876173166,
+"chance_a_birth_changes": 0.20034819249985997,
 "only_nudge": 0.531441
 },
 {
@@ -1815,9 +1934,10 @@
 "births": 9.275073711890986,
 "conquests": 194.17796368666987,
 "changes": 206.44407189472744,
-"changes_by_chance": 207.56108171740343,
-"share_of_chance": 0.9946184043105113,
+"changes_by_chance": 208.6927613257091,
+"share_of_chance": 0.9892248805531298,
 "chance_a_copy_changes": 0.8226090877845479,
+"chance_a_birth_changes": 0.9446220920429214,
 "only_nudge": 0.531441
 },
 {
@@ -1830,9 +1950,10 @@
 "births": 116.37484560906375,
 "conquests": 213.3340547426961,
 "changes": 67.07153552844571,
-"changes_by_chance": 73.30761366204824,
-"share_of_chance": 0.9149327358771878,
+"changes_by_chance": 73.29518449243868,
+"share_of_chance": 0.9150878873272361,
 "chance_a_copy_changes": 0.19997704565070068,
+"chance_a_birth_changes": 0.19987024276263227,
 "only_nudge": 0.6561
 },
 {
@@ -1845,9 +1966,10 @@
 "births": 1.0460563305175572,
 "conquests": 192.5903102263463,
 "changes": 34.33789332751224,
-"changes_by_chance": 38.74381352565038,
-"share_of_chance": 0.8862806781985672,
+"changes_by_chance": 38.75306909904463,
+"share_of_chance": 0.8860690037155989,
 "chance_a_copy_changes": 0.20008541894568524,
+"chance_a_birth_changes": 0.19935851223818918,
 "only_nudge": 0.531441
 },
 {
@@ -1860,9 +1982,10 @@
 "births": 68.34538647777124,
 "conquests": 100.85464183220995,
 "changes": 28.347108236140752,
-"changes_by_chance": 33.82405309994814,
-"share_of_chance": 0.8380754415319971,
+"changes_by_chance": 33.82416138449507,
+"share_of_chance": 0.8380727585203342,
 "chance_a_copy_changes": 0.19990571773416685,
+"chance_a_birth_changes": 0.2000117860275925,
 "only_nudge": 0.531441
 },
 {
@@ -1875,9 +1998,10 @@
 "births": 1.9947041044650873,
 "conquests": 182.01491963310616,
 "changes": 29.73028284341846,
-"changes_by_chance": 36.90317297645896,
-"share_of_chance": 0.8056294471584818,
+"changes_by_chance": 36.89956108213088,
+"share_of_chance": 0.8057083057775384,
 "chance_a_copy_changes": 0.200550233335019,
+"chance_a_birth_changes": 0.20053169338767568,
 "only_nudge": 0.6561
 },
 {
@@ -1890,9 +2014,10 @@
 "births": 89.32884225444198,
 "conquests": 200.7497808889625,
 "changes": 116.8470484748364,
-"changes_by_chance": 85.57206002382321,
-"share_of_chance": 1.3654813082950936,
+"changes_by_chance": 116.21064842069721,
+"share_of_chance": 1.0054762628277862,
 "chance_a_copy_changes": 0.3989348030873202,
+"chance_a_birth_changes": 0.741921319240791,
 "only_nudge": 0.531441
 },
 {
@@ -1905,9 +2030,10 @@
 "births": 0.711283685306346,
 "conquests": 199.29397471988054,
 "changes": 36.35402795277299,
-"changes_by_chance": 43.31923200816969,
-"share_of_chance": 0.8392121990047489,
+"changes_by_chance": 40.3433015231475,
+"share_of_chance": 0.9011168293183537,
 "chance_a_copy_changes": 0.21659046543871402,
+"chance_a_birth_changes": 0.7061004833457669,
 "only_nudge": 0.6561
 },
 {
@@ -1920,9 +2046,10 @@
 "births": 75.10711808112434,
 "conquests": 192.14996627403758,
 "changes": 97.30474207413693,
-"changes_by_chance": 71.18449337922421,
-"share_of_chance": 1.3669373406334606,
+"changes_by_chance": 95.69225122290528,
+"share_of_chance": 1.0168507985821706,
 "chance_a_copy_changes": 0.2823788200994576,
+"chance_a_birth_changes": 0.6086828838129643,
 "only_nudge": 0.6561
 },
 {
@@ -1935,9 +2062,10 @@
 "births": 8.395586017507933,
 "conquests": 214.13973308712963,
 "changes": 47.769235114856734,
-"changes_by_chance": 51.66290713336384,
-"share_of_chance": 0.9246331220104226,
+"changes_by_chance": 51.663678923165286,
+"share_of_chance": 0.9246193091649473,
 "chance_a_copy_changes": 0.20009728594108794,
+"chance_a_birth_changes": 0.20018921398516257,
 "only_nudge": 0.6561
 },
 {
@@ -1950,9 +2078,10 @@
 "births": 88.11277929725205,
 "conquests": 173.17974835282513,
 "changes": 262.5770473919406,
-"changes_by_chance": 270.5312049405091,
-"share_of_chance": 0.9705980034712903,
+"changes_by_chance": 270.5216564356514,
+"share_of_chance": 0.9706322623172294,
 "chance_a_copy_changes": 0.8001243762449934,
+"chance_a_birth_changes": 0.8000160093890856,
 "only_nudge": 0.531441
 },
 {
@@ -1965,9 +2094,10 @@
 "births": 223.92233353349064,
 "conquests": 214.5129044864128,
 "changes": 79.7434492954264,
-"changes_by_chance": 87.47211779559929,
-"share_of_chance": 0.9116442050913541,
+"changes_by_chance": 87.4732552991118,
+"share_of_chance": 0.9116323500565563,
 "chance_a_copy_changes": 0.19950977980384954,
+"chance_a_birth_changes": 0.19947028708181486,
 "only_nudge": 0.6561
 },
 {
@@ -1980,9 +2110,10 @@
 "births": 119.06008461646361,
 "conquests": 192.99105765846286,
 "changes": 288.8500210680773,
-"changes_by_chance": 295.29574925527504,
-"share_of_chance": 0.9781719574241972,
+"changes_by_chance": 295.2836362524302,
+"share_of_chance": 0.978212083588496,
 "chance_a_copy_changes": 0.7999757916848573,
+"chance_a_birth_changes": 0.7998740531140859,
 "only_nudge": 0.24009999999999995
 },
 {
@@ -1995,9 +2126,10 @@
 "births": 1.1572772694511255,
 "conquests": 0.3320921883108502,
 "changes": 0.1420542420467189,
-"changes_by_chance": 0.14941282152758045,
-"share_of_chance": 0.9507500132476703,
+"changes_by_chance": 0.15230000320585574,
+"share_of_chance": 0.9327264547375735,
 "chance_a_copy_changes": 0.10031951491210112,
+"chance_a_birth_changes": 0.10026389561311724,
 "only_nudge": 0.5904900000000001
 },
 {
@@ -2010,9 +2142,10 @@
 "births": 6.947278602447229,
 "conquests": 177.9735536242171,
 "changes": 32.550024083807926,
-"changes_by_chance": 36.97829800443493,
-"share_of_chance": 0.8802466809019737,
+"changes_by_chance": 36.97903933381419,
+"share_of_chance": 0.8802290343449699,
 "chance_a_copy_changes": 0.19996826511741667,
+"chance_a_birth_changes": 0.1999204445440626,
 "only_nudge": 0.6561
 },
 {
@@ -2025,10 +2158,27 @@
 "births": 85.59938945345577,
 "conquests": 199.81385022235784,
 "changes": 47.77150132255718,
-"changes_by_chance": 57.09749183137828,
-"share_of_chance": 0.8366654959842571,
+"changes_by_chance": 57.097262192503266,
+"share_of_chance": 0.8366688609603677,
 "chance_a_copy_changes": 0.20005200843602217,
+"chance_a_birth_changes": 0.2000909394899691,
 "only_nudge": 0.7350918906249998
+},
+{
+"run": "B1-30000-de3581-s3080",
+"mixing": false,
+"in_place": true,
+"steps": 8,
+"every": 250,
+"copies": 9.813693570761199,
+"births": 8.935475777876213,
+"conquests": 0.8782177928849854,
+"changes": 102.86862773168262,
+"changes_by_chance": 103.55784384605151,
+"share_of_chance": 0.9933446266475625,
+"chance_a_copy_changes": 0.3998575655460251,
+"chance_a_birth_changes": 0.39988615816089673,
+"only_nudge": 0.531441
 },
 {
 "run": "B1-30000-def151-s3062",
@@ -2040,9 +2190,10 @@
 "births": 131.1026687456694,
 "conquests": 203.7318167088717,
 "changes": 52.13735320048752,
-"changes_by_chance": 76.22176984861011,
-"share_of_chance": 0.6840218129812717,
+"changes_by_chance": 76.2051643638568,
+"share_of_chance": 0.6841708647401809,
 "chance_a_copy_changes": 0.19988831987886765,
+"chance_a_birth_changes": 0.1997616597207475,
 "only_nudge": 0.11764899999999996
 },
 {
@@ -2055,9 +2206,10 @@
 "births": 114.15868852433027,
 "conquests": 222.85264379387658,
 "changes": 69.01395683072592,
-"changes_by_chance": 72.78486565559906,
-"share_of_chance": 0.9481910313235143,
+"changes_by_chance": 72.78366501255455,
+"share_of_chance": 0.9482066727310532,
 "chance_a_copy_changes": 0.19997167526587428,
+"chance_a_birth_changes": 0.19996115794949626,
 "only_nudge": 0.5904900000000001
 },
 {
@@ -2070,9 +2222,10 @@
 "births": 62.356136095586976,
 "conquests": 178.4474272696764,
 "changes": 16.719591387722218,
-"changes_by_chance": 24.05946567643986,
-"share_of_chance": 0.6949277931843189,
+"changes_by_chance": 24.071092754089527,
+"share_of_chance": 0.6945921217009006,
 "chance_a_copy_changes": 0.09991324605087012,
+"chance_a_birth_changes": 0.10021746769229993,
 "only_nudge": 0.531441
 },
 {
@@ -2085,9 +2238,10 @@
 "births": 60.56640279113142,
 "conquests": 183.33677706769475,
 "changes": 79.44418952239195,
-"changes_by_chance": 95.22799762876517,
-"share_of_chance": 0.8342524415151048,
+"changes_by_chance": 79.18728855016744,
+"share_of_chance": 1.0032442198353813,
 "chance_a_copy_changes": 0.3904336043666351,
+"chance_a_birth_changes": 0.7021060753460053,
 "only_nudge": 0.6561
 },
 {
@@ -2100,9 +2254,10 @@
 "births": 53.58947177010911,
 "conquests": 18.624344562234967,
 "changes": 23.94911841743201,
-"changes_by_chance": 27.60560253586922,
-"share_of_chance": 0.8675455783409844,
+"changes_by_chance": 25.78188025091363,
+"share_of_chance": 0.9289127939605308,
 "chance_a_copy_changes": 0.38227591253205745,
+"chance_a_birth_changes": 0.41163732588238283,
 "only_nudge": 0.6561
 },
 {
@@ -2115,9 +2270,10 @@
 "births": 78.51792021319767,
 "conquests": 143.90175105570086,
 "changes": 50.79480720683083,
-"changes_by_chance": 65.65305762106851,
-"share_of_chance": 0.7736853247567624,
+"changes_by_chance": 65.65757540130315,
+"share_of_chance": 0.7736320888544823,
 "chance_a_copy_changes": 0.19990100177404888,
+"chance_a_birth_changes": 0.199958539979625,
 "only_nudge": 0.531441
 },
 {
@@ -2130,9 +2286,10 @@
 "births": 62.055844770468525,
 "conquests": 171.26549929010886,
 "changes": 91.21722669190724,
-"changes_by_chance": 74.34646216333374,
-"share_of_chance": 1.226920878783844,
+"changes_by_chance": 99.0364089184985,
+"share_of_chance": 0.9210473974977625,
 "chance_a_copy_changes": 0.39162540502949555,
+"chance_a_birth_changes": 0.7894919854698662,
 "only_nudge": 0.7350918906249998
 },
 {
@@ -2145,9 +2302,10 @@
 "births": 58.710732386971884,
 "conquests": 195.48978184915234,
 "changes": 53.47478564053104,
-"changes_by_chance": 61.72609601508312,
-"share_of_chance": 0.8663237932213333,
+"changes_by_chance": 61.73888168629311,
+"share_of_chance": 0.8661443838948444,
 "chance_a_copy_changes": 0.20004055260334136,
+"chance_a_birth_changes": 0.20025832660632462,
 "only_nudge": 0.531441
 },
 {
@@ -2160,9 +2318,10 @@
 "births": 79.02613780500927,
 "conquests": 193.01650153558694,
 "changes": 19.022405300546797,
-"changes_by_chance": 54.378643551708755,
-"share_of_chance": 0.349813898584255,
+"changes_by_chance": 54.37386074579446,
+"share_of_chance": 0.3498446687366794,
 "chance_a_copy_changes": 0.19989014841025315,
+"chance_a_birth_changes": 0.19995448281210912,
 "only_nudge": 0.24009999999999995
 },
 {
@@ -2175,9 +2334,10 @@
 "births": 0.0,
 "conquests": 482.5667891942014,
 "changes": 98.68708087063305,
-"changes_by_chance": 96.45472241657097,
-"share_of_chance": 1.0231441073918695,
+"changes_by_chance": 96.45314889498246,
+"share_of_chance": 1.0231607988048466,
 "chance_a_copy_changes": 0.19987849262820756,
+"chance_a_birth_changes": 0.17780934343434346,
 "only_nudge": 0.531441
 },
 {
@@ -2190,9 +2350,10 @@
 "births": 2.170714209516188,
 "conquests": 245.9761164729209,
 "changes": 47.94868628252262,
-"changes_by_chance": 49.72749668679589,
-"share_of_chance": 0.9642288367042294,
+"changes_by_chance": 49.74213093078714,
+"share_of_chance": 0.9639451584661707,
 "chance_a_copy_changes": 0.20039545357093058,
+"chance_a_birth_changes": 0.19966813828227456,
 "only_nudge": 0.531441
 },
 {
@@ -2205,9 +2366,10 @@
 "births": 13.85974031494377,
 "conquests": 381.33315928825226,
 "changes": 60.83870596946206,
-"changes_by_chance": 79.07930012599346,
-"share_of_chance": 0.7693379414401811,
+"changes_by_chance": 79.1136799560421,
+"share_of_chance": 0.7690036161036352,
 "chance_a_copy_changes": 0.20010303880812422,
+"chance_a_birth_changes": 0.19885933269587763,
 "only_nudge": 0.531441
 },
 {
@@ -2220,9 +2382,10 @@
 "births": 7.205362576293891,
 "conquests": 260.92111127413364,
 "changes": 44.177989947707104,
-"changes_by_chance": 53.62713786069184,
-"share_of_chance": 0.8237991380869336,
+"changes_by_chance": 53.63090406518,
+"share_of_chance": 0.8237412871879923,
 "chance_a_copy_changes": 0.200006873959814,
+"chance_a_birth_changes": 0.19984190879702998,
 "only_nudge": 0.531441
 },
 {
@@ -2235,9 +2398,10 @@
 "births": 3.8368891674941956,
 "conquests": 255.9754502203985,
 "changes": 40.646596755917216,
-"changes_by_chance": 51.98473690009546,
-"share_of_chance": 0.7818948248989325,
+"changes_by_chance": 51.967205029122006,
+"share_of_chance": 0.782158608167193,
 "chance_a_copy_changes": 0.20008571195105435,
+"chance_a_birth_changes": 0.20081257842683292,
 "only_nudge": 0.531441
 },
 {
@@ -2250,9 +2414,10 @@
 "births": 0.30220571705905347,
 "conquests": 33.57654550257256,
 "changes": 6.348519167828379,
-"changes_by_chance": 6.777999723557348,
-"share_of_chance": 0.936636091288661,
+"changes_by_chance": 6.774768714743604,
+"share_of_chance": 0.9370827898541247,
 "chance_a_copy_changes": 0.20006639795004375,
+"chance_a_birth_changes": 0.20399976893030267,
 "only_nudge": 0.81
 },
 {
@@ -2265,9 +2430,10 @@
 "births": 0.0,
 "conquests": 36.37159482758621,
 "changes": 6.4784770114942525,
-"changes_by_chance": 7.178207705231018,
-"share_of_chance": 0.9025201383867945,
+"changes_by_chance": 7.159798885875914,
+"share_of_chance": 0.9048406407440157,
 "chance_a_copy_changes": 0.19735751866967,
+"chance_a_birth_changes": 0.16145833333333331,
 "only_nudge": 0.81
 },
 {
@@ -2280,9 +2446,10 @@
 "births": 0.13501324662242498,
 "conquests": 64.26849790539627,
 "changes": 12.010563961711396,
-"changes_by_chance": 12.912038520825261,
-"share_of_chance": 0.9301834053809617,
+"changes_by_chance": 12.895459538949195,
+"share_of_chance": 0.9313792909384053,
 "chance_a_copy_changes": 0.20048656183274785,
+"chance_a_birth_changes": 0.20571744733415617,
 "only_nudge": 0.81
 },
 {
@@ -2295,9 +2462,10 @@
 "births": 0.0,
 "conquests": 5.144705882352941,
 "changes": 0.9088235294117647,
-"changes_by_chance": 0.9079151263632111,
-"share_of_chance": 1.001000537409474,
+"changes_by_chance": 0.9088146334279077,
+"share_of_chance": 1.0000097885570167,
 "chance_a_copy_changes": 0.17647561340240783,
+"chance_a_birth_changes": 0.1,
 "only_nudge": 0.81
 },
 {
@@ -2310,9 +2478,10 @@
 "births": 0.6382569886777248,
 "conquests": 51.17698767572588,
 "changes": 10.14414975195201,
-"changes_by_chance": 10.33470762975486,
-"share_of_chance": 0.9815613673236183,
+"changes_by_chance": 10.319624643265785,
+"share_of_chance": 0.9829960005930756,
 "chance_a_copy_changes": 0.19945303156803712,
+"chance_a_birth_changes": 0.20312508406987304,
 "only_nudge": 0.81
 },
 {
@@ -2325,9 +2494,10 @@
 "births": 0.37515770562297174,
 "conquests": 37.37796473632004,
 "changes": 7.5921984419296455,
-"changes_by_chance": 7.544069803473946,
-"share_of_chance": 1.006379665049432,
+"changes_by_chance": 7.533240507008136,
+"share_of_chance": 1.0078263709842612,
 "chance_a_copy_changes": 0.19982638032325048,
+"chance_a_birth_changes": 0.2003426020456877,
 "only_nudge": 0.81
 },
 {
@@ -2340,9 +2510,10 @@
 "births": 10.346629763887247,
 "conquests": 46.30057233842256,
 "changes": 9.489986218444278,
-"changes_by_chance": 11.434034220938647,
-"share_of_chance": 0.8299770697787209,
+"changes_by_chance": 11.327449726749956,
+"share_of_chance": 0.8377866551933152,
 "chance_a_copy_changes": 0.20184640717625876,
+"chance_a_birth_changes": 0.18960413232389953,
 "only_nudge": 0.81
 },
 {
@@ -2355,9 +2526,10 @@
 "births": 0.04810126582278481,
 "conquests": 67.17536919831224,
 "changes": 12.618723628691983,
-"changes_by_chance": 13.467670468124156,
-"share_of_chance": 0.9369640917899279,
+"changes_by_chance": 13.525506046093096,
+"share_of_chance": 0.9329575977186421,
 "chance_a_copy_changes": 0.20034179097179178,
+"chance_a_birth_changes": 0.1584915407464807,
 "only_nudge": 0.81
 },
 {
@@ -2370,9 +2542,10 @@
 "births": 0.4074827331345414,
 "conquests": 47.504526339934245,
 "changes": 19.26444172592196,
-"changes_by_chance": 20.05045689624568,
-"share_of_chance": 0.9607981416886865,
+"changes_by_chance": 20.046619640731823,
+"share_of_chance": 0.9609820543898288,
 "chance_a_copy_changes": 0.1999646090076225,
+"chance_a_birth_changes": 0.19054763203699374,
 "only_nudge": 0.81
 },
 {
@@ -2385,9 +2558,10 @@
 "births": 2.0302100986965135,
 "conquests": 63.862743216211655,
 "changes": 20.20135636464596,
-"changes_by_chance": 20.488620751556905,
-"share_of_chance": 0.985979320404517,
+"changes_by_chance": 20.483780436234404,
+"share_of_chance": 0.9862123072219201,
 "chance_a_copy_changes": 0.20115259979146213,
+"chance_a_birth_changes": 0.19876845475858734,
 "only_nudge": 0.81
 },
 {
@@ -2400,9 +2574,10 @@
 "births": 0.5195280047454898,
 "conquests": 56.17465711545806,
 "changes": 18.722532783797746,
-"changes_by_chance": 20.095042899192077,
-"share_of_chance": 0.9316990701498074,
+"changes_by_chance": 20.09481296595209,
+"share_of_chance": 0.931709731039573,
 "chance_a_copy_changes": 0.20037441364932068,
+"chance_a_birth_changes": 0.19993183261829547,
 "only_nudge": 0.81
 },
 {
@@ -2415,9 +2590,10 @@
 "births": 1.697229618967501,
 "conquests": 67.58350256354719,
 "changes": 20.136910952352874,
-"changes_by_chance": 20.39075236415881,
-"share_of_chance": 0.9875511502826095,
+"changes_by_chance": 20.393116336901357,
+"share_of_chance": 0.9874366732226757,
 "chance_a_copy_changes": 0.19978969142279587,
+"chance_a_birth_changes": 0.20118253344966613,
 "only_nudge": 0.81
 },
 {
@@ -2430,9 +2606,10 @@
 "births": 0.7260998818142362,
 "conquests": 55.92304662678706,
 "changes": 19.214676872132184,
-"changes_by_chance": 20.235186740749405,
-"share_of_chance": 0.9495675586446588,
+"changes_by_chance": 20.23275996200196,
+"share_of_chance": 0.949681452664798,
 "chance_a_copy_changes": 0.19949706603944636,
+"chance_a_birth_changes": 0.19615485540393032,
 "only_nudge": 0.81
 },
 {
@@ -2445,9 +2622,10 @@
 "births": 0.12101313320825516,
 "conquests": 39.83001750254983,
 "changes": 18.689613055139326,
-"changes_by_chance": 20.391582515027398,
-"share_of_chance": 0.9165356853184974,
+"changes_by_chance": 20.391325831392024,
+"share_of_chance": 0.9165472225629906,
 "chance_a_copy_changes": 0.20191572256237897,
+"chance_a_birth_changes": 0.19979460042820588,
 "only_nudge": 0.81
 },
 {
@@ -2460,9 +2638,10 @@
 "births": 1.2953710033811998,
 "conquests": 74.01557682937968,
 "changes": 19.55340912262301,
-"changes_by_chance": 20.28835455585609,
-"share_of_chance": 0.963775010378013,
+"changes_by_chance": 20.291316450140226,
+"share_of_chance": 0.9636343295256175,
 "chance_a_copy_changes": 0.19989404693188798,
+"chance_a_birth_changes": 0.20218056892165712,
 "only_nudge": 0.81
 },
 {
@@ -2475,9 +2654,10 @@
 "births": 0.1534579157452503,
 "conquests": 43.06804124514427,
 "changes": 18.46374946729389,
-"changes_by_chance": 20.18898920372981,
-"share_of_chance": 0.9145455119606883,
+"changes_by_chance": 20.189795842225237,
+"share_of_chance": 0.9145089733239665,
 "chance_a_copy_changes": 0.19897565258007863,
+"chance_a_birth_changes": 0.2042320676141942,
 "only_nudge": 0.81
 },
 {
@@ -2490,9 +2670,10 @@
 "births": 1.4359994474265567,
 "conquests": 74.52483479768408,
 "changes": 18.663678885404543,
-"changes_by_chance": 20.25258109050876,
-"share_of_chance": 0.9215456934598403,
+"changes_by_chance": 20.255002487997153,
+"share_of_chance": 0.9214355266786264,
 "chance_a_copy_changes": 0.2006864474289453,
+"chance_a_birth_changes": 0.20237265802793344,
 "only_nudge": 0.81
 },
 {
@@ -2505,9 +2686,10 @@
 "births": 0.16280925026475246,
 "conquests": 26.81390256652458,
 "changes": 9.774277946530498,
-"changes_by_chance": 10.062228896289866,
-"share_of_chance": 0.9713829855465183,
+"changes_by_chance": 10.060375413816676,
+"share_of_chance": 0.9715619491800218,
 "chance_a_copy_changes": 0.20053534363419842,
+"chance_a_birth_changes": 0.1891509630159205,
 "only_nudge": 0.531441
 },
 {
@@ -2520,9 +2702,10 @@
 "births": 0.16854539602827004,
 "conquests": 26.260638635489478,
 "changes": 9.80678952005835,
-"changes_by_chance": 10.062879624721369,
-"share_of_chance": 0.9745510118163508,
+"changes_by_chance": 10.062378010320343,
+"share_of_chance": 0.9745995936547155,
 "chance_a_copy_changes": 0.1996479249033232,
+"chance_a_birth_changes": 0.19667178664713006,
 "only_nudge": 0.531441
 },
 {
@@ -2535,9 +2718,10 @@
 "births": 0.059321840096893376,
 "conquests": 24.946743797898282,
 "changes": 9.856436104337956,
-"changes_by_chance": 10.06097270063082,
-"share_of_chance": 0.9796702960659022,
+"changes_by_chance": 10.061108887462423,
+"share_of_chance": 0.9796570352817154,
 "chance_a_copy_changes": 0.20084268343602443,
+"chance_a_birth_changes": 0.20313841181159678,
 "only_nudge": 0.531441
 },
 {
@@ -2550,9 +2734,10 @@
 "births": 0.12068667434638843,
 "conquests": 20.423658012988557,
 "changes": 9.647476873423264,
-"changes_by_chance": 10.07359788242258,
-"share_of_chance": 0.9576992238549789,
+"changes_by_chance": 10.074212873389767,
+"share_of_chance": 0.9576407600941517,
 "chance_a_copy_changes": 0.19867269758347814,
+"chance_a_birth_changes": 0.2037684628824859,
 "only_nudge": 0.531441
 },
 {
@@ -2565,9 +2750,10 @@
 "births": 0.05779115394223338,
 "conquests": 26.480778856093366,
 "changes": 9.631750963636359,
-"changes_by_chance": 9.99457957085579,
-"share_of_chance": 0.96369746174442,
+"changes_by_chance": 9.994771524989613,
+"share_of_chance": 0.963678953496275,
 "chance_a_copy_changes": 0.20073440587831073,
+"chance_a_birth_changes": 0.2040559199981984,
 "only_nudge": 0.531441
 },
 {
@@ -2580,9 +2766,10 @@
 "births": 0.6850219044703685,
 "conquests": 30.515387819525074,
 "changes": 9.6944362893256,
-"changes_by_chance": 10.179047527437909,
-"share_of_chance": 0.9523912982225472,
+"changes_by_chance": 10.177892911345369,
+"share_of_chance": 0.9524993408526772,
 "chance_a_copy_changes": 0.20059520866976027,
+"chance_a_birth_changes": 0.19890969163007804,
 "only_nudge": 0.531441
 },
 {
@@ -2595,9 +2782,10 @@
 "births": 3.292499335729319,
 "conquests": 33.839492564315115,
 "changes": 10.448465205423549,
-"changes_by_chance": 10.682998481532225,
-"share_of_chance": 0.9780461191196352,
+"changes_by_chance": 10.693726721308394,
+"share_of_chance": 0.9770649164433821,
 "chance_a_copy_changes": 0.20026157739653505,
+"chance_a_birth_changes": 0.20351996522967708,
 "only_nudge": 0.531441
 },
 {
@@ -2610,9 +2798,10 @@
 "births": 0.2550408720463321,
 "conquests": 29.31468114781551,
 "changes": 9.701503085989753,
-"changes_by_chance": 10.080309136704189,
-"share_of_chance": 0.9624211871305478,
+"changes_by_chance": 10.08030561297954,
+"share_of_chance": 0.9624215235595599,
 "chance_a_copy_changes": 0.1995077467314323,
+"chance_a_birth_changes": 0.19949393041791166,
 "only_nudge": 0.531441
 },
 {
@@ -2625,9 +2814,10 @@
 "births": 0.23523795904125477,
 "conquests": 16.001372330804912,
 "changes": 9.808127779264966,
-"changes_by_chance": 10.029741519829862,
-"share_of_chance": 0.9779043417891934,
+"changes_by_chance": 10.030829831384343,
+"share_of_chance": 0.9777982424322872,
 "chance_a_copy_changes": 0.19838729645453698,
+"chance_a_birth_changes": 0.2030137247695807,
 "only_nudge": 0.531441
 },
 {
@@ -2640,9 +2830,10 @@
 "births": 0.1827011870249326,
 "conquests": 26.614076085402196,
 "changes": 9.74844004403981,
-"changes_by_chance": 9.97552825140997,
-"share_of_chance": 0.9772354704786623,
+"changes_by_chance": 9.974993436948449,
+"share_of_chance": 0.977287865466712,
 "chance_a_copy_changes": 0.19998721224119423,
+"chance_a_birth_changes": 0.19705994904038077,
 "only_nudge": 0.531441
 },
 {
@@ -2655,9 +2846,10 @@
 "births": 101.35024260306413,
 "conquests": 230.907769833057,
 "changes": 50.22380935090526,
-"changes_by_chance": 70.22768938829645,
-"share_of_chance": 0.7151567962490182,
+"changes_by_chance": 70.23126189003929,
+"share_of_chance": 0.7151204178780158,
 "chance_a_copy_changes": 0.19998513501566184,
+"chance_a_birth_changes": 0.20002038408513703,
 "only_nudge": 0.531441
 },
 {
@@ -2670,9 +2862,10 @@
 "births": 106.06390461527911,
 "conquests": 236.7358857985804,
 "changes": 52.89806411435825,
-"changes_by_chance": 71.2789410045514,
-"share_of_chance": 0.7421275255896483,
+"changes_by_chance": 71.28015255516496,
+"share_of_chance": 0.7421149116287246,
 "chance_a_copy_changes": 0.20003693022382213,
+"chance_a_birth_changes": 0.20004835306006363,
 "only_nudge": 0.531441
 },
 {
@@ -2685,9 +2878,10 @@
 "births": 86.44754329670143,
 "conquests": 131.95482079228177,
 "changes": 53.14678742728069,
-"changes_by_chance": 67.33693262367235,
-"share_of_chance": 0.7892665340772724,
+"changes_by_chance": 67.32699694656145,
+"share_of_chance": 0.7893830088614257,
 "chance_a_copy_changes": 0.2002031438159148,
+"chance_a_birth_changes": 0.20008821079720773,
 "only_nudge": 0.531441
 },
 {
@@ -2700,9 +2894,10 @@
 "births": 74.07871529062844,
 "conquests": 136.88092507455843,
 "changes": 50.225867930991384,
-"changes_by_chance": 64.84889288185828,
-"share_of_chance": 0.7745061742610299,
+"changes_by_chance": 64.84951476030011,
+"share_of_chance": 0.7744987470860599,
 "chance_a_copy_changes": 0.1999937068922929,
+"chance_a_birth_changes": 0.2000021017252674,
 "only_nudge": 0.531441
 },
 {
@@ -2715,9 +2910,10 @@
 "births": 102.956826193144,
 "conquests": 207.48125884439517,
 "changes": 60.80299727271615,
-"changes_by_chance": 70.55753253692063,
-"share_of_chance": 0.8617506180633481,
+"changes_by_chance": 70.55361023093656,
+"share_of_chance": 0.8617985255991205,
 "chance_a_copy_changes": 0.1999553005000757,
+"chance_a_birth_changes": 0.19991720389075796,
 "only_nudge": 0.531441
 },
 {
@@ -2730,9 +2926,10 @@
 "births": 98.8416596132997,
 "conquests": 198.0393766880715,
 "changes": 124.45626230985297,
-"changes_by_chance": 89.13936792209839,
-"share_of_chance": 1.3961986180855477,
+"changes_by_chance": 122.53500071146235,
+"share_of_chance": 1.0156792882624182,
 "chance_a_copy_changes": 0.3959898130980699,
+"chance_a_birth_changes": 0.733859825803425,
 "only_nudge": 0.531441
 },
 {
@@ -2745,9 +2942,10 @@
 "births": 90.14626112900817,
 "conquests": 202.7845086488392,
 "changes": 118.00494717870876,
-"changes_by_chance": 84.86928484956229,
-"share_of_chance": 1.3904317373226618,
+"changes_by_chance": 116.7009865940453,
+"share_of_chance": 1.011173518088578,
 "chance_a_copy_changes": 0.3866336795895794,
+"chance_a_birth_changes": 0.7397454043113479,
 "only_nudge": 0.531441
 },
 {
@@ -2760,9 +2958,10 @@
 "births": 104.70118775884947,
 "conquests": 222.8364193373708,
 "changes": 182.76653688760436,
-"changes_by_chance": 188.27539889538113,
-"share_of_chance": 0.970740404534541,
+"changes_by_chance": 183.75510261644757,
+"share_of_chance": 0.994620199848781,
 "chance_a_copy_changes": 0.57482070704654,
+"chance_a_birth_changes": 0.9037666491852531,
 "only_nudge": 0.6561
 },
 {
@@ -2775,9 +2974,10 @@
 "births": 135.7537984453991,
 "conquests": 224.01834118636404,
 "changes": 211.3451436979338,
-"changes_by_chance": 215.11345720264873,
-"share_of_chance": 0.9824822047224829,
+"changes_by_chance": 211.31333068606796,
+"share_of_chance": 1.0001505490058888,
 "chance_a_copy_changes": 0.597915829232423,
+"chance_a_birth_changes": 0.8964215869152675,
 "only_nudge": 0.6561
 },
 {
@@ -2790,9 +2990,10 @@
 "births": 6.78177863690143,
 "conquests": 195.29195494377893,
 "changes": 204.40782024863384,
-"changes_by_chance": 205.5323357528588,
-"share_of_chance": 0.994528765996329,
+"changes_by_chance": 206.40582982759744,
+"share_of_chance": 0.990319994446705,
 "chance_a_copy_changes": 0.8168527518582452,
+"chance_a_birth_changes": 0.9456528972929158,
 "only_nudge": 0.531441
 },
 {
@@ -2805,9 +3006,10 @@
 "births": 7.694240821740198,
 "conquests": 194.5833435420738,
 "changes": 204.96679258888673,
-"changes_by_chance": 206.31873297711698,
-"share_of_chance": 0.993447321197052,
+"changes_by_chance": 207.29982337440646,
+"share_of_chance": 0.9887456209680121,
 "chance_a_copy_changes": 0.8167024299387946,
+"chance_a_birth_changes": 0.9442121375264991,
 "only_nudge": 0.531441
 },
 {
@@ -2820,9 +3022,10 @@
 "births": 2.601270214107892,
 "conquests": 180.00647098166922,
 "changes": 28.556156917517303,
-"changes_by_chance": 36.50606803556312,
-"share_of_chance": 0.7822304196030849,
+"changes_by_chance": 36.50188843500059,
+"share_of_chance": 0.7823199878649468,
 "chance_a_copy_changes": 0.19991522701342815,
+"chance_a_birth_changes": 0.1996520751337899,
 "only_nudge": 0.531441
 },
 {
@@ -2835,9 +3038,10 @@
 "births": 7.566244282073045,
 "conquests": 44.03778907344237,
 "changes": 10.298862914225714,
-"changes_by_chance": 10.280289518727322,
-"share_of_chance": 1.0018066996522381,
+"changes_by_chance": 10.284854241059968,
+"share_of_chance": 1.0013620682255095,
 "chance_a_copy_changes": 0.19921484524094024,
+"chance_a_birth_changes": 0.2008042669983454,
 "only_nudge": 0.81
 },
 {
@@ -2850,9 +3054,10 @@
 "births": 8.692139683887568,
 "conquests": 40.18603192754557,
 "changes": 9.659858010246547,
-"changes_by_chance": 9.797947661352058,
-"share_of_chance": 0.9859062677329656,
+"changes_by_chance": 9.801770648480762,
+"share_of_chance": 0.9855217344576195,
 "chance_a_copy_changes": 0.20045650928276976,
+"chance_a_birth_changes": 0.20136133916054696,
 "only_nudge": 0.81
 },
 {
@@ -2865,9 +3070,10 @@
 "births": 9.2599797299375,
 "conquests": 47.61887809283623,
 "changes": 11.301968472211755,
-"changes_by_chance": 11.394117227428284,
-"share_of_chance": 0.9919126024967774,
+"changes_by_chance": 11.388664592875585,
+"share_of_chance": 0.9923875077752254,
 "chance_a_copy_changes": 0.20032253922768106,
+"chance_a_birth_changes": 0.19893790199448483,
 "only_nudge": 0.81
 },
 {
@@ -2880,9 +3086,10 @@
 "births": 8.783306012204175,
 "conquests": 44.5660671608374,
 "changes": 10.585298292104552,
-"changes_by_chance": 10.686854658119339,
-"share_of_chance": 0.990497076149751,
+"changes_by_chance": 10.687500276897612,
+"share_of_chance": 0.9904372414367106,
 "chance_a_copy_changes": 0.20031827971916272,
+"chance_a_birth_changes": 0.20063417220223587,
 "only_nudge": 0.81
 },
 {
@@ -2895,9 +3102,10 @@
 "births": 7.677468832155078,
 "conquests": 42.96470102426136,
 "changes": 9.965269141558581,
-"changes_by_chance": 10.110875241698645,
-"share_of_chance": 0.9855990607480187,
+"changes_by_chance": 10.11167851543273,
+"share_of_chance": 0.98552076456439,
 "chance_a_copy_changes": 0.19965327849034853,
+"chance_a_birth_changes": 0.19960586084229853,
 "only_nudge": 0.81
 },
 {
@@ -2910,9 +3118,10 @@
 "births": 8.968399424999077,
 "conquests": 45.563568852215056,
 "changes": 10.773422469906022,
-"changes_by_chance": 10.8759547076502,
-"share_of_chance": 0.9905725758795174,
+"changes_by_chance": 10.871952625948348,
+"share_of_chance": 0.9909372162083229,
 "chance_a_copy_changes": 0.19944181461344124,
+"chance_a_birth_changes": 0.19805662894374365,
 "only_nudge": 0.81
 },
 {
@@ -2925,9 +3134,10 @@
 "births": 7.885038170344858,
 "conquests": 50.57768317971832,
 "changes": 11.703314558876944,
-"changes_by_chance": 11.749914800864946,
-"share_of_chance": 0.9960339932009914,
+"changes_by_chance": 11.748737278542869,
+"share_of_chance": 0.9961338211427297,
 "chance_a_copy_changes": 0.2009813181721184,
+"chance_a_birth_changes": 0.1998205788180657,
 "only_nudge": 0.81
 },
 {
@@ -2940,9 +3150,10 @@
 "births": 8.788246350381279,
 "conquests": 43.30812248168414,
 "changes": 10.208564226531688,
-"changes_by_chance": 10.396035605877296,
-"share_of_chance": 0.9819670318135865,
+"changes_by_chance": 10.411062090999383,
+"share_of_chance": 0.9805497400075291,
 "chance_a_copy_changes": 0.1995539389585732,
+"chance_a_birth_changes": 0.20459988889131867,
 "only_nudge": 0.81
 },
 {
@@ -2955,9 +3166,10 @@
 "births": 8.566622926608801,
 "conquests": 49.59023116371699,
 "changes": 11.491722158279991,
-"changes_by_chance": 11.645731403371123,
-"share_of_chance": 0.9867754768028953,
+"changes_by_chance": 11.644632707139051,
+"share_of_chance": 0.9868685811991894,
 "chance_a_copy_changes": 0.20024692850964154,
+"chance_a_birth_changes": 0.19976223959179937,
 "only_nudge": 0.81
 },
 {
@@ -2970,9 +3182,10 @@
 "births": 7.920059679860534,
 "conquests": 39.46828436238307,
 "changes": 9.290123108702396,
-"changes_by_chance": 9.432109464308603,
-"share_of_chance": 0.9849464898447704,
+"changes_by_chance": 9.429282229592964,
+"share_of_chance": 0.9852418118895806,
 "chance_a_copy_changes": 0.199038595986821,
+"chance_a_birth_changes": 0.1981822046243258,
 "only_nudge": 0.81
 },
 {
@@ -2985,9 +3198,10 @@
 "births": 206.74808314753233,
 "conquests": 178.41477479472184,
 "changes": 189.12423034104398,
-"changes_by_chance": 113.76231930094684,
-"share_of_chance": 1.6624505504387155,
+"changes_by_chance": 192.8587265351074,
+"share_of_chance": 0.9806361046702048,
 "chance_a_copy_changes": 0.29536160342335693,
+"chance_a_birth_changes": 0.7598801780558609,
 "only_nudge": 0.81
 },
 {
@@ -3000,9 +3214,10 @@
 "births": 244.7295524870494,
 "conquests": 239.1417043977533,
 "changes": 237.0048949309058,
-"changes_by_chance": 140.02669785107526,
-"share_of_chance": 1.692569335477519,
+"changes_by_chance": 235.23552452104485,
+"share_of_chance": 1.0075216973008796,
 "chance_a_copy_changes": 0.28938833596477087,
+"chance_a_birth_changes": 0.7655433610235447,
 "only_nudge": 0.81
 },
 {
@@ -3015,9 +3230,10 @@
 "births": 7.973480353309567,
 "conquests": 45.60632771021227,
 "changes": 43.6964885577882,
-"changes_by_chance": 44.24267713857092,
-"share_of_chance": 0.9876547122347045,
+"changes_by_chance": 44.41973796951603,
+"share_of_chance": 0.9837178370519841,
 "chance_a_copy_changes": 0.8257341475751233,
+"chance_a_birth_changes": 0.9942623480864674,
 "only_nudge": 0.81
 },
 {
@@ -3030,9 +3246,10 @@
 "births": 11.609375741607945,
 "conquests": 40.144853848552515,
 "changes": 43.15825263728373,
-"changes_by_chance": 42.86189993732479,
-"share_of_chance": 1.0069141288741816,
+"changes_by_chance": 43.61605163247501,
+"share_of_chance": 0.989503887260386,
 "chance_a_copy_changes": 0.8281815858674035,
+"chance_a_birth_changes": 0.9939722961463668,
 "only_nudge": 0.81
 },
 {
@@ -3045,9 +3262,10 @@
 "births": 7.075357537690352,
 "conquests": 48.51265251604039,
 "changes": 45.03477510718902,
-"changes_by_chance": 45.71853035837546,
-"share_of_chance": 0.9850442425461479,
+"changes_by_chance": 45.832341202043736,
+"share_of_chance": 0.9825981812419577,
 "chance_a_copy_changes": 0.8224530850121174,
+"chance_a_birth_changes": 0.9936661213355256,
 "only_nudge": 0.81
 },
 {
@@ -3060,9 +3278,10 @@
 "births": 10.987610353859097,
 "conquests": 32.39204772572262,
 "changes": 36.248604847508375,
-"changes_by_chance": 36.14113572746048,
-"share_of_chance": 1.0029735955410566,
+"changes_by_chance": 36.840943220691756,
+"share_of_chance": 0.9839217370295044,
 "chance_a_copy_changes": 0.8331355600165892,
+"chance_a_birth_changes": 0.9944424638056417,
 "only_nudge": 0.81
 },
 {
@@ -3075,9 +3294,10 @@
 "births": 10.145135947641263,
 "conquests": 34.78334810101649,
 "changes": 37.488757724922124,
-"changes_by_chance": 37.48971247191,
-"share_of_chance": 0.9999745330938828,
+"changes_by_chance": 37.9367401855207,
+"share_of_chance": 0.9881913296079784,
 "chance_a_copy_changes": 0.8344308352649618,
+"chance_a_birth_changes": 0.9943809347863266,
 "only_nudge": 0.81
 },
 {
@@ -3090,9 +3310,10 @@
 "births": 7.375894501162654,
 "conquests": 78.46363954464276,
 "changes": 21.185573946172088,
-"changes_by_chance": 25.90749770167278,
-"share_of_chance": 0.8177391035647642,
+"changes_by_chance": 21.842293381601337,
+"share_of_chance": 0.9699335860041862,
 "chance_a_copy_changes": 0.3018131213043177,
+"chance_a_birth_changes": 0.8348870219101372,
 "only_nudge": 0.81
 },
 {
@@ -3105,9 +3326,10 @@
 "births": 18.627608125236208,
 "conquests": 82.03274143077006,
 "changes": 30.58787790270638,
-"changes_by_chance": 29.94707160083809,
-"share_of_chance": 1.0213979620581786,
+"changes_by_chance": 32.38726377376305,
+"share_of_chance": 0.9444415593850087,
 "chance_a_copy_changes": 0.2975061355630985,
+"chance_a_birth_changes": 0.8535237593932091,
 "only_nudge": 0.81
 },
 {
@@ -3120,9 +3342,10 @@
 "births": 30.670941176854726,
 "conquests": 117.07751228462813,
 "changes": 46.9249634163877,
-"changes_by_chance": 40.19264261119892,
-"share_of_chance": 1.1675013228245148,
+"changes_by_chance": 49.5685960315882,
+"share_of_chance": 0.9466671879607844,
 "chance_a_copy_changes": 0.27203426952740933,
+"chance_a_birth_changes": 0.8509531482639459,
 "only_nudge": 0.81
 },
 {
@@ -3135,9 +3358,10 @@
 "births": 47.902963492309055,
 "conquests": 143.63491218680377,
 "changes": 63.51901629665063,
-"changes_by_chance": 52.992625686681706,
-"share_of_chance": 1.1986387817845843,
+"changes_by_chance": 66.88125152881398,
+"share_of_chance": 0.94972828475384,
 "chance_a_copy_changes": 0.2766691731272059,
+"chance_a_birth_changes": 0.7951465186301818,
 "only_nudge": 0.81
 },
 {
@@ -3150,9 +3374,10 @@
 "births": 34.353306698435,
 "conquests": 124.03312718093646,
 "changes": 51.07646610560103,
-"changes_by_chance": 42.29990164241371,
-"share_of_chance": 1.2074842759063804,
+"changes_by_chance": 53.7248560258365,
+"share_of_chance": 0.9507045692414354,
 "chance_a_copy_changes": 0.26706770653495293,
+"chance_a_birth_changes": 0.8392072386817965,
 "only_nudge": 0.81
 },
 {
@@ -3165,9 +3390,10 @@
 "births": 239.9402740359215,
 "conquests": 236.51264575391787,
 "changes": 228.29661013971003,
-"changes_by_chance": 137.6919189252986,
-"share_of_chance": 1.6580247549862879,
+"changes_by_chance": 228.5411465920796,
+"share_of_chance": 0.9989300112648597,
 "chance_a_copy_changes": 0.2889937561638487,
+"chance_a_birth_changes": 0.7561573049240532,
 "only_nudge": 0.81
 },
 {
@@ -3180,9 +3406,10 @@
 "births": 302.31389463271984,
 "conquests": 174.48950229562774,
 "changes": 278.1366091881015,
-"changes_by_chance": 151.0157970413784,
-"share_of_chance": 1.8417716201695902,
+"changes_by_chance": 273.3651671471376,
+"share_of_chance": 1.0174544624348416,
 "chance_a_copy_changes": 0.31672550576243597,
+"chance_a_birth_changes": 0.7884979927519492,
 "only_nudge": 0.81
 },
 {
@@ -3195,9 +3422,10 @@
 "births": 1.6614708195979127,
 "conquests": 4.075848100793812,
 "changes": 1.1245091374663387,
-"changes_by_chance": 1.1543772454622503,
-"share_of_chance": 0.9741262155735309,
+"changes_by_chance": 1.1409696449789375,
+"share_of_chance": 0.9855732292396766,
 "chance_a_copy_changes": 0.2012049986204067,
+"chance_a_birth_changes": 0.20111341121406529,
 "only_nudge": 0.81
 },
 {
@@ -3210,9 +3438,10 @@
 "births": 1.705773743750527,
 "conquests": 2.793561892700941,
 "changes": 0.8699156641758902,
-"changes_by_chance": 0.8848662877882144,
-"share_of_chance": 0.9831040872291628,
+"changes_by_chance": 0.8827409570670256,
+"share_of_chance": 0.9854710571788258,
 "chance_a_copy_changes": 0.1966659878892898,
+"chance_a_birth_changes": 0.19699688092804174,
 "only_nudge": 0.81
 },
 {
@@ -3225,9 +3454,10 @@
 "births": 1.7677151410776846,
 "conquests": 1.9620618065438202,
 "changes": 0.739369797603588,
-"changes_by_chance": 0.7457974548774363,
-"share_of_chance": 0.9913814974403411,
+"changes_by_chance": 0.7523525541448755,
+"share_of_chance": 0.9827437861814085,
 "chance_a_copy_changes": 0.1999576557394497,
+"chance_a_birth_changes": 0.20020097492324176,
 "only_nudge": 0.81
 },
 {
@@ -3240,9 +3470,10 @@
 "births": 1.748871760247824,
 "conquests": 2.0194252409287814,
 "changes": 0.7519718756636842,
-"changes_by_chance": 0.7476573698215395,
-"share_of_chance": 1.0057706992752236,
+"changes_by_chance": 0.7360948291597204,
+"share_of_chance": 1.0215692949807678,
 "chance_a_copy_changes": 0.19840723000020766,
+"chance_a_birth_changes": 0.198207860363749,
 "only_nudge": 0.81
 },
 {
@@ -3255,9 +3486,10 @@
 "births": 1.673426661663179,
 "conquests": 3.538901913434004,
 "changes": 1.008522942022708,
-"changes_by_chance": 1.0347846696947636,
-"share_of_chance": 0.9746210700243538,
+"changes_by_chance": 1.0382599554168703,
+"share_of_chance": 0.9713587977278555,
 "chance_a_copy_changes": 0.19852636969945245,
+"chance_a_birth_changes": 0.19882881716188788,
 "only_nudge": 0.81
 },
 {
@@ -3270,9 +3502,10 @@
 "births": 1.7108510943709407,
 "conquests": 2.8386228279813683,
 "changes": 0.8834453774578858,
-"changes_by_chance": 0.9070716561777468,
-"share_of_chance": 0.9739532389101228,
+"changes_by_chance": 0.9143901958242208,
+"share_of_chance": 0.9661579722664877,
 "chance_a_copy_changes": 0.1993794604956752,
+"chance_a_birth_changes": 0.19865094892764756,
 "only_nudge": 0.81
 },
 {
@@ -3285,9 +3518,10 @@
 "births": 1.5887514726009728,
 "conquests": 6.316056026591441,
 "changes": 1.5550292623450468,
-"changes_by_chance": 1.5706324446638904,
-"share_of_chance": 0.9900656691692227,
+"changes_by_chance": 1.5688788256566972,
+"share_of_chance": 0.991172318036829,
 "chance_a_copy_changes": 0.19869331983408228,
+"chance_a_birth_changes": 0.19931437657129114,
 "only_nudge": 0.81
 },
 {
@@ -3300,9 +3534,10 @@
 "births": 1.73307367334726,
 "conquests": 2.4159987144639152,
 "changes": 0.8105212285823236,
-"changes_by_chance": 0.8403911646186126,
-"share_of_chance": 0.9644571036752335,
+"changes_by_chance": 0.8399282464060738,
+"share_of_chance": 0.9649886547457138,
 "chance_a_copy_changes": 0.20254916908353998,
+"chance_a_birth_changes": 0.20320390010337025,
 "only_nudge": 0.81
 },
 {
@@ -3315,9 +3550,10 @@
 "births": 1.6817193815901992,
 "conquests": 3.478280595376476,
 "changes": 1.0052215658190904,
-"changes_by_chance": 1.0328708582073554,
-"share_of_chance": 0.973230639466145,
+"changes_by_chance": 1.035351322963117,
+"share_of_chance": 0.9708990016472892,
 "chance_a_copy_changes": 0.20016877186393559,
+"chance_a_birth_changes": 0.20032298882516508,
 "only_nudge": 0.81
 },
 {
@@ -3330,9 +3566,10 @@
 "births": 1.67963301416177,
 "conquests": 4.935763763629561,
 "changes": 1.28957315479197,
-"changes_by_chance": 1.3103038934865048,
-"share_of_chance": 0.9841786788564189,
+"changes_by_chance": 1.3057093178233512,
+"share_of_chance": 0.9876418412497197,
 "chance_a_copy_changes": 0.19806882905124445,
+"chance_a_birth_changes": 0.19778286034640138,
 "only_nudge": 0.81
 },
 {
@@ -3345,9 +3582,10 @@
 "births": 13.408298588460138,
 "conquests": 78.96765396582342,
 "changes": 25.0558550269198,
-"changes_by_chance": 25.082470192964106,
-"share_of_chance": 0.9989388937437362,
+"changes_by_chance": 26.33665471191394,
+"share_of_chance": 0.9513681711286307,
 "chance_a_copy_changes": 0.2715259707684715,
+"chance_a_birth_changes": 0.7867130199672663,
 "only_nudge": 0.81
 },
 {
@@ -3360,9 +3598,10 @@
 "births": 12.334059886562855,
 "conquests": 76.33442827895226,
 "changes": 24.22577330489777,
-"changes_by_chance": 25.10463693762986,
-"share_of_chance": 0.964991979971049,
+"changes_by_chance": 25.89634909985198,
+"share_of_chance": 0.9354899106235883,
 "chance_a_copy_changes": 0.2831291866707787,
+"chance_a_birth_changes": 0.8608957794120286,
 "only_nudge": 0.81
 },
 {
@@ -3375,9 +3614,10 @@
 "births": 5.591620007924518,
 "conquests": 78.93898075048071,
 "changes": 18.718021429036195,
-"changes_by_chance": 22.867952371353837,
-"share_of_chance": 0.818526343114298,
+"changes_by_chance": 20.333748594334562,
+"share_of_chance": 0.9205396310570819,
 "chance_a_copy_changes": 0.27052868625306653,
+"chance_a_birth_changes": 0.8208359390611801,
 "only_nudge": 0.81
 },
 {
@@ -3390,9 +3630,10 @@
 "births": 18.662946846692538,
 "conquests": 75.85870437057699,
 "changes": 29.103751254896792,
-"changes_by_chance": 26.782785449677654,
-"share_of_chance": 1.0866588656202327,
+"changes_by_chance": 30.292494126351684,
+"share_of_chance": 0.9607578409854078,
 "chance_a_copy_changes": 0.2833507995762172,
+"chance_a_birth_changes": 0.8093624847229162,
 "only_nudge": 0.81
 },
 {
@@ -3405,9 +3646,10 @@
 "births": 8.953672253088573,
 "conquests": 64.7120491516904,
 "changes": 19.239153291056496,
-"changes_by_chance": 20.76428370480009,
-"share_of_chance": 0.9265502997634815,
+"changes_by_chance": 20.691246365606524,
+"share_of_chance": 0.9298208987079807,
 "chance_a_copy_changes": 0.2818717214578588,
+"chance_a_birth_changes": 0.8613466265798536,
 "only_nudge": 0.81
 },
 {
@@ -3420,9 +3662,10 @@
 "births": 0.14665845590932242,
 "conquests": 9.615363654558262,
 "changes": 1.8840283179381947,
-"changes_by_chance": 1.9540371116458404,
-"share_of_chance": 0.9641722292322898,
+"changes_by_chance": 1.9559641021834093,
+"share_of_chance": 0.9632223392214029,
 "chance_a_copy_changes": 0.20016724911435846,
+"chance_a_birth_changes": 0.22314615415366024,
 "only_nudge": 0.81
 },
 {
@@ -3435,9 +3678,10 @@
 "births": 0.1041705753958284,
 "conquests": 8.893945790321482,
 "changes": 1.795086255361078,
-"changes_by_chance": 1.7878785746851862,
-"share_of_chance": 1.004031415096051,
+"changes_by_chance": 1.7857895410339257,
+"share_of_chance": 1.0052059406293588,
 "chance_a_copy_changes": 0.19869476032750333,
+"chance_a_birth_changes": 0.17417303191114425,
 "only_nudge": 0.81
 },
 {
@@ -3450,9 +3694,10 @@
 "births": 0.44056743601606485,
 "conquests": 9.28198325778799,
 "changes": 1.891792693738538,
-"changes_by_chance": 1.948451257428406,
-"share_of_chance": 0.9709212311707265,
+"changes_by_chance": 1.951858065144086,
+"share_of_chance": 0.9692265680183493,
 "chance_a_copy_changes": 0.20040535851050967,
+"chance_a_birth_changes": 0.20737700154225433,
 "only_nudge": 0.81
 },
 {
@@ -3465,9 +3710,10 @@
 "births": 0.09792768928527679,
 "conquests": 7.989401924258739,
 "changes": 1.5975945993627316,
-"changes_by_chance": 1.6077846795571458,
-"share_of_chance": 0.9936620367615264,
+"changes_by_chance": 1.6077259676931865,
+"share_of_chance": 0.9936983238847652,
 "chance_a_copy_changes": 0.19880291225728655,
+"chance_a_birth_changes": 0.20854326698151104,
 "only_nudge": 0.81
 },
 {
@@ -3480,9 +3726,10 @@
 "births": 0.21070825738534904,
 "conquests": 11.409454506375498,
 "changes": 2.3194494287765934,
-"changes_by_chance": 2.3456578767158454,
-"share_of_chance": 0.9888268241505251,
+"changes_by_chance": 2.3489777610711524,
+"share_of_chance": 0.9874292840128491,
 "chance_a_copy_changes": 0.20186101730271094,
+"chance_a_birth_changes": 0.2034163018594469,
 "only_nudge": 0.81
 },
 {
@@ -3495,9 +3742,10 @@
 "births": 0.15095200623731395,
 "conquests": 9.316304457965717,
 "changes": 1.9143048683805692,
-"changes_by_chance": 1.8842473257685985,
-"share_of_chance": 1.0159520155347495,
+"changes_by_chance": 1.8862424869425536,
+"share_of_chance": 1.0148773986548794,
 "chance_a_copy_changes": 0.19902781052707202,
+"chance_a_birth_changes": 0.2202300305610792,
 "only_nudge": 0.81
 },
 {
@@ -3510,9 +3758,10 @@
 "births": 0.49913057769946156,
 "conquests": 10.930535323707879,
 "changes": 2.2277107951402817,
-"changes_by_chance": 2.298732631964809,
-"share_of_chance": 0.9691039158547888,
+"changes_by_chance": 2.297606172555365,
+"share_of_chance": 0.9695790435062477,
 "chance_a_copy_changes": 0.2011198447788194,
+"chance_a_birth_changes": 0.19577599378771443,
 "only_nudge": 0.81
 },
 {
@@ -3525,9 +3774,10 @@
 "births": 0.16617956780510879,
 "conquests": 12.913900398604078,
 "changes": 2.65412671583706,
-"changes_by_chance": 2.632867170969154,
-"share_of_chance": 1.008074674295126,
+"changes_by_chance": 2.631416244617523,
+"share_of_chance": 1.008630512662522,
 "chance_a_copy_changes": 0.20128830846069687,
+"chance_a_birth_changes": 0.19260742950569998,
 "only_nudge": 0.81
 },
 {
@@ -3540,9 +3790,10 @@
 "births": 0.2841593783162048,
 "conquests": 8.6498005449554,
 "changes": 1.744119054139767,
-"changes_by_chance": 1.7647191396764812,
-"share_of_chance": 0.9883267058912895,
+"changes_by_chance": 1.7745275706223036,
+"share_of_chance": 0.9828638805133512,
 "chance_a_copy_changes": 0.19752933243853676,
+"chance_a_birth_changes": 0.2503712513262425,
 "only_nudge": 0.81
 },
 {
@@ -3555,9 +3806,10 @@
 "births": 0.1891772202176127,
 "conquests": 11.925578253321232,
 "changes": 2.306924802860621,
-"changes_by_chance": 2.4291845767136904,
-"share_of_chance": 0.949670447019523,
+"changes_by_chance": 2.4270944523395337,
+"share_of_chance": 0.9504882682406207,
 "chance_a_copy_changes": 0.20051453634532998,
+"chance_a_birth_changes": 0.17798646034596588,
 "only_nudge": 0.81
 },
 {
@@ -3570,9 +3822,10 @@
 "births": 13.159163878791931,
 "conquests": 90.66451002521612,
 "changes": 26.86935919192929,
-"changes_by_chance": 27.557029044757464,
-"share_of_chance": 0.9750455736098664,
+"changes_by_chance": 28.69762369105902,
+"share_of_chance": 0.9362921293131549,
 "chance_a_copy_changes": 0.2654214401065771,
+"chance_a_birth_changes": 0.8045069602652968,
 "only_nudge": 0.81
 },
 {
@@ -3585,9 +3838,10 @@
 "births": 5.064086074644296,
 "conquests": 70.24110838253497,
 "changes": 16.757398096702545,
-"changes_by_chance": 20.909969194127036,
-"share_of_chance": 0.801407115482943,
+"changes_by_chance": 18.278687604911966,
+"share_of_chance": 0.9167724980539298,
 "chance_a_copy_changes": 0.27766967929439523,
+"chance_a_birth_changes": 0.8414007511684061,
 "only_nudge": 0.81
 },
 {
@@ -3600,9 +3854,10 @@
 "births": 1.9623682114445324,
 "conquests": 88.14758037979999,
 "changes": 16.62263543828119,
-"changes_by_chance": 23.164212624126034,
-"share_of_chance": 0.7175998471438806,
+"changes_by_chance": 19.307714981642057,
+"share_of_chance": 0.8609322985182937,
 "chance_a_copy_changes": 0.25706609521223023,
+"chance_a_birth_changes": 0.8646525910359983,
 "only_nudge": 0.81
 },
 {
@@ -3615,9 +3870,10 @@
 "births": 10.2482899815925,
 "conquests": 67.91964653538753,
 "changes": 20.715741673724626,
-"changes_by_chance": 22.822953911191377,
-"share_of_chance": 0.9076713625385071,
+"changes_by_chance": 22.03991196458123,
+"share_of_chance": 0.9399194382906527,
 "chance_a_copy_changes": 0.29197334518653506,
+"chance_a_birth_changes": 0.8217164118585495,
 "only_nudge": 0.81
 },
 {
@@ -3630,9 +3886,10 @@
 "births": 17.293279810094507,
 "conquests": 53.567168385542764,
 "changes": 24.103308983063336,
-"changes_by_chance": 22.926249080266185,
-"share_of_chance": 1.0513411460669468,
+"changes_by_chance": 25.108704511297287,
+"share_of_chance": 0.9599582874623585,
 "chance_a_copy_changes": 0.323540842092468,
+"chance_a_birth_changes": 0.8324405445861149,
 "only_nudge": 0.81
 },
 {
@@ -3645,9 +3902,10 @@
 "births": 16.272378188374926,
 "conquests": 59.7589463343756,
 "changes": 24.339707349836694,
-"changes_by_chance": 24.79336130527896,
-"share_of_chance": 0.9817026037794369,
+"changes_by_chance": 25.70361852435958,
+"share_of_chance": 0.9469369974803239,
 "chance_a_copy_changes": 0.326094033753945,
+"chance_a_birth_changes": 0.8458154504868004,
 "only_nudge": 0.81
 },
 {
@@ -3660,9 +3918,10 @@
 "births": 7.015394022592563,
 "conquests": 48.635024650360926,
 "changes": 14.648918661420806,
-"changes_by_chance": 17.586087345423387,
-"share_of_chance": 0.8329833904318148,
+"changes_by_chance": 15.908953553979899,
+"share_of_chance": 0.9207971229356017,
 "chance_a_copy_changes": 0.31600997377528,
+"chance_a_birth_changes": 0.8853452482157786,
 "only_nudge": 0.81
 },
 {
@@ -3675,9 +3934,10 @@
 "births": 1.8102342180743567,
 "conquests": 78.45037315741719,
 "changes": 15.459655931203784,
-"changes_by_chance": 22.10903103460979,
-"share_of_chance": 0.6992461997544361,
+"changes_by_chance": 17.268726255711083,
+"share_of_chance": 0.8952400832742944,
 "chance_a_copy_changes": 0.2754655335608764,
+"chance_a_birth_changes": 0.8435664402906227,
 "only_nudge": 0.81
 },
 {
@@ -3690,9 +3950,10 @@
 "births": 12.65116133467825,
 "conquests": 46.29544426940858,
 "changes": 19.42002393627702,
-"changes_by_chance": 18.136094311076388,
-"share_of_chance": 1.0707941634608995,
+"changes_by_chance": 20.351302739293086,
+"share_of_chance": 0.9542398432696886,
 "chance_a_copy_changes": 0.307669867080845,
+"chance_a_birth_changes": 0.8840297854160557,
 "only_nudge": 0.81
 },
 {
@@ -3705,9 +3966,10 @@
 "births": 8.792766219935986,
 "conquests": 83.31620037802506,
 "changes": 21.634652211116396,
-"changes_by_chance": 25.687752643010626,
-"share_of_chance": 0.8422166201838978,
+"changes_by_chance": 24.193044616319582,
+"share_of_chance": 0.8942509119551905,
 "chance_a_copy_changes": 0.2788843865237683,
+"chance_a_birth_changes": 0.8569290647668097,
 "only_nudge": 0.81
 },
 {
@@ -3720,9 +3982,10 @@
 "births": 5.035857461184305,
 "conquests": 11.327007832478525,
 "changes": 6.367253587051484,
-"changes_by_chance": 6.522405038384357,
-"share_of_chance": 0.9762125396353328,
+"changes_by_chance": 6.505456518025263,
+"share_of_chance": 0.9787558443299332,
 "chance_a_copy_changes": 0.39861020190091156,
+"chance_a_birth_changes": 0.3935799165472166,
 "only_nudge": 0.81
 },
 {
@@ -3735,9 +3998,10 @@
 "births": 5.2365956822846,
 "conquests": 18.8827080676247,
 "changes": 9.25371145014842,
-"changes_by_chance": 9.629309019140306,
-"share_of_chance": 0.9609943384052474,
+"changes_by_chance": 9.629490452881765,
+"share_of_chance": 0.9609762318606498,
 "chance_a_copy_changes": 0.399236608112144,
+"chance_a_birth_changes": 0.3988660605554887,
 "only_nudge": 0.81
 },
 {
@@ -3750,9 +4014,10 @@
 "births": 5.71566459561148,
 "conquests": 18.788493954256186,
 "changes": 9.609682970696706,
-"changes_by_chance": 9.826654061467202,
-"share_of_chance": 0.9779201456148442,
+"changes_by_chance": 9.841654620960517,
+"share_of_chance": 0.9764296087194766,
 "chance_a_copy_changes": 0.40101985307796945,
+"chance_a_birth_changes": 0.4056273525883808,
 "only_nudge": 0.81
 },
 {
@@ -3765,9 +4030,10 @@
 "births": 5.678761709176111,
 "conquests": 16.723984055780228,
 "changes": 8.86224302398961,
-"changes_by_chance": 8.956506368744948,
-"share_of_chance": 0.9894754337378373,
+"changes_by_chance": 8.963940278590904,
+"share_of_chance": 0.9886548491577768,
 "chance_a_copy_changes": 0.3997950279271227,
+"chance_a_birth_changes": 0.4016523144460936,
 "only_nudge": 0.81
 },
 {
@@ -3780,9 +4046,10 @@
 "births": 4.948509491465284,
 "conquests": 17.732474793330923,
 "changes": 8.733931237226672,
-"changes_by_chance": 9.086621634898648,
-"share_of_chance": 0.9611857506735604,
+"changes_by_chance": 9.08685947663389,
+"share_of_chance": 0.9611605923570465,
 "chance_a_copy_changes": 0.40062730615221603,
+"chance_a_birth_changes": 0.4008713882898555,
 "only_nudge": 0.81
 },
 {
@@ -3795,9 +4062,10 @@
 "births": 6.171806868502013,
 "conquests": 20.738613153074287,
 "changes": 10.587150312930232,
-"changes_by_chance": 10.792864669491692,
-"share_of_chance": 0.9809397817112491,
+"changes_by_chance": 10.787961689953846,
+"share_of_chance": 0.981385605289031,
 "chance_a_copy_changes": 0.40106637729318845,
+"chance_a_birth_changes": 0.4000401387319427,
 "only_nudge": 0.81
 },
 {
@@ -3810,9 +4078,10 @@
 "births": 4.891781958050496,
 "conquests": 18.55546697604407,
 "changes": 9.153793829460572,
-"changes_by_chance": 9.394375516931461,
-"share_of_chance": 0.9743908802626327,
+"changes_by_chance": 9.39985000033164,
+"share_of_chance": 0.973823393898585,
 "chance_a_copy_changes": 0.40066003237041303,
+"chance_a_birth_changes": 0.40351284071340354,
 "only_nudge": 0.81
 },
 {
@@ -3825,9 +4094,10 @@
 "births": 5.926550557606638,
 "conquests": 18.619300293064487,
 "changes": 9.588478336530546,
-"changes_by_chance": 9.822509863690573,
-"share_of_chance": 0.9761739585495213,
+"changes_by_chance": 9.818120526035752,
+"share_of_chance": 0.9766103717207137,
 "chance_a_copy_changes": 0.4001698667301244,
+"chance_a_birth_changes": 0.3987156774405189,
 "only_nudge": 0.81
 },
 {
@@ -3840,9 +4110,10 @@
 "births": 5.473111671461522,
 "conquests": 20.970800541858072,
 "changes": 10.251398597227213,
-"changes_by_chance": 10.578301129365023,
-"share_of_chance": 0.969096877831324,
+"changes_by_chance": 10.58856078180448,
+"share_of_chance": 0.9681578836326227,
 "chance_a_copy_changes": 0.40002784172142325,
+"chance_a_birth_changes": 0.40327354981313557,
 "only_nudge": 0.81
 },
 {
@@ -3855,9 +4126,10 @@
 "births": 5.65950931042173,
 "conquests": 21.518827342908576,
 "changes": 10.64477616503896,
-"changes_by_chance": 10.867580382010539,
-"share_of_chance": 0.979498268322874,
+"changes_by_chance": 10.86488941371892,
+"share_of_chance": 0.9797408661700665,
 "chance_a_copy_changes": 0.39986186500780124,
+"chance_a_birth_changes": 0.39872805196359795,
 "only_nudge": 0.81
 },
 {
@@ -3870,9 +4142,10 @@
 "births": 36.732630134702816,
 "conquests": 76.18413681837167,
 "changes": 19.63446335934234,
-"changes_by_chance": 22.656936211719913,
-"share_of_chance": 0.866598342152982,
+"changes_by_chance": 22.62428254011808,
+"share_of_chance": 0.8678491052490129,
 "chance_a_copy_changes": 0.2006516554015011,
+"chance_a_birth_changes": 0.19928487463091787,
 "only_nudge": 0.81
 },
 {
@@ -3885,9 +4158,10 @@
 "births": 39.46712038692993,
 "conquests": 94.84051250119866,
 "changes": 25.527635209545714,
-"changes_by_chance": 26.83959049924585,
-"share_of_chance": 0.9511186547448628,
+"changes_by_chance": 26.82239595237764,
+"share_of_chance": 0.9517283711294571,
 "chance_a_copy_changes": 0.1998366728836764,
+"chance_a_birth_changes": 0.19918714661173995,
 "only_nudge": 0.81
 },
 {
@@ -3900,9 +4174,10 @@
 "births": 21.03270749799416,
 "conquests": 241.54799102747705,
 "changes": 65.42351433684112,
-"changes_by_chance": 64.25374229564562,
-"share_of_chance": 1.0182055083393138,
+"changes_by_chance": 66.19238542843276,
+"share_of_chance": 0.9883842969759272,
 "chance_a_copy_changes": 0.24470093444211324,
+"chance_a_birth_changes": 0.8504412063276742,
 "only_nudge": 0.81
 },
 {
@@ -3915,9 +4190,10 @@
 "births": 267.96983020105273,
 "conquests": 130.41341251294955,
 "changes": 257.03304645232583,
-"changes_by_chance": 124.16471904465959,
-"share_of_chance": 2.0700972742496693,
+"changes_by_chance": 242.55514488194987,
+"share_of_chance": 1.0596891134897273,
 "chance_a_copy_changes": 0.3116715406973002,
+"chance_a_birth_changes": 0.8076901460951094,
 "only_nudge": 0.81
 },
 {
@@ -3930,9 +4206,10 @@
 "births": 122.43025109111997,
 "conquests": 210.5094403356556,
 "changes": 136.13039716373618,
-"changes_by_chance": 95.8560870162206,
-"share_of_chance": 1.4201539140722532,
+"changes_by_chance": 133.36079493504684,
+"share_of_chance": 1.0207677393497712,
 "chance_a_copy_changes": 0.2879082593169956,
+"chance_a_birth_changes": 0.7450227869820059,
 "only_nudge": 0.81
 },
 {
@@ -3945,9 +4222,10 @@
 "births": 6.152889351676543,
 "conquests": 26.370872640083032,
 "changes": 3.1494013787107136,
-"changes_by_chance": 3.245256174928689,
-"share_of_chance": 0.970463103357293,
+"changes_by_chance": 3.246603542175065,
+"share_of_chance": 0.970060353165502,
 "chance_a_copy_changes": 0.09978108238988243,
+"chance_a_birth_changes": 0.10009250265712594,
 "only_nudge": 0.81
 },
 {
@@ -3960,9 +4238,10 @@
 "births": 7.513362576539507,
 "conquests": 26.546548269519135,
 "changes": 3.192490086007597,
-"changes_by_chance": 3.4145050572634936,
-"share_of_chance": 0.9349788717449353,
+"changes_by_chance": 3.4146419523424454,
+"share_of_chance": 0.9349413878715886,
 "chance_a_copy_changes": 0.10024997049158788,
+"chance_a_birth_changes": 0.10032475050993028,
 "only_nudge": 0.81
 },
 {
@@ -3975,9 +4254,10 @@
 "births": 8.479026222257552,
 "conquests": 26.940933121486523,
 "changes": 3.416483215143984,
-"changes_by_chance": 3.5431312993373187,
-"share_of_chance": 0.9642553229068812,
+"changes_by_chance": 3.546906066847899,
+"share_of_chance": 0.9632291215933382,
 "chance_a_copy_changes": 0.10003205438357206,
+"chance_a_birth_changes": 0.10043386431500277,
 "only_nudge": 0.81
 },
 {
@@ -3990,9 +4270,10 @@
 "births": 8.209194953614325,
 "conquests": 27.70628331924721,
 "changes": 3.543827884236315,
-"changes_by_chance": 3.6345896634346926,
-"share_of_chance": 0.975028328476396,
+"changes_by_chance": 3.6359281199745705,
+"share_of_chance": 0.9746694014020003,
 "chance_a_copy_changes": 0.10119842024158877,
+"chance_a_birth_changes": 0.1014065471051996,
 "only_nudge": 0.81
 },
 {
@@ -4005,9 +4286,10 @@
 "births": 7.426557572923499,
 "conquests": 23.966063611859507,
 "changes": 3.041708670782655,
-"changes_by_chance": 3.1414453945312677,
-"share_of_chance": 0.9682513266274697,
+"changes_by_chance": 3.151513634306684,
+"share_of_chance": 0.965158023646569,
 "chance_a_copy_changes": 0.10006954742772564,
+"chance_a_birth_changes": 0.10230202112491844,
 "only_nudge": 0.81
 },
 {
@@ -4020,9 +4302,10 @@
 "births": 6.709591859384387,
 "conquests": 19.630152914655113,
 "changes": 2.5702122291159264,
-"changes_by_chance": 2.608176508324821,
-"share_of_chance": 0.9854441296102009,
+"changes_by_chance": 2.607865108070165,
+"share_of_chance": 0.9855617996353722,
 "chance_a_copy_changes": 0.099020568752642,
+"chance_a_birth_changes": 0.09897526323220177,
 "only_nudge": 0.81
 },
 {
@@ -4035,9 +4318,10 @@
 "births": 5.617243654590609,
 "conquests": 19.19632508338181,
 "changes": 2.3844574087629336,
-"changes_by_chance": 2.4641079775877857,
-"share_of_chance": 0.9676756986506634,
+"changes_by_chance": 2.4630849913943336,
+"share_of_chance": 0.9680776006893332,
 "chance_a_copy_changes": 0.09930486032091544,
+"chance_a_birth_changes": 0.09906511054966037,
 "only_nudge": 0.81
 },
 {
@@ -4050,9 +4334,10 @@
 "births": 5.8643573577386965,
 "conquests": 25.38461760527332,
 "changes": 3.0018163635418316,
-"changes_by_chance": 3.124083201851773,
-"share_of_chance": 0.960863129945621,
+"changes_by_chance": 3.125337883391757,
+"share_of_chance": 0.9604773869390805,
 "chance_a_copy_changes": 0.09997394172287596,
+"chance_a_birth_changes": 0.1003976694302755,
 "only_nudge": 0.81
 },
 {
@@ -4065,9 +4350,10 @@
 "births": 7.369681073333184,
 "conquests": 30.928992181605704,
 "changes": 3.726294642973487,
-"changes_by_chance": 3.834917553057332,
-"share_of_chance": 0.9716752945582241,
+"changes_by_chance": 3.839063867563068,
+"share_of_chance": 0.970625853468501,
 "chance_a_copy_changes": 0.10013186429539805,
+"chance_a_birth_changes": 0.10115055996997732,
 "only_nudge": 0.81
 },
 {
@@ -4080,9 +4366,10 @@
 "births": 7.504198403502045,
 "conquests": 28.8341788368421,
 "changes": 3.4239133375047874,
-"changes_by_chance": 3.650315538067091,
-"share_of_chance": 0.9379773616277053,
+"changes_by_chance": 3.6439570449818675,
+"share_of_chance": 0.9396140775643597,
 "chance_a_copy_changes": 0.10045345486738969,
+"chance_a_birth_changes": 0.09930932190846177,
 "only_nudge": 0.81
 },
 {
@@ -4095,9 +4382,10 @@
 "births": 0.1010110718907001,
 "conquests": 20.831452732239182,
 "changes": 4.187852090933161,
-"changes_by_chance": 4.2211675472020165,
-"share_of_chance": 0.9921075257268718,
+"changes_by_chance": 4.232023507954732,
+"share_of_chance": 0.9895625775852747,
 "chance_a_copy_changes": 0.20165650764766635,
+"chance_a_birth_changes": 0.7715875668449197,
 "only_nudge": 0.81
 },
 {
@@ -4110,9 +4398,10 @@
 "births": 0.05630171067479453,
 "conquests": 16.02768068466981,
 "changes": 3.2152044344234385,
-"changes_by_chance": 3.234906793290202,
-"share_of_chance": 0.9939094508356068,
+"changes_by_chance": 3.2359841680015013,
+"share_of_chance": 0.993578542879307,
 "chance_a_copy_changes": 0.2011259844593291,
+"chance_a_birth_changes": 0.7730642145993653,
 "only_nudge": 0.81
 },
 {
@@ -4125,9 +4414,10 @@
 "births": 15.083390971970285,
 "conquests": 96.07862387115118,
 "changes": 28.14728087368963,
-"changes_by_chance": 27.082568775707422,
-"share_of_chance": 1.0393135565093528,
+"changes_by_chance": 29.93972168512125,
+"share_of_chance": 0.940131680905959,
 "chance_a_copy_changes": 0.24363150320663018,
+"chance_a_birth_changes": 0.7050016512266276,
 "only_nudge": 0.81
 },
 {
@@ -4140,9 +4430,10 @@
 "births": 17.477959851015342,
 "conquests": 87.34496142365452,
 "changes": 28.176128190987527,
-"changes_by_chance": 26.63760631263969,
-"share_of_chance": 1.0577575124540302,
+"changes_by_chance": 29.655873485455942,
+"share_of_chance": 0.9501027917726274,
 "chance_a_copy_changes": 0.25412005302581264,
+"chance_a_birth_changes": 0.69671123368213,
 "only_nudge": 0.81
 },
 {
@@ -4155,9 +4446,10 @@
 "births": 213.6399901471382,
 "conquests": 142.39449291672037,
 "changes": 209.2154022171095,
-"changes_by_chance": 107.81834305682558,
-"share_of_chance": 1.9404434930598282,
+"changes_by_chance": 194.2259204856519,
+"share_of_chance": 1.0771754959069169,
 "chance_a_copy_changes": 0.30283118120748775,
+"chance_a_birth_changes": 0.7764428144933211,
 "only_nudge": 0.81
 },
 {
@@ -4170,9 +4462,10 @@
 "births": 238.03503082063526,
 "conquests": 148.93108959822848,
 "changes": 230.0588272807856,
-"changes_by_chance": 120.36567312832365,
-"share_of_chance": 1.9113325361086664,
+"changes_by_chance": 222.800600419511,
+"share_of_chance": 1.0325772320523738,
 "chance_a_copy_changes": 0.31104964175684485,
+"chance_a_birth_changes": 0.8111082136884604,
 "only_nudge": 0.81
 },
 {
@@ -4185,9 +4478,10 @@
 "births": 7.489060318116003,
 "conquests": 20.08319816941912,
 "changes": 5.346511373220735,
-"changes_by_chance": 5.549197226570509,
-"share_of_chance": 0.9634747432693003,
+"changes_by_chance": 5.545425111432451,
+"share_of_chance": 0.964130119113567,
 "chance_a_copy_changes": 0.20126016260435076,
+"chance_a_birth_changes": 0.200263733595116,
 "only_nudge": 0.81
 },
 {
@@ -4200,9 +4494,10 @@
 "births": 6.5813276382053205,
 "conquests": 14.591739668498896,
 "changes": 4.189598878229875,
-"changes_by_chance": 4.243073555173656,
-"share_of_chance": 0.987397183610315,
+"changes_by_chance": 4.240540890117615,
+"share_of_chance": 0.9879869070461132,
 "chance_a_copy_changes": 0.20039956864587746,
+"chance_a_birth_changes": 0.2002545733512732,
 "only_nudge": 0.81
 },
 {
@@ -4215,9 +4510,10 @@
 "births": 8.081748086214356,
 "conquests": 20.99312298498484,
 "changes": 5.732609711860909,
-"changes_by_chance": 5.816306013721038,
-"share_of_chance": 0.9856100587447284,
+"changes_by_chance": 5.8139866105900495,
+"share_of_chance": 0.9860032531583554,
 "chance_a_copy_changes": 0.20004580586025425,
+"chance_a_birth_changes": 0.19908182203190664,
 "only_nudge": 0.81
 },
 {
@@ -4230,9 +4526,10 @@
 "births": 7.981601086988497,
 "conquests": 21.63314697434261,
 "changes": 5.772687023864585,
-"changes_by_chance": 5.904889544998627,
-"share_of_chance": 0.9776113473204565,
+"changes_by_chance": 5.910512723385532,
+"share_of_chance": 0.9766812616821506,
 "chance_a_copy_changes": 0.19939016643902585,
+"chance_a_birth_changes": 0.2007751228749271,
 "only_nudge": 0.81
 },
 {
@@ -4245,9 +4542,10 @@
 "births": 7.568450862485268,
 "conquests": 21.20303085687929,
 "changes": 5.602478281062199,
-"changes_by_chance": 5.755414167754791,
-"share_of_chance": 0.9734274750287426,
+"changes_by_chance": 5.757292631120866,
+"share_of_chance": 0.9731098695206453,
 "chance_a_copy_changes": 0.20003885180098763,
+"chance_a_birth_changes": 0.20012060963777142,
 "only_nudge": 0.81
 },
 {
@@ -4260,9 +4558,10 @@
 "births": 7.134205244548785,
 "conquests": 12.629836954672605,
 "changes": 3.912652084216277,
-"changes_by_chance": 3.955577972504235,
-"share_of_chance": 0.989148011090581,
+"changes_by_chance": 3.955475303190486,
+"share_of_chance": 0.9891736856656221,
 "chance_a_copy_changes": 0.20014012986979288,
+"chance_a_birth_changes": 0.20020573831995597,
 "only_nudge": 0.81
 },
 {
@@ -4275,9 +4574,10 @@
 "births": 7.7170836647572765,
 "conquests": 20.676207528106527,
 "changes": 5.51512100278188,
-"changes_by_chance": 5.6851208570007,
-"share_of_chance": 0.970097407162509,
+"changes_by_chance": 5.691324170025132,
+"share_of_chance": 0.9690400402473519,
 "chance_a_copy_changes": 0.2002276107543871,
+"chance_a_birth_changes": 0.2018126148623913,
 "only_nudge": 0.81
 },
 {
@@ -4290,9 +4590,10 @@
 "births": 7.099122815635601,
 "conquests": 19.576149752316507,
 "changes": 5.162065492873178,
-"changes_by_chance": 5.332389839962091,
-"share_of_chance": 0.9680585343156148,
+"changes_by_chance": 5.340044340727405,
+"share_of_chance": 0.9666709044910321,
 "chance_a_copy_changes": 0.19990010697654387,
+"chance_a_birth_changes": 0.20252557793944648,
 "only_nudge": 0.81
 },
 {
@@ -4305,9 +4606,10 @@
 "births": 7.239488310643343,
 "conquests": 20.52499908760588,
 "changes": 5.379179414699739,
-"changes_by_chance": 5.546315785168805,
-"share_of_chance": 0.969865334585528,
+"changes_by_chance": 5.54505781529218,
+"share_of_chance": 0.9700853613942525,
 "chance_a_copy_changes": 0.19976294557912658,
+"chance_a_birth_changes": 0.19912359626344764,
 "only_nudge": 0.81
 },
 {
@@ -4320,9 +4622,10 @@
 "births": 5.807743009137877,
 "conquests": 11.153096374506525,
 "changes": 3.266596471994167,
-"changes_by_chance": 3.38537366245024,
-"share_of_chance": 0.9649145995984073,
+"changes_by_chance": 3.3809794529355086,
+"share_of_chance": 0.9661686849820902,
 "chance_a_copy_changes": 0.19959941756861446,
+"chance_a_birth_changes": 0.19682681733926113,
 "only_nudge": 0.81
 },
 {
@@ -4335,9 +4638,10 @@
 "births": 16.09839203364664,
 "conquests": 55.42708870023125,
 "changes": 21.969257707352273,
-"changes_by_chance": 21.440474240554504,
-"share_of_chance": 1.024662862437883,
+"changes_by_chance": 22.991477084904986,
+"share_of_chance": 0.9555392037763486,
 "chance_a_copy_changes": 0.29975994597404043,
+"chance_a_birth_changes": 0.74079314899248,
 "only_nudge": 0.81
 },
 {
@@ -4350,9 +4654,10 @@
 "births": 12.423263439985025,
 "conquests": 42.644178581119135,
 "changes": 16.622286810714943,
-"changes_by_chance": 16.61113258342383,
-"share_of_chance": 1.000671491075945,
+"changes_by_chance": 17.765141495552335,
+"share_of_chance": 0.935668697875358,
 "chance_a_copy_changes": 0.30165070273389033,
+"chance_a_birth_changes": 0.7423356652370348,
 "only_nudge": 0.81
 },
 {
@@ -4365,9 +4670,10 @@
 "births": 16.411821986035044,
 "conquests": 47.18505227030052,
 "changes": 20.91792256440381,
-"changes_by_chance": 20.043000994812637,
-"share_of_chance": 1.0436522240266122,
+"changes_by_chance": 21.839389546389718,
+"share_of_chance": 0.9578071090298292,
 "chance_a_copy_changes": 0.3151570140700105,
+"chance_a_birth_changes": 0.755533003995561,
 "only_nudge": 0.81
 },
 {
@@ -4380,9 +4686,10 @@
 "births": 17.352392782663934,
 "conquests": 57.4657280992777,
 "changes": 22.867070334105954,
-"changes_by_chance": 21.92838896346788,
-"share_of_chance": 1.0428066727656962,
+"changes_by_chance": 23.71254192263789,
+"share_of_chance": 0.9643449617805512,
 "chance_a_copy_changes": 0.2930892771026624,
+"chance_a_birth_changes": 0.7043324645776258,
 "only_nudge": 0.81
 },
 {
@@ -4395,9 +4702,10 @@
 "births": 16.85832692114842,
 "conquests": 58.68691816234662,
 "changes": 22.64613941750314,
-"changes_by_chance": 22.012632410944594,
-"share_of_chance": 1.0287792479668887,
+"changes_by_chance": 23.51229499215208,
+"share_of_chance": 0.963161589502937,
 "chance_a_copy_changes": 0.2913834270656681,
+"chance_a_birth_changes": 0.6979860771414881,
 "only_nudge": 0.81
 },
 {
@@ -4410,9 +4718,10 @@
 "births": 17.573545043089954,
 "conquests": 55.57454659299576,
 "changes": 22.81115945105688,
-"changes_by_chance": 22.02853585074096,
-"share_of_chance": 1.0355277175759094,
+"changes_by_chance": 23.834746021567568,
+"share_of_chance": 0.9570548572414211,
 "chance_a_copy_changes": 0.30114983669476564,
+"chance_a_birth_changes": 0.7239961000834116,
 "only_nudge": 0.81
 },
 {
@@ -4425,9 +4734,10 @@
 "births": 21.310612138075147,
 "conquests": 55.96232801597416,
 "changes": 25.9544724956749,
-"changes_by_chance": 24.629665850010536,
-"share_of_chance": 1.053789062902118,
+"changes_by_chance": 26.921897209027893,
+"share_of_chance": 0.9640655074996505,
 "chance_a_copy_changes": 0.31873597407979404,
+"chance_a_birth_changes": 0.7378293312573388,
 "only_nudge": 0.81
 },
 {
@@ -4440,9 +4750,10 @@
 "births": 17.79336930295696,
 "conquests": 58.99762557998761,
 "changes": 23.75623590087631,
-"changes_by_chance": 22.299649426373403,
-"share_of_chance": 1.065318805988951,
+"changes_by_chance": 24.560969810698296,
+"share_of_chance": 0.9672352551212591,
 "chance_a_copy_changes": 0.29039406847594046,
+"chance_a_birth_changes": 0.7176555570244537,
 "only_nudge": 0.81
 },
 {
@@ -4455,9 +4766,10 @@
 "births": 21.439660122537827,
 "conquests": 64.69010173795172,
 "changes": 27.51389882018134,
-"changes_by_chance": 25.022836580455127,
-"share_of_chance": 1.0995515529071527,
+"changes_by_chance": 28.862771861326344,
+"share_of_chance": 0.9532659909579794,
 "chance_a_copy_changes": 0.29052485505517095,
+"chance_a_birth_changes": 0.7432350130974639,
 "only_nudge": 0.81
 },
 {
@@ -4470,9 +4782,10 @@
 "births": 15.691344867598,
 "conquests": 46.91672130246937,
 "changes": 20.12121656279334,
-"changes_by_chance": 19.606047938750667,
-"share_of_chance": 1.0262760055291134,
+"changes_by_chance": 21.11649119727739,
+"share_of_chance": 0.9528674236081242,
 "chance_a_copy_changes": 0.313155303112113,
+"chance_a_birth_changes": 0.7481878199265821,
 "only_nudge": 0.81
 },
 {
@@ -4485,9 +4798,10 @@
 "births": 5.155743842860276,
 "conquests": 21.984999948579784,
 "changes": 1.2838395460032639,
-"changes_by_chance": 1.357945543115161,
-"share_of_chance": 0.9454278579228618,
+"changes_by_chance": 1.3530533694209288,
+"share_of_chance": 0.9488461985447871,
 "chance_a_copy_changes": 0.050033468262702684,
+"chance_a_birth_changes": 0.047968481407179686,
 "only_nudge": 0.81
 },
 {
@@ -4500,9 +4814,10 @@
 "births": 9.105320506548415,
 "conquests": 36.170513774019916,
 "changes": 2.165968396455942,
-"changes_by_chance": 2.2507081938530207,
-"share_of_chance": 0.9623497183559762,
+"changes_by_chance": 2.2515392887522743,
+"share_of_chance": 0.9619944929569706,
 "chance_a_copy_changes": 0.049711026414349005,
+"chance_a_birth_changes": 0.04981441716847668,
 "only_nudge": 0.81
 },
 {
@@ -4515,9 +4830,10 @@
 "births": 7.310007733774372,
 "conquests": 25.088528030968458,
 "changes": 1.4899963721745946,
-"changes_by_chance": 1.5913038206357162,
-"share_of_chance": 0.9363368282364521,
+"changes_by_chance": 1.5903118129139109,
+"share_of_chance": 0.936920898200769,
 "chance_a_copy_changes": 0.049116535148092284,
+"chance_a_birth_changes": 0.04883658165298365,
 "only_nudge": 0.81
 },
 {
@@ -4530,9 +4846,10 @@
 "births": 6.7275292401602425,
 "conquests": 21.605719671283868,
 "changes": 1.3665816890644429,
-"changes_by_chance": 1.4161155041191082,
-"share_of_chance": 0.9650213454265669,
+"changes_by_chance": 1.4174665845164531,
+"share_of_chance": 0.9641015202701453,
 "chance_a_copy_changes": 0.04998069612649059,
+"chance_a_birth_changes": 0.05039607681483087,
 "only_nudge": 0.81
 },
 {
@@ -4545,9 +4862,10 @@
 "births": 7.009742197312609,
 "conquests": 25.36406389038168,
 "changes": 1.5685086930127738,
-"changes_by_chance": 1.618200238694365,
-"share_of_chance": 0.9692920909950646,
+"changes_by_chance": 1.620038293341038,
+"share_of_chance": 0.9681923566004149,
 "chance_a_copy_changes": 0.049984862277576446,
+"chance_a_birth_changes": 0.0505235107797497,
 "only_nudge": 0.81
 },
 {
@@ -4560,9 +4878,10 @@
 "births": 5.2510294881645985,
 "conquests": 21.51892173107,
 "changes": 1.2514788108448296,
-"changes_by_chance": 1.3473439378736378,
-"share_of_chance": 0.9288488081372145,
+"changes_by_chance": 1.350557710263647,
+"share_of_chance": 0.9266385296490026,
 "chance_a_copy_changes": 0.05033045920926264,
+"chance_a_birth_changes": 0.05126273004630029,
 "only_nudge": 0.81
 },
 {
@@ -4575,9 +4894,10 @@
 "births": 5.797108972412532,
 "conquests": 30.12746758434021,
 "changes": 1.6822600798728666,
-"changes_by_chance": 1.7718277465263221,
-"share_of_chance": 0.9494489987364441,
+"changes_by_chance": 1.774025674394511,
+"share_of_chance": 0.9482726795636908,
 "chance_a_copy_changes": 0.04932076913216314,
+"chance_a_birth_changes": 0.050326591949409256,
 "only_nudge": 0.81
 },
 {
@@ -4590,9 +4910,10 @@
 "births": 9.928213844455538,
 "conquests": 35.042714848475526,
 "changes": 2.1793284998392903,
-"changes_by_chance": 2.2717403433032763,
-"share_of_chance": 0.9593211241168467,
+"changes_by_chance": 2.272990522920948,
+"share_of_chance": 0.9587934827984697,
 "chance_a_copy_changes": 0.05051575338403828,
+"chance_a_birth_changes": 0.050731030665791245,
 "only_nudge": 0.81
 },
 {
@@ -4605,9 +4926,10 @@
 "births": 10.64495327929478,
 "conquests": 37.56662650688699,
 "changes": 2.336265417612056,
-"changes_by_chance": 2.4037484918649947,
-"share_of_chance": 0.9719259005335535,
+"changes_by_chance": 2.391023977837557,
+"share_of_chance": 0.9770982805973262,
 "chance_a_copy_changes": 0.04985832247202048,
+"chance_a_birth_changes": 0.04789766028178674,
 "only_nudge": 0.81
 },
 {
@@ -4620,9 +4942,10 @@
 "births": 8.830411663401206,
 "conquests": 19.45924520844694,
 "changes": 1.3837299339719482,
-"changes_by_chance": 1.4115522501337867,
-"share_of_chance": 0.9802895598379716,
+"changes_by_chance": 1.4091128116352134,
+"share_of_chance": 0.9819866248793739,
 "chance_a_copy_changes": 0.04989640759971406,
+"chance_a_birth_changes": 0.04952709611200641,
 "only_nudge": 0.81
 },
 {
@@ -4635,9 +4958,10 @@
 "births": 112.65915823840047,
 "conquests": 240.60723310458633,
 "changes": 141.9486431515699,
-"changes_by_chance": 111.09158432162286,
-"share_of_chance": 1.2777623437308476,
+"changes_by_chance": 141.62496768775085,
+"share_of_chance": 1.0022854406896153,
 "chance_a_copy_changes": 0.3144697232569851,
+"chance_a_birth_changes": 0.8294307046632288,
 "only_nudge": 0.81
 },
 {
@@ -4650,9 +4974,10 @@
 "births": 26.00260113401742,
 "conquests": 100.4927844469176,
 "changes": 41.15867415187175,
-"changes_by_chance": 42.08677132078999,
-"share_of_chance": 0.977948007419144,
+"changes_by_chance": 40.7725284868455,
+"share_of_chance": 1.0094707313810776,
 "chance_a_copy_changes": 0.3327138861825263,
+"chance_a_birth_changes": 0.7946744914981583,
 "only_nudge": 0.81
 },
 {
@@ -4665,9 +4990,10 @@
 "births": 4.935659911642527,
 "conquests": 10.420554121038816,
 "changes": 2.93511953664514,
-"changes_by_chance": 3.0474022342747658,
-"share_of_chance": 0.9631546185906281,
+"changes_by_chance": 3.0489457446000725,
+"share_of_chance": 0.9626670273957719,
 "chance_a_copy_changes": 0.1984474967455673,
+"chance_a_birth_changes": 0.19832587229131254,
 "only_nudge": 0.81
 },
 {
@@ -4680,9 +5006,10 @@
 "births": 5.7660084354674135,
 "conquests": 11.290354583196095,
 "changes": 3.2827673565863336,
-"changes_by_chance": 3.395127961299423,
-"share_of_chance": 0.9669053402422907,
+"changes_by_chance": 3.4023513278894235,
+"share_of_chance": 0.9648525505514824,
 "chance_a_copy_changes": 0.19905345339943736,
+"chance_a_birth_changes": 0.20121541099369006,
 "only_nudge": 0.81
 },
 {
@@ -4695,9 +5022,10 @@
 "births": 3.8040946681686774,
 "conquests": 10.330889727028273,
 "changes": 2.7936446612416557,
-"changes_by_chance": 2.844764499347851,
-"share_of_chance": 0.9820302038647085,
+"changes_by_chance": 2.8434295216775824,
+"share_of_chance": 0.9824912627317189,
 "chance_a_copy_changes": 0.20125699610354705,
+"chance_a_birth_changes": 0.20022409074601824,
 "only_nudge": 0.81
 },
 {
@@ -4710,9 +5038,10 @@
 "births": 6.019863991348705,
 "conquests": 12.936414335027635,
 "changes": 3.682374918885513,
-"changes_by_chance": 3.7745191034594456,
-"share_of_chance": 0.9755878346225668,
+"changes_by_chance": 3.781425598138905,
+"share_of_chance": 0.973805995468444,
 "chance_a_copy_changes": 0.19911709664061353,
+"chance_a_birth_changes": 0.20067918684704542,
 "only_nudge": 0.81
 },
 {
@@ -4725,9 +5054,10 @@
 "births": 5.0173000526688085,
 "conquests": 11.82990968299331,
 "changes": 3.3129468047829667,
-"changes_by_chance": 3.365829295955054,
-"share_of_chance": 0.9842884215085893,
+"changes_by_chance": 3.3875022595182145,
+"share_of_chance": 0.9779910243526003,
 "chance_a_copy_changes": 0.1997855638272418,
+"chance_a_birth_changes": 0.20613675637368495,
 "only_nudge": 0.81
 },
 {
@@ -4740,9 +5070,10 @@
 "births": 4.96784996297899,
 "conquests": 8.577315204792983,
 "changes": 2.5964846764758054,
-"changes_by_chance": 2.681167464686203,
-"share_of_chance": 0.968415703485232,
+"changes_by_chance": 2.674475129218029,
+"share_of_chance": 0.9708389687792586,
 "chance_a_copy_changes": 0.19794276640239927,
+"chance_a_birth_changes": 0.196244058281204,
 "only_nudge": 0.81
 },
 {
@@ -4755,9 +5086,10 @@
 "births": 3.997950006421511,
 "conquests": 9.210786892097207,
 "changes": 2.567001497692956,
-"changes_by_chance": 2.6196015838413516,
-"share_of_chance": 0.9799205778188363,
+"changes_by_chance": 2.6148924533913886,
+"share_of_chance": 0.9816853057813829,
 "chance_a_copy_changes": 0.19832339791211406,
+"chance_a_birth_changes": 0.19640710461162947,
 "only_nudge": 0.81
 },
 {
@@ -4770,9 +5102,10 @@
 "births": 4.444484318218709,
 "conquests": 10.295297777152845,
 "changes": 2.7247042009470057,
-"changes_by_chance": 2.9582518428402986,
-"share_of_chance": 0.921052143529113,
+"changes_by_chance": 2.9646101564562177,
+"share_of_chance": 0.9190767275128051,
 "chance_a_copy_changes": 0.2006984786952326,
+"chance_a_birth_changes": 0.20261163736612403,
 "only_nudge": 0.81
 },
 {
@@ -4785,9 +5118,10 @@
 "births": 4.493531728216784,
 "conquests": 10.642897197143988,
 "changes": 2.8777497490436224,
-"changes_by_chance": 3.0341749754657408,
-"share_of_chance": 0.9484455485636232,
+"changes_by_chance": 3.034552736308494,
+"share_of_chance": 0.9483274798988595,
 "chance_a_copy_changes": 0.20045513974449045,
+"chance_a_birth_changes": 0.2003561048418933,
 "only_nudge": 0.81
 },
 {
@@ -4800,9 +5134,10 @@
 "births": 4.917629547832474,
 "conquests": 10.960325299569112,
 "changes": 3.031369949615261,
-"changes_by_chance": 3.1884656902582504,
-"share_of_chance": 0.9507299886829689,
+"changes_by_chance": 3.1951522772740715,
+"share_of_chance": 0.9487403687067645,
 "chance_a_copy_changes": 0.2008108551070757,
+"chance_a_birth_changes": 0.2028188234606383,
 "only_nudge": 0.81
 },
 {
@@ -4815,9 +5150,10 @@
 "births": 25.851528777507482,
 "conquests": 58.49724930778635,
 "changes": 14.768020444105336,
-"changes_by_chance": 16.86433864650461,
-"share_of_chance": 0.8756952023829426,
+"changes_by_chance": 16.88345638258591,
+"share_of_chance": 0.8747036216670364,
 "chance_a_copy_changes": 0.1999357789089881,
+"chance_a_birth_changes": 0.2011642982732966,
 "only_nudge": 0.81
 },
 {
@@ -4830,9 +5166,10 @@
 "births": 4.519930681589896,
 "conquests": 17.861327360232313,
 "changes": 17.680080881137208,
-"changes_by_chance": 17.924434874669345,
-"share_of_chance": 0.9863675482523884,
+"changes_by_chance": 17.924148917722523,
+"share_of_chance": 0.9863832844892294,
 "chance_a_copy_changes": 0.8008680674328169,
+"chance_a_birth_changes": 0.800758586710911,
 "only_nudge": 0.81
 },
 {
@@ -4845,9 +5182,10 @@
 "births": 4.919194051597942,
 "conquests": 14.499992127220303,
 "changes": 15.375186756188416,
-"changes_by_chance": 15.525517360999615,
-"share_of_chance": 0.990317191928893,
+"changes_by_chance": 15.528108125204344,
+"share_of_chance": 0.9901519639235565,
 "chance_a_copy_changes": 0.7994937181216325,
+"chance_a_birth_changes": 0.8002551848882219,
 "only_nudge": 0.81
 },
 {
@@ -4860,9 +5198,10 @@
 "births": 4.785812210154638,
 "conquests": 17.23983211412513,
 "changes": 17.46112773313508,
-"changes_by_chance": 17.623690078704982,
-"share_of_chance": 0.9907759189565907,
+"changes_by_chance": 17.620725865807856,
+"share_of_chance": 0.9909425903400229,
 "chance_a_copy_changes": 0.8001441328677804,
+"chance_a_birth_changes": 0.7990608624813144,
 "only_nudge": 0.81
 },
 {
@@ -4875,9 +5214,10 @@
 "births": 4.074384610035883,
 "conquests": 17.655848280605156,
 "changes": 17.164099206683254,
-"changes_by_chance": 17.381014249248587,
-"share_of_chance": 0.9875200008782739,
+"changes_by_chance": 17.3820865507221,
+"share_of_chance": 0.9874590807379342,
 "chance_a_copy_changes": 0.7998540253443116,
+"chance_a_birth_changes": 0.8008532479002967,
 "only_nudge": 0.81
 },
 {
@@ -4890,9 +5230,10 @@
 "births": 4.503272379220986,
 "conquests": 15.97648703923829,
 "changes": 16.319951456613715,
-"changes_by_chance": 16.398159938166227,
-"share_of_chance": 0.9952306550340149,
+"changes_by_chance": 16.399432681037503,
+"share_of_chance": 0.995153416220569,
 "chance_a_copy_changes": 0.800700809179715,
+"chance_a_birth_changes": 0.8007771822821643,
 "only_nudge": 0.81
 },
 {
@@ -4905,9 +5246,10 @@
 "births": 4.936838199272807,
 "conquests": 18.41476268117993,
 "changes": 18.563999700741892,
-"changes_by_chance": 18.67889037863936,
-"share_of_chance": 0.9938491700754959,
+"changes_by_chance": 18.679208366425215,
+"share_of_chance": 0.9938322511627203,
 "chance_a_copy_changes": 0.7998976376080139,
+"chance_a_birth_changes": 0.8001579162962371,
 "only_nudge": 0.81
 },
 {
@@ -4920,9 +5262,10 @@
 "births": 4.280592414200355,
 "conquests": 15.777515329792068,
 "changes": 15.853257021842634,
-"changes_by_chance": 16.039123240588683,
-"share_of_chance": 0.9884116970760786,
+"changes_by_chance": 16.02248079590398,
+"share_of_chance": 0.9894383537595122,
 "chance_a_copy_changes": 0.7996329187828068,
+"chance_a_birth_changes": 0.7932797292448039,
 "only_nudge": 0.81
 },
 {
@@ -4935,9 +5278,10 @@
 "births": 4.5826886265839555,
 "conquests": 14.89821186426603,
 "changes": 15.494562718910803,
-"changes_by_chance": 15.580584418888492,
-"share_of_chance": 0.9944789169863613,
+"changes_by_chance": 15.577533503066926,
+"share_of_chance": 0.9946736892499838,
 "chance_a_copy_changes": 0.7997876908311584,
+"chance_a_birth_changes": 0.7987640098456812,
 "only_nudge": 0.81
 },
 {
@@ -4950,9 +5294,10 @@
 "births": 4.830002491747396,
 "conquests": 16.37393943029958,
 "changes": 16.843048001989438,
-"changes_by_chance": 16.984700028362504,
-"share_of_chance": 0.9916600218940268,
+"changes_by_chance": 16.982964201881103,
+"share_of_chance": 0.9917613793311671,
 "chance_a_copy_changes": 0.8010161549585515,
+"chance_a_birth_changes": 0.8002779353719404,
 "only_nudge": 0.81
 },
 {
@@ -4965,9 +5310,10 @@
 "births": 4.174570944853697,
 "conquests": 16.84303333236063,
 "changes": 16.674673006522912,
-"changes_by_chance": 16.797525079701295,
-"share_of_chance": 0.992686299166367,
+"changes_by_chance": 16.80040993206412,
+"share_of_chance": 0.9925158418128098,
 "chance_a_copy_changes": 0.7992121679592132,
+"chance_a_birth_changes": 0.800513166756263,
 "only_nudge": 0.81
 },
 {
@@ -4980,9 +5326,10 @@
 "births": 6.679441253884554,
 "conquests": 20.06127051672626,
 "changes": 5.197773785120648,
-"changes_by_chance": 5.3430380334177805,
-"share_of_chance": 0.9728124248061526,
+"changes_by_chance": 5.338739808039272,
+"share_of_chance": 0.973595637175209,
 "chance_a_copy_changes": 0.1998091179940097,
+"chance_a_birth_changes": 0.19909536538866207,
 "only_nudge": 0.81
 },
 {
@@ -4995,9 +5342,10 @@
 "births": 6.592583280227751,
 "conquests": 20.12234705125269,
 "changes": 5.097098824024344,
-"changes_by_chance": 5.35473098351396,
-"share_of_chance": 0.9518870023008048,
+"changes_by_chance": 5.349573976824566,
+"share_of_chance": 0.9528046244628086,
 "chance_a_copy_changes": 0.2004396386991147,
+"chance_a_birth_changes": 0.19919162993149908,
 "only_nudge": 0.81
 },
 {
@@ -5010,9 +5358,10 @@
 "births": 6.5181761236482245,
 "conquests": 19.371997675666517,
 "changes": 5.077018582793186,
-"changes_by_chance": 5.184359343984181,
-"share_of_chance": 0.9792952698551748,
+"changes_by_chance": 5.185645885666759,
+"share_of_chance": 0.9790523099207716,
 "chance_a_copy_changes": 0.20024428511644055,
+"chance_a_birth_changes": 0.20069913640070053,
 "only_nudge": 0.81
 },
 {
@@ -5025,9 +5374,10 @@
 "births": 6.24009846825412,
 "conquests": 19.736802060183027,
 "changes": 5.016722043245467,
-"changes_by_chance": 5.19876678230095,
-"share_of_chance": 0.9649830918218434,
+"changes_by_chance": 5.199281519730254,
+"share_of_chance": 0.9648875569072362,
 "chance_a_copy_changes": 0.20013037262123753,
+"chance_a_birth_changes": 0.20055854168314122,
 "only_nudge": 0.81
 },
 {
@@ -5040,9 +5390,10 @@
 "births": 5.719626887222655,
 "conquests": 21.471023928654656,
 "changes": 5.1795928493527565,
-"changes_by_chance": 5.414315347720406,
-"share_of_chance": 0.9566477969432507,
+"changes_by_chance": 5.407022650589957,
+"share_of_chance": 0.9579380712946736,
 "chance_a_copy_changes": 0.1991241542684536,
+"chance_a_birth_changes": 0.19714043556120378,
 "only_nudge": 0.81
 },
 {
@@ -5055,9 +5406,10 @@
 "births": 7.209637120321299,
 "conquests": 23.488340943507225,
 "changes": 5.883763573897032,
-"changes_by_chance": 6.145665854768224,
-"share_of_chance": 0.9573842302753914,
+"changes_by_chance": 6.141854823015437,
+"share_of_chance": 0.9579782888792395,
 "chance_a_copy_changes": 0.20019774077595268,
+"chance_a_birth_changes": 0.1992878400854409,
 "only_nudge": 0.81
 },
 {
@@ -5070,9 +5422,10 @@
 "births": 6.272643478095185,
 "conquests": 20.550125456225192,
 "changes": 5.190727956600757,
-"changes_by_chance": 5.38002958953642,
-"share_of_chance": 0.96481401639429,
+"changes_by_chance": 5.384205087486757,
+"share_of_chance": 0.9640657947195114,
 "chance_a_copy_changes": 0.20057696514145273,
+"chance_a_birth_changes": 0.20178757645373507,
 "only_nudge": 0.81
 },
 {
@@ -5085,9 +5438,10 @@
 "births": 5.369027987302787,
 "conquests": 15.853465957132098,
 "changes": 4.108083239273961,
-"changes_by_chance": 4.25443845165894,
-"share_of_chance": 0.9655994054096821,
+"changes_by_chance": 4.255614709160602,
+"share_of_chance": 0.9653325124642826,
 "chance_a_copy_changes": 0.2004683550763632,
+"chance_a_birth_changes": 0.2013283791217138,
 "only_nudge": 0.81
 },
 {
@@ -5100,9 +5454,10 @@
 "births": 6.723121169567886,
 "conquests": 22.941851453969733,
 "changes": 5.763494993766908,
-"changes_by_chance": 5.936479682129313,
-"share_of_chance": 0.9708607293168806,
+"changes_by_chance": 5.94772916902167,
+"share_of_chance": 0.9690244511780508,
 "chance_a_copy_changes": 0.2001174839250997,
+"chance_a_birth_changes": 0.20310973634427237,
 "only_nudge": 0.81
 },
 {
@@ -5115,9 +5470,10 @@
 "births": 6.82929325071729,
 "conquests": 25.161655152703727,
 "changes": 6.192015647648952,
-"changes_by_chance": 6.383226233358329,
-"share_of_chance": 0.9700448364637113,
+"changes_by_chance": 6.383943290371137,
+"share_of_chance": 0.9699358791279257,
 "chance_a_copy_changes": 0.1995322599650008,
+"chance_a_birth_changes": 0.19959940386062414,
 "only_nudge": 0.81
 },
 {
@@ -5130,9 +5486,10 @@
 "births": 40.646655429958656,
 "conquests": 101.04895467506876,
 "changes": 26.95255221897255,
-"changes_by_chance": 28.427998163273454,
-"share_of_chance": 0.9480988448139464,
+"changes_by_chance": 28.48298526097225,
+"share_of_chance": 0.9462685168714841,
 "chance_a_copy_changes": 0.20062723285641731,
+"chance_a_birth_changes": 0.20279306326620064,
 "only_nudge": 0.81
 },
 {
@@ -5145,9 +5502,10 @@
 "births": 38.0858803580536,
 "conquests": 90.41167851798025,
 "changes": 23.84885261375853,
-"changes_by_chance": 25.629438785809818,
-"share_of_chance": 0.9305257447526655,
+"changes_by_chance": 25.64451416294524,
+"share_of_chance": 0.9299787261409175,
 "chance_a_copy_changes": 0.19945467454782892,
+"chance_a_birth_changes": 0.20008403798044655,
 "only_nudge": 0.81
 },
 {
@@ -5160,9 +5518,10 @@
 "births": 5.376571737876043,
 "conquests": 23.903951326881575,
 "changes": 5.416369173994749,
-"changes_by_chance": 5.824279893466533,
-"share_of_chance": 0.9299637505523448,
+"changes_by_chance": 5.807157269785783,
+"share_of_chance": 0.9327057839772522,
 "chance_a_copy_changes": 0.1989131095979875,
+"chance_a_birth_changes": 0.19338380119979567,
 "only_nudge": 0.81
 },
 {
@@ -5175,9 +5534,10 @@
 "births": 6.647170558789343,
 "conquests": 24.56051136693508,
 "changes": 5.943889250633225,
-"changes_by_chance": 6.280873505369575,
-"share_of_chance": 0.946347549517076,
+"changes_by_chance": 6.268009161956998,
+"share_of_chance": 0.9482898153227051,
 "chance_a_copy_changes": 0.20126049478196795,
+"chance_a_birth_changes": 0.19809813822722544,
 "only_nudge": 0.81
 },
 {
@@ -5190,9 +5550,10 @@
 "births": 7.170645055083144,
 "conquests": 25.643969680271248,
 "changes": 6.388418723635966,
-"changes_by_chance": 6.533584566667793,
-"share_of_chance": 0.9777815926999069,
+"changes_by_chance": 6.500582493796232,
+"share_of_chance": 0.9827455816048318,
 "chance_a_copy_changes": 0.19910593555220152,
+"chance_a_birth_changes": 0.19103700953393868,
 "only_nudge": 0.81
 },
 {
@@ -5205,9 +5566,10 @@
 "births": 6.8381093842523235,
 "conquests": 20.771568259513863,
 "changes": 5.350086727380379,
-"changes_by_chance": 5.502834229846271,
-"share_of_chance": 0.9722420309088324,
+"changes_by_chance": 5.5160471193737655,
+"share_of_chance": 0.9699131663668189,
 "chance_a_copy_changes": 0.19930816653662453,
+"chance_a_birth_changes": 0.20224823421377575,
 "only_nudge": 0.81
 },
 {
@@ -5220,9 +5582,10 @@
 "births": 6.575142035315009,
 "conquests": 21.347471507865137,
 "changes": 5.35804666676114,
-"changes_by_chance": 5.573431995288403,
-"share_of_chance": 0.961354991195848,
+"changes_by_chance": 5.562360828193918,
+"share_of_chance": 0.9632684452261401,
 "chance_a_copy_changes": 0.1996028053272852,
+"chance_a_birth_changes": 0.19718825295607104,
 "only_nudge": 0.81
 },
 {
@@ -5235,9 +5598,10 @@
 "births": 6.907871835444524,
 "conquests": 28.9257788161401,
 "changes": 6.783154767356036,
-"changes_by_chance": 7.196416225259677,
-"share_of_chance": 0.9425739916969952,
+"changes_by_chance": 7.206800519940105,
+"share_of_chance": 0.9412158347644137,
 "chance_a_copy_changes": 0.20082844182501508,
+"chance_a_birth_changes": 0.20257242926491456,
 "only_nudge": 0.81
 },
 {
@@ -5250,9 +5614,10 @@
 "births": 4.587072562575007,
 "conquests": 12.372222104130426,
 "changes": 3.3415501174978592,
-"changes_by_chance": 3.427525210925676,
-"share_of_chance": 0.9749162768653721,
+"changes_by_chance": 3.42477339649787,
+"share_of_chance": 0.9756996246568856,
 "chance_a_copy_changes": 0.20210305194204864,
+"chance_a_birth_changes": 0.20049851232892424,
 "only_nudge": 0.81
 },
 {
@@ -5265,9 +5630,10 @@
 "births": 5.7548248638527255,
 "conquests": 28.920653530142758,
 "changes": 6.561710845477954,
-"changes_by_chance": 6.894130924425102,
-"share_of_chance": 0.9517821633225121,
+"changes_by_chance": 6.896554061129088,
+"share_of_chance": 0.9514477501831815,
 "chance_a_copy_changes": 0.19881862468028455,
+"chance_a_birth_changes": 0.1993236707389493,
 "only_nudge": 0.81
 },
 {
@@ -5280,9 +5646,10 @@
 "births": 7.864551410062917,
 "conquests": 33.620338610140976,
 "changes": 8.129963449625809,
-"changes_by_chance": 8.36712425929837,
-"share_of_chance": 0.9716556367130553,
+"changes_by_chance": 8.370681155910544,
+"share_of_chance": 0.9712427576918559,
 "chance_a_copy_changes": 0.20169088685599573,
+"chance_a_birth_changes": 0.2012571554898162,
 "only_nudge": 0.81
 },
 {
@@ -5295,9 +5662,10 @@
 "births": 6.056611865209819,
 "conquests": 21.636765858985946,
 "changes": 5.39483273233669,
-"changes_by_chance": 5.580440096390279,
-"share_of_chance": 0.9667396547857131,
+"changes_by_chance": 5.575585190008775,
+"share_of_chance": 0.9675814373716348,
 "chance_a_copy_changes": 0.20150810608828829,
+"chance_a_birth_changes": 0.2005284440752808,
 "only_nudge": 0.81
 },
 {
@@ -5310,9 +5678,10 @@
 "births": 3.9053871108537725,
 "conquests": 21.275214172500363,
 "changes": 4.5140653746996,
-"changes_by_chance": 5.015980613166359,
-"share_of_chance": 0.8999367666714478,
+"changes_by_chance": 5.004175909123342,
+"share_of_chance": 0.902059691081163,
 "chance_a_copy_changes": 0.19920019211305406,
+"chance_a_birth_changes": 0.19432932294281813,
 "only_nudge": 0.81
 },
 {
@@ -5325,9 +5694,10 @@
 "births": 5.562693154499616,
 "conquests": 32.952590580685126,
 "changes": 7.311992822460422,
-"changes_by_chance": 7.624621939019397,
-"share_of_chance": 0.9589974271433604,
+"changes_by_chance": 7.637817034072627,
+"share_of_chance": 0.9573406628937706,
 "chance_a_copy_changes": 0.19796354069317423,
+"chance_a_birth_changes": 0.20407252717789937,
 "only_nudge": 0.81
 },
 {
@@ -5340,9 +5710,10 @@
 "births": 3.518129702672709,
 "conquests": 24.692981227161187,
 "changes": 5.104113638093016,
-"changes_by_chance": 5.624657491738523,
-"share_of_chance": 0.9074532352574214,
+"changes_by_chance": 5.631566742869048,
+"share_of_chance": 0.9063398999143678,
 "chance_a_copy_changes": 0.19937738381618708,
+"chance_a_birth_changes": 0.21029592753592535,
 "only_nudge": 0.81
 },
 {
@@ -5355,9 +5726,10 @@
 "births": 5.461282058312815,
 "conquests": 19.401112367651486,
 "changes": 5.214775774356273,
-"changes_by_chance": 4.9858322891399505,
-"share_of_chance": 1.045918809927683,
+"changes_by_chance": 4.980660829679901,
+"share_of_chance": 1.0470047956851978,
 "chance_a_copy_changes": 0.20053709243439338,
+"chance_a_birth_changes": 0.20144061982148784,
 "only_nudge": 0.81
 },
 {
@@ -5370,9 +5742,10 @@
 "births": 5.923001554740046,
 "conquests": 33.19716930469614,
 "changes": 7.275670596708867,
-"changes_by_chance": 7.766535668351091,
-"share_of_chance": 0.9367974226085748,
+"changes_by_chance": 7.775524093059646,
+"share_of_chance": 0.9357144945641743,
 "chance_a_copy_changes": 0.19853020827176993,
+"chance_a_birth_changes": 0.2026821409525454,
 "only_nudge": 0.81
 },
 {
@@ -5385,9 +5758,10 @@
 "births": 3.909908660859399,
 "conquests": 9.694416956763478,
 "changes": 2.622651960930259,
-"changes_by_chance": 2.6997253794058125,
-"share_of_chance": 0.9714513857359386,
+"changes_by_chance": 2.695803342904734,
+"share_of_chance": 0.9728647187240097,
 "chance_a_copy_changes": 0.1984461012833022,
+"chance_a_birth_changes": 0.19773966692288736,
 "only_nudge": 0.81
 },
 {
@@ -5400,9 +5774,10 @@
 "births": 5.435000414506088,
 "conquests": 23.46247080046087,
 "changes": 5.546863347816184,
-"changes_by_chance": 5.8168910178175715,
-"share_of_chance": 0.9535786953590376,
+"changes_by_chance": 5.8139951090797215,
+"share_of_chance": 0.9540536659815283,
 "chance_a_copy_changes": 0.2012941192862859,
+"chance_a_birth_changes": 0.2000115988428723,
 "only_nudge": 0.81
 },
 {
@@ -5415,9 +5790,10 @@
 "births": 5.24367727073173,
 "conquests": 23.100738720378143,
 "changes": 5.465024632735544,
-"changes_by_chance": 5.635813359805458,
-"share_of_chance": 0.9696958156407419,
+"changes_by_chance": 5.635585335107959,
+"share_of_chance": 0.9697350510673888,
 "chance_a_copy_changes": 0.19883328559576288,
+"chance_a_birth_changes": 0.19844770941328937,
 "only_nudge": 0.81
 },
 {
@@ -5430,9 +5806,10 @@
 "births": 5.248760401964411,
 "conquests": 20.745441813191967,
 "changes": 5.159559043484633,
-"changes_by_chance": 5.2498373050003595,
-"share_of_chance": 0.9828036077556653,
+"changes_by_chance": 5.246783720442991,
+"share_of_chance": 0.9833755912944332,
 "chance_a_copy_changes": 0.20196185524552662,
+"chance_a_birth_changes": 0.1996329842391112,
 "only_nudge": 0.81
 },
 {
@@ -5445,9 +5822,10 @@
 "births": 5.687720470233778,
 "conquests": 23.6859512457157,
 "changes": 5.695635363285249,
-"changes_by_chance": 5.878061253662451,
-"share_of_chance": 0.968964955874943,
+"changes_by_chance": 5.871960102282633,
+"share_of_chance": 0.9699717409645137,
 "chance_a_copy_changes": 0.20011326164821097,
+"chance_a_birth_changes": 0.19846090809717168,
 "only_nudge": 0.81
 },
 {
@@ -5460,9 +5838,10 @@
 "births": 10.459199653471945,
 "conquests": 35.7352688554208,
 "changes": 8.790175596428094,
-"changes_by_chance": 9.03336014110821,
-"share_of_chance": 0.9730792815872077,
+"changes_by_chance": 9.034256162500053,
+"share_of_chance": 0.9729827711676913,
 "chance_a_copy_changes": 0.19555068891785662,
+"chance_a_birth_changes": 0.19850573646306338,
 "only_nudge": 0.81
 },
 {
@@ -5475,9 +5854,10 @@
 "births": 4.290898621179727,
 "conquests": 3.2652718021645257,
 "changes": 1.539449426389559,
-"changes_by_chance": 1.5175699357148869,
-"share_of_chance": 1.014417451321191,
+"changes_by_chance": 1.524929958657445,
+"share_of_chance": 1.0095213997532695,
 "chance_a_copy_changes": 0.2008385002840145,
+"chance_a_birth_changes": 0.20474797968360853,
 "only_nudge": 0.81
 },
 {
@@ -5490,9 +5870,10 @@
 "births": 3.7391206473614345,
 "conquests": 1.261863334487915,
 "changes": 0.9466342770626058,
-"changes_by_chance": 1.002551468835084,
-"share_of_chance": 0.9442251161055589,
+"changes_by_chance": 1.0014985101086906,
+"share_of_chance": 0.9452178585466587,
 "chance_a_copy_changes": 0.20047084183307928,
+"chance_a_birth_changes": 0.20050796262328718,
 "only_nudge": 0.81
 },
 {
@@ -5505,9 +5886,10 @@
 "births": 2.407222593857059,
 "conquests": 1.7386576082341028,
 "changes": 0.8078219276252744,
-"changes_by_chance": 0.838354354623254,
-"share_of_chance": 0.9635805231646939,
+"changes_by_chance": 0.8382639287842317,
+"share_of_chance": 0.9636844672499405,
 "chance_a_copy_changes": 0.2022138397053519,
+"chance_a_birth_changes": 0.20192703297362957,
 "only_nudge": 0.81
 },
 {
@@ -5520,9 +5902,10 @@
 "births": 3.048838789272759,
 "conquests": 1.3221427998367474,
 "changes": 0.8175261877628074,
-"changes_by_chance": 0.8586639587440905,
-"share_of_chance": 0.9520909541359432,
+"changes_by_chance": 0.8618446738031278,
+"share_of_chance": 0.9485771770860371,
 "chance_a_copy_changes": 0.19644648261239298,
+"chance_a_birth_changes": 0.19687183856577417,
 "only_nudge": 0.81
 },
 {
@@ -5535,9 +5918,10 @@
 "births": 4.215711979674659,
 "conquests": 2.964843606924312,
 "changes": 1.4764255233865828,
-"changes_by_chance": 1.4199661191568484,
-"share_of_chance": 1.039761092513432,
+"changes_by_chance": 1.42198894434478,
+"share_of_chance": 1.0382819987864857,
 "chance_a_copy_changes": 0.1977515669966991,
+"chance_a_birth_changes": 0.19910918587782714,
 "only_nudge": 0.81
 },
 {
@@ -5550,9 +5934,10 @@
 "births": 1.8075610686589858,
 "conquests": 0.8518720355033598,
 "changes": 0.5167979654246946,
-"changes_by_chance": 0.5369680013555478,
-"share_of_chance": 0.9624371733884794,
+"changes_by_chance": 0.5366418511791486,
+"share_of_chance": 0.9630221055050932,
 "chance_a_copy_changes": 0.20191070063583316,
+"chance_a_birth_changes": 0.20113080828956015,
 "only_nudge": 0.81
 },
 {
@@ -5565,9 +5950,10 @@
 "births": 12.324890422100747,
 "conquests": 15.885846652320694,
 "changes": 5.248833657986051,
-"changes_by_chance": 5.656815574053765,
-"share_of_chance": 0.9278778120434024,
+"changes_by_chance": 5.6697296338397845,
+"share_of_chance": 0.9257643656689349,
 "chance_a_copy_changes": 0.20051994951889354,
+"chance_a_birth_changes": 0.20443007643138772,
 "only_nudge": 0.81
 },
 {
@@ -5580,9 +5966,10 @@
 "births": 4.583970469336543,
 "conquests": 5.615902879620463,
 "changes": 2.1245127337819003,
-"changes_by_chance": 2.0200094153826633,
-"share_of_chance": 1.0517340749025372,
+"changes_by_chance": 2.020549935842042,
+"share_of_chance": 1.0514527238825864,
 "chance_a_copy_changes": 0.19804259781217975,
+"chance_a_birth_changes": 0.19996013173079627,
 "only_nudge": 0.81
 },
 {
@@ -5595,9 +5982,10 @@
 "births": 2.7663609298705256,
 "conquests": 1.844634389433462,
 "changes": 0.9181629578839678,
-"changes_by_chance": 0.9321147314136207,
-"share_of_chance": 0.9850321284929229,
+"changes_by_chance": 0.93397785074077,
+"share_of_chance": 0.9830671649822758,
 "chance_a_copy_changes": 0.20215043973506347,
+"chance_a_birth_changes": 0.20487173091409872,
 "only_nudge": 0.81
 },
 {
@@ -5610,9 +5998,10 @@
 "births": 6.163331644584443,
 "conquests": 23.264689432432327,
 "changes": 5.767116477892143,
-"changes_by_chance": 5.882508132375909,
-"share_of_chance": 0.9803839362586381,
+"changes_by_chance": 5.880730822509918,
+"share_of_chance": 0.9806802337929007,
 "chance_a_copy_changes": 0.19989479132764848,
+"chance_a_birth_changes": 0.2000531612106411,
 "only_nudge": 0.81
 },
 {
@@ -5625,9 +6014,10 @@
 "births": 7.462419962945126,
 "conquests": 19.847055896844893,
 "changes": 5.656552977456116,
-"changes_by_chance": 5.54234077015206,
-"share_of_chance": 1.020607214900812,
+"changes_by_chance": 5.540209319066158,
+"share_of_chance": 1.0209998669165028,
 "chance_a_copy_changes": 0.20294570275193394,
+"chance_a_birth_changes": 0.20233629952794002,
 "only_nudge": 0.81
 },
 {
@@ -5640,9 +6030,10 @@
 "births": 7.9830498982391,
 "conquests": 18.844378655394262,
 "changes": 5.293737300589857,
-"changes_by_chance": 5.409285098603944,
-"share_of_chance": 0.978638989088612,
+"changes_by_chance": 5.425500263941155,
+"share_of_chance": 0.9757141356665269,
 "chance_a_copy_changes": 0.20163263459223116,
+"chance_a_birth_changes": 0.20497705432845226,
 "only_nudge": 0.81
 },
 {
@@ -5655,9 +6046,10 @@
 "births": 6.130992083089618,
 "conquests": 17.540022340903747,
 "changes": 4.608007184382161,
-"changes_by_chance": 4.734990382167874,
-"share_of_chance": 0.9731819523300541,
+"changes_by_chance": 4.716433064313106,
+"share_of_chance": 0.9770110423592461,
 "chance_a_copy_changes": 0.20003326842504915,
+"chance_a_birth_changes": 0.19533687817109796,
 "only_nudge": 0.81
 },
 {
@@ -5670,9 +6062,10 @@
 "births": 8.467596111441257,
 "conquests": 16.574949064547795,
 "changes": 4.916493159005862,
-"changes_by_chance": 5.063226112308191,
-"share_of_chance": 0.9710198695362159,
+"changes_by_chance": 5.083050942647864,
+"share_of_chance": 0.9672327140685238,
 "chance_a_copy_changes": 0.20218496469611424,
+"chance_a_birth_changes": 0.20561029807193698,
 "only_nudge": 0.81
 },
 {
@@ -5685,9 +6078,10 @@
 "births": 6.50501077443168,
 "conquests": 13.896227709328523,
 "changes": 3.9697977945260616,
-"changes_by_chance": 4.085065833924627,
-"share_of_chance": 0.9717830644389335,
+"changes_by_chance": 4.0803136602889785,
+"share_of_chance": 0.9729148602377079,
 "chance_a_copy_changes": 0.20023616885692613,
+"chance_a_birth_changes": 0.19895521469680177,
 "only_nudge": 0.81
 },
 {
@@ -5700,9 +6094,10 @@
 "births": 6.563956625393968,
 "conquests": 29.054532759765706,
 "changes": 6.95967498726886,
-"changes_by_chance": 7.136201171766657,
-"share_of_chance": 0.975263283608624,
+"changes_by_chance": 7.118494373875147,
+"share_of_chance": 0.9776891884344036,
 "chance_a_copy_changes": 0.20035103382963598,
+"chance_a_birth_changes": 0.1953137399916237,
 "only_nudge": 0.81
 },
 {
@@ -5715,9 +6110,10 @@
 "births": 8.32917370076373,
 "conquests": 20.92019319292859,
 "changes": 5.628147720841319,
-"changes_by_chance": 5.786558834618815,
-"share_of_chance": 0.9726242973924707,
+"changes_by_chance": 5.768734986303808,
+"share_of_chance": 0.9756294463524027,
 "chance_a_copy_changes": 0.19783535334799662,
+"chance_a_birth_changes": 0.19391603784715983,
 "only_nudge": 0.81
 },
 {
@@ -5730,9 +6126,10 @@
 "births": 6.782467251416593,
 "conquests": 18.30318892039601,
 "changes": 4.847852283191035,
-"changes_by_chance": 5.027239022777211,
-"share_of_chance": 0.9643170458429731,
+"changes_by_chance": 5.026372576774596,
+"share_of_chance": 0.964483274795734,
 "chance_a_copy_changes": 0.20040293099552436,
+"chance_a_birth_changes": 0.20028697399572612,
 "only_nudge": 0.81
 },
 {
@@ -5745,9 +6142,10 @@
 "births": 7.404183162332107,
 "conquests": 18.34191477280897,
 "changes": 5.0899379031006315,
-"changes_by_chance": 5.182312445759839,
-"share_of_chance": 0.9821750340941352,
+"changes_by_chance": 5.179068208378212,
+"share_of_chance": 0.9827902816314731,
 "chance_a_copy_changes": 0.20128535434049036,
+"chance_a_birth_changes": 0.2011434694972079,
 "only_nudge": 0.81
 },
 {
@@ -5760,9 +6158,10 @@
 "births": 15.455941184336226,
 "conquests": 40.07107411476124,
 "changes": 9.999780808910618,
-"changes_by_chance": 11.011084458763015,
-"share_of_chance": 0.9081558538907069,
+"changes_by_chance": 10.994440646771045,
+"share_of_chance": 0.9095306555543098,
 "chance_a_copy_changes": 0.19830139256453047,
+"chance_a_birth_changes": 0.19608742649604247,
 "only_nudge": 0.81
 },
 {
@@ -5775,9 +6174,10 @@
 "births": 22.81938230186929,
 "conquests": 46.2717717555192,
 "changes": 13.135635503120472,
-"changes_by_chance": 13.861011091660739,
-"share_of_chance": 0.947667916594001,
+"changes_by_chance": 13.883506957427882,
+"share_of_chance": 0.9461323816381071,
 "chance_a_copy_changes": 0.20061918607044119,
+"chance_a_birth_changes": 0.20252054670680547,
 "only_nudge": 0.81
 },
 {
@@ -5790,9 +6190,10 @@
 "births": 20.715850769722223,
 "conquests": 34.36093991645551,
 "changes": 11.179733227464675,
-"changes_by_chance": 10.996794308120794,
-"share_of_chance": 1.016635658921872,
+"changes_by_chance": 11.002096174350896,
+"share_of_chance": 1.016145746255873,
 "chance_a_copy_changes": 0.1996629464265533,
+"chance_a_birth_changes": 0.19984321478305903,
 "only_nudge": 0.81
 },
 {
@@ -5805,9 +6206,10 @@
 "births": 13.50303209435214,
 "conquests": 44.23702991381342,
 "changes": 11.717956789569737,
-"changes_by_chance": 11.458186638569435,
-"share_of_chance": 1.0226711397880262,
+"changes_by_chance": 11.47119323528198,
+"share_of_chance": 1.0215115855191756,
 "chance_a_copy_changes": 0.1984443078178376,
+"chance_a_birth_changes": 0.20079855368879895,
 "only_nudge": 0.81
 },
 {
@@ -5820,9 +6222,10 @@
 "births": 15.510241473619482,
 "conquests": 41.61360644881424,
 "changes": 10.72901840025378,
-"changes_by_chance": 11.419003951308843,
-"share_of_chance": 0.9395756798055949,
+"changes_by_chance": 11.409432403347916,
+"share_of_chance": 0.9403639042644681,
 "chance_a_copy_changes": 0.19989906784315842,
+"chance_a_birth_changes": 0.19847556648558884,
 "only_nudge": 0.81
 },
 {
@@ -5835,9 +6238,10 @@
 "births": 23.050864897257966,
 "conquests": 46.529873231350436,
 "changes": 15.404666381462077,
-"changes_by_chance": 13.94276043543487,
-"share_of_chance": 1.1048505389443428,
+"changes_by_chance": 13.997327544142692,
+"share_of_chance": 1.10054339536466,
 "chance_a_copy_changes": 0.20038247380566732,
+"chance_a_birth_changes": 0.20399121237690243,
 "only_nudge": 0.81
 },
 {
@@ -5850,9 +6254,10 @@
 "births": 11.24260383474984,
 "conquests": 43.68382089487274,
 "changes": 10.495553597912041,
-"changes_by_chance": 11.114077281786988,
-"share_of_chance": 0.9443477251243751,
+"changes_by_chance": 11.127560880393101,
+"share_of_chance": 0.943203430718167,
 "chance_a_copy_changes": 0.20234481556912653,
+"chance_a_birth_changes": 0.2043727784920772,
 "only_nudge": 0.81
 },
 {
@@ -5865,9 +6270,10 @@
 "births": 19.1925238559484,
 "conquests": 30.90294536907071,
 "changes": 9.259418734656943,
-"changes_by_chance": 9.971411421236901,
-"share_of_chance": 0.9285965991671379,
+"changes_by_chance": 9.955383187940335,
+"share_of_chance": 0.9300916458819524,
 "chance_a_copy_changes": 0.19904816893614186,
+"chance_a_birth_changes": 0.19745381594800493,
 "only_nudge": 0.81
 },
 {
@@ -5880,9 +6286,10 @@
 "births": 16.025316635824517,
 "conquests": 34.90478939579974,
 "changes": 11.139800533031142,
-"changes_by_chance": 10.187948358705349,
-"share_of_chance": 1.0934292303820385,
+"changes_by_chance": 10.211397049770452,
+"share_of_chance": 1.0909183609975834,
 "chance_a_copy_changes": 0.2000378391590094,
+"chance_a_birth_changes": 0.20326237177980477,
 "only_nudge": 0.81
 },
 {
@@ -5895,9 +6302,10 @@
 "births": 14.439151181030244,
 "conquests": 46.82480699488453,
 "changes": 12.132510194338426,
-"changes_by_chance": 12.198867464662682,
-"share_of_chance": 0.9945603745170216,
+"changes_by_chance": 12.209411936152533,
+"share_of_chance": 0.9937014376928017,
 "chance_a_copy_changes": 0.19911980596543508,
+"chance_a_birth_changes": 0.19962071678171192,
 "only_nudge": 0.81
 },
 {
@@ -5910,9 +6318,10 @@
 "births": 5.391988005736746,
 "conquests": 28.66029049609749,
 "changes": 6.551126936214249,
-"changes_by_chance": 6.840784868889327,
-"share_of_chance": 0.9576572077288397,
+"changes_by_chance": 6.821993659764284,
+"share_of_chance": 0.960295078380446,
 "chance_a_copy_changes": 0.2008906648793221,
+"chance_a_birth_changes": 0.19491439033153746,
 "only_nudge": 0.81
 },
 {
@@ -5925,9 +6334,10 @@
 "births": 7.695593582893404,
 "conquests": 29.879188550539894,
 "changes": 7.1609854996836635,
-"changes_by_chance": 7.517675765123091,
-"share_of_chance": 0.952553119264038,
+"changes_by_chance": 7.496159646153785,
+"share_of_chance": 0.9552872187504575,
 "chance_a_copy_changes": 0.2000723713693608,
+"chance_a_birth_changes": 0.19507952098333745,
 "only_nudge": 0.81
 },
 {
@@ -5940,9 +6350,10 @@
 "births": 7.530583913957246,
 "conquests": 31.471219292143616,
 "changes": 7.5164483919819745,
-"changes_by_chance": 7.784828065070374,
-"share_of_chance": 0.9655252921650783,
+"changes_by_chance": 7.812011357129203,
+"share_of_chance": 0.9621655740582739,
 "chance_a_copy_changes": 0.19960174723030835,
+"chance_a_birth_changes": 0.20543763198440224,
 "only_nudge": 0.81
 },
 {
@@ -5955,9 +6366,10 @@
 "births": 3.536524730830938,
 "conquests": 28.454094033459782,
 "changes": 6.185289490300465,
-"changes_by_chance": 6.376363650671821,
-"share_of_chance": 0.9700339925952586,
+"changes_by_chance": 6.3769270571406595,
+"share_of_chance": 0.9699482893370083,
 "chance_a_copy_changes": 0.19931979739602246,
+"chance_a_birth_changes": 0.19837348924635279,
 "only_nudge": 0.81
 },
 {
@@ -5970,9 +6382,10 @@
 "births": 6.175796386090033,
 "conquests": 19.56858761857898,
 "changes": 4.969125298441819,
-"changes_by_chance": 5.1215573386267,
-"share_of_chance": 0.9702371700429396,
+"changes_by_chance": 5.135109099105174,
+"share_of_chance": 0.9676766749332981,
 "chance_a_copy_changes": 0.19893881856710388,
+"chance_a_birth_changes": 0.20215814917350206,
 "only_nudge": 0.81
 },
 {
@@ -5985,9 +6398,10 @@
 "births": 5.849430601017328,
 "conquests": 20.564718068020433,
 "changes": 4.859718591865425,
-"changes_by_chance": 5.267258401587164,
-"share_of_chance": 0.9226277166126999,
+"changes_by_chance": 5.2494246033858065,
+"share_of_chance": 0.9257621470991265,
 "chance_a_copy_changes": 0.1994104927470693,
+"chance_a_birth_changes": 0.19423333163116618,
 "only_nudge": 0.81
 },
 {
@@ -6000,9 +6414,10 @@
 "births": 4.464473584191898,
 "conquests": 17.44124774783115,
 "changes": 4.182627240506027,
-"changes_by_chance": 4.3777409196949,
-"share_of_chance": 0.9554305102179342,
+"changes_by_chance": 4.38384732222181,
+"share_of_chance": 0.9540996602012586,
 "chance_a_copy_changes": 0.1998446366290283,
+"chance_a_birth_changes": 0.20825865846353664,
 "only_nudge": 0.81
 },
 {
@@ -6015,9 +6430,10 @@
 "births": 5.070892891778273,
 "conquests": 24.423045500525305,
 "changes": 5.697974768612845,
-"changes_by_chance": 5.863962978435697,
-"share_of_chance": 0.971693509929503,
+"changes_by_chance": 5.858766110497429,
+"share_of_chance": 0.9725554256899781,
 "chance_a_copy_changes": 0.19881925907751585,
+"chance_a_birth_changes": 0.19664266227069638,
 "only_nudge": 0.81
 },
 {
@@ -6030,9 +6446,10 @@
 "births": 7.782061609523825,
 "conquests": 23.438806949716348,
 "changes": 6.201416764980699,
-"changes_by_chance": 6.28415315660785,
-"share_of_chance": 0.9868341223446866,
+"changes_by_chance": 6.302261270135429,
+"share_of_chance": 0.9839986790721288,
 "chance_a_copy_changes": 0.20128053595574882,
+"chance_a_birth_changes": 0.20517423007828864,
 "only_nudge": 0.81
 },
 {
@@ -6045,9 +6462,10 @@
 "births": 5.852840709215668,
 "conquests": 25.105784762788627,
 "changes": 6.235439251062187,
-"changes_by_chance": 6.156385335088717,
-"share_of_chance": 1.0128409629466981,
+"changes_by_chance": 6.158027529216857,
+"share_of_chance": 1.0125708632314567,
 "chance_a_copy_changes": 0.19885848422617797,
+"chance_a_birth_changes": 0.1996272655410859,
 "only_nudge": 0.81
 }
 ]

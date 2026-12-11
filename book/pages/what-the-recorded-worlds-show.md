@@ -14,7 +14,7 @@ On 10 December 2026 the author asked for more observations of the worlds
 already played, not only tests of one thesis at a time. So every run the lab
 ever recorded is read here the same way: 790 runs from Experiment 1 on, 689
 with statistics worth reading, 453 with three kept worlds or more, and
-403 that kept every [frame](runs-and-records.md#what-a-run-records "A whole world as a run records it after one phase: every agent, its tokens and connections.") as well. Nothing is played; the readings are
+404 that kept every [frame](runs-and-records.md#what-a-run-records "A whole world as a run records it after one phase: every agent, its tokens and connections.") as well. Nothing is played; the readings are
 continuous, and no world passes or fails.
 
 Three things hold almost everywhere. **What a world's brains are like
@@ -23,10 +23,10 @@ does not last**: the average brain is half replaced within 500 to 1,000
 exception is the worlds of equals of Experiments 49 to 78, where a change
 alters only a few numbers of a brain. **Old bodies keep their brains
 longer**: the older a world's [agents](the-world.md#agents-and-tokens "One member of a world: it lives on a node of the network, holds tokens and has a brain that takes all its decisions."), the more of its average brain lasts.
-And **the lines of descent that last change at about the rate of chance**:
-0.97 of it in the median run, with 289 of 403 runs within a tenth of 1.
-Changed brains are favoured, above 1.1, in 24 runs, and all but one of them
-mix brains at birth, where a mix with a stranger counts as a change.
+And **the lines of descent that last change at about the rate of chance,
+or a little less**: 0.96 of it in the median run, with 320 of 404 runs
+within a tenth of 1 and only two above 1.1, the highest at 1.14. No world
+favours changed brains.
 
 Six of the evolution tests, run on every world they apply to, agree:
 **selection is there, but it holds still**. Changes that alter behaviour
@@ -158,39 +158,39 @@ longest, the head-count worlds of Experiments 67 to 73 with median ages of
 Between two kept worlds, every living agent's line of descent was copied so
 many times (births and nodes won) and changed so many times. Chance is what
 those copies would bring if no change were kept or lost for what it does:
-the copies times the share of all the world's copies that were changed in
-the same stretch. A ratio near 1 says a line's brain does not matter for
+the line's births times the share of all the world's births that were
+changed in the same stretch, plus its nodes won times the same share of all
+nodes won. A ratio near 1 says a line's brain does not matter for
 whether it lasts; below 1, changes cost; above 1, changed brains are
 favoured ([Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md#a-line-its-brain-does-not-help-changes-at-the-rate-of-mutation)).
 
 <!-- figure recorded/lines -->
 ![Are the lines that last changed more or less than chance?](../figures/recorded/lines.svg)
 
-**Are the lines that last changed more or less than chance?** Each dot is a run that kept every frame and three worlds or more. Between two kept worlds, every living agent's line of descent went through so many copies (births and nodes won) and so many changes of brain. Chance is what those copies would bring if no change were kept or lost for what it does: the copies times the share of all copies in the world that were changed in the same stretch. Up is the line's changes over chance, averaged over the stretches after the first: below 1, the lines that last were changed less often than chance gives, so changes cost; near 1, changes neither help nor cost; above 1, changed brains were favoured.
+**Are the lines that last changed more or less than chance?** Each dot is a run that kept every frame and three worlds or more. Between two kept worlds, every living agent's line of descent went through so many copies (births and nodes won) and so many changes of brain. Chance is what those copies would bring if no change were kept or lost for what it does: the line's births times the share of all births in the world that were changed in the same stretch, plus its nodes won times the same share of all nodes won. Up is the line's changes over chance, averaged over the stretches after the first: below 1, the lines that last were changed less often than chance gives, so changes cost; near 1, changes neither help nor cost; above 1, changed brains were favoured.
 
 > [!example]- How to make this figure
 > **Runs and data.** As for the figure *How much of the mean brain lasts* above.
 >
 > 1. One pass over the frames: every agent carries its line's copies and changes, and its ancestor's counts at the last kept world.
-> 2. At each kept world, the difference averaged over the living, and the whole world's share of changed copies in the same stretch.
-> 3. The line's changes over its copies times that share, averaged over the stretches.
+> 2. At each kept world, the difference averaged over the living, and the whole world's share of changed births and of changed nodes won in the same stretch.
+> 3. The line's changes over its births and nodes won times those shares, averaged over the stretches.
 >
 > **To make it again:** `python3 book_figures.py recorded`.
 <!-- /figure -->
 
-- The median ratio is 0.97, and half the runs lie between 0.92 and 0.99.
-  289 of the 403 are within a tenth of 1; 90 are below 0.9.
-- By group, the median is 0.97 in the first experiments, 0.88 in round 3,
-  0.78 in the long runs and 0.95 since Experiment 79 (only four worlds of
-  equals kept every frame).
-- **24 runs are above 1.1, and 23 of them mix brains at birth.** Of the 308
-  runs that only copy brains, one reaches 1.1, and their median is 0.96.
-  Where brains mix, a birth whose mate is of another [genotype](measuring-evolution.md#genotypes-families-and-the-common-ancestor "The identity of a brain: a number that a copy keeps and a change replaces, and that remembers the genotype it came from.") counts as a
-  change, so a line that lasts because it mixes with strangers looks like one
-  that lasts because its changes help.
-- The highest ratios, 1.4 to 2.1, are all in Experiments 31 and 32, whose
-  dead agents' tokens go to the parents or the newborns. They are worth a
-  second look; nothing here says yet why.
+- The median ratio is 0.96, and half the runs lie between 0.92 and 0.98.
+  320 of the 404 are within a tenth of 1; 82 are below 0.9, where changes
+  cost.
+- Only two runs are above 1.1, one that mixes brains at birth (1.14, in
+  round 3) and one that copies them (1.10). Where brains mix the median is
+  0.96, where they are copied also 0.96.
+- **Corrected on 11 December 2026.** The first reading of this page gave
+  chance one rate for every copy. Where brains mix at birth, a birth is
+  changed far more often than a node won, so a line that bred more than it
+  conquered looked favoured: 24 runs above 1.1, 23 of them mixing, up to 2.1
+  in Experiments 31 and 32. With births and nodes won each at their own rate
+  (the engine counts them apart since then), that lead is gone.
 
 ## The evolution tests, read in every world
 
@@ -407,12 +407,12 @@ The three worlds at each end of every reading, for a second look.
 | median age | lowest | [E40: world 94](run:B1-30000-4ac946-s3094) | 1.0 |
 | median age | lowest | [E40: world 67](run:B1-30000-4bee8e-s3067) | 1.0 |
 | median age | lowest | [E40: world 7](run:B1-30000-8119cd-s3007) | 1.0 |
-| line changes over chance | highest | [E32: estate to the parents, a child as rich as its neighbours](run:B2-10000-86df9e-s001) | 2.0700972742496693 |
-| line changes over chance | highest | [E31: estate to the parents](run:B2-10000-b8e9fc-s001) | 1.9404434930598282 |
-| line changes over chance | highest | [E31: estate to the parents](run:B2-10000-b8e9fc-s002) | 1.9113325361086664 |
-| line changes over chance | lowest | [E42: world 5](run:B1-30000-6f6c09-s4005) | 0.1112640483748905 |
-| line changes over chance | lowest | [E40: world 20](run:B1-30000-511930-s3020) | 0.11609784078786668 |
-| line changes over chance | lowest | [E79: B1's brain, the highest bidder](run:B1-10000-7bfc52-s7903) | 0.13348001784456945 |
+| line changes over chance | highest | [E40: world 1](run:B1-30000-68cda7-s3001) | 1.135523126363209 |
+| line changes over chance | highest | [E14: no mending](run:B2-5000-d6b607-s006) | 1.10054339536466 |
+| line changes over chance | highest | [E14: no mending](run:B2-5000-d6b607-s009) | 1.0909183609975834 |
+| line changes over chance | lowest | [E42: world 5](run:B1-30000-6f6c09-s4005) | 0.11127218508931201 |
+| line changes over chance | lowest | [E40: world 20](run:B1-30000-511930-s3020) | 0.11609779514334118 |
+| line changes over chance | lowest | [E79: B1's brain, the highest bidder](run:B1-10000-7bfc52-s7903) | 0.13357507581235323 |
 | agents, second half over first | highest | [E38: world 23](run:B1-20000-fae518-s1023) | 48.26039387308534 |
 | agents, second half over first | highest | [E50: 100 numbers](run:B1-40000-766af3-s5002-on45a3d3) | 2.687206572769953 |
 | agents, second half over first | highest | [E46: 4 times the tokens](run:B1-40000-bbbccd-s4602) | 2.0402558314522197 |
@@ -493,6 +493,10 @@ line card.
 
 ## How our view changed
 
+- **11 December 2026, later still.** The lines reading corrected: chance
+  now counts births and nodes won each at their own rate. The 24 runs that
+  seemed to favour changed brains, 23 of them mixing brains at birth, were
+  that error; two runs remain above 1.1, none above 1.14.
 - **11 December 2026, later.** The evolution tests 5, 7, 8, 9, 10 and 11 added
   (Track A 5), each read in every run it applies to.
 - **11 December 2026.** Written (step 2 of the plan of 10 December, Track A
