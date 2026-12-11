@@ -2,8 +2,8 @@
  "chapter": "recorded",
  "numbers": {
   "counts": {
-   "runs": 790,
-   "named": 787,
+   "runs": 793,
+   "named": 789,
    "statistics": 689,
    "kept": 453,
    "lines": 403,
@@ -12,7 +12,7 @@
     "40\u201342": 100,
     "43\u201348": 35,
     "49\u201378": 70,
-    "79 on": 101
+    "79 on": 103
    }
   },
   "never_below_half": {
@@ -274,6 +274,338 @@
     "above": 1,
     "below": 71,
     "max": 1.1048505389443428
+   }
+  },
+  "test_expressed": {
+   "1\u201339": {
+    "n": 212,
+    "mean": 0.9670904541088968,
+    "median": 0.9669663776849713,
+    "sd": 0.12429300554604676,
+    "min": 0.44497499044220723,
+    "max": 1.5602755999049656,
+    "q25": 0.8901632227795564,
+    "q75": 1.0461372717871538
+   },
+   "40\u201342": {
+    "n": 60,
+    "mean": 0.9408520446622137,
+    "median": 0.9567377958801091,
+    "sd": 0.12996700310447254,
+    "min": 0.21048676573267394,
+    "max": 1.224576735291021,
+    "q25": 0.8932973457135912,
+    "q75": 0.9955463552036323
+   },
+   "43\u201348": {
+    "n": 26,
+    "mean": 0.884012989189338,
+    "median": 0.8633030891774038,
+    "sd": 0.09458611504058936,
+    "min": 0.6584438703366028,
+    "max": 1.051282051282051,
+    "q25": 0.8255801841185,
+    "q75": 0.9529513159737194
+   },
+   "49\u201378": {
+    "n": 59,
+    "mean": 0.9863931432166506,
+    "median": 0.9815406278466511,
+    "sd": 0.16589624776292616,
+    "min": 0.5860528784183986,
+    "max": 1.5690598290598292,
+    "q25": 0.9004658814291755,
+    "q75": 1.0741275416984273
+   },
+   "79 on": {
+    "n": 91,
+    "mean": 0.9355721607615499,
+    "median": 0.9449850387267383,
+    "sd": 0.23765317811034167,
+    "min": 0.41243321973971686,
+    "max": 2.3007518796992485,
+    "q25": 0.8326150983224108,
+    "q75": 1.0319801890748486
+   }
+  },
+  "test_expressed_summary": {
+   "runs": 448,
+   "median": 0.9576146829951411,
+   "above_tenth": 51,
+   "below_tenth": 143
+  },
+  "test_messages": {
+   "1\u201339": {
+    "n": 255,
+    "mean": 1.1959753136466331,
+    "median": 1.1033519553072626,
+    "sd": 0.46700219907893253,
+    "min": 0.23101265822784817,
+    "max": 4.44,
+    "q25": 0.9357389332544612,
+    "q75": 1.3443886420706974
+   },
+   "40\u201342": {
+    "n": 71,
+    "mean": 1.2516587955038159,
+    "median": 1.1610169491525422,
+    "sd": 0.6192194604037933,
+    "min": 0.40257648953301123,
+    "max": 5.051282051282051,
+    "q25": 0.9034012195843939,
+    "q75": 1.4916857012334401
+   },
+   "43\u201348": {
+    "n": 27,
+    "mean": 1.329050209518734,
+    "median": 1.2740963855421685,
+    "sd": 0.4133393696104833,
+    "min": 0.7198697068403909,
+    "max": 2.5494505494505493,
+    "q25": 1.044108669108669,
+    "q75": 1.4731683823273412
+   },
+   "49\u201378": {
+    "n": 6,
+    "mean": 0.9891757063107681,
+    "median": 0.95363134597519,
+    "sd": 0.1374673153028472,
+    "min": 0.8299155609167673,
+    "max": 1.195121951219512,
+    "q25": 0.9036029478664362,
+    "q75": 1.0752782504546217
+   },
+   "79 on": {
+    "n": 72,
+    "mean": 1.161545770359715,
+    "median": 1.1077115676733351,
+    "sd": 0.4191070548266896,
+    "min": 0.48962655601659766,
+    "max": 3.000000000000001,
+    "q25": 0.9305686522268009,
+    "q75": 1.2779363981469567
+   }
+  },
+  "test_messages_summary": {
+   "runs": 431,
+   "median": 1.1169154228855722,
+   "above_tenth": 227,
+   "below_tenth": 93
+  },
+  "test_kinds": {
+   "1\u201339": {
+    "n": 273,
+    "mean": 1.2235261516069922,
+    "median": 1.0252556380581268,
+    "sd": 0.692036728885746,
+    "min": 0.6424416072300639,
+    "max": 7.170020120724347,
+    "q25": 0.9429019180749327,
+    "q75": 1.2377771909441875
+   },
+   "40\u201342": {
+    "n": 88,
+    "mean": 1.1015121206672218,
+    "median": 1.0318834457781754,
+    "sd": 0.23694370834835207,
+    "min": 0.6207014107005309,
+    "max": 2.141114723990856,
+    "q25": 0.957752945355326,
+    "q75": 1.1497689149267383
+   },
+   "43\u201348": {
+    "n": 28,
+    "mean": 1.1830745173138482,
+    "median": 1.1170521364091526,
+    "sd": 0.2201044100678303,
+    "min": 0.9097914051105542,
+    "max": 1.731800766283525,
+    "q25": 1.0296932721741108,
+    "q75": 1.3719339291993815
+   },
+   "49\u201378": {
+    "n": 59,
+    "mean": 3.2460721336671337,
+    "median": 2.6363636363636362,
+    "sd": 2.394189144917586,
+    "min": 0.6927083333333334,
+    "max": 12.310185185185183,
+    "q25": 1.3394890735610963,
+    "q75": 4.258695652173913
+   },
+   "79 on": {
+    "n": 82,
+    "mean": 1.1562578789288622,
+    "median": 1.1014405428454894,
+    "sd": 0.48531789732702185,
+    "min": 0.08333333333333333,
+    "max": 3.3969465648854964,
+    "q25": 0.9341150376465767,
+    "q75": 1.2313671021371388
+   }
+  },
+  "test_kinds_summary": {
+   "runs": 530,
+   "median": 1.0725846383025561,
+   "above_tenth": 244,
+   "below_tenth": 60
+  },
+  "test_roles": {
+   "1\u201339": {
+    "n": 276,
+    "mean": 1.0189933437396779,
+    "median": 1.011987463446251,
+    "sd": 0.024469082770202055,
+    "min": 0.9873099596992123,
+    "max": 1.1862940132154391,
+    "q25": 1.0049679757110375,
+    "q75": 1.0262284388340785
+   },
+   "40\u201342": {
+    "n": 88,
+    "mean": 1.0058600733070633,
+    "median": 1.0034634219128908,
+    "sd": 0.010833820666233564,
+    "min": 0.9897212596044702,
+    "max": 1.0478884186644548,
+    "q25": 0.9988903115531949,
+    "q75": 1.0081433034829734
+   },
+   "43\u201348": {
+    "n": 33,
+    "mean": 1.0132027683440434,
+    "median": 1.0031171140923176,
+    "sd": 0.02311003935717421,
+    "min": 0.9942098449756991,
+    "max": 1.1027556260715872,
+    "q25": 0.9996205595979113,
+    "q75": 1.0165670914767393
+   },
+   "49\u201378": {
+    "n": 58,
+    "mean": 1.0231529265362147,
+    "median": 1.0104562443396932,
+    "sd": 0.05234965553695035,
+    "min": 0.9800550013322955,
+    "max": 1.3179648282591443,
+    "q25": 0.9966781135110273,
+    "q75": 1.0271811146067042
+   },
+   "79 on": {
+    "n": 81,
+    "mean": 1.0358623584036257,
+    "median": 1.0066184591951006,
+    "sd": 0.07456583868360987,
+    "min": 0.983667246851901,
+    "max": 1.3470001745118787,
+    "q25": 1.0010179712548455,
+    "q75": 1.032169542634316
+   }
+  },
+  "test_roles_summary": {
+   "runs": 536,
+   "median": 1.008173283256961,
+   "above_tenth": 18,
+   "below_tenth": 0
+  },
+  "test_kin": {
+   "1\u201339": {
+    "n": 399,
+    "mean": 1.3260454435848448,
+    "median": 1.2097930988670271,
+    "sd": 0.6234248932886914,
+    "min": 0.27393139240730074,
+    "max": 8.933923570219866,
+    "q25": 1.0147138586934914,
+    "q75": 1.4126210468542229
+   },
+   "40\u201342": {
+    "n": 88,
+    "mean": 1.1233419572694048,
+    "median": 0.9894712953446099,
+    "sd": 0.4419103383252843,
+    "min": 0.24010584469227594,
+    "max": 3.308637880291608,
+    "q25": 0.9343267065424219,
+    "q75": 1.1220478628737673
+   },
+   "43\u201348": {
+    "n": 29,
+    "mean": 1.1272969303585951,
+    "median": 1.0859254296633607,
+    "sd": 0.23187760171159166,
+    "min": 0.8205825526183014,
+    "max": 1.8824500328252949,
+    "q25": 0.9656595433850073,
+    "q75": 1.2379666708157027
+   },
+   "49\u201378": {
+    "n": 6,
+    "mean": 1.3076949281140506,
+    "median": 1.236221661907341,
+    "sd": 0.32725963423141446,
+    "min": 1.0004514184581075,
+    "max": 1.8556233200696475,
+    "q25": 1.0575985183590537,
+    "q75": 1.448750942351017
+   },
+   "79 on": {
+    "n": 72,
+    "mean": 1.1260346513454853,
+    "median": 1.008579120847581,
+    "sd": 0.20551334428561852,
+    "min": 0.9204349157624644,
+    "max": 1.6960914586504239,
+    "q25": 0.9992960436974383,
+    "q75": 1.2352506534749814
+   }
+  },
+  "test_kin_summary": {
+   "runs": 594,
+   "median": 1.1394996566009477,
+   "above_tenth": 319,
+   "below_tenth": 36
+  },
+  "tests_more": {
+   "heed_founders": {
+    "runs": 431,
+    "median": 0.7202295552367289
+   },
+   "listen_gain": {
+    "runs": 473,
+    "median": 0.8094262295081968
+   },
+   "speak_gain": {
+    "runs": 409,
+    "median": 1.826022304832714
+   },
+   "listen_rises": {
+    "runs": 462,
+    "median": 0.5
+   },
+   "stakes_over_chance": {
+    "runs": 594,
+    "median": 1.0177335841388158
+   },
+   "takeovers_over_chance": {
+    "runs": 588,
+    "median": 1.2785244841819807
+   },
+   "gifts_rise": {
+    "runs": 594,
+    "median": 0.9883109057373514
+   },
+   "spread": {
+    "runs": 535,
+    "median": 0.7164750957854404
+   },
+   "from_founders": {
+    "runs": 482,
+    "median": 0.8724768518518519
+   },
+   "single_ratio": {
+    "runs": 443,
+    "median": 0.9901458105553422
    }
   },
   "table:ends": {
@@ -823,6 +1155,276 @@
       "href": "run:B1-10000-942b65-s8023"
      },
      -0.5384395667861495
+    ],
+    [
+     "spread changes over chance",
+     "highest",
+     {
+      "text": "E80: islands: a part changes by chance, brains change at splits only",
+      "href": "run:B1-10000-4edeed-s8041"
+     },
+     2.3007518796992485
+    ],
+    [
+     "spread changes over chance",
+     "highest",
+     {
+      "text": "E69: 30 numbers, by heads",
+      "href": "run:B1-40000-142067-s6301-on210139"
+     },
+     1.5690598290598292
+    ],
+    [
+     "spread changes over chance",
+     "highest",
+     {
+      "text": "E13: one hidden layer",
+      "href": "run:B1-5000-f7c30b-s010"
+     },
+     1.5602755999049656
+    ],
+    [
+     "spread changes over chance",
+     "lowest",
+     {
+      "text": "E40: world 20",
+      "href": "run:B1-30000-511930-s3020"
+     },
+     0.21048676573267394
+    ],
+    [
+     "spread changes over chance",
+     "lowest",
+     {
+      "text": "E81: no game: unused links die, no gifts, both ends cut, the dead leave to anyone",
+      "href": "run:B1-10000-1677ef-s8117"
+     },
+     0.41243321973971686
+    ],
+    [
+     "spread changes over chance",
+     "lowest",
+     {
+      "text": "E81: no game: unused links die, no gifts, either end cuts, the dead leave to anyone",
+      "href": "run:B1-10000-69b7f4-s8115"
+     },
+     0.42445608123670164
+    ],
+    [
+     "messages heeded over noise",
+     "highest",
+     {
+      "text": "E40: world 99",
+      "href": "run:B1-30000-1ab8a0-s3099"
+     },
+     5.051282051282051
+    ],
+    [
+     "messages heeded over noise",
+     "highest",
+     {
+      "text": "E13: one hidden layer, change only when copied",
+      "href": "run:B1-5000-4802b8-s005"
+     },
+     4.44
+    ],
+    [
+     "messages heeded over noise",
+     "highest",
+     {
+      "text": "E17: mixed at birth",
+      "href": "run:B2-10000-4af4a3-s003"
+     },
+     3.438461538461539
+    ],
+    [
+     "messages heeded over noise",
+     "lowest",
+     {
+      "text": "E14: any unused link lapses",
+      "href": "run:B2-5000-71fc89-s007"
+     },
+     0.23101265822784817
+    ],
+    [
+     "messages heeded over noise",
+     "lowest",
+     {
+      "text": "E14: any unused link lapses",
+      "href": "run:B2-5000-71fc89-s003"
+     },
+     0.37447405329593275
+    ],
+    [
+     "messages heeded over noise",
+     "lowest",
+     {
+      "text": "E40: world 69",
+      "href": "run:B1-30000-033fbf-s3069"
+     },
+     0.40257648953301123
+    ],
+    [
+     "late novelty",
+     "highest",
+     {
+      "text": "E63: 20 numbers",
+      "href": "run:B1-40000-c8c9f2-s6301-on210139"
+     },
+     12.310185185185183
+    ],
+    [
+     "late novelty",
+     "highest",
+     {
+      "text": "E50: 10 numbers",
+      "href": "run:B1-40000-b7eb00-s5002-on45a3d3"
+     },
+     9.000000000000004
+    ],
+    [
+     "late novelty",
+     "highest",
+     {
+      "text": "E63: 30 numbers",
+      "href": "run:B1-40000-8020c3-s6302-on210139"
+     },
+     7.902286902286901
+    ],
+    [
+     "late novelty",
+     "lowest",
+     {
+      "text": "E80: islands: every child is an island, a part changes by chance, brains change at births only",
+      "href": "run:B1-10000-41301c-s8003"
+     },
+     0.0
+    ],
+    [
+     "late novelty",
+     "lowest",
+     {
+      "text": "E80: islands: brains change at splits only",
+      "href": "run:B1-10000-4abb64-s8009"
+     },
+     0.0
+    ],
+    [
+     "late novelty",
+     "lowest",
+     {
+      "text": "E80: islands: a part changes by chance, brains change at splits only",
+      "href": "run:B1-10000-4edeed-s8041"
+     },
+     0.0
+    ],
+    [
+     "roles over chance",
+     "highest",
+     {
+      "text": "E80: islands: brains change at splits only",
+      "href": "run:B1-10000-4abb64-s8009"
+     },
+     1.3470001745118787
+    ],
+    [
+     "roles over chance",
+     "highest",
+     {
+      "text": "E80: islands: every child is an island, brains change at splits only",
+      "href": "run:B1-10000-763ef9-s8032"
+     },
+     1.3199095329936936
+    ],
+    [
+     "roles over chance",
+     "highest",
+     {
+      "text": "E70: 20 numbers, by heads",
+      "href": "run:B1-40000-c0734c-s6303-on210139"
+     },
+     1.3179648282591443
+    ],
+    [
+     "roles over chance",
+     "lowest",
+     {
+      "text": "E60: 300 numbers",
+      "href": "run:B1-40000-0c07af-s6001-on45a3d3"
+     },
+     0.9800550013322955
+    ],
+    [
+     "roles over chance",
+     "lowest",
+     {
+      "text": "E80: islands: every child is an island, stakes alone, one pile, brains change at splits only",
+      "href": "run:B1-10000-b45164-s8015"
+     },
+     0.983667246851901
+    ],
+    [
+     "roles over chance",
+     "lowest",
+     {
+      "text": "E56: 10 numbers at 10,000 tokens",
+      "href": "run:B1-10000-01519c-s5603"
+     },
+     0.9838197457138197
+    ],
+    [
+     "gifts to kin over chance",
+     "highest",
+     {
+      "text": "E38: world 35",
+      "href": "run:B1-20000-63a28e-s1035"
+     },
+     8.933923570219866
+    ],
+    [
+     "gifts to kin over chance",
+     "highest",
+     {
+      "text": "E38: world 29",
+      "href": "run:B1-20000-a6f392-s1029"
+     },
+     5.3395120050326215
+    ],
+    [
+     "gifts to kin over chance",
+     "highest",
+     {
+      "text": "E38: world 40",
+      "href": "run:B1-20000-1e8af7-s1040"
+     },
+     3.626231026036524
+    ],
+    [
+     "gifts to kin over chance",
+     "lowest",
+     {
+      "text": "E40: world 20",
+      "href": "run:B1-30000-511930-s3020"
+     },
+     0.24010584469227594
+    ],
+    [
+     "gifts to kin over chance",
+     "lowest",
+     {
+      "text": "E07: brains never change",
+      "href": "run:B1-10000-a8525d-s007"
+     },
+     0.27393139240730074
+    ],
+    [
+     "gifts to kin over chance",
+     "lowest",
+     {
+      "text": "E38: world 43",
+      "href": "run:B1-20000-a9101a-s1043"
+     },
+     0.3094219554903708
     ]
    ]
   }
@@ -852,6 +1454,31 @@
    "title": "Are the lines that last changed more or less than chance?",
    "caption": "Each dot is a run that kept every frame and three worlds or more. Between two kept worlds, every living agent's line of descent went through so many copies (births and nodes won) and so many changes of brain. Chance is what those copies would bring if no change were kept or lost for what it does: the copies times the share of all copies in the world that were changed in the same stretch. Up is the line's changes over chance, averaged over the stretches after the first: below 1, the lines that last were changed less often than chance gives, so changes cost; near 1, changes neither help nor cost; above 1, changed brains were favoured.",
    "recipe": "**Runs.** every run of the lab that played past iteration 100 (the statistics), that kept three worlds or more after the first (the kept worlds), or that kept every frame as well (the lines); for the evolution tests, every run with a kept world after the first, or with every frame\n\n**Data.** From `research/atlas/outliers.json`, which joins three cards a run: `scorecard.json` (`research/atlas/scorecard.py`, each run's `stats.jsonl`), `keptcard.json` (`keptcard.py`, the run's kept worlds in `archive/`) and `linecard.json` (`linecard.py`, every frame), and the cards of the evolution tests, `expressed.json`, `messages.json`, `kinds.json`, `roles.json` and `kin.json` (each by the script of its name).\n\n1. One pass over the frames: every agent carries its line's copies and changes, and its ancestor's counts at the last kept world.\n2. At each kept world, the difference averaged over the living, and the whole world's share of changed copies in the same stretch.\n3. The line's changes over its copies times that share, averaged over the stretches.\n\n**To make it again:** `python3 book_figures.py recorded`."
+  },
+  "test_expressed": {
+   "title": "Do changes that spread alter behaviour as chance does? (test 5)",
+   "caption": "Each dot is a run with kept worlds that does not mix at birth. In each kept world, a genotype alive beside the genotype it changed from, and carried by two agents or more, is a change that was copied and lasted. Up is how often it makes its brain decide differently from its parent's, over how often fresh changes of the same parent by the world's own mutation do: below 1, behaviour is held in place; near 1, it drifts; above 1, new behaviour is favoured.",
+   "recipe": "**Runs.** every run of the lab that played past iteration 100 (the statistics), that kept three worlds or more after the first (the kept worlds), or that kept every frame as well (the lines); for the evolution tests, every run with a kept world after the first, or with every frame\n\n**Data.** From `research/atlas/outliers.json`, which joins three cards a run: `scorecard.json` (`research/atlas/scorecard.py`, each run's `stats.jsonl`), `keptcard.json` (`keptcard.py`, the run's kept worlds in `archive/`) and `linecard.json` (`linecard.py`, every frame), and the cards of the evolution tests, `expressed.json`, `messages.json`, `kinds.json`, `roles.json` and `kin.json` (each by the script of its name).\n\n1. In up to five kept worlds, up to 60 pairs of parent and child genotypes alive together.\n2. Both shown 40 situations of that world; the share in which they decide differently (child's share, first stake).\n3. The same for four fresh changes of each parent; the ratio over the pairs whose child is carried by two agents or more (`research/atlas/expressed.py`).\n\n**To make it again:** `python3 book_figures.py recorded`."
+  },
+  "test_messages": {
+   "title": "Do brains make more of messages than of noise? (test 8)",
+   "caption": "Each dot is a run with messages and noise inputs and a kept world at iteration 0. Up is, at the last kept world, how often a brain decides differently when what it hears is drawn afresh, over how often it does when its noise inputs are: 1, it treats messages as noise; above 1, it listens to messages and has learned to ignore the noise. The founders' random brains are near 1.",
+   "recipe": "**Runs.** every run of the lab that played past iteration 100 (the statistics), that kept three worlds or more after the first (the kept worlds), or that kept every frame as well (the lines); for the evolution tests, every run with a kept world after the first, or with every frame\n\n**Data.** From `research/atlas/outliers.json`, which joins three cards a run: `scorecard.json` (`research/atlas/scorecard.py`, each run's `stats.jsonl`), `keptcard.json` (`keptcard.py`, the run's kept worlds in `archive/`) and `linecard.json` (`linecard.py`, every frame), and the cards of the evolution tests, `expressed.json`, `messages.json`, `kinds.json`, `roles.json` and `kin.json` (each by the script of its name).\n\n1. 30 brains and 30 situations of the kept world.\n2. Every heard bit, then every noise bit, drawn with chance one half; the share of situations in which the decision changes (`research/atlas/messages.py`).\n\n**To make it again:** `python3 book_figures.py recorded`."
+  },
+  "test_kinds": {
+   "title": "Does a world keep making new kinds of behaviour? (test 10)",
+   "caption": "Each dot is a run with two kept worlds or more after the founders. Every brain is shown one set of situations from all the kept worlds read; an era's novelty is how far its brains are from the nearest brain of any earlier era, over how far from the nearest other of their own. Up is the novelty of the second half of the eras. A world where nothing is selected is above 1 too, since contemporaries share recent ancestors: read it across worlds, not against 1.",
+   "recipe": "**Runs.** every run of the lab that played past iteration 100 (the statistics), that kept three worlds or more after the first (the kept worlds), or that kept every frame as well (the lines); for the evolution tests, every run with a kept world after the first, or with every frame\n\n**Data.** From `research/atlas/outliers.json`, which joins three cards a run: `scorecard.json` (`research/atlas/scorecard.py`, each run's `stats.jsonl`), `keptcard.json` (`keptcard.py`, the run's kept worlds in `archive/`) and `linecard.json` (`linecard.py`, every frame), and the cards of the evolution tests, `expressed.json`, `messages.json`, `kinds.json`, `roles.json` and `kin.json` (each by the script of its name).\n\n1. 30 brains of distinct genotypes from up to eight kept worlds; eight situations from each.\n2. Distances: the share of situations in which two brains decide differently (`research/atlas/kinds.py`).\n\n**To make it again:** `python3 book_figures.py recorded`."
+  },
+  "test_roles": {
+   "title": "Do hubs and leaves carry different brains? (test 11)",
+   "caption": "Each dot is a run with kept worlds. In each, 20 brains of the agents with the most links (the top quarter) and 20 of those with the fewest are shown the same situations; up is how far a hub's brain is from a leaf's, over how far two of one group are, divided by the same with the places shuffled. Above 1: roles.",
+   "recipe": "**Runs.** every run of the lab that played past iteration 100 (the statistics), that kept three worlds or more after the first (the kept worlds), or that kept every frame as well (the lines); for the evolution tests, every run with a kept world after the first, or with every frame\n\n**Data.** From `research/atlas/outliers.json`, which joins three cards a run: `scorecard.json` (`research/atlas/scorecard.py`, each run's `stats.jsonl`), `keptcard.json` (`keptcard.py`, the run's kept worlds in `archive/`) and `linecard.json` (`linecard.py`, every frame), and the cards of the evolution tests, `expressed.json`, `messages.json`, `kinds.json`, `roles.json` and `kin.json` (each by the script of its name).\n\n1. Up to five kept worlds; 30 situations each; 200 shuffles (`research/atlas/roles.py`).\n\n**To make it again:** `python3 book_figures.py recorded`."
+  },
+  "test_kin": {
+   "title": "Do agents give to kin more than their place gives them? (test 9)",
+   "caption": "Each dot is a run that kept every frame. A stake on a neighbour's node that took nothing went to its holder: a gift. Up is the share of such tokens that went to an agent of the giver's own genotype, in the run's last 200 iterations, over the share its kin make up among its neighbours: above 1, kin are helped.",
+   "recipe": "**Runs.** every run of the lab that played past iteration 100 (the statistics), that kept three worlds or more after the first (the kept worlds), or that kept every frame as well (the lines); for the evolution tests, every run with a kept world after the first, or with every frame\n\n**Data.** From `research/atlas/outliers.json`, which joins three cards a run: `scorecard.json` (`research/atlas/scorecard.py`, each run's `stats.jsonl`), `keptcard.json` (`keptcard.py`, the run's kept worlds in `archive/`) and `linecard.json` (`linecard.py`, every frame), and the cards of the evolution tests, `expressed.json`, `messages.json`, `kinds.json`, `roles.json` and `kin.json` (each by the script of its name).\n\n1. Every game of the last 200 iterations: each staker's stakes on neighbours, the winners, the genotypes before the game (`research/atlas/kin.py`).\n\n**To make it again:** `python3 book_figures.py recorded`."
   }
  }
 }

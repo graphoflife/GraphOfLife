@@ -31,7 +31,7 @@ READINGS = {
     "linecard": ["share_of_chance", "changes", "copies"],
     # The evolution tests of did-evolution-happen.md never run before (Track A 5), each a card of its own.
     "expressed": ["ratio", "spread_ratio", "single_ratio"],
-    "messages": ["heed", "heed_founders", "listen_gain", "speak_gain"],
+    "messages": ["heed", "heed_founders", "listen_gain", "speak_gain", "listen_rises"],
     "kinds": ["novelty", "late_novelty", "spread", "from_founders"],
     "roles": ["roles_over_chance"],
     "kin": ["stakes_over_chance", "gifts_over_chance", "takeovers_over_chance", "given_over_chance", "gifts_rise"],

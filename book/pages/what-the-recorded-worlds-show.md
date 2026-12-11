@@ -28,6 +28,12 @@ And **the lines of descent that last change at about the rate of chance**:
 Changed brains are favoured, above 1.1, in 24 runs, and all but one of them
 mix brains at birth, where a mix with a stranger counts as a change.
 
+Five of the evolution tests, run on every world they apply to, agree:
+**selection is there, but it holds still**. Changes that alter behaviour
+are kept slightly less often than chance makes them; brains end up making
+more of [messages](rules-in-detail.md#messages "Numbers an agent writes to itself and to each neighbour every phase, which their brains read.") than of noise and help their kin a little, but neither
+grows over a run; and [hubs](measuring-networks.md#stars-and-hubs "An agent joined to far more agents than most; a star is a world held together by a single hub.") carry the same brains as leaves.
+
 ## How the worlds were read
 
 Each run gets up to three cards, joined into one table
@@ -185,6 +191,143 @@ favoured ([Can open-ended evolution happen here at all?](can-open-ended-evolutio
   dead agents' tokens go to the parents or the newborns. They are worth a
   second look; nothing here says yet why.
 
+## The evolution tests, read in every world
+
+[Did evolution happen?](did-evolution-happen.md) lists fourteen tests for
+evolution. Until 11 December 2026 five of them, which need no new world,
+had been run on no world at all. Each now has a reader that reads every run
+it applies to (`research/atlas/expressed.py`, `messages.py`, `kin.py`,
+`kinds.py`, `roles.py`). Like the rest of this page, they are read without a
+thesis.
+
+### Are changes that alter behaviour kept or lost? (test 5)
+
+<!-- figure recorded/test_expressed -->
+![Do changes that spread alter behaviour as chance does? (test 5)](../figures/recorded/test_expressed.svg)
+
+**Do changes that spread alter behaviour as chance does? (test 5).** Each dot is a run with kept worlds that does not mix at birth. In each kept world, a genotype alive beside the genotype it changed from, and carried by two agents or more, is a change that was copied and lasted. Up is how often it makes its brain decide differently from its parent's, over how often fresh changes of the same parent by the world's own mutation do: below 1, behaviour is held in place; near 1, it drifts; above 1, new behaviour is favoured.
+
+> [!example]- How to make this figure
+> **Runs and data.** As for the figure *How much of the mean brain lasts* above.
+>
+> 1. In up to five kept worlds, up to 60 pairs of parent and child genotypes alive together.
+> 2. Both shown 40 situations of that world; the share in which they decide differently (child's share, first stake).
+> 3. The same for four fresh changes of each parent; the ratio over the pairs whose child is carried by two agents or more (`research/atlas/expressed.py`).
+>
+> **To make it again:** `python3 book_figures.py recorded`.
+<!-- /figure -->
+
+- Changes that were copied to two agents or more alter what their brain
+  decides 0.96 times as often as fresh changes of the same parent do, in
+  the median of 448 runs; 143 runs are below 0.9 and 51 above 1.1.
+- Changes carried by one agent, most of them a game or two old and hardly
+  seen by selection yet, read 0.99. So what selection does, it does
+  weakly, and it holds behaviour in place rather than pushing it on. The
+  long runs hold it most (0.86).
+- A first reading put the worlds of equals at up to 24. It was wrong: those
+  worlds began from another run's world, whose changes that run's larger
+  [mutation](rules-in-detail.md#how-a-brain-changes "A random change to a brain, made with a set probability when it is copied, and in B1 also after every game: a changed brain is a new genotype.") had made. Only a run's own changes are read now.
+
+### Do the messages mean something? (test 8)
+
+<!-- figure recorded/test_messages -->
+![Do brains make more of messages than of noise? (test 8)](../figures/recorded/test_messages.svg)
+
+**Do brains make more of messages than of noise? (test 8).** Each dot is a run with messages and noise inputs and a kept world at iteration 0. Up is, at the last kept world, how often a brain decides differently when what it hears is drawn afresh, over how often it does when its noise inputs are: 1, it treats messages as noise; above 1, it listens to messages and has learned to ignore the noise. The founders' random brains are near 1.
+
+> [!example]- How to make this figure
+> **Runs and data.** As for the figure *How much of the mean brain lasts* above.
+>
+> 1. 30 brains and 30 situations of the kept world.
+> 2. Every heard bit, then every noise bit, drawn with chance one half; the share of situations in which the decision changes (`research/atlas/messages.py`).
+>
+> **To make it again:** `python3 book_figures.py recorded`.
+<!-- /figure -->
+
+- At a run's last kept world the median brain changes its decision 1.12
+  times as often when what it hears is redrawn as when its noise inputs
+  are; for the [founders](rules-in-detail.md#the-starting-ring "One of the agents a world starts with, each holding the same tokens, on a ring with a few shortcuts.")' random brains the same ratio is 0.72. 227 of 431
+  runs are above 1.1.
+- But the brains do not listen more: they listen less, 0.81 of the
+  founders, and ignore the noise even more. And over the [eras](measuring-evolution.md#eras-contests-and-invasions-does-a-world-keep-getting-better "Brains of a world at two moments, its eras, played against each other: do the later ones win?") of one run the
+  listening rises in only half of the steps (0.50), so nothing grows.
+- What a brain writes depends more on its situation than the founders'
+  messages did: 1.8 times as many message bits differ between two
+  situations.
+- So the messages carry more than at the start, and brains ignore them less
+  than they ignore noise, but no run shows a code that grows.
+
+### Do agents help their kin? (test 9)
+
+<!-- figure recorded/test_kin -->
+![Do agents give to kin more than their place gives them? (test 9)](../figures/recorded/test_kin.svg)
+
+**Do agents give to kin more than their place gives them? (test 9).** Each dot is a run that kept every frame. A stake on a neighbour's node that took nothing went to its holder: a gift. Up is the share of such tokens that went to an agent of the giver's own genotype, in the run's last 200 iterations, over the share its kin make up among its neighbours: above 1, kin are helped.
+
+> [!example]- How to make this figure
+> **Runs and data.** As for the figure *How much of the mean brain lasts* above.
+>
+> 1. Every game of the last 200 iterations: each staker's stakes on neighbours, the winners, the genotypes before the game (`research/atlas/kin.py`).
+>
+> **To make it again:** `python3 book_figures.py recorded`.
+<!-- /figure -->
+
+- In the median run, kin get 1.14 times as much of the stakes that won
+  nothing as their place among the [neighbours](the-world.md#the-network "An agent joined to another by a connection.") gives them; 319 of 594 runs
+  are above 1.1. The stakes themselves go to kin at about their place (1.02).
+- Kin are not spared: of the nodes taken, the median run takes 1.28 times
+  as many from kin as their place gives.
+- Late in a run kin are helped no more than early in it (0.99). Kin go
+  together, but helping them does not grow.
+
+### Does a world keep making new kinds of behaviour? (test 10)
+
+<!-- figure recorded/test_kinds -->
+![Does a world keep making new kinds of behaviour? (test 10)](../figures/recorded/test_kinds.svg)
+
+**Does a world keep making new kinds of behaviour? (test 10).** Each dot is a run with two kept worlds or more after the founders. Every brain is shown one set of situations from all the kept worlds read; an era's novelty is how far its brains are from the nearest brain of any earlier era, over how far from the nearest other of their own. Up is the novelty of the second half of the eras. A world where nothing is selected is above 1 too, since contemporaries share recent ancestors: read it across worlds, not against 1.
+
+> [!example]- How to make this figure
+> **Runs and data.** As for the figure *How much of the mean brain lasts* above.
+>
+> 1. 30 brains of distinct genotypes from up to eight kept worlds; eight situations from each.
+> 2. Distances: the share of situations in which two brains decide differently (`research/atlas/kinds.py`).
+>
+> **To make it again:** `python3 book_figures.py recorded`.
+<!-- /figure -->
+
+- In the second half of the median run, an era's brains are 1.07 times as
+  far from everything played before as from each other. A world where
+  nothing is selected reads above 1 too, since brains of one era share
+  recent ancestors, so this reading compares worlds; it says nothing
+  against 1.
+- The worlds of equals read highest (median 2.6), because their brains of
+  one era hardly differ, which makes the distance to their own era small.
+- Two brains of one era decide differently in 0.72 of the situations, and
+  the last era's brains differ from the founders' in 0.87.
+
+### Do hubs and leaves carry different brains? (test 11)
+
+<!-- figure recorded/test_roles -->
+![Do hubs and leaves carry different brains? (test 11)](../figures/recorded/test_roles.svg)
+
+**Do hubs and leaves carry different brains? (test 11).** Each dot is a run with kept worlds. In each, 20 brains of the agents with the most links (the top quarter) and 20 of those with the fewest are shown the same situations; up is how far a hub's brain is from a leaf's, over how far two of one group are, divided by the same with the places shuffled. Above 1: roles.
+
+> [!example]- How to make this figure
+> **Runs and data.** As for the figure *How much of the mean brain lasts* above.
+>
+> 1. Up to five kept worlds; 30 situations each; 200 shuffles (`research/atlas/roles.py`).
+>
+> **To make it again:** `python3 book_figures.py recorded`.
+<!-- /figure -->
+
+- No: in the median run a hub's brain is as far from a leaf's as two
+  brains of one group are, 1.01 times what shuffling the places gives. 18
+  of 536 runs reach 1.1, and the two highest, 1.35 and 1.32, are worlds of
+  agent islands ([Experiment 80](agent-islands.md)).
+- Where a brain sits in the network has nothing to do with what kind of
+  brain it is. No roles have formed.
+
 ## The ends of each reading
 
 The three worlds at each end of every reading, for a second look.
@@ -252,6 +395,36 @@ The three worlds at each end of every reading, for a second look.
 | kinds of brain, second half over first | lowest | [E80: islands: a changed child is an island, one pile, the richest part keeps the brain, a part changes by chance, brains change at births only](run:B1-10000-70a61f-s8046) | -0.991501636045586 |
 | kinds of brain, second half over first | lowest | [E53: the engine's mutation](run:B1-40000-bbbccd-s5301-one41f90) | -0.5699935236410449 |
 | kinds of brain, second half over first | lowest | [E80: islands: a changed child is an island, one pile](run:B1-10000-942b65-s8023) | -0.5384395667861495 |
+| spread changes over chance | highest | [E80: islands: a part changes by chance, brains change at splits only](run:B1-10000-4edeed-s8041) | 2.3007518796992485 |
+| spread changes over chance | highest | [E69: 30 numbers, by heads](run:B1-40000-142067-s6301-on210139) | 1.5690598290598292 |
+| spread changes over chance | highest | [E13: one hidden layer](run:B1-5000-f7c30b-s010) | 1.5602755999049656 |
+| spread changes over chance | lowest | [E40: world 20](run:B1-30000-511930-s3020) | 0.21048676573267394 |
+| spread changes over chance | lowest | [E81: no game: unused links die, no gifts, both ends cut, the dead leave to anyone](run:B1-10000-1677ef-s8117) | 0.41243321973971686 |
+| spread changes over chance | lowest | [E81: no game: unused links die, no gifts, either end cuts, the dead leave to anyone](run:B1-10000-69b7f4-s8115) | 0.42445608123670164 |
+| messages heeded over noise | highest | [E40: world 99](run:B1-30000-1ab8a0-s3099) | 5.051282051282051 |
+| messages heeded over noise | highest | [E13: one hidden layer, change only when copied](run:B1-5000-4802b8-s005) | 4.44 |
+| messages heeded over noise | highest | [E17: mixed at birth](run:B2-10000-4af4a3-s003) | 3.438461538461539 |
+| messages heeded over noise | lowest | [E14: any unused link lapses](run:B2-5000-71fc89-s007) | 0.23101265822784817 |
+| messages heeded over noise | lowest | [E14: any unused link lapses](run:B2-5000-71fc89-s003) | 0.37447405329593275 |
+| messages heeded over noise | lowest | [E40: world 69](run:B1-30000-033fbf-s3069) | 0.40257648953301123 |
+| late novelty | highest | [E63: 20 numbers](run:B1-40000-c8c9f2-s6301-on210139) | 12.310185185185183 |
+| late novelty | highest | [E50: 10 numbers](run:B1-40000-b7eb00-s5002-on45a3d3) | 9.000000000000004 |
+| late novelty | highest | [E63: 30 numbers](run:B1-40000-8020c3-s6302-on210139) | 7.902286902286901 |
+| late novelty | lowest | [E80: islands: every child is an island, a part changes by chance, brains change at births only](run:B1-10000-41301c-s8003) | 0.0 |
+| late novelty | lowest | [E80: islands: brains change at splits only](run:B1-10000-4abb64-s8009) | 0.0 |
+| late novelty | lowest | [E80: islands: a part changes by chance, brains change at splits only](run:B1-10000-4edeed-s8041) | 0.0 |
+| roles over chance | highest | [E80: islands: brains change at splits only](run:B1-10000-4abb64-s8009) | 1.3470001745118787 |
+| roles over chance | highest | [E80: islands: every child is an island, brains change at splits only](run:B1-10000-763ef9-s8032) | 1.3199095329936936 |
+| roles over chance | highest | [E70: 20 numbers, by heads](run:B1-40000-c0734c-s6303-on210139) | 1.3179648282591443 |
+| roles over chance | lowest | [E60: 300 numbers](run:B1-40000-0c07af-s6001-on45a3d3) | 0.9800550013322955 |
+| roles over chance | lowest | [E80: islands: every child is an island, stakes alone, one pile, brains change at splits only](run:B1-10000-b45164-s8015) | 0.983667246851901 |
+| roles over chance | lowest | [E56: 10 numbers at 10,000 tokens](run:B1-10000-01519c-s5603) | 0.9838197457138197 |
+| gifts to kin over chance | highest | [E38: world 35](run:B1-20000-63a28e-s1035) | 8.933923570219866 |
+| gifts to kin over chance | highest | [E38: world 29](run:B1-20000-a6f392-s1029) | 5.3395120050326215 |
+| gifts to kin over chance | highest | [E38: world 40](run:B1-20000-1e8af7-s1040) | 3.626231026036524 |
+| gifts to kin over chance | lowest | [E40: world 20](run:B1-30000-511930-s3020) | 0.24010584469227594 |
+| gifts to kin over chance | lowest | [E07: brains never change](run:B1-10000-a8525d-s007) | 0.27393139240730074 |
+| gifts to kin over chance | lowest | [E38: world 43](run:B1-20000-a9101a-s1043) | 0.3094219554903708 |
 <!-- /table -->
 
 Some ends are what their rules make them. The worlds whose brains never
@@ -271,8 +444,10 @@ worlds) and the shortest half-lives.
 
 ## How this was made
 
-Run `python3 research/atlas/scorecard.py`, `research/atlas/keptcard.py` and
-`research/atlas/linecard.py` (each caches one file a run in
+Run `python3 research/atlas/scorecard.py`, `research/atlas/keptcard.py`,
+`research/atlas/linecard.py` and the evolution tests' readers
+`expressed.py`, `messages.py`, `kin.py`, `kinds.py` and `roles.py` in the same
+folder (each caches one file a run in
 `GraphOfLifeRuns/.pilots/atlas/`), then `research/atlas/outliers.py` to join
 them into `research/atlas/outliers.json`, and `python3 book_figures.py
 recorded` for the figures and numbers (`book_chapters/recorded.py`). Nothing
@@ -282,5 +457,7 @@ line card.
 
 ## How our view changed
 
+- **11 December 2026, later.** The evolution tests 5, 8, 9, 10 and 11 added
+  (Track A 5), each read in every run it applies to.
 - **11 December 2026.** Written (step 2 of the plan of 10 December, Track A
   1 to 3). Before, the lines reading stood on Experiment 48's three worlds.

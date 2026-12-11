@@ -254,6 +254,10 @@ directly.
 - **Cost:** modest; the brains are in the kept worlds.
 - **From:** the ratio of changes that alter a protein to changes that do not,
   in molecular evolution, and Kimura's neutral theory (1968).
+- **Read, 11 December 2026,** in 448 runs: changes copied to two agents or
+  more alter behaviour 0.96 times as often as fresh changes of the same
+  parent, those carried by one 0.99. Behaviour is held in place weakly, not
+  pushed on ([What the recorded worlds show](what-the-recorded-worlds-show.md#are-changes-that-alter-behaviour-kept-or-lost-test-5)).
 
 ## Does it keep going?
 
@@ -312,6 +316,12 @@ tests look for behaviour that uses them in ways nobody wrote in.
   genotype ([What agents say to each other](b1-brains-lineages-and-messages.md#what-agents-say-to-each-other)).
 - **Cost:** modest: tests on the kept brains.
 - **From:** the signalling games of Lewis (1969) and Skyrms (2010).
+- **Read, 11 December 2026,** in 431 runs: at the end brains make 1.12
+  times as much of what they hear as of noise (the founders 0.72), and
+  write messages that depend more on their situation (1.8 times). But they
+  listen less than the founders did, and the listening does not rise over the
+  eras: no code that grows
+  ([What the recorded worlds show](what-the-recorded-worlds-show.md#do-the-messages-mean-something-test-8)).
 
 ### 9 · Kin help kin
 
@@ -327,6 +337,11 @@ tests look for behaviour that uses them in ways nobody wrote in.
   ([Do agents cooperate?](cooperation-help-and-gliders.md#do-agents-cooperate-help-kin-and-partners)).
 - **Cost:** small: the record and the family tree.
 - **From:** Hamilton (1964).
+- **Read, 11 December 2026,** in 594 runs with every [frame](runs-and-records.md#what-a-run-records "A whole world as a run records it after one phase: every agent, its tokens and connections."): stakes that won
+  nothing go to kin 1.14 times as often as their place gives, the median run;
+  kin's nodes are taken 1.28 times as often; and late in a run kin are helped
+  no more than early (0.99)
+  ([What the recorded worlds show](what-the-recorded-worlds-show.md#do-agents-help-their-kin-test-9)).
 
 ### 10 · Kinds of strategy over time
 
@@ -341,6 +356,10 @@ tests look for behaviour that uses them in ways nobody wrote in.
 - **Cost:** hours, from the kept brains.
 - **From:** Muller plots, as in Good, McDonald, Barrick, Lenski and Desai
   (2017).
+- **Read, 11 December 2026,** in 530 runs, without cutting kinds: an era's
+  brains in the second half of a run are 1.07 times as far from the past as
+  from each other, the median run; a measure to compare worlds by, not to
+  read against 1 ([What the recorded worlds show](what-the-recorded-worlds-show.md#does-a-world-keep-making-new-kinds-of-behaviour-test-10)).
 
 ### 11 · Roles in the network
 
@@ -353,6 +372,9 @@ tests look for behaviour that uses them in ways nobody wrote in.
 - **No would look like:** every brain plays the same part wherever it sits.
 - **Cost:** modest, from the kept brains and the record.
 - **From:** the major transitions of Maynard Smith and Szathmáry (1995).
+- **Read, 11 December 2026,** in 536 runs: a hub's brain is as far from a
+  leaf's as shuffled places give (1.01, the median run; 18 runs reach 1.1).
+  No roles ([What the recorded worlds show](what-the-recorded-worlds-show.md#do-hubs-and-leaves-carry-different-brains-test-11)).
 
 ## Would it happen again?
 
@@ -465,7 +487,7 @@ first put to the author as a page of their own, where each could be marked.
 The costs are from round 3's own records: the seconds each iteration took in
 the last thousand iterations of each shortlisted world (the field `_seconds`
 of each run's `stats.jsonl`, both phases of an iteration added). Contests play
-without recording [frames](runs-and-records.md#what-a-run-records "A whole world as a run records it after one phase: every agent, its tokens and connections."), so they run somewhat faster than that.
+without recording frames, so they run somewhat faster than that.
 
 Tests 3 and 4 were run on 12 November 2026 in the pass that makes the
 evolution rank
@@ -500,6 +522,12 @@ covariance. Skyrms, B. (2010), *Signals*.
 
 ## How our view changed
 
+- **11 December 2026.** Tests 5, 8, 9, 10 and 11 were run on every
+  recorded world they apply to, with no thesis
+  ([What the recorded worlds show](what-the-recorded-worlds-show.md#the-evolution-tests-read-in-every-world)).
+  None shows selection that keeps going: behaviour is held in place weakly,
+  messages and help for kin rise above the founders' but do not grow over a
+  run, and no roles form. Test 7 is being read.
 - **12 November 2026.** Written on 9 November 2026, this page said that a
   world whose whole population descends from about fourteen ancestors can be
   swept by a line that was only lucky, and that a child acts more like its

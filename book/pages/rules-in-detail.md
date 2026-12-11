@@ -844,6 +844,7 @@ of the messages' variety.
 - [Other contests: a lottery, and alliances](another-game.md#stakes-counted-by-genotype)
 - [Measuring health: criteria, the health bar and diversity](measuring-health.md#the-same-position-share)
 - [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md#in-short)
+- [What the recorded worlds show](what-the-recorded-worlds-show.md#in-short)
 
 > [!info]- And in the Archive (3)
 > [B1: brains, lineages and messages](b1-brains-lineages-and-messages.md#notes-in-a-code-nobody-wrote) · [Cooperation, help and gliders (side study)](cooperation-help-and-gliders.md#what-an-agent-can-give) · [Measures of the archived studies](measures-of-the-archived-studies.md#how-many-directions-a-cloud-of-points-uses)
@@ -1161,6 +1162,7 @@ the rounding.
 - [Can a strategy written by hand beat evolution?](strategies-written-by-hand.md#is-evolutions-play-the-best-there-is)
 - [Other contests: a lottery, and alliances](another-game.md#stakes-counted-by-genotype)
 - [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md#in-short)
+- [What the recorded worlds show](what-the-recorded-worlds-show.md#are-changes-that-alter-behaviour-kept-or-lost-test-5)
 
 > [!info]- And in the Archive (6)
 > [B1: lives and wealth](b1-lives-and-wealth.md#effective-numbers) · [B1: brains, lineages and messages](b1-brains-lineages-and-messages.md#what-lasts-long-enough-to-be-selected) · [Building B2, and the search for a healthy, rich world](building-b2-and-the-search-for-a-healthy-rich-world.md#brains-that-see-and-worlds-that-break) · [Rounds 1 and 2 of the screen, and the criteria they were judged by](rounds-1-and-2-of-the-screen.md#how-our-view-changed) · [What the switches did in pilots (indicative)](what-the-switches-did-in-pilots.md#where-to-go-next) · [Measures, atlases and assembly (side studies)](measures-atlases-and-assembly.md#brains-as-assembled-objects)

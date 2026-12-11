@@ -737,6 +737,7 @@ solved, but not that it is.
 - [How runs are made, recorded and costed](runs-and-records.md#runs-and-experiments)
 - [Every simulation: what was run, and what was measured](every-simulation.md#the-labs-experiments)
 - [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md#under-the-lottery-staking-is-a-fair-bet)
+- [What the recorded worlds show](what-the-recorded-worlds-show.md#do-the-messages-mean-something-test-8)
 - [Do brains gain early, then stop, everywhere?](do-brains-gain-early-everywhere.md#in-short)
 
 > [!info]- And in the Archive (7)

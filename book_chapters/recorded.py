@@ -250,6 +250,12 @@ def recorded(ch: F.Chapter) -> None:
                                            "above_tenth": int((values > 1.1).sum()),
                                            "below_tenth": int((values < 0.9).sum())})
 
+    # The other readings of the tests, quoted on the page: the median over the runs that have them.
+    more = ("heed_founders", "listen_gain", "speak_gain", "listen_rises", "stakes_over_chance",
+            "takeovers_over_chance", "gifts_rise", "spread", "from_founders", "single_ratio", "exploitability")
+    ch.number("tests_more", {k: {"runs": len(v), "median": float(np.median(v))} for k in more
+                             if (v := [r[k] for r in rows if r.get(k) is not None and np.isfinite(r[k])])})
+
     # The ends of each reading, for the page's table.
     ends = d["ends"]
     labels = {"genotypes": "kinds of brain an agent", "births": "births an agent",
