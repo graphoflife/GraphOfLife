@@ -1238,6 +1238,18 @@
       "summary": "The author asked for a proof that open-ended evolution cannot happen here, or a well-founded guess. A proof for every setting is out of reach, so the page builds a ladder: a finite world must repeat, so the question is whether evolution lasts longer as the world grows; under the lottery every way of staking returns, on average, exactly the tokens staked (proven); a line its brain does not help changes at the rate of mutation, and the lasting lines of Experiment 48 changed at that rate or slower; a brain is a fixed function of fixed size, so growth would have to be in groups, which the game does not reward. The guess, written before round 4: in every combination of the present settings later brains stop beating earlier ones, and lasting lines change no faster than chance. Where the proof stops: fixed brains, memory only in messages, a closed economy, contests that do not pay for size."
     },
     {
+      "id": "what-the-recorded-worlds-show",
+      "title": "What the recorded worlds show",
+      "file": "pages/what-the-recorded-worlds-show.md",
+      "topics": [
+        "evolution"
+      ],
+      "kind": "study",
+      "status": "written",
+      "added": "2026-12-11",
+      "summary": "Every run the lab recorded, read the same way with no thesis: 790 runs, 453 with kept worlds, 403 with every frame. What a world's brains are like does not last (the average brain is half replaced within 500 to 1,000 iterations, but in the worlds of equals); older agents keep more of it; and the lines of descent that last change at about the rate of chance (0.97 of it in the median run), the only runs above 1.1 but one mixing brains at birth. The ends of every reading, for a second look."
+    },
+    {
       "id": "do-brains-gain-early-everywhere",
       "title": "Do brains gain early, then stop, everywhere?",
       "file": "pages/do-brains-gain-early-everywhere.md",

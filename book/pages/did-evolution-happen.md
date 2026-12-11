@@ -521,6 +521,6 @@ covariance. Skyrms, B. (2010), *Signals*.
 
 **Also about:** [Does evolution keep going?](../README.md#does-evolution-keep-going), [Methods and statistics](../README.md#methods-and-statistics).
 
-> [!info]- Pages that link here (10)
-> [What this notebook is about](what-this-notebook-is-about.md) · [Where the search stands](where-the-search-stands.md) · [How this notebook is written](how-this-notebook-is-written.md) · [Candidates for open-ended evolution](candidates-for-open-ended-evolution.md) · [Did the brains get better? Round 3's eras against each other](round-3-eras-against-each-other.md) · [Glossary](glossary.md) · [Brains replaced by their average](brains-replaced-by-their-average.md) · [Why does evolution level off?](why-does-evolution-level-off.md) · [Measures, atlases and assembly (side studies)](measures-atlases-and-assembly.md) · [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md)
+> [!info]- Pages that link here (11)
+> [What this notebook is about](what-this-notebook-is-about.md) · [Where the search stands](where-the-search-stands.md) · [How this notebook is written](how-this-notebook-is-written.md) · [Candidates for open-ended evolution](candidates-for-open-ended-evolution.md) · [Did the brains get better? Round 3's eras against each other](round-3-eras-against-each-other.md) · [Glossary](glossary.md) · [Brains replaced by their average](brains-replaced-by-their-average.md) · [Why does evolution level off?](why-does-evolution-level-off.md) · [Measures, atlases and assembly (side studies)](measures-atlases-and-assembly.md) · [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md) · [What the recorded worlds show](what-the-recorded-worlds-show.md)
 <!-- /turns -->

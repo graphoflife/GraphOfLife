@@ -252,6 +252,7 @@ them had 12 to 23.
 - [A source and a sink](a-source-and-a-sink.md#where-a-source-could-sit)
 - [Rules without numbers](rules-without-numbers.md#links-that-hold-a-token)
 - [Measuring health: criteria, the health bar and diversity](measuring-health.md#examples)
+- [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md#a-line-its-brain-does-not-help-changes-at-the-rate-of-mutation)
 
 > [!info]- And in the Archive (6)
 > [What B1 is, and what stood in its way](what-the-baseline-world-is.md#the-road-from-here) · [B1: lives and wealth](b1-lives-and-wealth.md#the-tokens-of-the-dead) · [B1: the game and its flows](b1-the-game-and-its-flows.md#the-estate-of-the-dead) · [B1: the network, size and scaling](b1-the-network-size-and-scaling.md#where-the-tail-of-the-tokens-could-come-from) · [What the switches did in pilots (indicative)](what-the-switches-did-in-pilots.md#where-to-go-next) · [Measures, atlases and assembly (side studies)](measures-atlases-and-assembly.md#a-whole-world-over-time)

@@ -125,9 +125,27 @@ near 1 says the brain does not matter for lasting; below 1, changes cost
 which is what ongoing adaptation needs.
 
 In Experiment 48 the ratio was 0.29, 0.98 and 0.74 in its three worlds:
-changes cost, or did nothing; in no world were they favoured. The notebook
-now counts this ratio for every recorded world that kept all its [frames](runs-and-records.md#what-a-run-records "A whole world as a run records it after one phase: every agent, its tokens and connections.")
-(`research/atlas/linecard.py`); what it shows will be added here.
+changes cost, or did nothing; in no world were they favoured.
+
+The same count for every recorded world that kept all its [frames](runs-and-records.md#what-a-run-records "A whole world as a run records it after one phase: every agent, its tokens and connections.") and
+three kept worlds or more, 403 runs from Experiment 1 on
+(`research/atlas/linecard.py`, [What the recorded worlds show](what-the-recorded-worlds-show.md)):
+
+- **The [median](statistics.md#many-worlds-at-once-the-median-bands-the-settled-life-and-the-spread "The middle value: half of the numbers lie below it and half above.") ratio is 0.97**; half the runs lie between 0.92 and 0.99,
+  and 289 of the 403 within a tenth of 1. 90 are below 0.9, where changes
+  cost.
+- **Changed brains were favoured, above 1.1, in 24 runs, and 23 of them mix
+  brains at birth.** Of the 308 runs that only copy brains, one reaches 1.1
+  (exactly), and the median is 0.96. Where brains mix, a birth whose mate is
+  of another [genotype](measuring-evolution.md#genotypes-families-and-the-common-ancestor "The identity of a brain: a number that a copy keeps and a change replaces, and that remembers the genotype it came from.") counts as a change, so a line that lasts because it
+  mixes with strangers looks the same as one that lasts because its changes
+  help. The highest ratios, 1.4 to 2.1, are in Experiments 31 and 32, whose
+  [estate](measuring-lives.md#the-estate-of-the-dead "The tokens a dead agent leaves, and who gets them.") goes to the parents or the newborns; they are worth a closer look,
+  not yet a finding.
+
+So in the worlds played, a lasting line changes about as often as chance
+makes it, or a little less: the neutral picture, with mild costs. The
+rung holds in every world that copies brains; worlds that mix leave it open.
 
 ### A brain is a fixed function of a fixed size
 
@@ -249,6 +267,9 @@ world in `research/atlas/linecard.py`.
 - **11 December 2026.** A rung added: on a fixed network under the largest
   stake, a world of turtles stands still, and an agent with more than half
   of all tokens that stays home keeps its node forever (Track C 3).
+- **11 December 2026.** The lines rung read in 403 runs, not three: lasting
+  lines change at 0.97 of chance (median), and the only ones above 1.1
+  but one mix brains at birth.
 
 ## References
 

@@ -144,6 +144,7 @@ view shows how the pages hang together.
 - [Stakes pooled by family](pages/stakes-pooled-by-family.md)
 - [A source and a sink](pages/a-source-and-a-sink.md)
 - [Can open-ended evolution happen here at all?](pages/can-open-ended-evolution-happen-here.md)
+- [What the recorded worlds show](pages/what-the-recorded-worlds-show.md)
 - [Do brains gain early, then stop, everywhere?](pages/do-brains-gain-early-everywhere.md)
 
 #### Changing the rules
