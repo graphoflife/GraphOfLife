@@ -156,6 +156,17 @@ NO_PARENT = -1
 # it cannot be told apart from a real one.
 UNKNOWN_BIRTH = -1
 
+#: What record_lines counts along every agent's line of descent: copies of its
+#: brain at a birth and into a node won, changes of its genotype (one at most a
+#: copy or a phase), and births that mixed it with a mate's into a new genotype.
+LINE_COUNTS = ("births", "conquests", "changes", "mixes")
+#: What it counts of the whole world, as Experiment 48's reader of the frames
+#: counts it (research/long/e48_line.py): copies that lived through their
+#: phase, newborns and nodes won, and how many were changed; brains that stayed
+#: on their node through a game and how many were changed; and the agents alive
+#: as each iteration begins, summed over iterations.
+LINE_WHOLE = ("copies", "copies_changed", "brain_games", "brain_games_changed", "agent_iterations")
+
 #: Brain ids at or above this are strategies written by hand (gol_strategies, which
 #: sets KEPT_STRATEGY when it is imported, to rebuild one from a kept world). The
 #: engine itself never makes one, and the browser's engine never sees one.
@@ -1112,6 +1123,15 @@ class GraphOfLife:
         self.last_won: Dict[int, int] = {}
         self.last_gifts: Dict[Tuple[int, int], int] = {}
 
+        # Under record_lines, each agent's line of descent (LINE_COUNTS): its
+        # counts since the world began, then the same at the last kept world;
+        # and the world's own counts (LINE_WHOLE), the chance a copy, or a
+        # brain in a game, is changed.
+        self.lines: Dict[int, List[int]] = {}
+        self.line_whole: List[int] = [0] * len(LINE_WHOLE)
+        self._mixed_new = False
+        self._line_newborns: Dict[int, bool] = {}
+
         # Phases run, counted straight through rather than per iteration, so
         # "the last two phases" is arithmetic rather than a special case at the
         # boundary between one iteration and the next.
@@ -1216,7 +1236,7 @@ class GraphOfLife:
         and nothing else.
         """
         return (self.tokens, self.brains, self.messages,
-                self.parent_of, self.born_at)
+                self.parent_of, self.born_at, self.lines)
 
     def tokens_held(self) -> int:
         """Every token in the world now: what the agents hold, and under link_token one on every link."""
@@ -1252,6 +1272,8 @@ class GraphOfLife:
         self.messages[aid] = {}
         self.parent_of[aid] = parent
         self.born_at[aid] = self.iteration if born is None else born
+        if self.cfg.record_lines:
+            self.lines[aid] = [0] * (2 * len(LINE_COUNTS))
 
     def _forget_agent(self, aid: int) -> None:
         """The other half of _register_agent: leave nothing behind."""
@@ -1756,6 +1778,7 @@ class GraphOfLife:
             child.parent_brain_id = brain.brain_id
             child.brain_id = self.next_brain_id
             self.next_brain_id += 1
+            self._mixed_new = True
             if self.cfg.pool == "family":
                 self.tag_of[child.brain_id] = self.family(brain.brain_id)
         return child
@@ -2068,6 +2091,7 @@ class GraphOfLife:
         self._lapsed = []
         self._islands_born = 0
         self._in_game = False
+        line_start = self._line_start()
         # Captured before anything changes, so the viewer can express births and
         # deaths as a share of the population that actually faced this phase,
         # and show how much each agent gained or lost across it.
@@ -2235,6 +2259,7 @@ class GraphOfLife:
                 "pruned_edges": [[int(a), int(b)] for a, b in dead_edges],
             }
 
+        self._line_changes(line_start)
         return self._frame(phase=1, cleanup=cleanup, nodes_before=nodes_before,
                            tokens_before=tokens_before, decisions=payload)
 
@@ -2271,6 +2296,7 @@ class GraphOfLife:
         child_id = self.next_agent_id
         self.next_agent_id += 1
         self.G.add_node(child_id)
+        self._mixed_new = False
 
         # The child inherits a mutated copy, or a mutated mixture; the parent
         # pays the full price.
@@ -2282,6 +2308,8 @@ class GraphOfLife:
         # Under islands the child is a new node of its parent's island if its
         # brain came out unchanged, and a new island if it did not.
         self._register_agent(child_id, child_tokens, child_brain, int(parent))
+        if self.cfg.record_lines:
+            self._line_of_birth(parent, child_id)
         self.tokens[parent] = parent_tokens - child_tokens
         if self.cfg.mate_pays and self._mate_of_birth is not None:
             self._dues_of_mates.append((int(self._mate_of_birth), int(child_id), int(child_tokens)))
@@ -2595,6 +2623,7 @@ class GraphOfLife:
         self.phase_count += 1
         self._lapsed = []
         self._in_game = True
+        line_start = self._line_start()
         came_in = self._feed_source()
         features = self._precompute_features()
         self._message_prepass("game.messages", features)
@@ -2815,6 +2844,15 @@ class GraphOfLife:
         self.tokens = new_tokens
         self.brains = new_brains
         self.island_of.update(taken)
+        # Under record_lines, a node won by another island's or agent's brain
+        # carries the winner's line, one copy on.
+        copied: Dict[int, int] = {}
+        if self.cfg.record_lines:
+            copied = {v: w for v, w in won.items() if w != v and (not islands or v in taken)}
+            carried = {v: list(self.lines[w]) for v, w in copied.items()}
+            for v, counts in carried.items():
+                counts[LINE_COUNTS.index("conquests")] += 1
+                self.lines[v] = counts
         if self.cfg.sense_last_game:
             self.last_before = {int(u): int(t) for u, t in tokens_before.items()}
             self.last_stakes = {(int(who), int(v)): int(amount) for v, offers in allocations_to.items()
@@ -2877,6 +2915,7 @@ class GraphOfLife:
             for brain in self.brains.values():
                 self._mutate_brain(brain)
         self._note("game.mutate")
+        self._line_changes(line_start, copied)
 
         self._prune_stale_messages()
 
@@ -2890,6 +2929,61 @@ class GraphOfLife:
         return self._frame(phase=2, cleanup=cleanup, nodes_before=nodes_before,
                            tokens_before=tokens_before, decisions=decisions)
 
+    # ------------------------------------------------------------------------
+    # Lines of descent (record_lines)
+    # ------------------------------------------------------------------------
+
+    def _line_start(self) -> Optional[Dict[int, int]]:
+        """Every living agent's genotype as a phase begins, under record_lines."""
+        if not self.cfg.record_lines:
+            return None
+        if not self._in_game:
+            self.line_whole[LINE_WHOLE.index("agent_iterations")] += len(self.brains)
+        self._line_newborns = {}
+        return {u: b.brain_id for u, b in self.brains.items()}
+
+    def _line_of_birth(self, parent: int, child: int) -> None:
+        """A newborn carries its parent's line, one birth on, changed if its genotype is not the parent's."""
+        counts = list(self.lines[parent])
+        changed = self.brains[child].brain_id != self.brains[parent].brain_id
+        counts[LINE_COUNTS.index("births")] += 1
+        counts[LINE_COUNTS.index("changes")] += changed
+        counts[LINE_COUNTS.index("mixes")] += self._mixed_new
+        self.lines[child] = counts
+        self._line_newborns[child] = changed
+
+    def _line_changes(self, start: Optional[Dict[int, int]], copied: Optional[Dict[int, int]] = None) -> None:
+        """
+        At a phase's end, each agent that lived through it, or took its node
+        from another (`copied`: node -> winner), is changed if its genotype is
+        not the one it began the phase with (or its winner began with). A node
+        won is a copy; any other is a brain that stayed where it was.
+        """
+        if start is None:
+            return
+        copied = copied or {}
+        whole = self.line_whole
+        for u, brain in self.brains.items():
+            if u not in start:                              # born in this phase, its line counted at its birth
+                if u in self._line_newborns:
+                    whole[LINE_WHOLE.index("copies")] += 1
+                    whole[LINE_WHOLE.index("copies_changed")] += self._line_newborns[u]
+                continue
+            changed = brain.brain_id != start[copied.get(u, u)]
+            self.lines[u][LINE_COUNTS.index("changes")] += changed
+            if u in copied:
+                whole[LINE_WHOLE.index("copies")] += 1
+                whole[LINE_WHOLE.index("copies_changed")] += changed
+            elif self._in_game:
+                whole[LINE_WHOLE.index("brain_games")] += 1
+                whole[LINE_WHOLE.index("brain_games_changed")] += changed
+
+    def mark_lines(self) -> None:
+        """A kept world was taken: every living line's counts become its counts at the last kept world."""
+        k = len(LINE_COUNTS)
+        for counts in self.lines.values():
+            counts[k:] = counts[:k]
+
     def _no_reproduction(self, record_decisions: bool) -> Dict[str, Any]:
         """
         network = fixed: the first phase of an iteration, in which nothing
@@ -2902,6 +2996,7 @@ class GraphOfLife:
         self.phase_count += 1
         self._lapsed = []
         self._in_game = False
+        self._line_changes(self._line_start())
         cleanup = self._cleanup_and_redistribute()
         self._prune_stale_messages()
         decisions = ({key: [] for key in decision_keys(self.cfg)["reproduction"]}
@@ -3757,6 +3852,10 @@ class GraphOfLife:
         if self.cfg.sense_gifts:
             blob["last_gifts"] = np.array(sorted((g, t, a) for (g, t), a in self.last_gifts.items()),
                                           dtype=np.int64).reshape(-1, 3)
+        # Under record_lines, every agent's line (in the order of `ids`), and the world's counts.
+        if self.cfg.record_lines:
+            blob["lines"] = np.array([self.lines[u] for u in nodes], dtype=np.int64).reshape(-1, 2 * len(LINE_COUNTS))
+            blob["line_whole"] = np.array(self.line_whole, dtype=np.int64)
 
         # Preserve the world's stream so a resumed run is not merely similar.
         state = self.rng.get_state()
@@ -3904,6 +4003,10 @@ class GraphOfLife:
             world.last_won = {int(v): int(w) for v, w in blob["last_won"].tolist()}
         if "last_gifts" in blob:
             world.last_gifts = {(int(g), int(t)): int(a) for g, t, a in blob["last_gifts"].tolist()}
+        # A checkpoint written without lines starts every line at nought.
+        if cfg.record_lines and "lines" in blob:
+            world.lines = {int(u): [int(x) for x in row] for u, row in zip(ids, blob["lines"].tolist())}
+            world.line_whole = [int(x) for x in blob["line_whole"].tolist()]
 
         scalars = blob["rng_scalars"].tolist()
         world.rng.set_state((

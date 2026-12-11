@@ -104,8 +104,8 @@ Every setting, with its value in each baseline. A name leads to its entry.
 | [`extinction_threshold`](settings.md#extinction_threshold) | 20 | 20 | when a world counts as dead |
 <!-- /table -->
 
-One more setting, [`archive_every`](#archive_every), says what a run keeps,
-not what happens in it.
+Two more settings, [`archive_every`](#archive_every) and
+[`record_lines`](#record_lines), say what a run keeps, not what happens in it.
 
 ## The world and its start
 
@@ -1141,7 +1141,7 @@ A run stops, counted as **extinct**, when an iteration ends — after its game
 
 ## What a run keeps
 
-A setting that changes what a run keeps, never what happens in it.
+Settings that change what a run keeps, never what happens in it.
 
 ### archive_every
 
@@ -1154,6 +1154,23 @@ all, that is the [cross-time tournament](measuring-evolution.md#eras-contests-an
 A plan asks for it in its `record` block.
 
 **B1 and B2:** 0; a plan sets its own.
+
+### record_lines
+
+Whether a run counts every agent's line of descent as it plays: how often its
+brain was copied, at a birth or into a node won; how often its genotype was
+changed (once at most a copy, or a phase); how often a birth mixed it with a
+mate's; and the same counts at the last kept world. So each kept world says
+what every living line went through since the kept world before, and with it
+the whole world's counts: how many copies lived through their phase and how
+many of them were changed, how many brains stayed on their node through a
+game and how many of them were changed. That is the reading of
+[Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md#a-line-its-brain-does-not-help-changes-at-the-rate-of-mutation),
+made without keeping every frame. It draws no random number and changes
+nothing in the world; the counts agree with those read off the frames
+(`tests/test_engine.py`). A plan asks for it with `lines` in its `record` block.
+
+**B1 and B2:** off; a plan sets its own.
 
 ## Where to go next
 

@@ -4891,5 +4891,40 @@ def test_on_a_fixed_network_a_kingdom_that_stays_home_is_forever():
     assert held > cfg.total_tokens // 2 + 1 and moved, "nothing was staked on it, so nothing was shown"
 
 
+def test_lines_counted_as_the_world_plays_agree_with_the_frames():
+    """
+    record_lines: a run that keeps a world every third iteration, stopped and
+    taken up again, holds in each kept world what every living line went
+    through since the kept world before; read off the frames by Experiment
+    48's reader (research/long/e48_line.py), the same counts come out, step
+    for step (after the first, which that reader starts at the first frame).
+    """
+    import gol_run
+    import gol_store
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "research", "long"))
+    import e48_line
+
+    cfg = small(seed=67, checkpoint_every=2, archive_every=3, record_lines=True)
+    with scratch_runs():
+        run = gol_store.create_run("lines", cfg)["id"]
+        gol_run.advance(run, until=7)
+        gol_run.advance(run, until=12)
+        frames = e48_line.line(run, every=3)
+        by_frames = {era["at"]: era for era in frames["eras"]}
+        whole_before = None
+        for at in (3, 6, 9, 12):
+            kept = gol_store.kept_world(run, at)
+            lines = kept["lines"]
+            own = (lines[:, :4] - lines[:, 4:]).mean(axis=0)
+            whole = kept["line_whole"]
+            if at > 3:
+                read = by_frames[at]
+                assert np.allclose(own[:3], [read["own_births"], read["own_conquests"], read["own_changes"]]), at
+                for k, key in enumerate(("copies", "copies_changed", "brain_games", "brain_games_changed",
+                                         "agent_iterations")):
+                    assert whole[k] - whole_before[k] == read["whole"][key] - by_frames[at - 3]["whole"][key], key
+            whole_before = whole
+
+
 if __name__ == "__main__":
     sys.exit(runner.main(globals()))

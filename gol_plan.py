@@ -232,7 +232,8 @@ def _experiment_runs(name: str) -> List[RunSpec]:
     world = dict(runs["world"])
     _check_keys(f"{name} world", world, WORLD)
     record = dict(runs.get("record", {}))
-    _check_keys(f"{name} record", record, ("heavy_every", "checkpoint_every", "archive_every", "frames_every"))
+    _check_keys(f"{name} record", record, ("heavy_every", "checkpoint_every", "archive_every", "frames_every",
+                                           "lines"))
     _check_frames_every(name, record)
     iterations = int(runs["iterations"])
     workers_cap(name)                                       # refuses one that is not a count
@@ -357,7 +358,9 @@ def _condition_runs(name: str, base_name: str, base: Dict[str, Any], world: Dict
         config = {**base, **here, **changed, "seed": seed, "export_every": int(record.get("frames_every", 1)),
                   "export_decisions": True,
                   "checkpoint_every": int(record.get("checkpoint_every", 0)),
-                  "archive_every": int(record.get("archive_every", 0))}
+                  "archive_every": int(record.get("archive_every", 0)),
+                  # Counted lines of descent (GraphOfLife, record_lines), named only where a plan asks for them.
+                  **({"record_lines": True} if record.get("lines") else {})}
         try:
             SimConfig.from_dict(config, stored=False)        # refuses what it cannot run
         except ValueError as exc:
@@ -664,7 +667,7 @@ def trial_sets(name: str) -> Dict[str, Dict[str, List[Any]]]:
 # slow. The draws come from the plan alone, so the book can show them on a
 # machine that has no runs.
 
-SCREEN_RECORD = ("heavy_every", "checkpoint_every", "archive_every")
+SCREEN_RECORD = ("heavy_every", "checkpoint_every", "archive_every", "frames_every", "lines")
 
 
 def screen_draws(name: str) -> List[Dict[str, Any]]:
@@ -683,6 +686,7 @@ def _experiment_screen(name: str) -> List[RunSpec]:
     found = screen_draws(name)
     record = dict(screen.get("record", {}))
     _check_keys(f"{name} screen record", record, SCREEN_RECORD)
+    _check_frames_every(name, record)
     world = {"total_tokens": int(screen["tokens"])}
     iterations = int(screen["iterations"])
     budget = float(screen["budget_hours"]) * 3600 if screen.get("budget_hours") else None

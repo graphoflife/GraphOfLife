@@ -763,5 +763,65 @@ def test_a_fixed_network_never_changes_and_an_empty_node_waits_to_be_taken():
     assert taken, "the empty node was never taken"
 
 
+# ---------------------------------------------------------------------------
+# Lines of descent, counted as the world plays (record_lines)
+# ---------------------------------------------------------------------------
+
+def _lines_world(**rule):
+    return new_world(small(seed=47, record_lines=True, **rule))
+
+
+def test_counting_lines_changes_nothing_in_the_world():
+    for rule in ({}, dict(mix_at_birth=True), dict(islands=True), dict(network="fixed", prune_after="never")):
+        plain, counted = new_world(small(seed=47, **rule)), _lines_world(**rule)
+        assert _recorded(plain, 4) == _recorded(counted, 4), f"{rule}: counting the lines changed the world"
+        assert counted.lines and not plain.lines
+
+
+def test_every_copy_is_counted_and_rules_never_change():
+    import gol_strategies as S
+    world = _lines_world()
+    names = list(S.GRAMMAR)
+    for k, u in enumerate(sorted(world.brains)):
+        world.brains[u] = S.brain_for(world.cfg, names[k % len(names)])
+    copies = 0
+    for _ in range(6):
+        for frame in world.step(record_decisions=True):
+            d = frame["decisions"]
+            alive = set(frame["ids"])                    # a copy counts if it lives through its phase
+            copies += sum(b["child"] in alive for b in d.get("births", [])) + sum(
+                w["winner"] != w["node"] and w["node"] in alive for w in d.get("winners", []))
+    births, conquests, changes, mixes = (sum(c[k] for c in world.lines.values()) for k in range(4))
+    assert changes == 0 and mixes == 0, "a rule written by hand never changes"
+    whole = dict(zip(("copies", "copies_changed", "brain_games", "brain_games_changed", "agent_iterations"),
+                     world.line_whole))
+    assert whole["copies"] == copies and whole["copies_changed"] == 0 and whole["brain_games_changed"] == 0
+    assert births + conquests > 0
+
+
+def test_where_every_copy_changes_a_line_changes_at_every_copy():
+    world = _lines_world(mutate_on_replication=True, mutation_probability=1.0)
+    for _ in range(6):
+        world.step(record_decisions=False)
+    for u, c in world.lines.items():
+        births, conquests, changes = c[0], c[1], c[2]
+        assert changes == births + conquests, f"agent {u}: {c}"
+    copies, changed = world.line_whole[0], world.line_whole[1]
+    assert copies and changed == copies
+
+
+def test_lines_are_kept_and_marked():
+    world = _lines_world()
+    _recorded(world, 3)
+    world.mark_lines()
+    assert all(c[:4] == c[4:] for c in world.lines.values())
+    _recorded(world, 2)
+    blob = {k: v.copy() for k, v in world.to_checkpoint().items()}
+    restored = GraphOfLife.from_checkpoint(blob, world.cfg)
+    assert restored.lines == world.lines and restored.line_whole == world.line_whole
+    _recorded(world, 2), _recorded(restored, 2)
+    assert restored.lines == world.lines and restored.line_whole == world.line_whole
+
+
 if __name__ == "__main__":
     sys.exit(runner.main(globals()))

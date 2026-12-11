@@ -65,6 +65,7 @@ def _advance(run_id: str, should_stop: Callable[[Any], bool], until: Optional[in
         cursor = 0
         if cfg.archive_every:
             store.save_archive(run_id, world)
+            world.mark_lines()
     else:
         cursor = cfg.frames_before(world.iteration)
         store.truncate_frames_from(run_id, cursor)
@@ -108,6 +109,7 @@ def _advance(run_id: str, should_stop: Callable[[Any], bool], until: Optional[in
 
             if cfg.archive_every and world.iteration % cfg.archive_every == 0:
                 store.save_archive(run_id, world)
+                world.mark_lines()          # under record_lines, what the lines went through starts again here
             if cfg.checkpoint_every and world.iteration % cfg.checkpoint_every == 0:
                 store.save_checkpoint(run_id, world)
 

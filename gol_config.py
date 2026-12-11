@@ -296,7 +296,7 @@ PARAMETERS = (
 )
 
 # Infrastructure — affects only what is recorded, never what happens.
-INFRASTRUCTURE = ("checkpoint_every", "archive_every", "export_every", "export_decisions")
+INFRASTRUCTURE = ("checkpoint_every", "archive_every", "export_every", "export_decisions", "record_lines")
 
 
 def _spell(value: Any) -> str:
@@ -1028,6 +1028,13 @@ class SimConfig:
     # Store per-agent decisions alongside the topology. Costs disk, enables the
     # decision inspector in the UI.
     export_decisions: bool = True
+    # Count every agent's line of descent as the world plays: how often its
+    # brain was copied (at a birth, or into a node won), how often a copy or a
+    # brain in place was changed, how often a birth mixed it, and the same at
+    # the last kept world (archive_every), so that a kept world alone says
+    # what each living line went through since the one before. Kept in the
+    # checkpoint. Changes nothing in the world and draws no random number.
+    record_lines: bool = False
 
     # --------------------------------------------------------------------
     # Derived values
