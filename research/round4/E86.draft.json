@@ -9,7 +9,10 @@
     "iterations": 1000,
     "budget_hours": 2,
     "workers": 2,
-    "references": {"B1": 2, "B2": 2},
+    "references": {
+      "B1": 2,
+      "B2": 2
+    },
     "record": {
       "heavy_every": 25,
       "frames_every": 25,
@@ -17,6 +20,20 @@
       "archive_every": 250,
       "lines": true
     },
-    "readout": {"every": 1000, "lags": [250, 500], "coins": 1, "T": 100}
+    "readout": {
+      "every": 1000,
+      "lags": [
+        250,
+        500
+      ],
+      "coins": 1,
+      "T": 100
+    }
+  },
+  "thesis": {
+    "claim": "The guess of 10 December 2026 holds in the first 75 worlds of round 4: at the end of a world, its brains no longer beat their forerunners, and its lasting lines change no faster than chance gives them. Pooled over the worlds that live to iteration 1,000, the brains of 1,000 do not beat those of 750, and the lasting lines of the second half change at most at the rate of chance.",
+    "why": "The page Can open-ended evolution happen here at all? guesses that in every combination of the present settings the gain of later brains goes to nothing within a time that grows slowly with the size of the world, and that from then on the lasting lines change no faster than chance. Every world read so far agrees, but they are about one in a billion of the combinations, and ten settings added since round 3 were never drawn at random. Sampler 4 draws almost every setting, the open economy left out (Experiment 82 turned every open world to dust). It may be otherwise: a setting never drawn, or a pair of them, may give a world whose brains keep gaining for as long as it is played.",
+    "confirm": "Each world that lives to iteration 1,000 is played in two pairs, 1,000 against 750 and 1,000 against 500, one coin a pair: two contests of 100 iterations with one deal of the two eras' brains, the sides in swapped places, in the later era's world; a coin's score is the later brains' share of the agents. Pooled over the worlds, each coin one value, a pair's score is the mean and its band two standard errors either side. The lines are read from the counted lines (record_lines) between the kept worlds of 500 and 1,000 by research/atlas/linecard.py, version 3 (births and nodes won each at their own chance). The thesis holds if 1,000 against 750 has a band that includes 0.5 or lies below it, and the median line ratio of the second half is at most 1.",
+    "refute": "1,000 against 750 has a band wholly above 0.5, or the median line ratio of the second half is above 1. A single world whose coins both favour its later brains, or whose line ratio is high, refutes nothing alone (one coin a pair is too little): the ten highest worlds by the sum of their two readings are played again in three fresh seeds and ten times longer (Track E 5), and a world whose later brains keep beating earlier ones in three seeds of three overrides the rest of the plan. Reported beside it, with no line drawn: every world's scorecard (health, lived, agents, ages, the mean brain held, the evolution tests) and which settings move which reading (research/screen/effects.py)."
   }
 }
