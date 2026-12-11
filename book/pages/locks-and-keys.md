@@ -54,9 +54,9 @@ Sixteen worlds of [B2](b1-and-b2.md) at 10,000 tokens for 5,000 iterations,
 in four conditions, each in the same four [seeds](rules-in-detail.md#seeds-and-the-random-stream "The number that fixes every random choice of a run: the same settings and the same seed make the same world."): the largest stake without
 and with locks, and the lottery ([revolutions](rules-in-detail.md#how-a-coalition-takes-a-node "A node taken by stakers who each marked part of their stake revolutionary and together staked more than the largest single stake.") off) without and with locks. The
 lottery is the control: there every stake stays a fair bet with locks too,
-so they should change little. Each world counts its lines as it plays. B2 at
-this size is quick, about 20 minutes a world, so the experiment takes about
-six hours on one worker, beside round 4.
+so they should change little. Each world counts its lines as it plays. Its first
+world took about an hour, so the experiment takes about fifteen hours on one
+worker, beside round 4.
 
 <!-- thesis E87 -->
 > [!quote] The thesis of Experiment 87, written down before any of its runs existed
