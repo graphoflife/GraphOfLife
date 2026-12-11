@@ -1008,6 +1008,7 @@ with and without them was the same world in every measure
 - [Other contests: a lottery, and alliances](another-game.md#the-contest-worlds)
 - [How runs are made, recorded and costed](runs-and-records.md#the-statistics-file)
 - [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md#the-simplest-worlds-first)
+- [Locks and keys](locks-and-keys.md#experiment-87-how-it-is-played)
 
 > [!info]- And in the Archive (6)
 > [B1: lives and wealth](b1-lives-and-wealth.md#the-bookkeeping-of-a-game) · [B1: the game and its flows](b1-the-game-and-its-flows.md#the-game-and-what-the-rules-leave-open) · [B1: brains, lineages and messages](b1-brains-lineages-and-messages.md#the-experiment) · [What the switches did in pilots (indicative)](what-the-switches-did-in-pilots.md#three-switches-and-two-more) · [Crews, breeders and B1 raiders: Experiments 33 to 35](crews-breeders-and-b1-raiders.md#raiders-that-pool-their-stakes) · [Cooperation, help and gliders (side study)](cooperation-help-and-gliders.md#what-an-agent-can-give)
@@ -1163,6 +1164,8 @@ the rounding.
 - [Other contests: a lottery, and alliances](another-game.md#stakes-counted-by-genotype)
 - [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md#in-short)
 - [What the recorded worlds show](what-the-recorded-worlds-show.md#are-changes-that-alter-behaviour-kept-or-lost-test-5)
+- [Designing for open-ended evolution](designing-for-open-ended-evolution.md#which-of-it-this-engine-lacks)
+- [Locks and keys](locks-and-keys.md#the-rule)
 
 > [!info]- And in the Archive (6)
 > [B1: lives and wealth](b1-lives-and-wealth.md#effective-numbers) · [B1: brains, lineages and messages](b1-brains-lineages-and-messages.md#what-lasts-long-enough-to-be-selected) · [Building B2, and the search for a healthy, rich world](building-b2-and-the-search-for-a-healthy-rich-world.md#brains-that-see-and-worlds-that-break) · [Rounds 1 and 2 of the screen, and the criteria they were judged by](rounds-1-and-2-of-the-screen.md#how-our-view-changed) · [What the switches did in pilots (indicative)](what-the-switches-did-in-pilots.md#where-to-go-next) · [Measures, atlases and assembly (side studies)](measures-atlases-and-assembly.md#brains-as-assembled-objects)

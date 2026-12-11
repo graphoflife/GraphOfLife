@@ -1279,6 +1279,35 @@
         "E83"
       ],
       "summary": "Experiment 83: thirty worlds never used in a contest, drawn by lot from sixteen experiments, play their middle brains against their early ones and their last against their middle. The thesis, that the last do not beat the middle, fails the other way round: brains gain early (0.637 of the agents) and still gain at the end (0.578, band wholly above a half, with worlds as the unit too). Round 3's worlds gained nothing late, as before; B2's worlds went on gaining slowly up to the 20,000 iterations they were played."
+    },
+    {
+      "id": "designing-for-open-ended-evolution",
+      "title": "Designing for open-ended evolution",
+      "file": "pages/designing-for-open-ended-evolution.md",
+      "topics": [
+        "evolution",
+        "rules"
+      ],
+      "kind": "study",
+      "status": "written",
+      "added": "2026-12-12",
+      "summary": "The author's goal since 11 December 2026: design mechanisms until a world evolves open-endedly. The conditions others proposed (Soros and Stanley, Taylor, Packard and others, MODES), set beside what the notebook found: the engine lacks a selection that keeps changing, kinds that live side by side, and individuals without bound. The game is the main gap: the largest stake lets one attacker beat everyone, and the lottery is a neutral drift. Five mechanisms in the order they are tried, locks and keys first, and how each is judged."
+    },
+    {
+      "id": "locks-and-keys",
+      "title": "Locks and keys",
+      "file": "pages/locks-and-keys.md",
+      "topics": [
+        "rules",
+        "evolution"
+      ],
+      "kind": "experiment",
+      "experiments": [
+        "E87"
+      ],
+      "status": "ready",
+      "added": "2026-12-12",
+      "summary": "A new setting, off by default: every genotype carries a lock and a key, points on a circle, and a stake counts on another's node only where the key opens the lock; every key opens half of all locks, so whatever lock is common becomes a target (the matching-allele rule of host and parasite models). Experiment 87, planned on 12 December 2026: B2 at 10,000 tokens for 5,000 iterations, with and without locks, under the largest stake and under the lottery, four seeds each. The thesis: with locks, under the largest stake, the lines that last change faster than chance; under the lottery, locks change little."
     }
   ],
   "parts": [

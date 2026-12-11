@@ -11,7 +11,7 @@
     },
     "iterations": 3000,
     "in_turn": true,
-    "workers": 2,
+    "workers": 1,
     "settle": {
       "after": 1000,
       "audit": 10

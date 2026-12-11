@@ -1,0 +1,54 @@
+{
+  "id": "E87",
+  "title": "Locks and keys: does a rule that makes the common a target make changed genotypes win?",
+  "thesis": {
+    "claim": "Locks make changed genotypes win under the largest stake. In B2's worlds with locks, the lines that last through the second half of a run change faster than chance gives them, and faster than in the same world and seed without locks; under the lottery, locks change this little.",
+    "why": "Under locks a stake counts on another's node only where the staker's key opens that node's lock, and every key opens half of all locks. Whatever lock is common is open to the keys just ahead of it, so a mutant whose lock moved is sheltered from the keys around it, and a mutant whose key moved opens the common locks: both are changed genotypes, and both should take nodes from the unchanged. This is the matching-alleles model of hosts and parasites, in which no attacker wins against everyone and diversity is kept by negative frequency-dependent selection (Agrawal and Lively 2002). Under the largest stake, which has no such rule, the richest takes whatever it stakes on. Under the lottery every stake is a fair bet with or without locks: a lock shelters a node, but what a line wins on average stays what it staked, so the lines that last should change at about chance either way. Against the thesis: kin share their lock and key, so a family may shelter itself and freeze the game around it, and the brains, which see which keys open which locks, may learn to stake only where they can win, whatever their tags.",
+    "confirm": "Sixteen worlds of B2 at 10,000 tokens for 5,000 iterations, in four conditions (the largest stake, without and with locks; the lottery with revolutions off, without and with locks), each in the same four seeds (8701 to 8704). Each world counts its lines as it plays (record lines). The reading is the ratio of the changes on the lasting lines over iterations 2,500 to 5,000 to what chance gives them, as gol_settle.reading gives it at iteration 5,000 (a world that dies earlier is read at its last kept world, over its second half). The thesis holds if, under the largest stake, the ratio with locks is above 1.1 in at least three of the four seeds and above the same seed's ratio without locks in at least three of the four; and if, under the lottery, the ratio with locks is within 0.1 of the same seed's without locks in at least three of the four.",
+    "refute": "It fails if, under the largest stake, the ratio with locks is 1.1 or less in two or more seeds, or no higher than without locks in two or more seeds; or if, under the lottery, locks move the ratio by more than 0.1 in two or more seeds (then what locks do is not about the largest stake)."
+  },
+  "runs": {
+    "baseline": "B2",
+    "world": {
+      "total_tokens": 10000
+    },
+    "seeds": "8701..8704",
+    "iterations": 5000,
+    "budget_hours": 8,
+    "record": {
+      "heavy_every": 50,
+      "frames_every": 50,
+      "checkpoint_every": 50,
+      "archive_every": 250,
+      "lines": true
+    },
+    "workers": 1,
+    "conditions": [
+      {
+        "name": "largest stake, no locks",
+        "set": {}
+      },
+      {
+        "name": "largest stake, locks",
+        "set": {
+          "locks": true
+        }
+      },
+      {
+        "name": "lottery, no locks",
+        "set": {
+          "contest": "lottery",
+          "allow_revolutions": false
+        }
+      },
+      {
+        "name": "lottery, locks",
+        "set": {
+          "contest": "lottery",
+          "allow_revolutions": false,
+          "locks": true
+        }
+      }
+    ]
+  }
+}

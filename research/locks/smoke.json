@@ -1,0 +1,56 @@
+[
+ {
+  "iteration": 50,
+  "agents": 501,
+  "locks": 99,
+  "keys": 22,
+  "open": 0.57,
+  "taken": 154,
+  "longest": 10
+ },
+ {
+  "iteration": 100,
+  "agents": 310,
+  "locks": 94,
+  "keys": 93,
+  "open": 0.73,
+  "taken": 151,
+  "longest": 11
+ },
+ {
+  "iteration": 150,
+  "agents": 458,
+  "locks": 161,
+  "keys": 165,
+  "open": 0.75,
+  "taken": 134,
+  "longest": 17
+ },
+ {
+  "iteration": 200,
+  "agents": 65,
+  "locks": 36,
+  "keys": 36,
+  "open": 0.4,
+  "taken": 14,
+  "longest": 20
+ },
+ {
+  "iteration": 250,
+  "agents": 575,
+  "locks": 194,
+  "keys": 94,
+  "open": 0.9,
+  "taken": 309,
+  "longest": 15
+ },
+ {
+  "iteration": 300,
+  "agents": 468,
+  "locks": 184,
+  "keys": 129,
+  "open": 0.84,
+  "taken": 221,
+  "longest": 14
+ }
+]

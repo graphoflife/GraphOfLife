@@ -606,6 +606,10 @@
               stake, so a small stake can win and the largest can lose. It needs
               revolutions off.</small>
           </div>
+          <div class="field checkbox">
+            <label><input type="checkbox" id="cfg_locks" data-cfg="locks"> Locks and keys</label>
+            <small>Every genotype carries a lock and a key; a stake counts on another's node only where the staker's key opens its lock. Every key opens half of all locks, so the common lock is the one most keys can reach. Mutations change them.</small>
+          </div>
           <div class="field">
             <label for="cfg_incumbency">Home advantage <span class="hint">(1 = none)</span></label>
             <input type="number" id="cfg_incumbency" data-cfg="incumbency" min="0.1" step="0.1">

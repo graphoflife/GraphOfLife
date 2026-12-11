@@ -312,6 +312,20 @@ def _choose_binary(yes: float, no: float, mode_yes: float, mode_no: float,
     return bool(yes > no)
 
 
+def opens(key: str, lock: str) -> bool:
+    """
+    Whether a key opens a lock under `locks`: each a string of bits read as a
+    point on a circle (the binary fraction 0.b1b2b3...), and a key opens the
+    locks of the half circle behind it, its own point included. Compared at
+    the longer of the two lengths, the shorter padded with zeros (which is the
+    same point), so the answer is exact at any length.
+    """
+    n = max(len(key), len(lock), 1)
+    k = int(key.ljust(n, "0"), 2)
+    l = int(lock.ljust(n, "0"), 2)
+    return (k - l) % (1 << n) < (1 << (n - 1))
+
+
 def _apportion(weights: np.ndarray, total: int) -> np.ndarray:
     """
     Split `total` indivisible tokens across `weights` without losing any.
@@ -1099,6 +1113,10 @@ class GraphOfLife:
         # its genotype and so its tag; a mutated brain starts a family of its
         # own with chance tag_rate, else stays in its parent's.
         self.tag_of: Dict[int, int] = {}
+        # Under locks, each living genotype's lock and key, strings of bits; a
+        # genotype not named has the founders' empty lock and key.
+        self.lock_of: Dict[int, str] = {}
+        self.key_of: Dict[int, str] = {}
 
         self.tokens: Dict[int, int] = {}
         self.brains: Dict[int, Brain] = {}
@@ -1729,6 +1747,42 @@ class GraphOfLife:
             self.tag_of[brain.brain_id] = brain.brain_id
         return brain
 
+    def lock_and_key(self, node: int) -> Tuple[str, str]:
+        """The lock and key of the genotype on `node`, under locks."""
+        b = self.brains[node].brain_id
+        return self.lock_of.get(b, ""), self.key_of.get(b, "")
+
+    def _opens(self, u: int, v: int) -> bool:
+        """Whether u's key opens v's lock (always, with locks off, or where u is v)."""
+        return (not self.cfg.locks or u == v
+                or opens(self.key_of.get(self.brains[u].brain_id, ""),
+                         self.lock_of.get(self.brains[v].brain_id, "")))
+
+    def _retag(self, old: int, new: int, edit: bool) -> None:
+        """
+        Under locks, genotype `new` takes the lock and key of `old`, and for
+        `edit` changes one of the two, each as likely, by one of three edits,
+        each as likely: a bit flipped, a bit added at the end, or the last bit
+        dropped (an empty string gains a bit).
+        """
+        lock, key = self.lock_of.get(old, ""), self.key_of.get(old, "")
+        if edit:
+            which = self.rng.randint(2)
+            bits = lock if which == 0 else key
+            kind = self.rng.randint(3) if bits else 1
+            if kind == 0:
+                i = self.rng.randint(len(bits))
+                bits = bits[:i] + ("1" if bits[i] == "0" else "0") + bits[i + 1:]
+            elif kind == 1:
+                bits += "01"[self.rng.randint(2)]
+            else:
+                bits = bits[:-1]
+            lock, key = (bits, key) if which == 0 else (lock, bits)
+        if lock:
+            self.lock_of[new] = lock
+        if key:
+            self.key_of[new] = key
+
     def family(self, brain_id: int) -> int:
         """A genotype's family under pool = family: its tag, which a founder's own id starts."""
         return self.tag_of.get(brain_id, brain_id)
@@ -1784,6 +1838,8 @@ class GraphOfLife:
             self._mixed_new = True
             if self.cfg.pool == "family":
                 self.tag_of[child.brain_id] = self.family(brain.brain_id)
+            if self.cfg.locks:
+                self._retag(brain.brain_id, child.brain_id, edit=False)
         return child
 
     def _mutate_brain(self, brain: Brain, certain: bool = False) -> None:
@@ -1795,6 +1851,8 @@ class GraphOfLife:
             if self.cfg.pool == "family":
                 fresh = self.rng.random_sample() < self.cfg.tag_rate
                 self.tag_of[brain.brain_id] = brain.brain_id if fresh else self.family(old)
+            if self.cfg.locks:
+                self._retag(old, brain.brain_id, edit=True)
 
     def _settle_remainder(self) -> None:
         """Give any integer-division leftover to random survivors."""
@@ -1903,6 +1961,9 @@ class GraphOfLife:
             X[rows["own_tokens_before"]] = np.log1p(self.last_before.get(u, 0))
             X[rows["its_stake_on_me"]] = np.log1p([stakes.get((v, u), 0) for v in candidates])
             X[rows["my_stake_on_it"]] = np.log1p([stakes.get((u, v), 0) for v in candidates])
+        if cfg.locks:
+            X[rows["key_opens_it"]] = [self._opens(u, v) for v in candidates]
+            X[rows["its_key_opens_me"]] = [self._opens(v, u) for v in candidates]
         if cfg.sense_gifts:
             gifts = self.last_gifts
             X[rows["its_gift_to_me"]] = np.log1p([gifts.get((v, u), 0) for v in candidates])
@@ -2659,6 +2720,12 @@ class GraphOfLife:
             def place(u: int, targets: List[int], Y: np.ndarray, alloc: np.ndarray, kept: int, spread: bool,
                       tokens_u: int) -> None:
                 """Put a node's stakes on the board, with what it keeps at home, and note them."""
+                if self.cfg.locks:
+                    # A stake whose key does not open the node's lock stays at home.
+                    shut = np.array([not self._opens(u, v) for v in targets[1:]], dtype=bool)
+                    if shut.any():
+                        alloc[0] += int(alloc[1:][shut].sum())
+                        alloc[1:][shut] = 0
                 if self.cfg.wealth_guard == "limit":
                     # On another's node at most what its agent holds; what is over stays at home.
                     held = np.array([self.tokens.get(v, 0) for v in targets[1:]], dtype=int)
@@ -3389,6 +3456,10 @@ class GraphOfLife:
         if self.cfg.pool == "family":
             alive = {self.brains[u].brain_id for u in self.G.nodes()}
             self.tag_of = {b: t for b, t in self.tag_of.items() if b in alive}
+        if self.cfg.locks:
+            alive = {self.brains[u].brain_id for u in self.G.nodes()}
+            self.lock_of = {b: t for b, t in self.lock_of.items() if b in alive}
+            self.key_of = {b: t for b, t in self.key_of.items() if b in alive}
 
         return report
 
@@ -3703,6 +3774,10 @@ class GraphOfLife:
             "ages": [self._age_of(u) for u in nodes],
             **({"family_ids": [int(self.family(brains[u].brain_id)) for u in nodes]}
                if self.cfg.pool == "family" else {}),
+            # Under locks, each agent's lock and key, as strings of bits.
+            **({"locks": [self.lock_of.get(brains[u].brain_id, "") for u in nodes],
+                "keys": [self.key_of.get(brains[u].brain_id, "") for u in nodes]}
+               if self.cfg.locks else {}),
             # Under islands, the island each node belongs to.
             **({"island_ids": [int(self.island_of[u]) for u in nodes]}
                if self.cfg.islands else {}),
@@ -3807,6 +3882,10 @@ class GraphOfLife:
         # the prototype's format (proto.restore_tags), so either can read it.
         if self.cfg.pool == "family":
             blob["tags"] = np.array([self.family(self.brains[u].brain_id) for u in nodes], dtype=np.int64)
+        # Under locks, each agent's lock and key, in the order of `ids`.
+        if self.cfg.locks:
+            blob["locks"] = np.array([self.lock_and_key(u)[0] for u in nodes], dtype=str)
+            blob["keys"] = np.array([self.lock_and_key(u)[1] for u in nodes], dtype=str)
 
         width = len(payloads[0]) if payloads else 0
         blob["msg_to"] = np.array(recipients, dtype=np.int64)
@@ -3889,6 +3968,9 @@ class GraphOfLife:
                    else [UNKNOWN_BIRTH] * len(parent_ids))
         if cfg.pool == "family" and "tags" in blob:
             world.tag_of = {int(b): int(t) for b, t in zip(brain_ids, blob["tags"].tolist())}
+        if cfg.locks and "locks" in blob:
+            world.lock_of = {int(b): str(t) for b, t in zip(brain_ids, blob["locks"].tolist()) if t}
+            world.key_of = {int(b): str(t) for b, t in zip(brain_ids, blob["keys"].tolist()) if t}
 
         # Before the edges, because adding one stamps it with this number.
         world.phase_count = (int(blob["phase_count"][0]) if "phase_count" in blob

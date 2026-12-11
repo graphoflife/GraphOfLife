@@ -148,6 +148,14 @@ MECHANICS: Dict[str, Any] = {
     "sense_last_game": False,
     "sense_gifts": False,
 
+    # ---- locks and keys (2026-12-12) ---------------------------------------------
+    #
+    # Every genotype carries a lock and a key, and a stake counts on another's
+    # node only where the staker's key opens that node's lock (the author's goal
+    # of 11 December 2026: mechanism design until open-ended evolution). Off
+    # here, so that `gol-1` keeps naming what it always named.
+    "locks": False,
+
     # ---- a fixed network (2026-12-11) ----------------------------------------------
     #
     # The game alone, on the network the world started with (the plan of 10
@@ -626,6 +634,23 @@ class SimConfig:
     # gave it in the last reproduction (log-scaled). Needs allow_gifting.
     sense_gifts: bool = False
 
+    # locks: every genotype carries a lock and a key, each a string of bits read
+    # as a point on a circle (the binary fraction 0.b1b2b3...). A key opens the
+    # locks of the half circle behind it: key k opens lock l when (k - l) taken
+    # round the circle is less than a half. So every key opens exactly half of
+    # all locks, whatever their length, and no lock is closed to every key. A
+    # stake on another's node whose key does not open that node's lock stays on
+    # the staker's own node. Founders have empty lock and key (the point 0),
+    # so every key opens every lock until something changes. Each new genotype
+    # a mutation makes changes its lock or its key, each as likely, by one of
+    # three edits, each as likely: a bit flipped, a bit added at the end, or the
+    # last bit dropped (an empty string gains a bit). A mixed brain keeps its
+    # parent's lock and key. The brain sees, for each candidate, whether its
+    # key opens the candidate's lock and whether the candidate's key opens its
+    # own. Whatever lock is common is open to whatever key is just ahead of it:
+    # the rule makes the common a target, which no rule of the game did before.
+    locks: bool = False
+
     # network: `free` (the rule since the simple engine) lets the network
     # change; `fixed` keeps the one the world began with. Under `fixed` the
     # reproduction phase is empty (nobody looks, nobody has a child or gives),
@@ -1097,6 +1122,10 @@ class SimConfig:
             blocks.append(("in_game", 1, "flag"))
         if self.sense_last_game:
             blocks += [("it_took_me", 1, "flag"), ("i_took_it", 1, "flag")]
+        # Under locks: whether the observer's key opens the candidate's lock,
+        # and whether the candidate's key opens the observer's.
+        if self.locks:
+            blocks += [("key_opens_it", 1, "flag"), ("its_key_opens_me", 1, "flag")]
         blocks += [
             ("own_tokens", 1, "magnitude"), ("its_tokens", 1, "magnitude"),
             ("own_degree", 1, "magnitude"), ("its_degree", 1, "magnitude"),
@@ -1447,6 +1476,14 @@ class SimConfig:
                                  f"tokens or prototype; not {', '.join(wrong)}")
         if self.sense_gifts and not self.allow_gifting:
             raise ValueError("sense_gifts shows what was given in the last reproduction: it needs allow_gifting")
+        if self.locks:
+            wrong = [name for name, bad in (("game off", not self.game), ("islands", bool(self.islands)),
+                                            ("a step allocation", self.allocation != "full"),
+                                            ("the prototype", bool(self.proto))) if bad]
+            if wrong:
+                raise ValueError("locks decide which stakes count in the game, placed all at once by agents "
+                                 f"of one node each: they need the game, stakes placed in full, no islands and "
+                                 f"the engine's brain; not {', '.join(wrong)}")
         if (self.sense_time or self.sense_last_game or self.sense_gifts) and self.proto:
             raise ValueError("the senses are rows of the engine's input; the prototype's brain (proto) "
                              "reads its own")

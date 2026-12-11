@@ -159,7 +159,9 @@ SPACES: Dict[int, List[Setting]] = {
 # needs, when a link is judged), a control (random decisions), the pilots' prototype (its rules are settings
 # now), and the open economy (Experiment 82: every open world became dust, and how many tokens come in is a
 # number no rule gives). It keeps round 3's rules: a link kept by payment holds a token, and an unused link
-# lapses after the game; without the game after the reproduction, and on a fixed network never.
+# lapses after the game; without the game after the reproduction, and on a fixed network never. Settings
+# added after round 4 was drawn (locks, 12 December 2026) are not drawn either: drawing them would change
+# the round's worlds still to come.
 SPACE_4: List[Setting] = [
     # The kind of world first: much below applies only where there is a game, or a network that changes.
     ("n_nodes", "choice", (0, 50, 200), None),

@@ -300,6 +300,15 @@
     ],
     [
      {
+      "text": "`locks`",
+      "href": "pages/settings.md#locks"
+     },
+     "off",
+     "off",
+     "a stake counts only where its key opens the lock"
+    ],
+    [
+     {
       "text": "`allocation`",
       "href": "pages/settings.md#allocation"
      },
@@ -1988,6 +1997,38 @@
       {
        "text": "Rules that remember",
        "href": "pages/rules-that-remember.md"
+      }
+     ]
+    ],
+    [
+     "E86",
+     "Round 4: an open round of worlds drawn over every setting, 30,000 to 50,000 tokens",
+     "B1, as drawn",
+     "899 worlds, each with its settings drawn at random (sampler 4, round seed 4)",
+     "4001\u20134899",
+     "30,000\u201350,000",
+     "1,000\u20133,000",
+     "2",
+     [
+      {
+       "text": "Round 4: an open round of random worlds",
+       "href": "pages/round-4-an-open-round.md"
+      }
+     ]
+    ],
+    [
+     "E87",
+     "Locks and keys: does a rule that makes the common a target make changed genotypes win?",
+     "B2",
+     "*largest stake, no locks*; *largest stake, locks* (locks = on); *lottery, no locks* (contest = lottery, allow_revolutions = off); *lottery, locks* (contest = lottery, allow_revolutions = off, locks = on)",
+     "8701\u20138704",
+     "10,000",
+     "5,000",
+     "0",
+     [
+      {
+       "text": "Locks and keys",
+       "href": "pages/locks-and-keys.md"
       }
      ]
     ]
@@ -4924,6 +4965,24 @@
      ""
     ],
     [
+     "E86",
+     "2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "E87",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
      "A3k",
      "8",
      "0",
@@ -5124,8 +5183,8 @@
    ]
   },
   "totals": {
-   "lab experiments": 79,
-   "lab runs on disk": 995,
+   "lab experiments": 81,
+   "lab runs on disk": 997,
    "pilot batches": 22,
    "pilot worlds": 484
   }

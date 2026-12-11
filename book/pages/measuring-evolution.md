@@ -739,6 +739,7 @@ solved, but not that it is.
 - [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md#under-the-lottery-staking-is-a-fair-bet)
 - [What the recorded worlds show](what-the-recorded-worlds-show.md#is-there-less-room-for-a-better-reply-as-a-run-goes-on-test-7)
 - [Do brains gain early, then stop, everywhere?](do-brains-gain-early-everywhere.md#in-short)
+- [Designing for open-ended evolution](designing-for-open-ended-evolution.md#how-a-mechanism-is-judged)
 
 > [!info]- And in the Archive (7)
 > [What B1 is, and what stood in its way](what-the-baseline-world-is.md#where-the-world-stands-on-the-ladder) · [B1: the game and its flows](b1-the-game-and-its-flows.md#what-we-learned-how-the-game-is-played) · [Building B2, and the search for a healthy, rich world](building-b2-and-the-search-for-a-healthy-rich-world.md#what-kills-a-world) · [What the switches did in pilots (indicative)](what-the-switches-did-in-pilots.md#does-any-switch-keep-evolution-going) · [Crews, breeders and B1 raiders: Experiments 33 to 35](crews-breeders-and-b1-raiders.md#where-to-go-next) · [Cooperation, help and gliders (side study)](cooperation-help-and-gliders.md#both-inputs-tested) · [Measures, atlases and assembly (side studies)](measures-atlases-and-assembly.md#brains-as-assembled-objects)

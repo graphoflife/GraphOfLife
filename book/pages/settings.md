@@ -56,6 +56,7 @@ Every setting, with its value in each baseline. A name leads to its entry.
 | [`allow_handover`](settings.md#allow_handover) | on | off | parents hand connections to children |
 | [`allow_revolutions`](settings.md#allow_revolutions) | on | on | coalitions can take nodes |
 | [`contest`](settings.md#contest) | largest | largest | who takes a contested node |
+| [`locks`](settings.md#locks) | off | off | a stake counts only where its key opens the lock |
 | [`allocation`](settings.md#allocation) | full | full | how the game's stakes are placed |
 | [`revolt_tokens`](settings.md#revolt_tokens) | both | both | what a revolutionary token counts for |
 | [`wealth_guard`](settings.md#wealth_guard) | off | off | a rule that wealth cannot break |
@@ -315,6 +316,35 @@ A coalition belongs to the largest-stake rule, so the lottery needs
 ([Other contests: a lottery, and alliances](another-game.md)), and moved
 into the engine on 24 October 2026.
 
+### locks
+
+Every [genotype](measuring-evolution.md#genotypes-families-and-the-common-ancestor "The identity of a brain: a number that a copy keeps and a change replaces, and that remembers the genotype it came from.") carries a lock and a key: strings of bits, each read as a point
+on a circle (the binary fraction 0.b1b2b3…, so `""` is the point 0, `"1"`
+a half, `"01"` a quarter). A key opens the locks of the half circle behind
+it, its own point included: key k opens lock l when k − l, taken round the
+circle, is less than a half. So every key opens exactly half of all locks,
+whatever their lengths, and no lock is closed to every key. In the
+[game](one-iteration.md#phase-2-the-game) a stake on another's node whose
+key does not open that node's lock stays on the staker's own node; a stake on
+one's own node always counts.
+
+Founders have an empty lock and key, so at first every key opens every lock
+and the game is the game without locks. Each new genotype that a mutation
+makes changes its lock or its key, each as likely, by one of three edits,
+each as likely: a bit flipped, a bit added at the end, or the last bit
+dropped. A flipped first bit moves a point half way round, a later bit less,
+so steps of every size happen. A brain mixed at birth keeps its parent's lock
+and key. Two more inputs show, for each candidate, whether the agent's key
+opens its lock and whether its key opens the agent's.
+
+It is the "matching alleles" model of hosts and parasites: whatever lock is
+common is open to whatever key lies just ahead of it, so the common becomes a
+target and a rare lock a shelter. No rule of the game did that before: under
+the lottery a stake is a fair bet, and under the largest stake the richest
+wins whatever it meets ([Designing for open-ended evolution](designing-for-open-ended-evolution.md)).
+It needs the game, stakes placed in full, no islands and the engine's brain.
+Added on 12 December 2026.
+
 ### allocation
 
 How the [game](one-iteration.md#phase-2-the-game)'s stakes are placed:
@@ -403,7 +433,7 @@ the [game](one-iteration.md#phase-2-the-game):
 
 - `off`: nobody's; every staker is a side of its own, as since the simple
   engine.
-- `genotype`: every stake by agents with one brain, one [genotype](measuring-evolution.md#genotypes-families-and-the-common-ancestor "The identity of a brain: a number that a copy keeps and a change replaces, and that remembers the genotype it came from."), counts as
+- `genotype`: every stake by agents with one brain, one genotype, counts as
   one side's.
 - `family`: every stake by agents of one family counts as one side's: every
   genotype descended from one family tag ([`tag_rate`](#tag_rate)).
@@ -1208,6 +1238,6 @@ nothing in the world; the counts agree with those read off the frames
 
 ← [Is a run reproducible?](is-a-run-reproducible.md) · [How the simulation works](../README.md#how-the-simulation-works)
 
-> [!info]- Pages that link here (39)
-> [What this notebook is about](what-this-notebook-is-about.md) · [A screen of random worlds](a-screen-of-random-worlds.md) · [How the drawn settings shape a world](how-the-drawn-settings-shape-a-world.md) · [The world: tokens, agents and a network](the-world.md) · [The brain](the-brain.md) · [Questioning the mechanics](questioning-the-mechanics.md) · [Is a run reproducible?](is-a-run-reproducible.md) · [Glossary](glossary.md) · [The rules in detail](rules-in-detail.md) · [B1 and B2: the two baselines](b1-and-b2.md) · [Measuring lives: births, deaths, ages and estates](measuring-lives.md) · [Measuring tokens: inequality and flow](measuring-tokens.md) · [Measuring a network: connections, hubs, distances and cuts](measuring-networks.md) · [Physical inspiration](physical-inspiration.md) · [Measuring space: dimension and the random twin](measuring-space.md) · [Do the brains matter?](do-the-brains-matter.md) · [Brains replaced by their average](brains-replaced-by-their-average.md) · [Measuring evolution: genotypes, eras and the open-ended test](measuring-evolution.md) · [Why does evolution level off?](why-does-evolution-level-off.md) · [Does a smaller step restart evolution?](does-a-smaller-step-restart-evolution.md) · [A world of equals](a-world-of-equals.md) · [Agent islands: does one island take the world?](agent-islands.md) · [A world without the game](a-world-without-the-game.md) · [A source and a sink](a-source-and-a-sink.md) · [Rules that remember](rules-that-remember.md) · [What a brain can compute](what-a-brain-can-compute.md) · [Rules without numbers](rules-without-numbers.md) · [How runs are made, recorded and costed](runs-and-records.md) · [Every simulation: what was run, and what was measured](every-simulation.md) · [What B1 is, and what stood in its way](what-the-baseline-world-is.md) · [B1: lives and wealth](b1-lives-and-wealth.md) · [B1: the game and its flows](b1-the-game-and-its-flows.md) · [B1: the network, size and scaling](b1-the-network-size-and-scaling.md) · [B1: brains, lineages and messages](b1-brains-lineages-and-messages.md) · [Building B2, and the search for a healthy, rich world](building-b2-and-the-search-for-a-healthy-rich-world.md) · [Rounds 1 and 2 of the screen, and the criteria they were judged by](rounds-1-and-2-of-the-screen.md) · [What the switches did in pilots (indicative)](what-the-switches-did-in-pilots.md) · [Crews, breeders and B1 raiders: Experiments 33 to 35](crews-breeders-and-b1-raiders.md) · [Measures, atlases and assembly (side studies)](measures-atlases-and-assembly.md)
+> [!info]- Pages that link here (40)
+> [What this notebook is about](what-this-notebook-is-about.md) · [A screen of random worlds](a-screen-of-random-worlds.md) · [How the drawn settings shape a world](how-the-drawn-settings-shape-a-world.md) · [The world: tokens, agents and a network](the-world.md) · [The brain](the-brain.md) · [Questioning the mechanics](questioning-the-mechanics.md) · [Is a run reproducible?](is-a-run-reproducible.md) · [Glossary](glossary.md) · [The rules in detail](rules-in-detail.md) · [B1 and B2: the two baselines](b1-and-b2.md) · [Measuring lives: births, deaths, ages and estates](measuring-lives.md) · [Measuring tokens: inequality and flow](measuring-tokens.md) · [Measuring a network: connections, hubs, distances and cuts](measuring-networks.md) · [Physical inspiration](physical-inspiration.md) · [Measuring space: dimension and the random twin](measuring-space.md) · [Do the brains matter?](do-the-brains-matter.md) · [Brains replaced by their average](brains-replaced-by-their-average.md) · [Measuring evolution: genotypes, eras and the open-ended test](measuring-evolution.md) · [Why does evolution level off?](why-does-evolution-level-off.md) · [Does a smaller step restart evolution?](does-a-smaller-step-restart-evolution.md) · [A world of equals](a-world-of-equals.md) · [Agent islands: does one island take the world?](agent-islands.md) · [A world without the game](a-world-without-the-game.md) · [A source and a sink](a-source-and-a-sink.md) · [Rules that remember](rules-that-remember.md) · [What a brain can compute](what-a-brain-can-compute.md) · [Rules without numbers](rules-without-numbers.md) · [How runs are made, recorded and costed](runs-and-records.md) · [Every simulation: what was run, and what was measured](every-simulation.md) · [What B1 is, and what stood in its way](what-the-baseline-world-is.md) · [B1: lives and wealth](b1-lives-and-wealth.md) · [B1: the game and its flows](b1-the-game-and-its-flows.md) · [B1: the network, size and scaling](b1-the-network-size-and-scaling.md) · [B1: brains, lineages and messages](b1-brains-lineages-and-messages.md) · [Building B2, and the search for a healthy, rich world](building-b2-and-the-search-for-a-healthy-rich-world.md) · [Rounds 1 and 2 of the screen, and the criteria they were judged by](rounds-1-and-2-of-the-screen.md) · [What the switches did in pilots (indicative)](what-the-switches-did-in-pilots.md) · [Crews, breeders and B1 raiders: Experiments 33 to 35](crews-breeders-and-b1-raiders.md) · [Measures, atlases and assembly (side studies)](measures-atlases-and-assembly.md) · [Locks and keys](locks-and-keys.md)
 <!-- /turns -->

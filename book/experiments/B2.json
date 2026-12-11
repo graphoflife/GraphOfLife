@@ -68,6 +68,7 @@
     "sense_time": false,
     "sense_last_game": false,
     "sense_gifts": false,
+    "locks": false,
     "network": "free"
   },
   "why": {

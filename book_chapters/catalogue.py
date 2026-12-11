@@ -230,7 +230,10 @@ def _screen_row(plan, chapters, by_experiment) -> Tuple[List[Any], List[str]]:
     if plan.get("withdrawn"):
         what += "; withdrawn unplayed"
     row = [name, plan["title"], "B1, as drawn", what, f"{seeds[0]}–{seeds[-1]}" if seeds else "—",
-           f"{int(sc['tokens']):,}", f"{int(sc['iterations']):,}", str(len(present)),
+           (f"{sc['tokens']['from']:,}–{sc['tokens']['to']:,}" if isinstance(sc["tokens"], dict)
+            else f"{int(sc['tokens']):,}"),
+           (f"{sc['settle']['after']:,}–{int(sc['iterations']):,}" if sc.get("settle")
+            else f"{int(sc['iterations']):,}"), str(len(present)),
            _cell_chapters([by_experiment[name]] if name in by_experiment else [], chapters)]
     return row, present
 

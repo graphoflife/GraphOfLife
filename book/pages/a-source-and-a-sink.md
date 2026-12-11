@@ -519,6 +519,6 @@ under *A source and a sink*.
 
 **Also about:** [Space and dimension](../README.md#space-and-dimension), [Changing the rules](../README.md#changing-the-rules).
 
-> [!info]- Pages that link here (9)
-> [What this notebook is about](what-this-notebook-is-about.md) · [Where the search stands](where-the-search-stands.md) · [Round 4: an open round of random worlds](round-4-an-open-round.md) · [Physical inspiration](physical-inspiration.md) · [Local rules only](local-rules-only.md) · [How far does a difference travel?](how-far-does-a-difference-travel.md) · [Why does evolution level off?](why-does-evolution-level-off.md) · [Every simulation: what was run, and what was measured](every-simulation.md) · [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md)
+> [!info]- Pages that link here (10)
+> [What this notebook is about](what-this-notebook-is-about.md) · [Where the search stands](where-the-search-stands.md) · [Round 4: an open round of random worlds](round-4-an-open-round.md) · [Physical inspiration](physical-inspiration.md) · [Local rules only](local-rules-only.md) · [How far does a difference travel?](how-far-does-a-difference-travel.md) · [Why does evolution level off?](why-does-evolution-level-off.md) · [Every simulation: what was run, and what was measured](every-simulation.md) · [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md) · [Designing for open-ended evolution](designing-for-open-ended-evolution.md)
 <!-- /turns -->

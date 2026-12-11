@@ -94,6 +94,11 @@ RULES = {
     "senses, weakest first, lottery": dict(sense_time=True, sense_last_game=True, allocation="weakest_first",
                                            contest="lottery", allow_revolutions=False),
     "a fixed network": dict(network="fixed", prune_after="never"),
+    "locks": dict(locks=True),
+    "locks, lottery, mixing at birth, mutation on replication": dict(
+        locks=True, contest="lottery", allow_revolutions=False, mix_at_birth=True, mutate_on_replication=True),
+    "locks, a fixed network, the last game": dict(locks=True, network="fixed", prune_after="never",
+                                                  sense_last_game=True),
     "a fixed network, lottery, senses, mutation on replication": dict(
         network="fixed", prune_after="never", contest="lottery", allow_revolutions=False, sense_time=True,
         sense_last_game=True, mutate_on_replication=True),
@@ -761,6 +766,91 @@ def test_a_fixed_network_never_changes_and_an_empty_node_waits_to_be_taken():
             else:
                 taken = taken or any(w["node"] == v for w in frame["decisions"]["winners"])
     assert taken, "the empty node was never taken"
+
+
+# ---------------------------------------------------------------------------
+# Locks and keys
+# ---------------------------------------------------------------------------
+
+def test_every_key_opens_exactly_half_of_the_locks_of_any_length():
+    from itertools import product
+    from GraphOfLife import opens
+    strings = [""] + ["".join(p) for n in range(1, 6) for p in product("01", repeat=n)]
+    for key in strings:
+        assert opens(key, key), f"{key!r} does not open its own lock"
+        for n in range(1, 7):
+            locks = ["".join(p) for p in product("01", repeat=n)]
+            if len(key) <= n:
+                assert sum(opens(key, lock) for lock in locks) == 2 ** (n - 1), (key, n)
+    # A string padded with zeros is the same point on the circle.
+    assert all(opens(k, "10") == opens(k, "1000") for k in strings)
+    # 0 against 0 opens; a half against 0 is the opposite point either way; a quarter ahead opens.
+    assert opens("", "") and not opens("", "1") and not opens("1", "") and opens("01", "") and not opens("", "01")
+
+
+def test_a_stake_whose_key_does_not_open_the_lock_stays_at_home():
+    world = new_world(small(seed=53, locks=True))
+    # Every agent's lock the point a half, every key the point 0: no key opens another's lock.
+    for u in world.G.nodes():
+        world.lock_of[world.brains[u].brain_id] = "1"
+    before = dict(world.tokens)
+    game = world.blotto_phase(record_decisions=True)["decisions"]
+    assert game["allocations"], "nobody staked"
+    for record in game["allocations"]:
+        assert all(a == 0 for a in record["alloc"][1:]), f"{record['agent']} staked on another's node"
+        assert record["alloc"][0] == before[record["agent"]]
+    assert all(w["winner"] == w["node"] for w in game["winners"]), "a node changed hands"
+
+
+def test_the_brain_sees_which_keys_open_which_locks():
+    world = new_world(small(seed=59, locks=True))
+    u = min(world.G.nodes())
+    v, w = sorted(world.G.neighbors(u))[:2]
+    for node, lock, key in ((u, "1", "0"), (v, "0", "11"), (w, "01", "0")):
+        world.lock_of[world.brains[node].brain_id] = lock
+        world.key_of[world.brains[node].brain_id] = key
+    # u's key 0 opens v's lock 0, not w's 01 (a quarter ahead of it); v's key 11 (three
+    # quarters) opens u's lock 1 (a half), w's key 0 is opposite it and does not.
+    assert [world._opens(u, x) for x in (u, v, w)] == [True, True, False]
+    assert [world._opens(x, u) for x in (v, w)] == [True, False]
+    rows = world.cfg.input_layout()
+    assert "key_opens_it" in rows and "its_key_opens_me" in rows
+    assert "key_opens_it" not in small(seed=59).input_layout()
+    # What the brain is shown is what decides the stake.
+    seen = []
+    real = world._inputs
+    def spy(observer, candidates, *rest):
+        X = real(observer, candidates, *rest)
+        if observer == u:
+            r = {name: start for name, (start, _, _) in rows.items()}
+            seen.append((X[r["key_opens_it"]].tolist(), [float(world._opens(u, x)) for x in candidates],
+                         X[r["its_key_opens_me"]].tolist(), [float(world._opens(x, u)) for x in candidates]))
+        return X
+    world._inputs = spy
+    world.blotto_phase(record_decisions=False)
+    assert seen, "u was never asked"
+    for shown_mine, mine, shown_theirs, theirs in seen:
+        assert shown_mine == mine and shown_theirs == theirs
+
+
+def test_a_new_genotype_changes_its_lock_or_its_key_by_one_edit():
+    world = new_world(small(seed=61, locks=True))
+    world.lock_of[1], world.key_of[1] = "0110", "1"
+    seen = set()
+    for new in range(1000, 1600):
+        world._retag(1, new, edit=True)
+        lock, key = world.lock_of.get(new, ""), world.key_of.get(new, "")
+        assert (lock == "0110") != (key == "1"), "both or neither changed"
+        old, now = ("0110", lock) if lock != "0110" else ("1", key)
+        if len(now) == len(old):
+            assert sum(a != b for a, b in zip(old, now)) == 1, (old, now)
+            seen.add("flip")
+        else:
+            assert now == old[:-1] or now[:-1] == old, (old, now)
+            seen.add("drop" if len(now) < len(old) else "add")
+    assert seen == {"flip", "add", "drop"}
+    world._retag(1, 2000, edit=False)
+    assert (world.lock_of[2000], world.key_of[2000]) == ("0110", "1")
 
 
 # ---------------------------------------------------------------------------

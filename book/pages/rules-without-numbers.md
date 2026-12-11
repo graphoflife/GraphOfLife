@@ -435,7 +435,7 @@ settings.
 <!-- turns -->
 ---
 
-← [A world without the game](a-world-without-the-game.md) · [Changing the rules](../README.md#changing-the-rules)
+← [A world without the game](a-world-without-the-game.md) · [Changing the rules](../README.md#changing-the-rules) · [Locks and keys](locks-and-keys.md) →
 
 **Also about:** [The baselines B1 and B2](../README.md#the-baselines-b1-and-b2).
 

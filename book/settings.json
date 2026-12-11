@@ -19,6 +19,7 @@
   "allow_handover",
   "allow_revolutions",
   "contest",
+  "locks",
   "allocation",
   "revolt_tokens",
   "wealth_guard",
@@ -266,6 +267,10 @@
   "contest": {
    "meaning": "Who takes a contested node: the `largest` stake as the game weighs it, or a staker drawn by `lottery` with a chance in proportion to its stake (needs revolutions off).",
    "glance": "who takes a contested node"
+  },
+  "locks": {
+   "meaning": "Every genotype carries a lock and a key, strings of bits read as points on a circle; a stake on another's node counts only where the staker's key opens that node's lock, the half circle behind the key. Every key opens exactly half of all locks; founders start with empty ones, so every key opens every lock until a mutation changes one. Two more inputs: whether my key opens the candidate's lock, and whether its key opens mine.",
+   "glance": "a stake counts only where its key opens the lock"
   },
   "link_token": {
    "meaning": "Whether every link holds one token: its maker pays for it, a lapsing link gives it back to one of its ends, and a link of a dead agent to the end that lives on, so the links can never outnumber the tokens.",

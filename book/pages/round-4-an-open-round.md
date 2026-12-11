@@ -21,7 +21,7 @@ the lines of descent that last change no faster than chance.
 At the author's word (11 December 2026), round 4 is an open round. Each
 world draws its own size, from 30,000 to 50,000 [tokens](the-world.md#agents-and-tokens "The one thing of value in a world: every agent holds a whole number of them, and their total never changes."), so that size
 is read like any other setting. The worlds are played in the order of the
-draw, two at a time, for as long as the author lets the [lab](runs-and-records.md#the-lab-the-engine-and-pilots "The program that runs an experiment's plan as runs, each on a frozen copy of the engine, the code that plays a world.") play, and the
+draw, one or two at a time, for as long as the author lets the [lab](runs-and-records.md#the-lab-the-engine-and-pilots "The program that runs an experiment's plan as runs, each on a frozen copy of the engine, the code that plays a world.") play, and the
 round is read whenever it is read, and again when more worlds have
 finished. It is step 5 of the plan of 10 December 2026
 (`research/plan-2026-12-10.md`, Track E; `research/round4/README.md`).
@@ -98,7 +98,7 @@ hours at most.
 
 From round 3's hundred worlds and the lab's cost model, a world of 30,000
 tokens takes about 1.4 hours to iteration 1,000 and one of 50,000 about 2.3,
-so two workers play some twenty to thirty worlds a day. A world needs about
+so two workers would play some twenty to thirty worlds a day. Since 12 December the round plays on one worker, so that the lab's other worker is free for the screens of new mechanisms ([Designing for open-ended evolution](designing-for-open-ended-evolution.md)). The author can give it both again at any time. A world needs about
 0.6 GB on disk, mostly its kept worlds, so this computer's disk and the
 external drive together hold about 200 worlds, roughly a week of play. The
 lab pauses itself before a disk fills; after that, more worlds need room,
@@ -126,3 +126,4 @@ The draw is `gol_screen.py` (sampler 4, `tokens_of`), the order of play
   played. The plan of 10 December had four batches of 75 worlds of 10,000
   tokens and 1,000 iterations; the author asked for larger worlds, a length
   chosen well rather than fixed, and a round that runs as long as they like.
+- **12 December 2026.** One worker instead of two, so that new mechanisms can be screened beside it.

@@ -1226,7 +1226,8 @@ def test_the_fourth_sampler_draws_every_setting_but_those_it_names():
     import gol_screen
     left = {"exchange_messages", "random_decisions", "tokens_created_per_phase", "source", "sink",
             "prune_after", "inactive_window", "incumbency", "birth_links", "prune_needs", "keep_home",
-            "max_age", "min_child", "child_floor", "buy_life", "proto"}
+            "max_age", "min_child", "child_floor", "buy_life", "proto",
+            "locks"}                    # added after round 4 was drawn (12 December 2026)
     drawn = {s[0] for s in gol_screen.space(4)}
     assert set(gol_config.MECHANICS) - left <= drawn, sorted(set(gol_config.MECHANICS) - left - drawn)
     assert not left & drawn
