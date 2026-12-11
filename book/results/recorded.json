@@ -566,6 +566,64 @@
    "above_tenth": 319,
    "below_tenth": 36
   },
+  "test_room": {
+   "1\u201339": {
+    "n": 62,
+    "mean": 1.3534787049480497,
+    "median": 1.0080150553065894,
+    "sd": 1.5530718299915705,
+    "min": 0.2953846153846154,
+    "max": 11.397849462365592,
+    "q25": 0.7771237186643662,
+    "q75": 1.280112338251873
+   },
+   "40\u201342": {
+    "n": 35,
+    "mean": 1.0622728766824199,
+    "median": 0.9521829521829521,
+    "sd": 0.35381231081049314,
+    "min": 0.5724137931034483,
+    "max": 2.365384615384615,
+    "q25": 0.8228372713414634,
+    "q75": 1.2233112765370828
+   },
+   "43\u201348": {
+    "n": 7,
+    "mean": 1.2321069565963036,
+    "median": 0.9844961240310078,
+    "sd": 0.7666717309589184,
+    "min": 0.4411764705882353,
+    "max": 2.25,
+    "q25": 0.609357785122792,
+    "q75": 1.865180265654649
+   },
+   "49\u201378": {
+    "n": 21,
+    "mean": 3.2795122187412087,
+    "median": 1.2583333333333333,
+    "sd": 3.614288143039951,
+    "min": 0.017543859649122806,
+    "max": 12.333333333333334,
+    "q25": 0.6883116883116882,
+    "q75": 6.0588235294117645
+   },
+   "79 on": {
+    "n": 5,
+    "mean": 1.4053304793188721,
+    "median": 1.0410958904109588,
+    "sd": 0.7173224795045838,
+    "min": 0.7093023255813954,
+    "max": 2.3377926421404682,
+    "q25": 0.9384615384615385,
+    "q75": 2.0
+   }
+  },
+  "test_room_summary": {
+   "runs": 130,
+   "median": 1.019951281753857,
+   "above_tenth": 52,
+   "below_tenth": 46
+  },
   "tests_more": {
    "heed_founders": {
     "runs": 431,
@@ -606,6 +664,18 @@
    "single_ratio": {
     "runs": 443,
     "median": 0.9901458105553422
+   },
+   "exploitability": {
+    "runs": 136,
+    "median": 0.6798611111111111
+   },
+   "first": {
+    "runs": 136,
+    "median": 0.725
+   },
+   "last": {
+    "runs": 136,
+    "median": 0.7625
    }
   },
   "table:ends": {
@@ -1425,6 +1495,60 @@
       "href": "run:B1-20000-a9101a-s1043"
      },
      0.3094219554903708
+    ],
+    [
+     "room for a better reply, last over first",
+     "highest",
+     {
+      "text": "E60: 30 numbers",
+      "href": "run:B1-40000-8020c3-s6001-on45a3d3"
+     },
+     12.333333333333334
+    ],
+    [
+     "room for a better reply, last over first",
+     "highest",
+     {
+      "text": "E38: world 43",
+      "href": "run:B1-20000-a9101a-s1043"
+     },
+     11.397849462365592
+    ],
+    [
+     "room for a better reply, last over first",
+     "highest",
+     {
+      "text": "E60: 300 numbers",
+      "href": "run:B1-40000-0c07af-s6001-on45a3d3"
+     },
+     9.8
+    ],
+    [
+     "room for a better reply, last over first",
+     "lowest",
+     {
+      "text": "E50: 100 numbers",
+      "href": "run:B1-40000-766af3-s5001-on45a3d3"
+     },
+     0.0
+    ],
+    [
+     "room for a better reply, last over first",
+     "lowest",
+     {
+      "text": "E61: 30 numbers, from the run of seed 6001",
+      "href": "run:B1-40000-8020c3-s6101-on697699"
+     },
+     0.0
+    ],
+    [
+     "room for a better reply, last over first",
+     "lowest",
+     {
+      "text": "E61: 30 numbers, from the run of seed 6002",
+      "href": "run:B1-40000-8020c3-s6101-onb1e06c"
+     },
+     0.017543859649122806
     ]
    ]
   }
@@ -1479,6 +1603,11 @@
    "title": "Do agents give to kin more than their place gives them? (test 9)",
    "caption": "Each dot is a run that kept every frame. A stake on a neighbour's node that took nothing went to its holder: a gift. Up is the share of such tokens that went to an agent of the giver's own genotype, in the run's last 200 iterations, over the share its kin make up among its neighbours: above 1, kin are helped.",
    "recipe": "**Runs.** every run of the lab that played past iteration 100 (the statistics), that kept three worlds or more after the first (the kept worlds), or that kept every frame as well (the lines); for the evolution tests, every run with a kept world after the first, or with every frame\n\n**Data.** From `research/atlas/outliers.json`, which joins three cards a run: `scorecard.json` (`research/atlas/scorecard.py`, each run's `stats.jsonl`), `keptcard.json` (`keptcard.py`, the run's kept worlds in `archive/`) and `linecard.json` (`linecard.py`, every frame), and the cards of the evolution tests, `expressed.json`, `messages.json`, `kinds.json`, `roles.json` and `kin.json` (each by the script of its name).\n\n1. Every game of the last 200 iterations: each staker's stakes on neighbours, the winners, the genotypes before the game (`research/atlas/kin.py`).\n\n**To make it again:** `python3 book_figures.py recorded`."
+  },
+  "test_room": {
+   "title": "Is there less room for a better reply as a run goes on? (test 7)",
+   "caption": "Each dot is one run of each condition whose game the check knows (all stakes at once, the largest stake wins, no pools, islands or guards). An agent's best reply to the others' stakes, from a handful tried, gains it so many nodes in one game; averaged over 60 agents and 4 draws of the others' random inputs, that is the era's exploitability. Up is the last kept world's over the first's: below 1, the population climbs towards a top; near 1, the room stays.",
+   "recipe": "**Runs.** every run of the lab that played past iteration 100 (the statistics), that kept three worlds or more after the first (the kept worlds), or that kept every frame as well (the lines); for the evolution tests, every run with a kept world after the first, or with every frame\n\n**Data.** From `research/atlas/outliers.json`, which joins three cards a run: `scorecard.json` (`research/atlas/scorecard.py`, each run's `stats.jsonl`), `keptcard.json` (`keptcard.py`, the run's kept worlds in `archive/`) and `linecard.json` (`linecard.py`, every frame), and the cards of the evolution tests, `expressed.json`, `messages.json`, `kinds.json`, `roles.json` and `kin.json` (each by the script of its name).\n\n1. Three kept worlds a run: the first after the founders, the middle one, the last.\n2. Each played on one iteration in memory; replies scored by the engine's own rule (`research/atlas/room.py`, `research/oee/checks/exploitability.py`).\n\n**To make it again:** `python3 book_figures.py recorded`."
   }
  }
 }

@@ -296,6 +296,11 @@ tests ask whether round 3 levels off, and where.
   every era from 2,500 to 50,000.
 - **Cost:** moderate: one search an era.
 - **From:** game theory's distance from an equilibrium.
+- **Read, 11 December 2026,** in one run of each of 136 conditions with the
+  plain game: a best reply gains 0.73 of a node a game at the first kept
+  world and 0.76 at the last, and the last over the first is 1.02 in the
+  median run. The room does not shrink: a plateau, not a top
+  ([What the recorded worlds show](what-the-recorded-worlds-show.md#is-there-less-room-for-a-better-reply-as-a-run-goes-on-test-7)).
 
 ## Did something new appear?
 
@@ -522,12 +527,12 @@ covariance. Skyrms, B. (2010), *Signals*.
 
 ## How our view changed
 
-- **11 December 2026.** Tests 5, 8, 9, 10 and 11 were run on every
+- **11 December 2026.** Tests 5, 7, 8, 9, 10 and 11 were run on every
   recorded world they apply to, with no thesis
   ([What the recorded worlds show](what-the-recorded-worlds-show.md#the-evolution-tests-read-in-every-world)).
   None shows selection that keeps going: behaviour is held in place weakly,
   messages and help for kin rise above the founders' but do not grow over a
-  run, and no roles form. Test 7 is being read.
+  run, the room for a better reply does not shrink, and no roles form.
 - **12 November 2026.** Written on 9 November 2026, this page said that a
   world whose whole population descends from about fourteen ancestors can be
   swept by a line that was only lucky, and that a child acts more like its

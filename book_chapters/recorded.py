@@ -252,7 +252,7 @@ def recorded(ch: F.Chapter) -> None:
 
     # The other readings of the tests, quoted on the page: the median over the runs that have them.
     more = ("heed_founders", "listen_gain", "speak_gain", "listen_rises", "stakes_over_chance",
-            "takeovers_over_chance", "gifts_rise", "spread", "from_founders", "single_ratio", "exploitability")
+            "takeovers_over_chance", "gifts_rise", "spread", "from_founders", "single_ratio", "exploitability", "first", "last")
     ch.number("tests_more", {k: {"runs": len(v), "median": float(np.median(v))} for k in more
                              if (v := [r[k] for r in rows if r.get(k) is not None and np.isfinite(r[k])])})
 

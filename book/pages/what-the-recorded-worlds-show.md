@@ -28,9 +28,10 @@ And **the lines of descent that last change at about the rate of chance**:
 Changed brains are favoured, above 1.1, in 24 runs, and all but one of them
 mix brains at birth, where a mix with a stranger counts as a change.
 
-Five of the evolution tests, run on every world they apply to, agree:
+Six of the evolution tests, run on every world they apply to, agree:
 **selection is there, but it holds still**. Changes that alter behaviour
-are kept slightly less often than chance makes them; brains end up making
+are kept slightly less often than chance makes them; the room for a better
+reply does not shrink; brains end up making
 more of [messages](rules-in-detail.md#messages "Numbers an agent writes to itself and to each neighbour every phase, which their brains read.") than of noise and help their kin a little, but neither
 grows over a run; and [hubs](measuring-networks.md#stars-and-hubs "An agent joined to far more agents than most; a star is a world held together by a single hub.") carry the same brains as leaves.
 
@@ -228,6 +229,35 @@ thesis.
   worlds began from another run's world, whose changes that run's larger
   [mutation](rules-in-detail.md#how-a-brain-changes "A random change to a brain, made with a set probability when it is copied, and in B1 also after every game: a changed brain is a new genotype.") had made. Only a run's own changes are read now.
 
+### Is there less room for a better reply as a run goes on? (test 7)
+
+<!-- figure recorded/test_room -->
+![Is there less room for a better reply as a run goes on? (test 7)](../figures/recorded/test_room.svg)
+
+**Is there less room for a better reply as a run goes on? (test 7).** Each dot is one run of each condition whose game the check knows (all stakes at once, the largest stake wins, no pools, islands or guards). An agent's best reply to the others' stakes, from a handful tried, gains it so many nodes in one game; averaged over 60 agents and 4 draws of the others' random inputs, that is the era's exploitability. Up is the last kept world's over the first's: below 1, the population climbs towards a top; near 1, the room stays.
+
+> [!example]- How to make this figure
+> **Runs and data.** As for the figure *How much of the mean brain lasts* above.
+>
+> 1. Three kept worlds a run: the first after the founders, the middle one, the last.
+> 2. Each played on one iteration in memory; replies scored by the engine's own rule (`research/atlas/room.py`, `research/oee/checks/exploitability.py`).
+>
+> **To make it again:** `python3 book_figures.py recorded`.
+<!-- /figure -->
+
+- If evolution climbed towards a strategy nothing beats, a lone agent's [best
+  reply](measuring-evolution.md#exploitability "How much better than a world's brains the best reply to them would do: zero only at the top.") to the others would gain less and less. It does not: in the median
+  run it gains 0.73 of a node a game at the first kept world and 0.76 at
+  the last, and the last over the first is 1.02 in the median of 130 runs
+  (46 below 0.9, 52 above 1.1).
+- The room left stays as it was, as the notebook found in its two longest
+  worlds, where a best reply gained about one node a game at every [era](measuring-evolution.md#eras-contests-and-invasions-does-a-world-keep-getting-better "Brains of a world at two moments, its eras, played against each other: do the later ones win?")
+  ([Every era against three](every-era-against-three.md)). The worlds of
+  equals even end with more room than they began with (1.26).
+- The check knows only the plain game (all stakes at once, the largest
+  stake wins), and it reads one run of each condition, 136 in all; the best
+  reply is searched among a handful, so the room is at least this.
+
 ### Do the messages mean something? (test 8)
 
 <!-- figure recorded/test_messages -->
@@ -249,7 +279,7 @@ thesis.
   are; for the [founders](rules-in-detail.md#the-starting-ring "One of the agents a world starts with, each holding the same tokens, on a ring with a few shortcuts.")' random brains the same ratio is 0.72. 227 of 431
   runs are above 1.1.
 - But the brains do not listen more: they listen less, 0.81 of the
-  founders, and ignore the noise even more. And over the [eras](measuring-evolution.md#eras-contests-and-invasions-does-a-world-keep-getting-better "Brains of a world at two moments, its eras, played against each other: do the later ones win?") of one run the
+  founders, and ignore the noise even more. And over the eras of one run the
   listening rises in only half of the steps (0.50), so nothing grows.
 - What a brain writes depends more on its situation than the founders'
   messages did: 1.8 times as many message bits differ between two
@@ -425,6 +455,12 @@ The three worlds at each end of every reading, for a second look.
 | gifts to kin over chance | lowest | [E40: world 20](run:B1-30000-511930-s3020) | 0.24010584469227594 |
 | gifts to kin over chance | lowest | [E07: brains never change](run:B1-10000-a8525d-s007) | 0.27393139240730074 |
 | gifts to kin over chance | lowest | [E38: world 43](run:B1-20000-a9101a-s1043) | 0.3094219554903708 |
+| room for a better reply, last over first | highest | [E60: 30 numbers](run:B1-40000-8020c3-s6001-on45a3d3) | 12.333333333333334 |
+| room for a better reply, last over first | highest | [E38: world 43](run:B1-20000-a9101a-s1043) | 11.397849462365592 |
+| room for a better reply, last over first | highest | [E60: 300 numbers](run:B1-40000-0c07af-s6001-on45a3d3) | 9.8 |
+| room for a better reply, last over first | lowest | [E50: 100 numbers](run:B1-40000-766af3-s5001-on45a3d3) | 0.0 |
+| room for a better reply, last over first | lowest | [E61: 30 numbers, from the run of seed 6001](run:B1-40000-8020c3-s6101-on697699) | 0.0 |
+| room for a better reply, last over first | lowest | [E61: 30 numbers, from the run of seed 6002](run:B1-40000-8020c3-s6101-onb1e06c) | 0.017543859649122806 |
 <!-- /table -->
 
 Some ends are what their rules make them. The worlds whose brains never
@@ -446,8 +482,8 @@ worlds) and the shortest half-lives.
 
 Run `python3 research/atlas/scorecard.py`, `research/atlas/keptcard.py`,
 `research/atlas/linecard.py` and the evolution tests' readers
-`expressed.py`, `messages.py`, `kin.py`, `kinds.py` and `roles.py` in the same
-folder (each caches one file a run in
+`expressed.py`, `room.py --per-condition`, `messages.py`, `kin.py`, `kinds.py`
+and `roles.py` in the same folder (each caches one file a run in
 `GraphOfLifeRuns/.pilots/atlas/`), then `research/atlas/outliers.py` to join
 them into `research/atlas/outliers.json`, and `python3 book_figures.py
 recorded` for the figures and numbers (`book_chapters/recorded.py`). Nothing
@@ -457,7 +493,7 @@ line card.
 
 ## How our view changed
 
-- **11 December 2026, later.** The evolution tests 5, 8, 9, 10 and 11 added
+- **11 December 2026, later.** The evolution tests 5, 7, 8, 9, 10 and 11 added
   (Track A 5), each read in every run it applies to.
 - **11 December 2026.** Written (step 2 of the plan of 10 December, Track A
   1 to 3). Before, the lines reading stood on Experiment 48's three worlds.

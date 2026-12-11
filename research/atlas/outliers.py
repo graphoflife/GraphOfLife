@@ -35,7 +35,7 @@ READINGS = {
     "kinds": ["novelty", "late_novelty", "spread", "from_founders"],
     "roles": ["roles_over_chance"],
     "kin": ["stakes_over_chance", "gifts_over_chance", "takeovers_over_chance", "given_over_chance", "gifts_rise"],
-    "room": ["exploitability", "shrinks"],
+    "room": ["exploitability", "shrinks", "first", "last"],
 }
 
 

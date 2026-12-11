@@ -6322,14 +6322,592 @@
 ]
 },
 "exploitability": {
-"worlds": 0,
-"lowest": [],
-"highest": []
+"worlds": 136,
+"lowest": [
+{
+"run": "B1-30000-de3581-s3080",
+"experiment": "E82",
+"condition": "s3080 closed",
+"fate": null,
+"value": 0.0
+},
+{
+"run": "B1-30000-2828dc-s3026",
+"experiment": "E82",
+"condition": "s3026 closed",
+"fate": "playing",
+"value": 0.005555555555555556
+},
+{
+"run": "B1-30000-671377-s3026",
+"experiment": "E82",
+"condition": "s3026 fed everywhere",
+"fate": "playing",
+"value": 0.005555555555555556
+},
+{
+"run": "B1-40000-8020c3-s6101-on697699",
+"experiment": "E61",
+"condition": "30 numbers, from the run of seed 6001",
+"fate": "died",
+"value": 0.05833333333333333
+},
+{
+"run": "B1-30000-45097a-s3080",
+"experiment": "E82",
+"condition": "s3080 fed everywhere",
+"fate": null,
+"value": 0.08194444444444444
+},
+{
+"run": "B1-40000-8020c3-s6301-on210139",
+"experiment": "E63",
+"condition": "30 numbers",
+"fate": "lived",
+"value": 0.10972222222222222
+},
+{
+"run": "B1-40000-766af3-s5001-on45a3d3",
+"experiment": "E50",
+"condition": "100 numbers",
+"fate": "lived",
+"value": 0.12222222222222223
+},
+{
+"run": "B1-40000-8020c3-s6101-onb1e06c",
+"experiment": "E61",
+"condition": "30 numbers, from the run of seed 6002",
+"fate": "lived",
+"value": 0.13749999999999998
+},
+{
+"run": "B1-40000-8020c3-s6001-on45a3d3",
+"experiment": "E60",
+"condition": "30 numbers",
+"fate": "lived",
+"value": 0.15138888888888888
+},
+{
+"run": "B1-40000-0c07af-s6001-on45a3d3",
+"experiment": "E60",
+"condition": "300 numbers",
+"fate": "lived",
+"value": 0.15416666666666665
+}
+],
+"highest": [
+{
+"run": "B1-30000-511930-s3020",
+"experiment": "E40",
+"condition": "world 20",
+"fate": "lived",
+"value": 196.2748015873016
+},
+{
+"run": "B1-30000-b23381-s3016",
+"experiment": "E40",
+"condition": "world 16",
+"fate": "lived",
+"value": 4.916666666666667
+},
+{
+"run": "B1-30000-ad76aa-s3084",
+"experiment": "E40",
+"condition": "world 84",
+"fate": "lived",
+"value": 4.573611111111112
+},
+{
+"run": "B1-20000-63a28e-s1035",
+"experiment": "E38",
+"condition": "world 35",
+"fate": "lived",
+"value": 3.6777777777777776
+},
+{
+"run": "B1-30000-3e5856-s3095",
+"experiment": "E40",
+"condition": "world 95",
+"fate": "lived",
+"value": 3.045833333333334
+},
+{
+"run": "B2-10000-82bd1e-s001",
+"experiment": "E20",
+"condition": "mixed at birth, the last token kept",
+"fate": "lived",
+"value": 2.5694444444444446
+},
+{
+"run": "B2-10000-054b50-s001",
+"experiment": "E15",
+"condition": "the last token kept",
+"fate": "lived",
+"value": 2.359722222222222
+},
+{
+"run": "B1-30000-f6d23f-s3045",
+"experiment": "E40",
+"condition": "world 45",
+"fate": "lived",
+"value": 2.2444444444444445
+},
+{
+"run": "B1-20000-c049bc-s1022",
+"experiment": "E38",
+"condition": "world 22",
+"fate": "lived",
+"value": 2.1069444444444443
+},
+{
+"run": "B1-30000-1393f4-s3086",
+"experiment": "E40",
+"condition": "world 86",
+"fate": "died",
+"value": 2.03125
+}
+]
 },
 "shrinks": {
-"worlds": 0,
-"lowest": [],
-"highest": []
+"worlds": 132,
+"lowest": [
+{
+"run": "B1-40000-766af3-s5001-on45a3d3",
+"experiment": "E50",
+"condition": "100 numbers",
+"fate": "lived",
+"value": 0.0
+},
+{
+"run": "B1-40000-8020c3-s6101-on697699",
+"experiment": "E61",
+"condition": "30 numbers, from the run of seed 6001",
+"fate": "died",
+"value": 0.0
+},
+{
+"run": "B1-40000-8020c3-s6101-onb1e06c",
+"experiment": "E61",
+"condition": "30 numbers, from the run of seed 6002",
+"fate": "lived",
+"value": 0.017543859649122806
+},
+{
+"run": "B1-10000-01519c-s5603",
+"experiment": "E56",
+"condition": "10 numbers at 10,000 tokens",
+"fate": "lived",
+"value": 0.07526881720430108
+},
+{
+"run": "B1-40000-bbbccd-s5301-one41f90",
+"experiment": "E53",
+"condition": "the engine's mutation",
+"fate": "lived",
+"value": 0.1348314606741573
+},
+{
+"run": "B1-40000-b7eb00-s5301-one41f90",
+"experiment": "E53",
+"condition": "10 numbers",
+"fate": "lived",
+"value": 0.29
+},
+{
+"run": "B1-20000-fdd440-s1015",
+"experiment": "E38",
+"condition": "world 15",
+"fate": "lived",
+"value": 0.2953846153846154
+},
+{
+"run": "B2-10000-1109f3-s003",
+"experiment": "E21",
+"condition": "mixed at birth, no random inputs",
+"fate": "lived",
+"value": 0.3302752293577982
+},
+{
+"run": "B1-10000-0ff18b-s4602",
+"experiment": "E46",
+"condition": "faithful copies",
+"fate": "died",
+"value": 0.4411764705882353
+},
+{
+"run": "B1-50000-3141af-s4301",
+"experiment": "E43",
+"condition": "s3024",
+"fate": "lived",
+"value": 0.4837758112094395
+}
+],
+"highest": [
+{
+"run": "B1-40000-8020c3-s6001-on45a3d3",
+"experiment": "E60",
+"condition": "30 numbers",
+"fate": "lived",
+"value": 12.333333333333334
+},
+{
+"run": "B1-20000-a9101a-s1043",
+"experiment": "E38",
+"condition": "world 43",
+"fate": "lived",
+"value": 11.397849462365592
+},
+{
+"run": "B1-40000-0c07af-s6001-on45a3d3",
+"experiment": "E60",
+"condition": "300 numbers",
+"fate": "lived",
+"value": 9.8
+},
+{
+"run": "B1-40000-c745b3-s6001-on45a3d3",
+"experiment": "E60",
+"condition": "1,000 numbers",
+"fate": "lived",
+"value": 8.90909090909091
+},
+{
+"run": "B1-40000-c8c9f2-s6301-on210139",
+"experiment": "E63",
+"condition": "20 numbers",
+"fate": "lived",
+"value": 6.333333333333333
+},
+{
+"run": "B1-40000-bbbccd-s5001-on45a3d3",
+"experiment": "E50",
+"condition": "as it is",
+"fate": "lived",
+"value": 6.090909090909092
+},
+{
+"run": "B1-20000-ab3fda-s1038",
+"experiment": "E38",
+"condition": "world 38",
+"fate": "lived",
+"value": 6.071428571428572
+},
+{
+"run": "B1-40000-b7eb00-s5001-on45a3d3",
+"experiment": "E50",
+"condition": "10 numbers",
+"fate": "lived",
+"value": 6.0588235294117645
+},
+{
+"run": "B1-20000-fc88c6-s1009",
+"experiment": "E38",
+"condition": "world 9",
+"fate": "lived",
+"value": 3.8666666666666667
+},
+{
+"run": "B1-40000-3f4b02-s6301-on210139",
+"experiment": "E63",
+"condition": "50 numbers",
+"fate": "lived",
+"value": 3.8333333333333335
+}
+]
+},
+"first": {
+"worlds": 136,
+"lowest": [
+{
+"run": "B1-30000-2828dc-s3026",
+"experiment": "E82",
+"condition": "s3026 closed",
+"fate": "playing",
+"value": 0.0
+},
+{
+"run": "B1-30000-511930-s3020",
+"experiment": "E40",
+"condition": "world 20",
+"fate": "lived",
+"value": 0.0
+},
+{
+"run": "B1-30000-671377-s3026",
+"experiment": "E82",
+"condition": "s3026 fed everywhere",
+"fate": "playing",
+"value": 0.0
+},
+{
+"run": "B1-30000-de3581-s3080",
+"experiment": "E82",
+"condition": "s3080 closed",
+"fate": null,
+"value": 0.0
+},
+{
+"run": "B1-40000-8020c3-s6001-on45a3d3",
+"experiment": "E60",
+"condition": "30 numbers",
+"fate": "lived",
+"value": 0.0125
+},
+{
+"run": "B1-40000-0c07af-s6001-on45a3d3",
+"experiment": "E60",
+"condition": "300 numbers",
+"fate": "lived",
+"value": 0.020833333333333332
+},
+{
+"run": "B1-20000-a9101a-s1043",
+"experiment": "E38",
+"condition": "world 43",
+"fate": "lived",
+"value": 0.0375
+},
+{
+"run": "B1-40000-766af3-s5001-on45a3d3",
+"experiment": "E50",
+"condition": "100 numbers",
+"fate": "lived",
+"value": 0.04583333333333333
+},
+{
+"run": "B1-40000-bbbccd-s5001-on45a3d3",
+"experiment": "E50",
+"condition": "as it is",
+"fate": "lived",
+"value": 0.04583333333333333
+},
+{
+"run": "B1-40000-c745b3-s6001-on45a3d3",
+"experiment": "E60",
+"condition": "1,000 numbers",
+"fate": "lived",
+"value": 0.04583333333333333
+}
+],
+"highest": [
+{
+"run": "B1-30000-b23381-s3016",
+"experiment": "E40",
+"condition": "world 16",
+"fate": "lived",
+"value": 5.7375
+},
+{
+"run": "B1-30000-ad76aa-s3084",
+"experiment": "E40",
+"condition": "world 84",
+"fate": "lived",
+"value": 5.6875
+},
+{
+"run": "B1-30000-3e5856-s3095",
+"experiment": "E40",
+"condition": "world 95",
+"fate": "lived",
+"value": 3.029166666666667
+},
+{
+"run": "B1-20000-63a28e-s1035",
+"experiment": "E38",
+"condition": "world 35",
+"fate": "lived",
+"value": 2.816666666666667
+},
+{
+"run": "B1-20000-34e831-s1026",
+"experiment": "E38",
+"condition": "world 26",
+"fate": "lived",
+"value": 2.558333333333333
+},
+{
+"run": "B2-10000-82bd1e-s001",
+"experiment": "E20",
+"condition": "mixed at birth, the last token kept",
+"fate": "lived",
+"value": 2.3833333333333333
+},
+{
+"run": "B1-30000-631e49-s3033",
+"experiment": "E40",
+"condition": "world 33",
+"fate": "lived",
+"value": 2.1333333333333333
+},
+{
+"run": "B2-10000-054b50-s001",
+"experiment": "E15",
+"condition": "the last token kept",
+"fate": "lived",
+"value": 2.125
+},
+{
+"run": "B1-20000-1cdee2-s1021",
+"experiment": "E38",
+"condition": "world 21",
+"fate": "lived",
+"value": 2.0791666666666666
+},
+{
+"run": "B1-30000-d6eabf-s3077",
+"experiment": "E40",
+"condition": "world 77",
+"fate": "lived",
+"value": 2.004166666666667
+}
+]
+},
+"last": {
+"worlds": 136,
+"lowest": [
+{
+"run": "B1-30000-2828dc-s3026",
+"experiment": "E82",
+"condition": "s3026 closed",
+"fate": "playing",
+"value": 0.0
+},
+{
+"run": "B1-30000-671377-s3026",
+"experiment": "E82",
+"condition": "s3026 fed everywhere",
+"fate": "playing",
+"value": 0.0
+},
+{
+"run": "B1-30000-de3581-s3080",
+"experiment": "E82",
+"condition": "s3080 closed",
+"fate": null,
+"value": 0.0
+},
+{
+"run": "B1-40000-766af3-s5001-on45a3d3",
+"experiment": "E50",
+"condition": "100 numbers",
+"fate": "lived",
+"value": 0.0
+},
+{
+"run": "B1-40000-8020c3-s6101-on697699",
+"experiment": "E61",
+"condition": "30 numbers, from the run of seed 6001",
+"fate": "died",
+"value": 0.0
+},
+{
+"run": "B1-40000-8020c3-s6101-onb1e06c",
+"experiment": "E61",
+"condition": "30 numbers, from the run of seed 6002",
+"fate": "lived",
+"value": 0.004166666666666667
+},
+{
+"run": "B1-40000-bbbccd-s5301-one41f90",
+"experiment": "E53",
+"condition": "the engine's mutation",
+"fate": "lived",
+"value": 0.05
+},
+{
+"run": "B1-10000-01519c-s5603",
+"experiment": "E56",
+"condition": "10 numbers at 10,000 tokens",
+"fate": "lived",
+"value": 0.058333333333333334
+},
+{
+"run": "B1-40000-b7eb00-s5301-one41f90",
+"experiment": "E53",
+"condition": "10 numbers",
+"fate": "lived",
+"value": 0.12083333333333333
+},
+{
+"run": "B1-30000-45097a-s3080",
+"experiment": "E82",
+"condition": "s3080 fed everywhere",
+"fate": null,
+"value": 0.125
+}
+],
+"highest": [
+{
+"run": "B1-30000-511930-s3020",
+"experiment": "E40",
+"condition": "world 20",
+"fate": "lived",
+"value": 324.42857142857144
+},
+{
+"run": "B1-30000-b23381-s3016",
+"experiment": "E40",
+"condition": "world 16",
+"fate": "lived",
+"value": 5.754166666666666
+},
+{
+"run": "B1-30000-ad76aa-s3084",
+"experiment": "E40",
+"condition": "world 84",
+"fate": "lived",
+"value": 4.545833333333333
+},
+{
+"run": "B1-20000-63a28e-s1035",
+"experiment": "E38",
+"condition": "world 35",
+"fate": "lived",
+"value": 4.241666666666666
+},
+{
+"run": "B1-10000-7bfc52-s7901",
+"experiment": "E79",
+"condition": "B1's brain, the highest bidder",
+"fate": "died",
+"value": 2.9125
+},
+{
+"run": "B2-10000-82bd1e-s001",
+"experiment": "E20",
+"condition": "mixed at birth, the last token kept",
+"fate": "lived",
+"value": 2.9
+},
+{
+"run": "B1-20000-c049bc-s1022",
+"experiment": "E38",
+"condition": "world 22",
+"fate": "lived",
+"value": 2.5416666666666665
+},
+{
+"run": "B1-30000-3e5856-s3095",
+"experiment": "E40",
+"condition": "world 95",
+"fate": "lived",
+"value": 2.4
+},
+{
+"run": "B2-10000-3ec24f-s001",
+"experiment": "E15",
+"condition": "no old age",
+"fate": "lived",
+"value": 2.3583333333333334
+},
+{
+"run": "B2-10000-89f5b1-s001",
+"experiment": "E31",
+"condition": "no old age",
+"fate": "lived",
+"value": 2.2958333333333334
+}
+]
 }
 },
 "table": [
@@ -6455,7 +7033,11 @@
 "stakes_over_chance": 1.0010187865762445,
 "gifts_over_chance": 1.0004514184581075,
 "takeovers_over_chance": 1.0366521133053639,
-"gifts_rise": 0.9949051675224405
+"gifts_rise": 0.9949051675224405,
+"exploitability": 0.4527777777777778,
+"shrinks": 0.07526881720430108,
+"first": 0.775,
+"last": 0.058333333333333334
 },
 {
 "run": "B1-10000-01519c-s5701-on6669d4",
@@ -6491,7 +7073,11 @@
 "novelty": 5.095283372101264,
 "late_novelty": 4.84097972972973,
 "spread": 0.2960039511494253,
-"roles_over_chance": 1.0230314113101902
+"roles_over_chance": 1.0230314113101902,
+"exploitability": 0.2847222222222222,
+"shrinks": 0.6883116883116882,
+"first": 0.32083333333333336,
+"last": 0.22083333333333333
 },
 {
 "run": "B1-10000-01519c-s5701-onfad1ed",
@@ -6909,7 +7495,11 @@
 "stakes_over_chance": 0.9850433054403176,
 "gifts_over_chance": 1.8824500328252949,
 "takeovers_over_chance": 1.7626416608573343,
-"gifts_rise": 1.530445029962566
+"gifts_rise": 1.530445029962566,
+"exploitability": 0.30972222222222223,
+"shrinks": 0.4411764705882353,
+"first": 0.425,
+"last": 0.1875
 },
 {
 "run": "B1-10000-0ff18b-s4603",
@@ -6967,7 +7557,11 @@
 "stakes_over_chance": 1.0225732922994042,
 "gifts_over_chance": 1.2598463756621063,
 "takeovers_over_chance": 1.3041531154822374,
-"gifts_rise": 0.9876594782547492
+"gifts_rise": 0.9876594782547492,
+"exploitability": 0.3861111111111111,
+"shrinks": 2.1774193548387095,
+"first": 0.25833333333333336,
+"last": 0.5625
 },
 {
 "run": "B1-10000-122402-s4602",
@@ -7077,7 +7671,11 @@
 "novelty": 1.2901494986705448,
 "late_novelty": 1.2583780105913795,
 "spread": 0.6931264367816092,
-"roles_over_chance": 1.0110233170455385
+"roles_over_chance": 1.0110233170455385,
+"exploitability": 0.34722222222222227,
+"shrinks": 0.5333333333333333,
+"first": 0.375,
+"last": 0.2
 },
 {
 "run": "B1-10000-122402-s5701-onfad1ed",
@@ -7106,7 +7704,11 @@
 "novelty": 1.5369127516778525,
 "late_novelty": 1.5369127516778525,
 "spread": 0.7325431034482759,
-"roles_over_chance": 1.0688514635721025
+"roles_over_chance": 1.0688514635721025,
+"exploitability": 0.4354166666666667,
+"shrinks": 0.817391304347826,
+"first": 0.4791666666666667,
+"last": 0.39166666666666666
 },
 {
 "run": "B1-10000-122402-s5701-onfbb674",
@@ -7142,7 +7744,11 @@
 "novelty": 1.2879477909761023,
 "late_novelty": 1.3047091412742386,
 "spread": 0.7457854406130268,
-"roles_over_chance": 1.029006192391664
+"roles_over_chance": 1.029006192391664,
+"exploitability": 0.3833333333333333,
+"shrinks": 1.1590909090909092,
+"first": 0.36666666666666664,
+"last": 0.425
 },
 {
 "run": "B1-10000-122402-s5702-on6669d4",
@@ -7659,7 +8265,11 @@
 "stakes_over_chance": 1.1163687824384134,
 "gifts_over_chance": 1.1639811112235063,
 "takeovers_over_chance": 0.9931159708887185,
-"gifts_rise": 1.0977813616862313
+"gifts_rise": 1.0977813616862313,
+"exploitability": 0.91875,
+"shrinks": 0.7093023255813954,
+"first": 1.075,
+"last": 0.7625
 },
 {
 "run": "B1-10000-242ce7-s7902",
@@ -8016,7 +8626,11 @@
 "stakes_over_chance": 1.0292909791965492,
 "gifts_over_chance": 1.2379666708157027,
 "takeovers_over_chance": 1.2885484118209096,
-"gifts_rise": 0.8811893096783758
+"gifts_rise": 0.8811893096783758,
+"exploitability": 0.6,
+"shrinks": 0.7349397590361445,
+"first": 0.6916666666666667,
+"last": 0.5083333333333333
 },
 {
 "run": "B1-10000-4034e2-s4603",
@@ -8777,7 +9391,11 @@
 "stakes_over_chance": 1.0037377893618824,
 "gifts_over_chance": 0.935216752086312,
 "takeovers_over_chance": 0.9799775628852414,
-"gifts_rise": 1.0408572320294
+"gifts_rise": 1.0408572320294,
+"exploitability": 0.5083333333333333,
+"shrinks": 2.5060240963855422,
+"first": 0.3458333333333333,
+"last": 0.8666666666666667
 },
 {
 "run": "B1-10000-60e522-s002",
@@ -9165,7 +9783,11 @@
 "stakes_over_chance": 1.0274706340104878,
 "gifts_over_chance": 0.9310223431056512,
 "takeovers_over_chance": 0.7611775739258262,
-"gifts_rise": 0.9116275782842775
+"gifts_rise": 0.9116275782842775,
+"exploitability": 1.8722222222222225,
+"shrinks": 2.3377926421404682,
+"first": 1.2458333333333333,
+"last": 2.9125
 },
 {
 "run": "B1-10000-7bfc52-s7902",
@@ -9590,7 +10212,11 @@
 "stakes_over_chance": 0.9077972930810119,
 "gifts_over_chance": 0.8205825526183014,
 "takeovers_over_chance": 0.9759332860229367,
-"gifts_rise": 0.8053977303297393
+"gifts_rise": 0.8053977303297393,
+"exploitability": 0.4083333333333334,
+"shrinks": 1.5529411764705883,
+"first": 0.3541666666666667,
+"last": 0.55
 },
 {
 "run": "B1-10000-97e9c3-s4602",
@@ -11099,7 +11725,11 @@
 "stakes_over_chance": 1.0530623212790133,
 "gifts_over_chance": 1.1975458155035683,
 "takeovers_over_chance": 1.0221542644874995,
-"gifts_rise": 1.2283333405766643
+"gifts_rise": 1.2283333405766643,
+"exploitability": 0.32916666666666666,
+"shrinks": 0.8624999999999999,
+"first": 0.3333333333333333,
+"last": 0.2875
 },
 {
 "run": "B1-10000-dc698b-s5803",
@@ -12743,7 +13373,11 @@
 "stakes_over_chance": 0.9498471261408307,
 "gifts_over_chance": 0.9368780542910415,
 "takeovers_over_chance": 1.5347044506179768,
-"gifts_rise": 0.9555538137505087
+"gifts_rise": 0.9555538137505087,
+"exploitability": 0.26249999999999996,
+"shrinks": 0.9384615384615385,
+"first": 0.2708333333333333,
+"last": 0.25416666666666665
 },
 {
 "run": "B1-10000-s8050",
@@ -12820,7 +13454,11 @@
 "stakes_over_chance": 0.9976301322668405,
 "gifts_over_chance": 1.1064356795336767,
 "takeovers_over_chance": 1.3953131762964925,
-"gifts_rise": 1.2217111256567872
+"gifts_rise": 1.2217111256567872,
+"exploitability": 0.3104166666666667,
+"shrinks": 1.0410958904109588,
+"first": 0.30416666666666664,
+"last": 0.31666666666666665
 },
 {
 "run": "B1-10000-s8126",
@@ -13991,7 +14629,11 @@
 "stakes_over_chance": 1.01649924335061,
 "gifts_over_chance": 2.7904120041609533,
 "takeovers_over_chance": 2.1875230995455057,
-"gifts_rise": 1.1373690513525117
+"gifts_rise": 1.1373690513525117,
+"exploitability": 1.8291666666666666,
+"shrinks": 0.8937875751503006,
+"first": 2.0791666666666666,
+"last": 1.8583333333333334
 },
 {
 "run": "B1-20000-1e8af7-s1040",
@@ -14071,7 +14713,11 @@
 "stakes_over_chance": 0.9879472658129196,
 "gifts_over_chance": 0.9456585737450943,
 "takeovers_over_chance": 1.0084826528319195,
-"gifts_rise": 0.9285051358766085
+"gifts_rise": 0.9285051358766085,
+"exploitability": 0.8236111111111111,
+"shrinks": 1.027027027027027,
+"first": 0.7708333333333334,
+"last": 0.7916666666666666
 },
 {
 "run": "B1-20000-276640-s1045",
@@ -14122,7 +14768,11 @@
 "gifts_over_chance": 1.2958601377347507,
 "takeovers_over_chance": 1.1775556464190895,
 "given_over_chance": 0.921149301308577,
-"gifts_rise": 1.13721607428482
+"gifts_rise": 1.13721607428482,
+"exploitability": 0.6569444444444444,
+"shrinks": 1.5483870967741935,
+"first": 0.5166666666666667,
+"last": 0.8
 },
 {
 "run": "B1-20000-28be4f-s1010",
@@ -14188,7 +14838,11 @@
 "stakes_over_chance": 1.1863332916688254,
 "gifts_over_chance": 0.9817056485860203,
 "takeovers_over_chance": 1.856011490699121,
-"gifts_rise": 0.9865594409922449
+"gifts_rise": 0.9865594409922449,
+"exploitability": 1.6291666666666664,
+"shrinks": 0.5390879478827362,
+"first": 2.558333333333333,
+"last": 1.3791666666666667
 },
 {
 "run": "B1-20000-3dcf03-s1012",
@@ -14255,7 +14909,11 @@
 "gifts_over_chance": 1.5637495854674202,
 "takeovers_over_chance": 1.4152999945598546,
 "given_over_chance": 1.1850483181946847,
-"gifts_rise": 0.5002674507400506
+"gifts_rise": 0.5002674507400506,
+"exploitability": 1.375,
+"shrinks": 0.5827338129496402,
+"first": 1.7375,
+"last": 1.0125
 },
 {
 "run": "B1-20000-5695c2-s1013",
@@ -14294,7 +14952,11 @@
 "stakes_over_chance": 1.5792032257484885,
 "gifts_over_chance": 1.7109587889391455,
 "takeovers_over_chance": 1.2825101151488871,
-"gifts_rise": 1.1308496001287385
+"gifts_rise": 1.1308496001287385,
+"exploitability": 1.3958333333333333,
+"shrinks": 1.0807453416149069,
+"first": 1.3416666666666666,
+"last": 1.45
 },
 {
 "run": "B1-20000-5cc34b-s1039",
@@ -14344,7 +15006,11 @@
 "stakes_over_chance": 1.3227955112403091,
 "gifts_over_chance": 1.3851362549302924,
 "takeovers_over_chance": 1.1501315609627232,
-"gifts_rise": 0.7023173842664092
+"gifts_rise": 0.7023173842664092,
+"exploitability": 0.9388888888888888,
+"shrinks": 2.980952380952381,
+"first": 0.4375,
+"last": 1.3041666666666667
 },
 {
 "run": "B1-20000-5e0717-s1020",
@@ -14400,7 +15066,11 @@
 "gifts_over_chance": 8.933923570219866,
 "takeovers_over_chance": 5.6757325207206835,
 "given_over_chance": 1.3210499394312234,
-"gifts_rise": 1.1596337979112268
+"gifts_rise": 1.1596337979112268,
+"exploitability": 3.6777777777777776,
+"shrinks": 1.5059171597633134,
+"first": 2.816666666666667,
+"last": 4.241666666666666
 },
 {
 "run": "B1-20000-63be3b-s1003",
@@ -14448,7 +15118,11 @@
 "stakes_over_chance": 3.087894717494394,
 "gifts_over_chance": 3.11379510120927,
 "takeovers_over_chance": 2.478035510789251,
-"gifts_rise": 2.32749783141898
+"gifts_rise": 2.32749783141898,
+"exploitability": 0.47918237807943687,
+"shrinks": 0.7422037422037423,
+"first": 0.5441176470588235,
+"last": 0.40384615384615385
 },
 {
 "run": "B1-20000-6853f3-s1032",
@@ -14524,7 +15198,11 @@
 "stakes_over_chance": 1.0216868018079248,
 "gifts_over_chance": 0.9441837541400104,
 "takeovers_over_chance": 1.1013444519276099,
-"gifts_rise": 1.0036519061112459
+"gifts_rise": 1.0036519061112459,
+"exploitability": 0.7736111111111109,
+"shrinks": 1.0397727272727273,
+"first": 0.7333333333333333,
+"last": 0.7625
 },
 {
 "run": "B1-20000-7a52ea-s1036",
@@ -14639,7 +15317,11 @@
 "stakes_over_chance": 1.1110394544374744,
 "gifts_over_chance": 1.0367829783316675,
 "takeovers_over_chance": 1.1133731526215032,
-"gifts_rise": 0.9786901790473139
+"gifts_rise": 0.9786901790473139,
+"exploitability": 1.4652777777777777,
+"shrinks": 0.8203592814371258,
+"first": 1.3916666666666666,
+"last": 1.1416666666666666
 },
 {
 "run": "B1-20000-9bf2a7-s1016",
@@ -14697,7 +15379,11 @@
 "stakes_over_chance": 0.9185214066397172,
 "gifts_over_chance": 1.329263910370616,
 "takeovers_over_chance": 1.5289433763545504,
-"gifts_rise": 1.2982529325074148
+"gifts_rise": 1.2982529325074148,
+"exploitability": 0.4916666666666667,
+"shrinks": 0.8375,
+"first": 0.3333333333333333,
+"last": 0.2791666666666667
 },
 {
 "run": "B1-20000-a5e709-s1046",
@@ -14739,7 +15425,11 @@
 "stakes_over_chance": 1.2950947622159263,
 "gifts_over_chance": 1.3287411828968363,
 "takeovers_over_chance": 1.1371141269984415,
-"gifts_rise": 1.2889186980140417
+"gifts_rise": 1.2889186980140417,
+"exploitability": 1.7305555555555554,
+"shrinks": 0.6754966887417219,
+"first": 1.8875,
+"last": 1.275
 },
 {
 "run": "B1-20000-a6f392-s1029",
@@ -14813,7 +15503,11 @@
 "gifts_over_chance": 0.3094219554903708,
 "takeovers_over_chance": 0.5703025261094963,
 "given_over_chance": 0.4245479011492433,
-"gifts_rise": 0.6634961709998579
+"gifts_rise": 0.6634961709998579,
+"exploitability": 0.30282258064516127,
+"shrinks": 11.397849462365592,
+"first": 0.0375,
+"last": 0.4274193548387097
 },
 {
 "run": "B1-20000-ab3fda-s1038",
@@ -14860,7 +15554,11 @@
 "stakes_over_chance": 1.0805609123629152,
 "gifts_over_chance": 1.0587014525436802,
 "takeovers_over_chance": 1.116164038460801,
-"gifts_rise": 1.163132223732699
+"gifts_rise": 1.163132223732699,
+"exploitability": 0.6277777777777778,
+"shrinks": 6.071428571428572,
+"first": 0.175,
+"last": 1.0625
 },
 {
 "run": "B1-20000-ad33ae-s1002",
@@ -14948,7 +15646,11 @@
 "gifts_over_chance": 1.124422768140868,
 "takeovers_over_chance": 1.1897333682781976,
 "given_over_chance": 1.0225886710134064,
-"gifts_rise": 1.1288918428590484
+"gifts_rise": 1.1288918428590484,
+"exploitability": 0.30833333333333335,
+"shrinks": 1.0987654320987654,
+"first": 0.3375,
+"last": 0.37083333333333335
 },
 {
 "run": "B1-20000-b54298-s1007",
@@ -15003,7 +15705,11 @@
 "stakes_over_chance": 1.0612120573731616,
 "gifts_over_chance": 2.9593805101566044,
 "takeovers_over_chance": 2.294322765913011,
-"gifts_rise": 1.0483202486610268
+"gifts_rise": 1.0483202486610268,
+"exploitability": 2.1069444444444443,
+"shrinks": 1.2842105263157892,
+"first": 1.9791666666666667,
+"last": 2.5416666666666665
 },
 {
 "run": "B1-20000-cd59a3-s1044",
@@ -15054,7 +15760,11 @@
 "gifts_over_chance": 0.8501422232978407,
 "takeovers_over_chance": 1.0990280860718757,
 "given_over_chance": 2.1665973300546786,
-"gifts_rise": 0.9898158786635921
+"gifts_rise": 0.9898158786635921,
+"exploitability": 1.2402777777777778,
+"shrinks": 1.003154574132492,
+"first": 1.3208333333333333,
+"last": 1.325
 },
 {
 "run": "B1-20000-d30991-s1006",
@@ -15145,7 +15855,11 @@
 "stakes_over_chance": 1.0197514335385798,
 "gifts_over_chance": 1.0675603139847034,
 "takeovers_over_chance": 1.1631317882264702,
-"gifts_rise": 0.9991292050341694
+"gifts_rise": 0.9991292050341694,
+"exploitability": 0.4680555555555556,
+"shrinks": 1.168421052631579,
+"first": 0.3958333333333333,
+"last": 0.4625
 },
 {
 "run": "B1-20000-e55747-s1041",
@@ -15190,7 +15904,11 @@
 "stakes_over_chance": 0.9828132781051317,
 "gifts_over_chance": 0.9809570740423796,
 "takeovers_over_chance": 1.1229155998091254,
-"gifts_rise": 0.9724640024560114
+"gifts_rise": 0.9724640024560114,
+"exploitability": 0.41805555555555557,
+"shrinks": 1.1145833333333333,
+"first": 0.4,
+"last": 0.44583333333333336
 },
 {
 "run": "B1-20000-efdfec-s1048",
@@ -15249,7 +15967,11 @@
 "gifts_over_chance": 1.0088929377903302,
 "takeovers_over_chance": 0.9621223848114658,
 "given_over_chance": 1.246562314908125,
-"gifts_rise": 1.0155377770655436
+"gifts_rise": 1.0155377770655436,
+"exploitability": 0.5833333333333334,
+"shrinks": 1.7735849056603774,
+"first": 0.44166666666666665,
+"last": 0.7833333333333333
 },
 {
 "run": "B1-20000-f578dc-s1030",
@@ -15300,7 +16022,11 @@
 "gifts_over_chance": 0.6306312986517558,
 "takeovers_over_chance": 2.555816882536688,
 "given_over_chance": 1.1685808097394472,
-"gifts_rise": 0.9949021627820901
+"gifts_rise": 0.9949021627820901,
+"exploitability": 0.36111111111111116,
+"shrinks": 1.603174603174603,
+"first": 0.2625,
+"last": 0.42083333333333334
 },
 {
 "run": "B1-20000-f777c0-s1050",
@@ -15348,7 +16074,11 @@
 "stakes_over_chance": 0.9976748114865277,
 "gifts_over_chance": 1.0850275530120428,
 "takeovers_over_chance": 1.1613531373813855,
-"gifts_rise": 0.951989033226234
+"gifts_rise": 0.951989033226234,
+"exploitability": 0.5930555555555556,
+"shrinks": 0.7337278106508875,
+"first": 0.7041666666666667,
+"last": 0.5166666666666667
 },
 {
 "run": "B1-20000-f7d2f4-s1011",
@@ -15404,7 +16134,11 @@
 "gifts_over_chance": 2.545464838723894,
 "takeovers_over_chance": 2.3427929437495836,
 "given_over_chance": 1.1259248315485755,
-"gifts_rise": 0.8927310466534579
+"gifts_rise": 0.8927310466534579,
+"exploitability": 0.9430555555555555,
+"shrinks": 1.0745098039215686,
+"first": 1.0625,
+"last": 1.1416666666666666
 },
 {
 "run": "B1-20000-fc88c6-s1009",
@@ -15450,7 +16184,11 @@
 "gifts_over_chance": 0.9555943828072156,
 "takeovers_over_chance": 0.9978361360711072,
 "given_over_chance": 1.7442481258595672,
-"gifts_rise": 0.9347011312970923
+"gifts_rise": 0.9347011312970923,
+"exploitability": 0.5958333333333333,
+"shrinks": 3.8666666666666667,
+"first": 0.25,
+"last": 0.9666666666666667
 },
 {
 "run": "B1-20000-fca269-s1031",
@@ -15506,7 +16244,11 @@
 "gifts_over_chance": 1.0340349545625356,
 "takeovers_over_chance": 1.4551197733301018,
 "given_over_chance": 1.1493990690580325,
-"gifts_rise": 0.3718477441730017
+"gifts_rise": 0.3718477441730017,
+"exploitability": 0.7541666666666668,
+"shrinks": 0.2953846153846154,
+"first": 1.3541666666666667,
+"last": 0.4
 },
 {
 "run": "B1-204800-s001",
@@ -15705,7 +16447,11 @@
 "gifts_over_chance": 1.0996480621230675,
 "takeovers_over_chance": 1.1069294733771602,
 "given_over_chance": 1.772742085300743,
-"gifts_rise": 0.9701751110012521
+"gifts_rise": 0.9701751110012521,
+"exploitability": 0.6541666666666667,
+"shrinks": 0.8713450292397661,
+"first": 0.7125,
+"last": 0.6208333333333333
 },
 {
 "run": "B1-30000-023c0a-s3006",
@@ -15902,7 +16648,11 @@
 "stakes_over_chance": 1.0054103459366106,
 "gifts_over_chance": 3.308637880291608,
 "takeovers_over_chance": 3.0930160510116753,
-"gifts_rise": 1.295635076219331
+"gifts_rise": 1.295635076219331,
+"exploitability": 1.6819444444444445,
+"shrinks": 0.8520833333333333,
+"first": 2.0,
+"last": 1.7041666666666666
 },
 {
 "run": "B1-30000-04d3eb-s4007",
@@ -16244,7 +16994,11 @@
 "stakes_over_chance": 1.226577592097088,
 "gifts_over_chance": 2.986338812128054,
 "takeovers_over_chance": 2.7020879488128786,
-"gifts_rise": 1.3154475818968068
+"gifts_rise": 1.3154475818968068,
+"exploitability": 2.03125,
+"shrinks": 1.101293103448276,
+"first": 1.9333333333333333,
+"last": 2.129166666666667
 },
 {
 "run": "B1-30000-13bb83-s3100",
@@ -16290,7 +17044,11 @@
 "stakes_over_chance": 1.0825102976310974,
 "gifts_over_chance": 2.4260914156750637,
 "takeovers_over_chance": 2.4989415217809428,
-"gifts_rise": 1.8309084885268028
+"gifts_rise": 1.8309084885268028,
+"exploitability": 0.4166666666666667,
+"shrinks": 1.6625,
+"first": 0.3333333333333333,
+"last": 0.5541666666666667
 },
 {
 "run": "B1-30000-165142-s3074",
@@ -16440,7 +17198,11 @@
 "stakes_over_chance": 1.340938344169315,
 "gifts_over_chance": 1.1881785243875191,
 "takeovers_over_chance": 1.532532934008773,
-"gifts_rise": 0.9989791043321782
+"gifts_rise": 0.9989791043321782,
+"exploitability": 0.40138888888888885,
+"shrinks": 0.5724137931034483,
+"first": 0.6041666666666666,
+"last": 0.3458333333333333
 },
 {
 "run": "B1-30000-1ad8a9-s3038",
@@ -16487,7 +17249,11 @@
 "stakes_over_chance": 0.9937414596194158,
 "gifts_over_chance": 0.9638196204290542,
 "takeovers_over_chance": 0.9910153562067209,
-"gifts_rise": 1.0065329966927405
+"gifts_rise": 1.0065329966927405,
+"exploitability": 0.5805555555555556,
+"shrinks": 1.296875,
+"first": 0.5333333333333333,
+"last": 0.6916666666666667
 },
 {
 "run": "B1-30000-1cfaa4-s4008",
@@ -16768,7 +17534,10 @@
 "from_founders": 0.47030864197530864,
 "stakes_over_chance": 1.0,
 "gifts_over_chance": 1.0,
-"gifts_rise": 1.0405480204208954
+"gifts_rise": 1.0405480204208954,
+"exploitability": 0.005555555555555556,
+"first": 0.0,
+"last": 0.0
 },
 {
 "run": "B1-30000-298337-s3022",
@@ -16962,7 +17731,11 @@
 "gifts_over_chance": 0.9485357621489605,
 "takeovers_over_chance": 1.370832873780601,
 "given_over_chance": 1.4174693231169908,
-"gifts_rise": 0.9278014775992194
+"gifts_rise": 0.9278014775992194,
+"exploitability": 0.33194444444444443,
+"shrinks": 1.6557377049180328,
+"first": 0.25416666666666665,
+"last": 0.42083333333333334
 },
 {
 "run": "B1-30000-30d3da-s3010",
@@ -17190,7 +17963,11 @@
 "stakes_over_chance": 0.9059123551329994,
 "gifts_over_chance": 1.2441557874174851,
 "takeovers_over_chance": 1.5295131171988967,
-"gifts_rise": 0.57963480974187
+"gifts_rise": 0.57963480974187,
+"exploitability": 3.045833333333334,
+"shrinks": 0.7922971114167813,
+"first": 3.029166666666667,
+"last": 2.4
 },
 {
 "run": "B1-30000-4108dd-s3058",
@@ -17240,7 +18017,11 @@
 "stakes_over_chance": 1.0340309935183405,
 "gifts_over_chance": 1.3096730665669543,
 "takeovers_over_chance": 1.283857347437178,
-"gifts_rise": 1.0831000107793127
+"gifts_rise": 1.0831000107793127,
+"exploitability": 0.3527777777777778,
+"shrinks": 1.044943820224719,
+"first": 0.37083333333333335,
+"last": 0.3875
 },
 {
 "run": "B1-30000-42d88d-s3091",
@@ -17288,7 +18069,11 @@
 "gifts_over_chance": 1.2228242697683613,
 "takeovers_over_chance": 1.0835436204607036,
 "given_over_chance": 1.6307449055692198,
-"gifts_rise": 1.0169853627092744
+"gifts_rise": 1.0169853627092744,
+"exploitability": 1.1986111111111113,
+"shrinks": 0.9269102990033223,
+"first": 1.2541666666666667,
+"last": 1.1625
 },
 {
 "run": "B1-30000-43985b-s3056",
@@ -17370,7 +18155,11 @@
 "gifts_over_chance": 0.9204349157624644,
 "takeovers_over_chance": 1.0317522652895565,
 "given_over_chance": 0.841022223102401,
-"gifts_rise": 0.9651484516766736
+"gifts_rise": 0.9651484516766736,
+"exploitability": 0.08194444444444444,
+"shrinks": 2.0,
+"first": 0.0625,
+"last": 0.125
 },
 {
 "run": "B1-30000-4ac946-s3094",
@@ -17471,7 +18260,11 @@
 "stakes_over_chance": 0.9409256350276164,
 "gifts_over_chance": 1.4339578634842172,
 "takeovers_over_chance": 1.4961830356590375,
-"gifts_rise": 1.046767843976733
+"gifts_rise": 1.046767843976733,
+"exploitability": 1.1583333333333334,
+"shrinks": 1.3820224719101124,
+"first": 1.1125,
+"last": 1.5375
 },
 {
 "run": "B1-30000-4bee8e-s3067",
@@ -17521,7 +18314,11 @@
 "gifts_over_chance": 1.1285925998642399,
 "takeovers_over_chance": 1.2727404275573573,
 "given_over_chance": 1.2589953518229626,
-"gifts_rise": 1.0581104860392883
+"gifts_rise": 1.0581104860392883,
+"exploitability": 0.4791666666666667,
+"shrinks": 0.7890625,
+"first": 0.5333333333333333,
+"last": 0.42083333333333334
 },
 {
 "run": "B1-30000-511930-s3020",
@@ -17568,7 +18365,10 @@
 "stakes_over_chance": 0.6354166666666667,
 "gifts_over_chance": 0.24010584469227594,
 "takeovers_over_chance": 176.46086711711712,
-"gifts_rise": 0.6262994287847424
+"gifts_rise": 0.6262994287847424,
+"exploitability": 196.2748015873016,
+"first": 0.0,
+"last": 324.42857142857144
 },
 {
 "run": "B1-30000-5379e2-s4002",
@@ -17713,7 +18513,11 @@
 "gifts_over_chance": 0.9851453916570995,
 "takeovers_over_chance": 1.2608971110894098,
 "given_over_chance": 0.7567388357819477,
-"gifts_rise": 0.9199593869978008
+"gifts_rise": 0.9199593869978008,
+"exploitability": 0.3499999999999999,
+"shrinks": 0.9204545454545455,
+"first": 0.36666666666666664,
+"last": 0.3375
 },
 {
 "run": "B1-30000-631e49-s3033",
@@ -17758,7 +18562,11 @@
 "stakes_over_chance": 1.0975850740762765,
 "gifts_over_chance": 1.666128804760698,
 "takeovers_over_chance": 1.8588985965536755,
-"gifts_rise": 0.7405186357248174
+"gifts_rise": 0.7405186357248174,
+"exploitability": 1.8069444444444445,
+"shrinks": 0.81640625,
+"first": 2.1333333333333333,
+"last": 1.7416666666666667
 },
 {
 "run": "B1-30000-63827e-s3044",
@@ -17901,7 +18709,11 @@
 "gifts_over_chance": 0.8538942773431082,
 "takeovers_over_chance": 1.2015306364580136,
 "given_over_chance": 2.2408626907973903,
-"gifts_rise": 1.0550323762172416
+"gifts_rise": 1.0550323762172416,
+"exploitability": 1.0194444444444444,
+"shrinks": 0.9255813953488372,
+"first": 0.8958333333333334,
+"last": 0.8291666666666667
 },
 {
 "run": "B1-30000-671377-s3026",
@@ -17946,7 +18758,10 @@
 "stakes_over_chance": 0.9998679953832844,
 "gifts_over_chance": 1.0070054633776824,
 "takeovers_over_chance": 0.6896752644685687,
-"gifts_rise": 0.977792609786323
+"gifts_rise": 0.977792609786323,
+"exploitability": 0.005555555555555556,
+"first": 0.0,
+"last": 0.0
 },
 {
 "run": "B1-30000-673ef1-s4006",
@@ -18041,7 +18856,11 @@
 "stakes_over_chance": 1.3501360218720073,
 "gifts_over_chance": 1.3145910902104898,
 "takeovers_over_chance": 1.5387027008486236,
-"gifts_rise": 0.9434095056677586
+"gifts_rise": 0.9434095056677586,
+"exploitability": 0.3416666666666666,
+"shrinks": 0.5929203539823009,
+"first": 0.4708333333333333,
+"last": 0.2791666666666667
 },
 {
 "run": "B1-30000-6f6c09-s4005",
@@ -18136,7 +18955,11 @@
 "stakes_over_chance": 0.9855673878448783,
 "gifts_over_chance": 1.0829317400998013,
 "takeovers_over_chance": 1.157434151270614,
-"gifts_rise": 0.9734610339421669
+"gifts_rise": 0.9734610339421669,
+"exploitability": 0.37916666666666665,
+"shrinks": 2.365384615384615,
+"first": 0.21666666666666667,
+"last": 0.5125
 },
 {
 "run": "B1-30000-77ad6a-s3089",
@@ -18237,7 +19060,11 @@
 "gifts_over_chance": 0.8853200286161849,
 "takeovers_over_chance": 1.3075489804342062,
 "given_over_chance": 1.197075647976897,
-"gifts_rise": 0.9298445330661846
+"gifts_rise": 0.9298445330661846,
+"exploitability": 0.42500000000000004,
+"shrinks": 0.9090909090909092,
+"first": 0.4583333333333333,
+"last": 0.4166666666666667
 },
 {
 "run": "B1-30000-7d129f-s3014",
@@ -18488,7 +19315,11 @@
 "stakes_over_chance": 1.0118304005390504,
 "gifts_over_chance": 0.9823442993424221,
 "takeovers_over_chance": 1.1007978057108418,
-"gifts_rise": 0.9798299969905803
+"gifts_rise": 0.9798299969905803,
+"exploitability": 0.9652777777777778,
+"shrinks": 0.8143459915611815,
+"first": 0.9875,
+"last": 0.8041666666666667
 },
 {
 "run": "B1-30000-8119cd-s3007",
@@ -18582,7 +19413,11 @@
 "gifts_over_chance": 1.0386414109916926,
 "takeovers_over_chance": 1.108308685125724,
 "given_over_chance": 1.053188093688585,
-"gifts_rise": 0.9895068810204598
+"gifts_rise": 0.9895068810204598,
+"exploitability": 0.8638888888888889,
+"shrinks": 1.0304568527918783,
+"first": 0.8208333333333333,
+"last": 0.8458333333333333
 },
 {
 "run": "B1-30000-8526cf-s4006",
@@ -18878,7 +19713,11 @@
 "gifts_over_chance": 1.0048352484046008,
 "takeovers_over_chance": 1.0191377622321645,
 "given_over_chance": 0.6141238240451845,
-"gifts_rise": 1.0031073748229928
+"gifts_rise": 1.0031073748229928,
+"exploitability": 0.9513888888888888,
+"shrinks": 0.8292682926829269,
+"first": 1.025,
+"last": 0.85
 },
 {
 "run": "B1-30000-a6a7ec-s3064",
@@ -19087,7 +19926,11 @@
 "gifts_over_chance": 1.573017514054505,
 "takeovers_over_chance": 1.7999130865479216,
 "given_over_chance": 0.1691764387119261,
-"gifts_rise": 0.7486650398277436
+"gifts_rise": 0.7486650398277436,
+"exploitability": 4.573611111111112,
+"shrinks": 0.7992673992673993,
+"first": 5.6875,
+"last": 4.545833333333333
 },
 {
 "run": "B1-30000-af1e28-s3018",
@@ -19208,7 +20051,11 @@
 "gifts_over_chance": 1.0778603768827586,
 "takeovers_over_chance": 1.2134727684315132,
 "given_over_chance": 0.6458355490570087,
-"gifts_rise": 0.9755024631481775
+"gifts_rise": 0.9755024631481775,
+"exploitability": 1.2430555555555556,
+"shrinks": 0.7855361596009974,
+"first": 1.6708333333333334,
+"last": 1.3125
 },
 {
 "run": "B1-30000-b1209a-s3019",
@@ -19306,7 +20153,11 @@
 "stakes_over_chance": 1.0161050913233562,
 "gifts_over_chance": 2.8362454599146942,
 "takeovers_over_chance": 1.760163968363746,
-"gifts_rise": 0.8032934015198334
+"gifts_rise": 0.8032934015198334,
+"exploitability": 4.916666666666667,
+"shrinks": 1.0029048656499637,
+"first": 5.7375,
+"last": 5.754166666666666
 },
 {
 "run": "B1-30000-b5a76a-s3051",
@@ -19357,7 +20208,11 @@
 "gifts_over_chance": 1.0802937758281572,
 "takeovers_over_chance": 1.0211687834368806,
 "given_over_chance": 0.9526691689686446,
-"gifts_rise": 0.709011130065525
+"gifts_rise": 0.709011130065525,
+"exploitability": 0.6361111111111112,
+"shrinks": 0.93125,
+"first": 0.6666666666666666,
+"last": 0.6208333333333333
 },
 {
 "run": "B1-30000-b82ad0-s3042",
@@ -19616,7 +20471,11 @@
 "stakes_over_chance": 0.9878558606542842,
 "gifts_over_chance": 0.9899983795683028,
 "takeovers_over_chance": 0.9781149213901924,
-"gifts_rise": 1.0024973270205082
+"gifts_rise": 1.0024973270205082,
+"exploitability": 0.3986111111111111,
+"shrinks": 1.2555555555555555,
+"first": 0.375,
+"last": 0.4708333333333333
 },
 {
 "run": "B1-30000-d6955f-s3026",
@@ -19664,7 +20523,11 @@
 "stakes_over_chance": 0.8231029830742058,
 "gifts_over_chance": 1.1686631463772166,
 "takeovers_over_chance": 1.1949818066356908,
-"gifts_rise": 1.1426227287609958
+"gifts_rise": 1.1426227287609958,
+"exploitability": 1.4986111111111111,
+"shrinks": 1.0899182561307903,
+"first": 1.5291666666666666,
+"last": 1.6666666666666667
 },
 {
 "run": "B1-30000-d6eabf-s3077",
@@ -19715,7 +20578,11 @@
 "gifts_over_chance": 0.9160331661668863,
 "takeovers_over_chance": 1.1810090385257312,
 "given_over_chance": 0.0840283630306983,
-"gifts_rise": 1.009612874920906
+"gifts_rise": 1.009612874920906,
+"exploitability": 1.951388888888889,
+"shrinks": 0.9521829521829521,
+"first": 2.004166666666667,
+"last": 1.9083333333333334
 },
 {
 "run": "B1-30000-d6f2e1-s3004",
@@ -19844,7 +20711,11 @@
 "gifts_over_chance": 0.934227386406126,
 "takeovers_over_chance": 1.2009649258944866,
 "given_over_chance": 0.8375363292163464,
-"gifts_rise": 0.9703117898439887
+"gifts_rise": 0.9703117898439887,
+"exploitability": 1.6402777777777777,
+"shrinks": 1.2794117647058822,
+"first": 1.4166666666666667,
+"last": 1.8125
 },
 {
 "run": "B1-30000-de3581-s3080",
@@ -19862,7 +20733,10 @@
 "novelty": 0.8558092044040891,
 "late_novelty": 0.7953204106096133,
 "spread": 0.34056912515964244,
-"from_founders": 0.42035493827160497
+"from_founders": 0.42035493827160497,
+"exploitability": 0.0,
+"first": 0.0,
+"last": 0.0
 },
 {
 "run": "B1-30000-def151-s3062",
@@ -19912,7 +20786,11 @@
 "stakes_over_chance": 0.9428991592306941,
 "gifts_over_chance": 1.3389021674788941,
 "takeovers_over_chance": 1.0910798459905562,
-"gifts_rise": 1.0330048323784582
+"gifts_rise": 1.0330048323784582,
+"exploitability": 1.0680555555555555,
+"shrinks": 1.049618320610687,
+"first": 1.0916666666666666,
+"last": 1.1458333333333333
 },
 {
 "run": "B1-30000-dfd51b-s3066",
@@ -20013,7 +20891,11 @@
 "gifts_over_chance": 1.0729933726660112,
 "takeovers_over_chance": 1.2506444884260763,
 "given_over_chance": 0.8177719749097214,
-"gifts_rise": 1.06901568181586
+"gifts_rise": 1.06901568181586,
+"exploitability": 0.5194444444444445,
+"shrinks": 0.7028571428571428,
+"first": 0.7291666666666666,
+"last": 0.5125
 },
 {
 "run": "B1-30000-ebe08c-s3050",
@@ -20061,7 +20943,11 @@
 "gifts_over_chance": 1.4767739887479745,
 "takeovers_over_chance": 1.3205361434375151,
 "given_over_chance": 1.2739874423529935,
-"gifts_rise": 1.0381564451207341
+"gifts_rise": 1.0381564451207341,
+"exploitability": 0.9111111111111111,
+"shrinks": 1.5879120879120878,
+"first": 0.7583333333333333,
+"last": 1.2041666666666666
 },
 {
 "run": "B1-30000-ec8a95-s4001",
@@ -20184,7 +21070,11 @@
 "gifts_over_chance": 1.105145111867292,
 "takeovers_over_chance": 1.205257670730749,
 "given_over_chance": 0.9732647192202067,
-"gifts_rise": 1.0225094791132452
+"gifts_rise": 1.0225094791132452,
+"exploitability": 0.6444444444444444,
+"shrinks": 1.110497237569061,
+"first": 0.7541666666666667,
+"last": 0.8375
 },
 {
 "run": "B1-30000-f05b17-s3015",
@@ -20251,7 +21141,11 @@
 "stakes_over_chance": 0.9879576339596144,
 "gifts_over_chance": 1.1987073437036617,
 "takeovers_over_chance": 0.9778067320143584,
-"gifts_rise": 1.128405218627575
+"gifts_rise": 1.128405218627575,
+"exploitability": 0.9944444444444445,
+"shrinks": 1.2901785714285714,
+"first": 0.9333333333333333,
+"last": 1.2041666666666666
 },
 {
 "run": "B1-30000-f6d23f-s3045",
@@ -20302,7 +21196,11 @@
 "gifts_over_chance": 1.7900879963499847,
 "takeovers_over_chance": 2.138807918571789,
 "given_over_chance": 1.1733926025329031,
-"gifts_rise": 1.233748102141369
+"gifts_rise": 1.233748102141369,
+"exploitability": 2.2444444444444445,
+"shrinks": 1.1910669975186103,
+"first": 1.6791666666666667,
+"last": 2.0
 },
 {
 "run": "B1-30000-fffc7d-s4003",
@@ -20544,7 +21442,11 @@
 "novelty": 1.5488366305835513,
 "late_novelty": 1.3742690058479536,
 "spread": 0.4209770114942528,
-"roles_over_chance": 0.9800550013322955
+"roles_over_chance": 0.9800550013322955,
+"exploitability": 0.15416666666666665,
+"shrinks": 9.8,
+"first": 0.020833333333333332,
+"last": 0.20416666666666666
 },
 {
 "run": "B1-40000-0c07af-s6002-on45a3d3",
@@ -20947,7 +21849,11 @@
 "stakes_over_chance": 1.008668621028331,
 "gifts_over_chance": 1.0109494193108821,
 "takeovers_over_chance": 0.9340681600977817,
-"gifts_rise": 1.0373498386232567
+"gifts_rise": 1.0373498386232567,
+"exploitability": 0.48055555555555557,
+"shrinks": 1.2583333333333333,
+"first": 0.5,
+"last": 0.6291666666666667
 },
 {
 "run": "B1-40000-2d4867-s5802",
@@ -21032,7 +21938,11 @@
 "novelty": 3.204,
 "late_novelty": 3.5888888888888895,
 "spread": 0.3157011494252874,
-"roles_over_chance": 1.0419413054214044
+"roles_over_chance": 1.0419413054214044,
+"exploitability": 0.18611111111111112,
+"shrinks": 3.8333333333333335,
+"first": 0.05,
+"last": 0.19166666666666668
 },
 {
 "run": "B1-40000-3f4b02-s6302-on210139",
@@ -21094,7 +22004,11 @@
 "novelty": 2.1245522674224566,
 "late_novelty": 2.109837401315608,
 "spread": 0.2662491020114942,
-"roles_over_chance": 1.0025636867082353
+"roles_over_chance": 1.0025636867082353,
+"exploitability": 0.35694444444444445,
+"shrinks": 3.0399999999999996,
+"first": 0.20833333333333334,
+"last": 0.6333333333333333
 },
 {
 "run": "B1-40000-3f4b02-s6303-on210139",
@@ -21164,7 +22078,11 @@
 "novelty": 2.5078307830783073,
 "late_novelty": 2.4909090909090907,
 "spread": 0.41114303959131543,
-"roles_over_chance": 1.076335253989136
+"roles_over_chance": 1.076335253989136,
+"exploitability": 0.12222222222222223,
+"shrinks": 0.0,
+"first": 0.04583333333333333,
+"last": 0.0
 },
 {
 "run": "B1-40000-766af3-s5002-on45a3d3",
@@ -21232,7 +22150,11 @@
 "novelty": 6.549872122762148,
 "late_novelty": 4.217391304347827,
 "spread": 0.23690932311621968,
-"roles_over_chance": 1.0088808218889251
+"roles_over_chance": 1.0088808218889251,
+"exploitability": 0.15138888888888888,
+"shrinks": 12.333333333333334,
+"first": 0.0125,
+"last": 0.15416666666666667
 },
 {
 "run": "B1-40000-8020c3-s6002-on45a3d3",
@@ -21303,7 +22225,11 @@
 "novelty": 1.9805555555555554,
 "late_novelty": 2.033333333333333,
 "spread": 0.05729166666666667,
-"roles_over_chance": 0.9950348672649976
+"roles_over_chance": 0.9950348672649976,
+"exploitability": 0.05833333333333333,
+"shrinks": 0.0,
+"first": 0.175,
+"last": 0.0
 },
 {
 "run": "B1-40000-8020c3-s6101-onb1e06c",
@@ -21339,7 +22265,11 @@
 "novelty": 5.09057035484201,
 "late_novelty": 7.7613636363636385,
 "spread": 0.16602298850574712,
-"roles_over_chance": 1.1139663569870635
+"roles_over_chance": 1.1139663569870635,
+"exploitability": 0.13749999999999998,
+"shrinks": 0.017543859649122806,
+"first": 0.2375,
+"last": 0.004166666666666667
 },
 {
 "run": "B1-40000-8020c3-s6301-on210139",
@@ -21375,7 +22305,11 @@
 "novelty": 3.9114490163776545,
 "late_novelty": 2.9909520062942567,
 "spread": 0.4640804597701149,
-"roles_over_chance": 0.9964198670628445
+"roles_over_chance": 0.9964198670628445,
+"exploitability": 0.10972222222222222,
+"shrinks": 2.5,
+"first": 0.05,
+"last": 0.125
 },
 {
 "run": "B1-40000-8020c3-s6302-on0a0a78",
@@ -21409,7 +22343,11 @@
 "novelty": 2.70875054789556,
 "late_novelty": 2.6928017304841303,
 "spread": 0.31811242816091956,
-"roles_over_chance": 1.0113683921099907
+"roles_over_chance": 1.0113683921099907,
+"exploitability": 0.4305555555555556,
+"shrinks": 3.0,
+"first": 0.25,
+"last": 0.75
 },
 {
 "run": "B1-40000-8020c3-s6302-on210139",
@@ -21514,7 +22452,11 @@
 "novelty": 13.775000000000002,
 "late_novelty": 4.3,
 "spread": 0.23122605363984672,
-"roles_over_chance": 1.0275612368394942
+"roles_over_chance": 1.0275612368394942,
+"exploitability": 0.30694444444444446,
+"shrinks": 6.0588235294117645,
+"first": 0.07083333333333333,
+"last": 0.42916666666666664
 },
 {
 "run": "B1-40000-b7eb00-s5002-on45a3d3",
@@ -21583,7 +22525,11 @@
 "novelty": 4.150442947520558,
 "late_novelty": 4.665572323361369,
 "spread": 0.2496497844827586,
-"roles_over_chance": 0.9909192323888364
+"roles_over_chance": 0.9909192323888364,
+"exploitability": 0.23194444444444443,
+"shrinks": 0.29,
+"first": 0.4166666666666667,
+"last": 0.12083333333333333
 },
 {
 "run": "B1-40000-b7eb00-s5302-one41f90",
@@ -21676,7 +22622,11 @@
 "stakes_over_chance": 1.0156756850745048,
 "gifts_over_chance": 1.2748975083111136,
 "takeovers_over_chance": 1.3235698420533961,
-"gifts_rise": 1.2013655007331323
+"gifts_rise": 1.2013655007331323,
+"exploitability": 0.29791666666666666,
+"shrinks": 1.1343283582089552,
+"first": 0.2791666666666667,
+"last": 0.31666666666666665
 },
 {
 "run": "B1-40000-bbbccd-s4601",
@@ -21726,7 +22676,11 @@
 "stakes_over_chance": 1.041546335956623,
 "gifts_over_chance": 1.1770621759213513,
 "takeovers_over_chance": 1.0127877752421608,
-"gifts_rise": 0.9090300959288636
+"gifts_rise": 0.9090300959288636,
+"exploitability": 0.38888888888888884,
+"shrinks": 2.25,
+"first": 0.26666666666666666,
+"last": 0.6
 },
 {
 "run": "B1-40000-bbbccd-s4602",
@@ -21862,7 +22816,11 @@
 "novelty": 1.1640734323982143,
 "late_novelty": 1.1046511627906976,
 "spread": 0.7266602809706257,
-"roles_over_chance": 1.0122053721068198
+"roles_over_chance": 1.0122053721068198,
+"exploitability": 0.24305555555555558,
+"shrinks": 6.090909090909092,
+"first": 0.04583333333333333,
+"last": 0.2791666666666667
 },
 {
 "run": "B1-40000-bbbccd-s5002-on45a3d3",
@@ -21934,7 +22892,11 @@
 "novelty": 1.5707566573392935,
 "late_novelty": 1.289093675154941,
 "spread": 0.3772943606321839,
-"roles_over_chance": 0.9904129038631255
+"roles_over_chance": 0.9904129038631255,
+"exploitability": 0.15555555555555556,
+"shrinks": 0.1348314606741573,
+"first": 0.37083333333333335,
+"last": 0.05
 },
 {
 "run": "B1-40000-bbbccd-s5302-one41f90",
@@ -22111,7 +23073,11 @@
 "novelty": 2.3049810348529314,
 "late_novelty": 1.5987261146496823,
 "spread": 0.5009897828863347,
-"roles_over_chance": 1.0062260771954672
+"roles_over_chance": 1.0062260771954672,
+"exploitability": 0.38888888888888884,
+"shrinks": 8.90909090909091,
+"first": 0.04583333333333333,
+"last": 0.4083333333333333
 },
 {
 "run": "B1-40000-c745b3-s6002-on45a3d3",
@@ -22168,7 +23134,11 @@
 "novelty": 11.212953492651035,
 "late_novelty": 12.310185185185183,
 "spread": 0.2993908045977011,
-"roles_over_chance": 1.0206976036794448
+"roles_over_chance": 1.0206976036794448,
+"exploitability": 0.17916666666666667,
+"shrinks": 6.333333333333333,
+"first": 0.05,
+"last": 0.31666666666666665
 },
 {
 "run": "B1-40000-c8c9f2-s6302-on210139",
@@ -22608,7 +23578,11 @@
 "stakes_over_chance": 1.0344143870918885,
 "gifts_over_chance": 1.148290425607902,
 "takeovers_over_chance": 1.3549804205350395,
-"gifts_rise": 1.121329398853933
+"gifts_rise": 1.121329398853933,
+"exploitability": 0.28472222222222227,
+"shrinks": 0.6262626262626264,
+"first": 0.4125,
+"last": 0.25833333333333336
 },
 {
 "run": "B1-5000-4802b8-s002",
@@ -23071,7 +24045,11 @@
 "stakes_over_chance": 1.0220243245924845,
 "gifts_over_chance": 1.232353200838435,
 "takeovers_over_chance": 1.3740182825662952,
-"gifts_rise": 1.2596133026847258
+"gifts_rise": 1.2596133026847258,
+"exploitability": 0.40972222222222215,
+"shrinks": 0.7627118644067797,
+"first": 0.49166666666666664,
+"last": 0.375
 },
 {
 "run": "B1-5000-f7c30b-s002",
@@ -23553,7 +24531,11 @@
 "stakes_over_chance": 1.0099154530547536,
 "gifts_over_chance": 1.35501321707665,
 "takeovers_over_chance": 1.6756923622641113,
-"gifts_rise": 1.3049862365053926
+"gifts_rise": 1.3049862365053926,
+"exploitability": 0.2152777777777778,
+"shrinks": 1.5348837209302326,
+"first": 0.17916666666666667,
+"last": 0.275
 },
 {
 "run": "B1-5000-s002",
@@ -24145,7 +25127,11 @@
 "gifts_over_chance": 1.3354521185421626,
 "takeovers_over_chance": 1.3361606915264492,
 "given_over_chance": 1.0493634910096186,
-"gifts_rise": 1.082555079922845
+"gifts_rise": 1.082555079922845,
+"exploitability": 1.163888888888889,
+"shrinks": 0.4837758112094395,
+"first": 1.4125,
+"last": 0.6833333333333333
 },
 {
 "run": "B1-50000-3141af-s4302",
@@ -24707,7 +25693,11 @@
 "stakes_over_chance": 1.0048389733265115,
 "gifts_over_chance": 1.1146912471413974,
 "takeovers_over_chance": 1.5386693536267875,
-"gifts_rise": 0.8689436409532171
+"gifts_rise": 0.8689436409532171,
+"exploitability": 0.4333333333333333,
+"shrinks": 0.9844961240310078,
+"first": 0.5375,
+"last": 0.5291666666666667
 },
 {
 "run": "B1-50000-f44ef4-s4302",
@@ -25127,7 +26117,11 @@
 "stakes_over_chance": 1.2084269078523535,
 "gifts_over_chance": 1.2794306513507734,
 "takeovers_over_chance": 1.1906869402934417,
-"gifts_rise": 1.1155615943437602
+"gifts_rise": 1.1155615943437602,
+"exploitability": 2.359722222222222,
+"shrinks": 0.9254901960784313,
+"first": 2.125,
+"last": 1.9666666666666666
 },
 {
 "run": "B2-10000-054b50-s002",
@@ -25623,7 +26617,11 @@
 "stakes_over_chance": 1.3335455352225116,
 "gifts_over_chance": 1.449152396507247,
 "takeovers_over_chance": 1.230505092115594,
-"gifts_rise": 1.09309694191206
+"gifts_rise": 1.09309694191206,
+"exploitability": 1.398611111111111,
+"shrinks": 1.2732732732732732,
+"first": 1.3875,
+"last": 1.7666666666666666
 },
 {
 "run": "B2-10000-06b876-s002",
@@ -25717,7 +26715,11 @@
 "stakes_over_chance": 1.4204372089549844,
 "gifts_over_chance": 1.1305917121805231,
 "takeovers_over_chance": 1.538925071816724,
-"gifts_rise": 0.6496736266307792
+"gifts_rise": 0.6496736266307792,
+"exploitability": 0.85,
+"shrinks": 0.5085324232081911,
+"first": 1.2208333333333334,
+"last": 0.6208333333333333
 },
 {
 "run": "B2-10000-0df8be-s004",
@@ -25950,7 +26952,11 @@
 "stakes_over_chance": 0.8111609906727272,
 "gifts_over_chance": 0.8137481774122729,
 "takeovers_over_chance": 0.931625604977317,
-"gifts_rise": 0.7327208406322135
+"gifts_rise": 0.7327208406322135,
+"exploitability": 0.8597222222222224,
+"shrinks": 0.3302752293577982,
+"first": 1.3625,
+"last": 0.45
 },
 {
 "run": "B2-10000-1109f3-s004",
@@ -26177,7 +27183,11 @@
 "stakes_over_chance": 1.2622052119324008,
 "gifts_over_chance": 1.382868708318082,
 "takeovers_over_chance": 1.176955655430729,
-"gifts_rise": 0.9640453398322703
+"gifts_rise": 0.9640453398322703,
+"exploitability": 0.9944444444444445,
+"shrinks": 1.0892018779342723,
+"first": 0.8875,
+"last": 0.9666666666666667
 },
 {
 "run": "B2-10000-12215f-s002",
@@ -26274,7 +27284,11 @@
 "stakes_over_chance": 1.4108033932920065,
 "gifts_over_chance": 1.3191411296186906,
 "takeovers_over_chance": 1.81623330397454,
-"gifts_rise": 0.9671484776911495
+"gifts_rise": 0.9671484776911495,
+"exploitability": 0.5735014619883041,
+"shrinks": 0.9375,
+"first": 0.6333333333333333,
+"last": 0.59375
 },
 {
 "run": "B2-10000-185eb7-s002",
@@ -26771,7 +27785,11 @@
 "stakes_over_chance": 1.2075930660897933,
 "gifts_over_chance": 1.218624081959582,
 "takeovers_over_chance": 1.144547143199416,
-"gifts_rise": 0.763560499004018
+"gifts_rise": 0.763560499004018,
+"exploitability": 1.175,
+"shrinks": 0.8323170731707317,
+"first": 1.3666666666666667,
+"last": 1.1375
 },
 {
 "run": "B2-10000-1f9b27-s004",
@@ -27008,7 +28026,11 @@
 "stakes_over_chance": 3.1572823367786214,
 "gifts_over_chance": 3.125625193787358,
 "takeovers_over_chance": 2.4722432128729745,
-"gifts_rise": 1.6018932264341839
+"gifts_rise": 1.6018932264341839,
+"exploitability": 2.016666666666667,
+"shrinks": 1.819935691318328,
+"first": 1.2958333333333334,
+"last": 2.3583333333333334
 },
 {
 "run": "B2-10000-3ec24f-s002",
@@ -27498,7 +28520,11 @@
 "stakes_over_chance": 1.2956606178135526,
 "gifts_over_chance": 1.225996169804946,
 "takeovers_over_chance": 1.226760174158403,
-"gifts_rise": 0.8243771997894498
+"gifts_rise": 0.8243771997894498,
+"exploitability": 1.2513888888888889,
+"shrinks": 0.688,
+"first": 1.5625,
+"last": 1.075
 },
 {
 "run": "B2-10000-4af4a3-s002",
@@ -27971,7 +28997,11 @@
 "stakes_over_chance": 1.661194443381635,
 "gifts_over_chance": 1.67584497948904,
 "takeovers_over_chance": 1.5884105784203628,
-"gifts_rise": 0.9550031957876404
+"gifts_rise": 0.9550031957876404,
+"exploitability": 1.3166666666666667,
+"shrinks": 1.6936936936936935,
+"first": 0.925,
+"last": 1.5666666666666667
 },
 {
 "run": "B2-10000-56c74d-s002",
@@ -28550,7 +29580,11 @@
 "stakes_over_chance": 1.335365878993033,
 "gifts_over_chance": 1.2909415837845057,
 "takeovers_over_chance": 1.25140715717385,
-"gifts_rise": 0.7832268004916891
+"gifts_rise": 0.7832268004916891,
+"exploitability": 1.1986111111111113,
+"shrinks": 0.8299120234604106,
+"first": 1.4208333333333334,
+"last": 1.1791666666666667
 },
 {
 "run": "B2-10000-60e522-s002",
@@ -28647,7 +29681,11 @@
 "stakes_over_chance": 1.2387763046810634,
 "gifts_over_chance": 0.9439176270890686,
 "takeovers_over_chance": 1.2352577145728054,
-"gifts_rise": 0.9657236024165228
+"gifts_rise": 0.9657236024165228,
+"exploitability": 2.5694444444444446,
+"shrinks": 1.2167832167832167,
+"first": 2.3833333333333333,
+"last": 2.9
 },
 {
 "run": "B2-10000-86df9e-s001",
@@ -28694,7 +29732,11 @@
 "stakes_over_chance": 1.2863154087678832,
 "gifts_over_chance": 1.3779111073508326,
 "takeovers_over_chance": 1.2068939202394735,
-"gifts_rise": 1.0196633740345813
+"gifts_rise": 1.0196633740345813,
+"exploitability": 1.3819444444444444,
+"shrinks": 1.3782894736842106,
+"first": 1.2666666666666666,
+"last": 1.7458333333333333
 },
 {
 "run": "B2-10000-86df9e-s002",
@@ -28791,7 +29833,11 @@
 "stakes_over_chance": 1.3247381206229252,
 "gifts_over_chance": 1.3573256310950315,
 "takeovers_over_chance": 1.2071164173300173,
-"gifts_rise": 0.8489702249176626
+"gifts_rise": 0.8489702249176626,
+"exploitability": 1.3,
+"shrinks": 0.9213836477987423,
+"first": 1.325,
+"last": 1.2208333333333334
 },
 {
 "run": "B2-10000-87318c-s002",
@@ -29287,7 +30333,11 @@
 "stakes_over_chance": 2.3573843663825453,
 "gifts_over_chance": 2.4853001308291303,
 "takeovers_over_chance": 2.489848183114037,
-"gifts_rise": 1.2538127060166309
+"gifts_rise": 1.2538127060166309,
+"exploitability": 1.8291666666666666,
+"shrinks": 1.4615384615384617,
+"first": 1.5708333333333333,
+"last": 2.2958333333333334
 },
 {
 "run": "B2-10000-89f5b1-s002",
@@ -29380,7 +30430,11 @@
 "stakes_over_chance": 1.3429776812884067,
 "gifts_over_chance": 1.3379444196974075,
 "takeovers_over_chance": 1.31868096770885,
-"gifts_rise": 0.7957865494732062
+"gifts_rise": 0.7957865494732062,
+"exploitability": 1.1791666666666667,
+"shrinks": 0.6744868035190615,
+"first": 1.4208333333333334,
+"last": 0.9583333333333334
 },
 {
 "run": "B2-10000-b289dd-s002",
@@ -29474,7 +30528,11 @@
 "stakes_over_chance": 1.2354378242873212,
 "gifts_over_chance": 1.325181357377677,
 "takeovers_over_chance": 1.1429508510191686,
-"gifts_rise": 1.0360644353369632
+"gifts_rise": 1.0360644353369632,
+"exploitability": 1.2361111111111112,
+"shrinks": 0.7270114942528736,
+"first": 1.45,
+"last": 1.0541666666666667
 },
 {
 "run": "B2-10000-b8e9fc-s002",
@@ -29569,7 +30627,11 @@
 "stakes_over_chance": 1.55680299265342,
 "gifts_over_chance": 1.477216440164611,
 "takeovers_over_chance": 1.3952427296375065,
-"gifts_rise": 0.9654952669015204
+"gifts_rise": 0.9654952669015204,
+"exploitability": 1.4208333333333334,
+"shrinks": 0.9912023460410557,
+"first": 1.4208333333333334,
+"last": 1.4083333333333334
 },
 {
 "run": "B2-10000-bad270-s002",
@@ -30048,7 +31110,11 @@
 "stakes_over_chance": 1.2132162862639628,
 "gifts_over_chance": 1.1473031668683429,
 "takeovers_over_chance": 1.232510138021188,
-"gifts_rise": 0.9464379281312072
+"gifts_rise": 0.9464379281312072,
+"exploitability": 1.2555555555555555,
+"shrinks": 0.6816976127320955,
+"first": 1.5708333333333333,
+"last": 1.0708333333333333
 },
 {
 "run": "B2-10000-bcc1bc-s002",
@@ -30521,7 +31587,11 @@
 "stakes_over_chance": 1.1491642916739226,
 "gifts_over_chance": 1.1732938810542959,
 "takeovers_over_chance": 1.06218289815369,
-"gifts_rise": 0.7214259757703969
+"gifts_rise": 0.7214259757703969,
+"exploitability": 1.2874999999999999,
+"shrinks": 1.178294573643411,
+"first": 1.075,
+"last": 1.2666666666666666
 },
 {
 "run": "B2-10000-bf74a9-s002",
@@ -31018,7 +32088,11 @@
 "stakes_over_chance": 1.0890549774997573,
 "gifts_over_chance": 1.2270383171612427,
 "takeovers_over_chance": 1.1548764996584748,
-"gifts_rise": 1.0705930833416428
+"gifts_rise": 1.0705930833416428,
+"exploitability": 1.0694444444444444,
+"shrinks": 0.5165745856353592,
+"first": 1.5083333333333333,
+"last": 0.7791666666666667
 },
 {
 "run": "B2-10000-c58a16-s002",
@@ -31115,7 +32189,11 @@
 "stakes_over_chance": 1.248835469096524,
 "gifts_over_chance": 1.2916487632546954,
 "takeovers_over_chance": 1.0742021714274135,
-"gifts_rise": 0.8877050206957455
+"gifts_rise": 0.8877050206957455,
+"exploitability": 0.7027777777777778,
+"shrinks": 0.9768786127167631,
+"first": 0.7208333333333333,
+"last": 0.7041666666666667
 },
 {
 "run": "B2-10000-df2615-s002",
@@ -31615,7 +32693,11 @@
 "stakes_over_chance": 1.357782656540315,
 "gifts_over_chance": 1.2103292528259464,
 "takeovers_over_chance": 1.3094914533985826,
-"gifts_rise": 0.6827852666776891
+"gifts_rise": 0.6827852666776891,
+"exploitability": 1.125,
+"shrinks": 1.223938223938224,
+"first": 1.0791666666666666,
+"last": 1.3208333333333333
 },
 {
 "run": "B2-10000-fe3009-s001",
@@ -31665,7 +32747,11 @@
 "stakes_over_chance": 1.622685697024353,
 "gifts_over_chance": 1.6537172028714981,
 "takeovers_over_chance": 1.5207859514555715,
-"gifts_rise": 0.9048759054232662
+"gifts_rise": 0.9048759054232662,
+"exploitability": 1.3930555555555557,
+"shrinks": 1.282392026578073,
+"first": 1.2541666666666667,
+"last": 1.6083333333333334
 },
 {
 "run": "B2-10000-fe3009-s002",
@@ -32165,7 +33251,11 @@
 "stakes_over_chance": 1.3226037829449653,
 "gifts_over_chance": 1.336483473015321,
 "takeovers_over_chance": 1.2268566078363468,
-"gifts_rise": 0.8201717245340114
+"gifts_rise": 0.8201717245340114,
+"exploitability": 1.0833333333333333,
+"shrinks": 1.0128755364806867,
+"first": 0.9708333333333333,
+"last": 0.9833333333333333
 },
 {
 "run": "B2-10000-s002",
@@ -32664,7 +33754,11 @@
 "stakes_over_chance": 1.314028161979713,
 "gifts_over_chance": 1.3478150932956638,
 "takeovers_over_chance": 1.2136099162777612,
-"gifts_rise": 0.928977621802631
+"gifts_rise": 0.928977621802631,
+"exploitability": 1.1430555555555555,
+"shrinks": 0.8623188405797102,
+"first": 1.15,
+"last": 0.9916666666666667
 },
 {
 "run": "B2-20000-s1902",
@@ -32763,7 +33857,11 @@
 "stakes_over_chance": 1.2513574753334396,
 "gifts_over_chance": 1.3167174225175262,
 "takeovers_over_chance": 1.2860571669136884,
-"gifts_rise": 0.9975653626319444
+"gifts_rise": 0.9975653626319444,
+"exploitability": 1.4166666666666667,
+"shrinks": 0.7150537634408602,
+"first": 1.55,
+"last": 1.1083333333333334
 },
 {
 "run": "B2-5000-28aef0-s002",
@@ -33261,7 +34359,11 @@
 "stakes_over_chance": 1.9031833756081706,
 "gifts_over_chance": 2.039111688050026,
 "takeovers_over_chance": 1.8027239897338097,
-"gifts_rise": 0.6084895778036292
+"gifts_rise": 0.6084895778036292,
+"exploitability": 1.8180555555555555,
+"shrinks": 1.0588235294117647,
+"first": 1.9125,
+"last": 2.025
 },
 {
 "run": "B2-5000-5c8c75-s002",
@@ -33760,7 +34862,11 @@
 "stakes_over_chance": 1.2908880312311604,
 "gifts_over_chance": 1.308225828474579,
 "takeovers_over_chance": 1.0404879789115047,
-"gifts_rise": 1.0879577171061858
+"gifts_rise": 1.0879577171061858,
+"exploitability": 0.6541666666666667,
+"shrinks": 0.9337349397590362,
+"first": 0.6916666666666667,
+"last": 0.6458333333333334
 },
 {
 "run": "B2-5000-71fc89-s002",
@@ -34252,7 +35358,11 @@
 "stakes_over_chance": 1.3504604219754808,
 "gifts_over_chance": 1.4082862538416303,
 "takeovers_over_chance": 1.245705296030078,
-"gifts_rise": 1.0213652469090833
+"gifts_rise": 1.0213652469090833,
+"exploitability": 1.413888888888889,
+"shrinks": 0.958217270194986,
+"first": 1.4958333333333333,
+"last": 1.4333333333333333
 },
 {
 "run": "B2-5000-894419-s002",
@@ -34751,7 +35861,11 @@
 "stakes_over_chance": 1.2457161163285515,
 "gifts_over_chance": 1.198142663343991,
 "takeovers_over_chance": 1.2551066062834106,
-"gifts_rise": 1.003058960559966
+"gifts_rise": 1.003058960559966,
+"exploitability": 0.8083333333333332,
+"shrinks": 0.9611650485436893,
+"first": 0.8583333333333333,
+"last": 0.825
 },
 {
 "run": "B2-5000-d6b607-s002",
@@ -35251,7 +36365,11 @@
 "stakes_over_chance": 1.3779961198064214,
 "gifts_over_chance": 1.4213509899145418,
 "takeovers_over_chance": 1.241923708897423,
-"gifts_rise": 0.8135399036299078
+"gifts_rise": 0.8135399036299078,
+"exploitability": 1.0875000000000001,
+"shrinks": 1.0655737704918034,
+"first": 1.0166666666666666,
+"last": 1.0833333333333333
 },
 {
 "run": "B2-5000-s002",
