@@ -1376,6 +1376,78 @@ def test_a_world_past_its_budget_stops_as_too_slow_and_is_finished():
         assert len(again) == len(sessions)
 
 
+def open_round(name, worlds=6, iterations=12, after=4, audit=0):
+    """A screen played in turn whose worlds draw their size, count their lines and may settle."""
+    p = screen_plan(name, worlds=worlds, iterations=iterations)
+    p["screen"].update(tokens={"from": 1000, "to": 3000}, in_turn=True, workers=2,
+                       record={"checkpoint_every": 2, "heavy_every": 2, "archive_every": 2, "frames_every": 2,
+                               "lines": True},
+                       settle={"after": after, **({"audit": audit} if audit else {})})
+    return p
+
+
+def test_an_open_round_draws_each_world_its_size_and_plays_its_worlds_in_turn():
+    """
+    Round 4 as the author asked on 11 December 2026: each world draws its own size, in whole thousands
+    from the first to the last of the plan's range, without touching the draw of its settings; the
+    worlds are offered in the order of the draw, as many as may play at once, so that those finished at
+    any time are the first of the draw; and a round whose worlds draw their size plays no references.
+    """
+    with screen_lab(open_round("E91", worlds=30), screen_plan("E92", worlds=30),
+                    {**open_round("E93"), "screen": {**open_round("E93")["screen"], "references": {"B9": 1}}},
+                    {**open_round("E94"), "screen": {**open_round("E94")["screen"], "workers": None}}):
+        drawn, fixed = gol_plan.screen_draws("E91"), gol_plan.screen_draws("E92")
+        assert [d["set"] for d in drawn] == [d["set"] for d in fixed]
+        sizes = [d["tokens"] for d in drawn]
+        assert set(sizes) == {1000, 2000, 3000}, sizes
+        specs = gol_plan.experiment_runs("E91")
+        assert [s.config["total_tokens"] for s in specs] == sizes
+        assert [j.spec.condition for j in gol_lab.jobs(["E91"], "x")] == ["world 1", "world 2"]
+        assert work(specs[0], specs[0].until) == 0
+        assert [j.spec.condition for j in gol_lab.jobs(["E91"], "x")] == ["world 2", "world 3"]
+        refused(lambda: gol_plan.experiment_runs("E93"), "reference")
+        refused(lambda: gol_plan.experiment_runs("E94"), "workers")
+
+
+def test_a_world_ends_itself_once_its_lines_change_no_faster_than_chance():
+    """
+    An open round's world plays to its plan's `after` and then, kept world by kept world, as long as its
+    lasting lines over the second half of the run so far changed faster than chance gives them
+    (gol_settle.py); once they do not, it ends as settled and the lab counts it done. Every audit-th
+    world plays to the end whatever its lines do.
+    """
+    import gol_settle
+    with screen_lab(open_round("E91", worlds=6, iterations=16, after=4, audit=3)):
+        specs = gol_plan.experiment_runs("E91")
+        assert [("settle" in s.lab) for s in specs] == [True, True, False, True, True, False]
+        assert specs[0].lab["settle"] == {"after": 4, "every": 2}
+        gol_lab.request(run="E91")
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert gol_lab.run_lab() == 0
+        status = gol_lab.status()["experiments"]["E91"]
+        assert status["state"] == "finished", status
+        settled = 0
+        for spec, shown in zip(specs, status["runs"]):
+            meta = gol_store.load_meta(spec.run_id)
+            config = gol_store.load_config(spec.run_id)
+            in_place = not config.mutate_on_replication
+            end = meta["iteration"]
+            if meta["status"] == "extinct":
+                continue
+            # Every check it went on at had lines that changed faster than chance.
+            for at in range(4, end, 2):
+                got = gol_settle.reading(spec.run_id, at, 2, in_place)
+                assert "settle" not in spec.lab or got["changes"] > got["chance"], (spec.condition, at, got)
+            if meta["status"] == gol_settle.SETTLED:
+                settled += 1
+                got = gol_settle.reading(spec.run_id, end, 2, in_place)
+                assert "settle" in spec.lab and end >= 4 and got["changes"] <= got["chance"], got
+                assert shown["settledAt"] == end and shown["state"] == "done", shown
+            else:
+                assert end == 16, (spec.condition, meta["status"], end)
+        assert settled, "no world settled: the test shows nothing"
+
+
 def test_a_run_moved_to_a_disk_that_is_not_there_is_blocked_not_made_again():
     """A run whose folder is a link to a disk that is not mounted is blocked, and the worker refuses it."""
     with lab(plan("E91", seeds="1")) as tmp:

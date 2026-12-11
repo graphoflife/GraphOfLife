@@ -694,7 +694,6 @@ def _experiment_screen(name: str) -> List[RunSpec]:
     record = dict(screen.get("record", {}))
     _check_keys(f"{name} screen record", record, SCREEN_RECORD)
     _check_frames_every(name, record)
-    world = {"total_tokens": int(screen["tokens"])}
     iterations = int(screen["iterations"])
     budget = float(screen["budget_hours"]) * 3600 if screen.get("budget_hours") else None
     workers_cap(name)
@@ -702,12 +701,18 @@ def _experiment_screen(name: str) -> List[RunSpec]:
     specs: List[RunSpec] = []
     for draw in found:
         # A drawn world-level setting, such as its founders, belongs to that world itself:
-        # each drawn world is a condition of its own.
+        # each drawn world is a condition of its own, and so is its size where the screen draws it.
         own = {k: v for k, v in draw["set"].items() if k in WORLD}
         changed = {k: v for k, v in draw["set"].items() if k not in WORLD}
         condition = {"name": f"world {draw['world']}", "set": changed, "seeds": [draw["seed"]]}
-        specs.extend(_condition_runs(name, "B1", base, {**world, **own}, record, iterations, condition,
-                                     None, budget))
+        made = _condition_runs(name, "B1", base, {"total_tokens": draw["tokens"], **own}, record, iterations,
+                               condition, None, budget)
+        settle = gol_screen.settles(screen, draw["world"])
+        for spec in made:
+            if settle:
+                spec.lab["settle"] = settle
+        specs.extend(made)
+    world = {"total_tokens": screen["tokens"]}
     for ref, seed in gol_screen.references(screen):
         condition = {"name": f"{ref}, for reference", "seeds": [seed]}
         specs.extend(_condition_runs(name, ref, baseline(ref), world, record, iterations, condition, None,

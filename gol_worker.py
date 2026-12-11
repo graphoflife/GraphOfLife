@@ -43,6 +43,7 @@ import numpy as np             # noqa: E402
 import GraphOfLife       # noqa: E402
 import gol_record              # noqa: E402
 import gol_run                 # noqa: E402
+import gol_settle              # noqa: E402
 import gol_store as store      # noqa: E402
 from gol_config import SimConfig   # noqa: E402
 
@@ -228,6 +229,9 @@ def main() -> int:
     sessions.append(session)
     store.write_json(provenance_path(run_id), provenance, indent=1)
     clock = (time.time(), time.process_time())
+    # A world of an open round ends itself once it has settled (gol_settle.py), from the iteration its plan says.
+    settle = (store.load_meta(run_id).get("lab") or {}).get("settle")
+    in_place = not store.load_config(run_id).mutate_on_replication
 
     def close(ending: str) -> None:
         session.update(ended=time.strftime("%Y-%m-%dT%H:%M:%S%z"), exit=ending,
@@ -246,11 +250,13 @@ def main() -> int:
     signal.signal(signal.SIGINT, stop)
     parent = os.getppid()
 
-    def should_stop(world) -> bool:
+    def should_stop(world):
         if args.fault_at is not None and world.iteration >= args.fault_at:
             close("fault")
             os._exit(EXIT_FAULT)
-        return asked["stop"] or os.getppid() != parent
+        if asked["stop"] or os.getppid() != parent:
+            return True
+        return settle and gol_settle.settled(run_id, world.iteration, settle["after"], settle["every"], in_place)
 
     try:
         status = gol_run.advance(run_id, should_stop, args.until, deadline=deadline)
@@ -258,7 +264,8 @@ def main() -> int:
         close("error")
         raise
     reached = store.load_meta(run_id).get("iteration", 0) >= args.until
-    close("extinct" if status == "extinct" else "too slow" if status == "too_slow" else "target" if reached
+    close("extinct" if status == "extinct" else "too slow" if status == "too_slow"
+          else "settled" if status == gol_settle.SETTLED else "target" if reached
           else "orphaned" if os.getppid() != parent else "paused")
     return 0
 

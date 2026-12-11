@@ -55,6 +55,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 import gol_readout
 import gol_store as store
 import gol_worker
+from gol_settle import SETTLED
 # How a worker's session can end: the worker owns these, and the command line
 # that starts it, because every snapshot of it ever taken answers to them.
 from gol_worker import EXIT_FAULT, EXIT_REFUSED
@@ -69,9 +70,13 @@ from gol_plan import (WORLD, LabError, RunSpec, baseline, experiment_runs, exper
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
+#: How a run ends before its plan's last iteration, and is done all the same: it died out, took longer than its
+#: budget, or settled (an open round's world, gol_settle.py).
+ENDED = ("extinct", "too_slow", SETTLED)
+
 #: What a run is made and advanced by, copied whole into each snapshot.
 ENGINE_FILES = ("GraphOfLife.py", "gol_config.py", "gol_rounds.py", "gol_series.py", "gol_spectral.py",
-                "gol_lightning.py", "gol_store.py", "gol_run.py", "gol_record.py",
+                "gol_lightning.py", "gol_store.py", "gol_run.py", "gol_record.py", "gol_settle.py",
                 "gol_worker.py", "gol_strategies.py", "gol_tournament.py", "gol_trial.py",
                 "gol_pilot.py", "research/oee/pilots/proto.py", "research/oee/pilots/grow.py",
                 "research/oee/pilots/run.py", "research/oee/pilots/cuts.py",
@@ -388,7 +393,7 @@ def run_state(spec: RunSpec, engine: Optional[str]) -> Dict[str, Any]:
 
 def _done(kept: Dict[str, Any], spec: RunSpec) -> bool:
     """Whether a run remembered at `kept` has nothing left for this plan to do."""
-    return kept["status"] in ("extinct", "too_slow") or kept["checkpoint"] >= spec.targets[-1]
+    return kept["status"] in ENDED or kept["checkpoint"] >= spec.targets[-1]
 
 
 _ELSEWHERE: Dict[str, Any] = {"path": None, "stamp": None, "runs": {}}
@@ -467,7 +472,7 @@ def _run_state(spec: RunSpec, engine: Optional[str]) -> Dict[str, Any]:
     blocked = meta.get("lab_blocked") or _blocked().get(spec.run_id)
     if blocked:
         return {**state, "state": "blocked", "reason": blocked}
-    if meta.get("status") in ("extinct", "too_slow"):
+    if meta.get("status") in ENDED:
         return {**state, "state": "done"}
     made_by = (meta.get("lab") or {}).get("engine")
     state["engine"] = made_by
@@ -502,7 +507,7 @@ def _waits_for_its_run(spec: RunSpec) -> Optional[Dict[str, Any]]:
                 "checkpoint": meta.get("checkpoint_iteration") or 0}
     if kept["checkpoint"] >= spec.after:
         return None
-    if kept["status"] in ("extinct", "too_slow"):
+    if kept["status"] in ENDED:
         return {"state": "done", "iteration": 0,
                 "skipped": f"not played: its run ended at iteration {kept['iteration']:,}, before this check"}
     return {"state": "pending", "iteration": 0}
@@ -527,7 +532,10 @@ def jobs(queue: Iterable[str], engine: Optional[str]) -> List[Job]:
     worker the order cannot change how long it takes, and the quick runs
     answer first. A readout's contests go before everything: they are minutes
     long, what they say is wanted while their run goes on, and the run waits
-    at its check until they have started.
+    at its check until they have started. A screen played in turn (an open
+    round) offers only its first waiting worlds in the order of the draw, as
+    many as it may play at once, so that what has been played at any time is
+    the beginning of the draw.
     """
     queue = list(queue)
     known = costs()
@@ -557,7 +565,27 @@ def jobs(queue: Iterable[str], engine: Optional[str]) -> List[Job]:
             places = [i for i, job in enumerate(ordered) if name in job.spec.experiments]
             for i, job in zip(places, sorted((ordered[i] for i in places), key=seconds)):
                 ordered[i] = job
+    for name in readable:
+        if (read_plan(name).get("screen") or {}).get("in_turn"):
+            ordered = _in_turn(name, ordered, workers_cap(name))
     return ordered
+
+
+def _world_number(spec: RunSpec) -> int:
+    """A screen's world's number in the draw, from its condition ("world 12")."""
+    return int(spec.condition.split()[-1])
+
+
+def _in_turn(name: str, ordered: List[Job], cap: int) -> List[Job]:
+    """The jobs with only an in-turn screen's first `cap` waiting worlds, in the draw's order, in their places."""
+    places = [i for i, job in enumerate(ordered)
+              if name in job.spec.experiments and job.spec.trial is None]
+    first = sorted((ordered[i] for i in places), key=lambda job: _world_number(job.spec))[:cap]
+    out = list(ordered)
+    for i, job in zip(places, first):
+        out[i] = job
+    dropped = set(places[len(first):])
+    return [job for i, job in enumerate(out) if i not in dropped]
 
 
 # ----------------------------------------------------------------------------
@@ -906,6 +934,7 @@ def experiment_status(name: str, control: Dict[str, Any], known: Dict[str, Any],
                      "state": state["state"], "reason": state.get("reason"),
                      "diedAt": state["iteration"] if state.get("status") == "extinct" else None,
                      "slowAt": state["iteration"] if state.get("status") == "too_slow" else None,
+                     "settledAt": state["iteration"] if state.get("status") == SETTLED else None,
                      "skipped": state.get("skipped"),
                      "secondsPerIteration": rate, "sharedWith": shared.get(spec.run_id, []),
                      "trial": bool(spec.trial)})
@@ -1000,6 +1029,7 @@ def main() -> int:
             shared = f"  (also {', '.join(r['sharedWith'])})" if r["sharedWith"] else ""
             where = (f"died out at {r['diedAt']}" if r["diedAt"] is not None
                      else f"too slow at {r['slowAt']}" if r.get("slowAt") is not None
+                     else f"settled at {r['settledAt']}" if r.get("settledAt") is not None
                      else r["skipped"] if r.get("skipped")
                      else f"{r['iteration']:>6} / {r['until']:<6}")
             print(f"  {r['id']:<32} {r['state']:<8} {where}{shared}")

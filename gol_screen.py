@@ -59,8 +59,15 @@ from gol_config import SimConfig
 
 #: What a screen plan may say. `skip` names worlds of the draw that are never played (each other world
 #: keeps its number, seed and name); `fixed` gives settings every world of the screen takes beside its draw.
+#: `tokens` is a number, or {"from": a, "to": b}: each world then draws its own, in whole thousands.
+#: `in_turn` plays the worlds in the order of the draw, as many at once as `workers` says, so that the
+#: worlds finished at any time are the first of the draw: an open round, read whenever it is read.
+#: `settle` ({"after": n, "audit": k}) lets a world end itself from iteration n on, once it has settled
+#: (gol_settle.py), except every k-th world, which plays to the end to check the rule.
 SCREEN_PLAN = ("sampler", "seed", "worlds", "tokens", "iterations", "forced", "budget_hours", "record",
-               "references", "workers", "skip", "fixed", "readout")
+               "references", "workers", "skip", "fixed", "readout", "in_turn", "settle")
+#: A world's own size, when a screen draws it, is a whole number of these.
+TOKEN_STEP = 1000
 #: Each round's worlds have seeds 1000·seed + i; its reference worlds 1000·seed + 900 + j.
 SEED_STRIDE = 1000
 REFERENCE_OFFSET = 900
@@ -409,6 +416,33 @@ def check(screen: Dict[str, Any]) -> None:
     for name, refs in (screen.get("references") or {}).items():
         if not 0 <= int(refs) <= SEED_STRIDE - REFERENCE_OFFSET - 1:
             raise ValueError(f"a screen plays 0 to {SEED_STRIDE - REFERENCE_OFFSET - 1} worlds of {name}")
+    tokens = screen["tokens"]
+    if isinstance(tokens, dict):
+        low, high = tokens.get("from"), tokens.get("to")
+        if set(tokens) != {"from", "to"} or not all(isinstance(t, int) and not isinstance(t, bool)
+                                                     for t in (low, high)) \
+                or not TOKEN_STEP <= low <= high or low % TOKEN_STEP or high % TOKEN_STEP:
+            raise ValueError(f"tokens is a number, or from and to, whole thousands, the first no more than the "
+                             f"second; not {tokens!r}")
+        if screen.get("references"):
+            raise ValueError("a screen whose worlds draw their size plays no reference worlds: "
+                             "they would need a size of their own")
+    if screen.get("in_turn") not in (None, True, False):
+        raise ValueError(f"in_turn is true or false, not {screen['in_turn']!r}")
+    if screen.get("in_turn") and not screen.get("workers"):
+        raise ValueError("a screen played in turn says how many of its worlds play at once (workers)")
+    settle = screen.get("settle")
+    if settle is not None:
+        record = screen.get("record") or {}
+        every = int(record.get("archive_every", 0))
+        if not isinstance(settle, dict) or set(settle) - {"after", "audit"} or "after" not in settle \
+                or not isinstance(settle["after"], int) or not isinstance(settle.get("audit", 0), int) \
+                or settle.get("audit", 0) < 0:
+            raise ValueError(f"settle says after (an iteration) and, if it likes, audit (every how many "
+                             f"worlds plays to the end); not {settle!r}")
+        if not record.get("lines") or not every or settle["after"] % every or settle["after"] < 2 * every:
+            raise ValueError("a world settles by its counted lines between kept worlds: settle needs "
+                             "record.lines, and settle.after a multiple of record.archive_every, at least two")
 
 
 def draws(screen: Dict[str, Any]) -> List[Dict[str, Any]]:
@@ -421,8 +455,35 @@ def draws(screen: Dict[str, Any]) -> List[Dict[str, Any]]:
         if i in skip:
             continue
         changed, attempt = draw(version, seed, i, screen.get("forced"))
-        out.append({"world": i, "seed": SEED_STRIDE * seed + i, "set": {**changed, **fixed}, "attempt": attempt})
+        out.append({"world": i, "seed": SEED_STRIDE * seed + i, "set": {**changed, **fixed}, "attempt": attempt,
+                    "tokens": tokens_of(screen, i)})
     return out
+
+
+def tokens_of(screen: Dict[str, Any], world: int) -> int:
+    """
+    A world's tokens: the screen's, or, where it gives a range, the world's own, in whole thousands from
+    the first to the last, each as likely, from a hash of its own (the settings' draw is not touched).
+    """
+    tokens = screen["tokens"]
+    if not isinstance(tokens, dict):
+        return int(tokens)
+    low, high = tokens["from"], tokens["to"]
+    steps = (high - low) // TOKEN_STEP + 1
+    u = _uniform(int(screen["sampler"]), int(screen["seed"]), world, 0, "total_tokens")
+    return low + min(int(u * steps), steps - 1) * TOKEN_STEP
+
+
+def settles(screen: Dict[str, Any], world: int) -> Optional[Dict[str, int]]:
+    """When a world of the screen may end itself once settled ({"after", "every"}), or None: never, or
+    a world of the audit, which plays to the end to check the rule."""
+    settle = screen.get("settle")
+    if not settle:
+        return None
+    audit = int(settle.get("audit", 0))
+    if audit and world % audit == 0:
+        return None
+    return {"after": int(settle["after"]), "every": int(screen["record"]["archive_every"])}
 
 
 def references(screen: Dict[str, Any]) -> List[Tuple[str, int]]:

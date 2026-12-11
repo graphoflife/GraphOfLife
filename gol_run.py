@@ -29,13 +29,14 @@ def advance(run_id: str, should_stop: Callable[[Any], bool] = lambda world: Fals
     Step a run from wherever it was left until it is told to stop, reaches
     `until`, dies out, or passes `deadline` (a time.monotonic() reading: a
     screen's world may take no longer than its budget), and return how it
-    ended: "stopped", "extinct", "too_slow" or "error".
+    ended: "stopped", "extinct", "too_slow", "settled" or "error".
 
     A run with no checkpoint starts from nothing, and anything it recorded
     before is thrown away. A run with one resumes from it, and every frame
     recorded past it is deleted first: those describe a future the resumed
     world never lived through, and it is about to live through its own.
-    `should_stop` is asked before every iteration and handed the world.
+    `should_stop` is asked before every iteration and handed the world; it may
+    answer with how the run ends (gol_settle.SETTLED) rather than True.
 
     However it ends, a checkpoint is left at the iteration it ended on, so the
     run can always be picked up again from exactly there. Raises RunBusy if
@@ -92,7 +93,13 @@ def _advance(run_id: str, should_stop: Callable[[Any], bool], until: Optional[in
     try:
         # No ceiling of its own: a run ends when it is stopped, reaches what
         # it was asked to, or dies out, and nothing else.
-        while not should_stop(world) and (until is None or world.iteration < until):
+        while True:
+            stop = should_stop(world)
+            if stop:
+                status = stop if isinstance(stop, str) else "stopped"
+                break
+            if until is not None and world.iteration >= until:
+                break
             if deadline is not None and time.monotonic() >= deadline:
                 status = "too_slow"
                 break

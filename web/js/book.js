@@ -849,6 +849,7 @@ const Book = {
       const done = r.until ? Math.min(1, r.iteration / r.until) : 0;
       const where = r.diedAt != null ? `died out at iteration ${formatNumber(r.diedAt)}`
         : r.slowAt != null ? `stopped as too slow at iteration ${formatNumber(r.slowAt)}`
+        : r.settledAt != null ? `settled at iteration ${formatNumber(r.settledAt)}: its lasting lines change no faster than chance`
         : r.skipped ? r.skipped
         : r.state === 'pending' ? 'waits for its run to reach this check'
         : `${formatNumber(r.iteration)} of ${formatNumber(r.until)}`;
