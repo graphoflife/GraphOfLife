@@ -387,6 +387,17 @@ is still open there: the best play against a kingdom, and how often a world
 of brains that evolve reaches a kingdom at all. Both can be played now that
 the fixed network is a setting; round 4 will draw it.
 
+> [!note] 12 December 2026
+> The first new contest is built: [locks and keys](locks-and-keys.md), where
+> a stake counts on another's node only where the staker's key opens the
+> node's lock, and every key opens half of all locks. It leaves the rungs
+> above standing: under the lottery a stake that counts is still a fair bet,
+> and a kingdom that stays home still keeps its node, since locks only take
+> stakes away. What it changes is which stakes can be placed, so that no key
+> can take every node and the common lock is the easiest to reach. Whether
+> that makes changed [genotypes](measuring-evolution.md#genotypes-families-and-the-common-ancestor "The identity of a brain: a number that a copy keeps and a change replaces, and that remembers the genotype it came from.") win is Experiment 87
+> ([Designing for open-ended evolution](designing-for-open-ended-evolution.md)).
+
 ## How this was made
 
 The proofs are on this page. The figures they are checked against come from
