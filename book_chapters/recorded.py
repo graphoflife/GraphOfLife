@@ -228,6 +228,16 @@ def recorded(ch: F.Chapter) -> None:
          "helped.",
          ["Every game of the last 200 iterations: each staker's stakes on neighbours, the winners, the "
           "genotypes before the game (`research/atlas/kin.py`)."]),
+        ("room", "shrinks", "Is there less room for a better reply as a run goes on? (test 7)",
+         "best reply's gain at the last kept world, over at the first", True,
+         "Each dot is one run of each condition whose game the check knows (all stakes at once, the largest "
+         "stake wins, no pools, islands or guards). An agent's best reply to the others' stakes, from a handful "
+         "tried, gains it so many nodes in one game; averaged over 60 agents and 4 draws of the others' random "
+         "inputs, that is the era's exploitability. Up is the last kept world's over the first's: below 1, the "
+         "population climbs towards a top; near 1, the room stays.",
+         ["Three kept worlds a run: the first after the founders, the middle one, the last.",
+          "Each played on one iteration in memory; replies scored by the engine's own rule "
+          "(`research/atlas/room.py`, `research/oee/checks/exploitability.py`)."]),
     ]
     for card, key, title, label, log, caption, steps in tests:
         have = [r for r in rows if r.get(key) is not None and np.isfinite(r[key]) and r[key] > 0]
