@@ -1,8 +1,9 @@
 """
 Every recorded world in one table, and the worlds at the ends of each reading.
 
-Joins the three cards of research/atlas (scorecard.json from the statistics, keptcard.json from the kept worlds,
-linecard.json from the frames) by run, names each run's experiment and condition, and lists for every reading the
+Joins the cards of research/atlas (scorecard.json from the statistics, keptcard.json from the kept worlds,
+linecard.json from the frames, and the evolution tests' expressed.json, messages.json, kinds.json, roles.json and
+kin.json) by run, names each run's experiment and condition, and lists for every reading the
 ten worlds with the highest value and the ten with the lowest. A reading is listed only over the worlds that have
 it; worlds that died are listed for the readings they have, with their fate beside them. Plays nothing.
 
@@ -28,6 +29,12 @@ READINGS = {
     "keptcard": ["median_age", "alike", "commonest", "agents_from_before", "brains_from_before", "half_life",
                  "held_first_last", "exponent"],
     "linecard": ["share_of_chance", "changes", "copies"],
+    # The evolution tests of did-evolution-happen.md never run before (Track A 5), each a card of its own.
+    "expressed": ["ratio", "spread_ratio", "single_ratio"],
+    "messages": ["heed", "heed_founders", "listen_gain", "speak_gain"],
+    "kinds": ["novelty", "late_novelty", "spread", "from_founders"],
+    "roles": ["roles_over_chance"],
+    "kin": ["stakes_over_chance", "gifts_over_chance", "takeovers_over_chance", "given_over_chance", "gifts_rise"],
 }
 
 
