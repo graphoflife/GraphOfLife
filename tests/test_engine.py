@@ -4842,5 +4842,54 @@ def test_with_prune_after_never_no_link_dies_unused():
         assert (pruned > 0) == lapses, f"prune_after = {rule}: {pruned} links lapsed"
 
 
+def test_on_a_fixed_network_a_world_of_turtles_stands_still():
+    """
+    The page Can open-ended evolution happen here at all?, on a fixed network:
+    where every agent stakes everything at home, nothing ever changes.
+    """
+    import gol_strategies as S
+    cfg = small(network="fixed", prune_after="never", allow_revolutions=False, seed=12)
+    world = new_world(cfg)
+    for u in world.brains:
+        world.brains[u] = S.brain_for(cfg, "turtle")
+    start = (dict(world.tokens), {u: b.brain_id for u, b in world.brains.items()})
+    for _ in range(30):
+        world.step(record_decisions=False)
+        assert (dict(world.tokens), {u: b.brain_id for u, b in world.brains.items()}) == start
+
+
+def test_on_a_fixed_network_a_kingdom_that_stays_home_is_forever():
+    """
+    The same page: on a fixed network under the largest stake, without
+    coalitions, an agent holding more than half of all tokens that stakes
+    everything at home keeps its node, and its tokens never fall, whatever the
+    others do (here, the hundred rules of the grammar).
+    """
+    import gol_strategies as S
+    cfg = small(network="fixed", prune_after="never", allow_revolutions=False, seed=13)
+    world = new_world(cfg)
+    names = list(S.GRAMMAR)
+    for k, u in enumerate(sorted(world.brains)):
+        world.brains[u] = S.brain_for(cfg, names[k % len(names)])
+    king = sorted(world.brains)[len(world.brains) // 2]
+    world.brains[king] = S.brain_for(cfg, "turtle")
+    others = [u for u in world.tokens if u != king]
+    world.tokens = {u: 0 for u in world.tokens}
+    world.tokens[king] = cfg.total_tokens // 2 + 1
+    for k, u in enumerate(others):                     # the rest shared out as evenly as whole tokens allow
+        world.tokens[u] = (cfg.total_tokens - world.tokens[king]) // len(others) \
+            + (k < (cfg.total_tokens - world.tokens[king]) % len(others))
+    assert sum(world.tokens.values()) == cfg.total_tokens
+    held, moved = world.tokens[king], 0
+    for _ in range(40):
+        before = dict(world.tokens)
+        world.step(record_decisions=False)
+        assert world.brains[king].brain_id == S.STRATEGY_IDS["turtle"], "the kingdom's node was taken"
+        assert world.tokens[king] >= held, "the kingdom's tokens fell"
+        held = world.tokens[king]
+        moved += sum(world.tokens[u] != before[u] for u in others)
+    assert held > cfg.total_tokens // 2 + 1 and moved, "nothing was staked on it, so nothing was shown"
+
+
 if __name__ == "__main__":
     sys.exit(runner.main(globals()))

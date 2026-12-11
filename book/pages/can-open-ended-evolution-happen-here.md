@@ -151,6 +151,54 @@ stakes are pooled and it surrounds a poorer agent (card D2,
 6% of the differences in how lines fare; the rest is place and luck
 ([Are mutants as fit as their parents?](are-mutants-as-fit-as-their-parents.md)).
 
+### On a fixed network, under the largest stake, wealth decides
+
+The simplest world of all is the game alone, on a network that never
+changes: setting `network` = fixed (since 11 December 2026), where nobody is
+born or removed, no link is made or lost, and a node that holds nothing stays
+as an empty place that any [neighbour](the-world.md#the-network "An agent joined to another by a connection.") takes with one token. Take the largest
+stake as the contest (`contest` = largest), no [coalitions](rules-in-detail.md#how-a-coalition-takes-a-node "A node taken by stakers who each marked part of their stake revolutionary and together staked more than the largest single stake.")
+(`allow_revolutions` off), no pools (`pool` off), no wealth guard
+(`wealth_guard` off), and `incumbency` 1 or more. Then three things can
+be proven, and the [engine](runs-and-records.md#the-lab-the-engine-and-pilots "The program that runs an experiment's plan as runs, each on a frozen copy of the engine, the code that plays a world.") is tested against each.
+
+**A world of turtles stands still.** If every agent stakes everything on its
+own node, every node goes to its owner with the tokens it had, so nothing
+changes: the same tokens, the same brains, iteration after iteration, until
+a mutation makes one brain stake otherwise. With rules written by hand,
+which never mutate, it is a resting state for good.
+
+**An agent cannot lose its node to a poorer one while it stays home.**
+*Proof.* A staker puts at most what it holds on a node. If the owner stakes
+everything at home and holds more than any staker, its stake is the
+largest, so it keeps the node, and the node ends the game holding the
+owner's stake plus everything staked on it: never less than the owner had. ∎
+
+**A kingdom that stays home is forever.** An agent that holds more than half
+of all tokens and stakes everything at home keeps its node, and its tokens
+never fall, whatever every other agent does. *Proof.* Every other agent
+holds less than half, so less than it, and the step before applies in every
+game; its tokens never fall, so it stays above half. ∎ Whatever is staked on
+it is lost to it. Only a change of its own brain, one that leaves home, can
+end it.
+
+These hold for the highest bidder and fail under the lottery, where any
+staker can take the kingdom's node, with a chance equal to its share of the
+stakes (the fair bet above). That is the difference
+[The simplest world](the-simplest-world.md) found in the free network: four
+of six worlds of the highest bidder died, two of them taken apart by an agent
+that held more than half of all tokens, and none of six raffle worlds did.
+
+What this says about open-ended evolution: on a fixed network under the
+largest stake, the game has a resting state that selection cannot leave,
+once one line holds more than half and stays home. The rest of the world can
+go on changing at its edges, but what it changes cannot take the kingdom's
+node. Tested: `tests/test_engine.py`,
+`test_on_a_fixed_network_a_world_of_turtles_stands_still` and
+`test_on_a_fixed_network_a_kingdom_that_stays_home_is_forever` (an agent
+dealt more than half of 3,000 tokens among 59 agents dealt the hundred rules
+of the grammar kept its node and gained tokens for 40 iterations).
+
 ## The guess
 
 From the rungs, the notebook's guess, written down on 10 December 2026,
@@ -180,10 +228,11 @@ Every rung rests on assumptions that are settings, or could become settings:
 | the lottery, or the largest stake | the fair bet; groups get nothing | pooled stakes, incumbency, new contests |
 | one kind of place | groups get nothing | several sources, places that differ |
 
-Each of these is in the plan of 10 December 2026. The next rung is the
-simplest world, solved exactly: the rules of [The simplest world](the-simplest-world.md)
-as a small model whose resting state and best play can be computed, and
-checked against its twelve recorded worlds.
+Each of these is in the plan of 10 December 2026. The rung on the fixed
+network above is the first piece of the simplest world solved exactly. What
+is still open there: the best play against a kingdom, and how often a world
+of brains that evolve reaches a kingdom at all. Both can be played now that
+the fixed network is a setting; round 4 will draw it.
 
 ## How this was made
 
@@ -197,6 +246,9 @@ world in `research/atlas/linecard.py`.
 
 - **10 December 2026.** Written at the author's request, as Track C of the
   plan of 10 December (`research/plan-2026-12-10.md`).
+- **11 December 2026.** A rung added: on a fixed network under the largest
+  stake, a world of turtles stands still, and an agent with more than half
+  of all tokens that stays home keeps its node forever (Track C 3).
 
 ## References
 
