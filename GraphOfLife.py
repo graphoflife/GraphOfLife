@@ -164,8 +164,11 @@ LINE_COUNTS = ("births", "conquests", "changes", "mixes")
 #: counts it (research/long/e48_line.py): copies that lived through their
 #: phase, newborns and nodes won, and how many were changed; brains that stayed
 #: on their node through a game and how many were changed; and the agents alive
-#: as each iteration begins, summed over iterations.
-LINE_WHOLE = ("copies", "copies_changed", "brain_games", "brain_games_changed", "agent_iterations")
+#: as each iteration begins, summed over iterations; and of the copies, the
+#: newborns and how many of them were changed (a birth that mixes is changed
+#: far more often than a node won).
+LINE_WHOLE = ("copies", "copies_changed", "brain_games", "brain_games_changed", "agent_iterations",
+              "birth_copies", "birth_copies_changed")
 
 #: Brain ids at or above this are strategies written by hand (gol_strategies, which
 #: sets KEPT_STRATEGY when it is imported, to rebuild one from a kept world). The
@@ -2968,6 +2971,8 @@ class GraphOfLife:
                 if u in self._line_newborns:
                     whole[LINE_WHOLE.index("copies")] += 1
                     whole[LINE_WHOLE.index("copies_changed")] += self._line_newborns[u]
+                    whole[LINE_WHOLE.index("birth_copies")] += 1
+                    whole[LINE_WHOLE.index("birth_copies_changed")] += self._line_newborns[u]
                 continue
             changed = brain.brain_id != start[copied.get(u, u)]
             self.lines[u][LINE_COUNTS.index("changes")] += changed

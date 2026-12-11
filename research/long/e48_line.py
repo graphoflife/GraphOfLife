@@ -70,7 +70,8 @@ def line(run_id, every=EVERY):
     ids = np.asarray(frame["ids"], np.int64)
     geno = np.asarray(frame["brain_ids"], np.int64)
     c = {k: np.zeros(ids.size, np.int64) for k in CARRIED}
-    whole = {k: 0 for k in ("copies", "copies_changed", "brain_games", "brain_games_changed", "agent_iterations")}
+    whole = {k: 0 for k in ("copies", "copies_changed", "brain_games", "brain_games_changed", "agent_iterations",
+                            "birth_copies", "birth_copies_changed")}
     out = {"run": run_id, "from": first // 2, "mixing": mixing, "in_place": not cfg.mutate_on_replication,
            "mutation_probability": float(cfg.mutation_probability), "eras": []}
 
@@ -120,6 +121,8 @@ def line(run_id, every=EVERY):
                 new["changes"][one | hidden | odd] += 1
             whole["copies"] += int(newborn.sum())
             whole["copies_changed"] += int((newborn & ~kept).sum())
+            whole["birth_copies"] += int(newborn.sum())
+            whole["birth_copies_changed"] += int((newborn & ~kept).sum())
             whole["agent_iterations"] += int(ids.size)
             ids, geno, c = now, g, new
         else:                                                            # the game
@@ -157,7 +160,16 @@ def steps(run):
         # 2026) the difference of the two averages, which assumes the living at b descend from all living at a.
         d = ({k: b["own_" + k] for k in COUNTS} if "own_births" in b else {k: b[k] - a[k] for k in COUNTS})
         w = {k: b["whole"][k] - a["whole"][k] for k in b["whole"]}
-        out.append({"from": a["at"], "to": b["at"], "copies": d["births"] + d["conquests"], **d,
+        # Births and nodes won apart, where the counts have them (since 11 December 2026): where brains mix at
+        # birth, a birth is changed far more often than a node won, and one rate for both favours a line that
+        # breeds more than it conquers.
+        split = {}
+        if "birth_copies" in w:
+            won, won_changed = w["copies"] - w["birth_copies"], w["copies_changed"] - w["birth_copies_changed"]
+            split = {"chance_a_birth_changes": (w["birth_copies_changed"] / w["birth_copies"]
+                                                if w["birth_copies"] else None),
+                     "chance_a_conquest_changes": won_changed / won if won else None}
+        out.append({"from": a["at"], "to": b["at"], "copies": d["births"] + d["conquests"], **d, **split,
                     "chance_a_copy_changes": w["copies_changed"] / w["copies"] if w["copies"] else None,
                     "chance_a_brain_changes_in_place": (w["brain_games_changed"] / w["brain_games"]
                                                         if w["brain_games"] else None)})

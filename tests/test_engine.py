@@ -4897,14 +4897,20 @@ def test_lines_counted_as_the_world_plays_agree_with_the_frames():
     taken up again, holds in each kept world what every living line went
     through since the kept world before; read off the frames by Experiment
     48's reader (research/long/e48_line.py), the same counts come out, step
-    for step (after the first, which that reader starts at the first frame).
+    for step (after the first, which that reader starts at the first frame);
+    in a world that copies brains and in one that mixes them at birth.
     """
+    for mixing in (False, True):
+        _lines_agree(mixing)
+
+
+def _lines_agree(mixing):
     import gol_run
     import gol_store
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "research", "long"))
     import e48_line
 
-    cfg = small(seed=67, checkpoint_every=2, archive_every=3, record_lines=True)
+    cfg = small(seed=67, checkpoint_every=2, archive_every=3, record_lines=True, mix_at_birth=mixing)
     with scratch_runs():
         run = gol_store.create_run("lines", cfg)["id"]
         gol_run.advance(run, until=7)
@@ -4919,9 +4925,11 @@ def test_lines_counted_as_the_world_plays_agree_with_the_frames():
             whole = kept["line_whole"]
             if at > 3:
                 read = by_frames[at]
-                assert np.allclose(own[:3], [read["own_births"], read["own_conquests"], read["own_changes"]]), at
+                # The frames' reader keeps a mixed birth it cannot tell from a change apart ("either").
+                assert np.allclose(own[:3], [read["own_births"], read["own_conquests"],
+                                             read["own_changes"] + read["own_either"]]), (mixing, at)
                 for k, key in enumerate(("copies", "copies_changed", "brain_games", "brain_games_changed",
-                                         "agent_iterations")):
+                                         "agent_iterations", "birth_copies", "birth_copies_changed")):
                     assert whole[k] - whole_before[k] == read["whole"][key] - by_frames[at - 3]["whole"][key], key
             whole_before = whole
         # The line card reads the counts off the kept worlds alone, and gets what it gets off the frames.

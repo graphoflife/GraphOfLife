@@ -7,7 +7,8 @@ One pass over a run's frames, in order: every living agent carries how many copi
 many changes of its brain its line went through, and the counts its own ancestor had at the last kept iteration.
 What each living agent's line went through between two kept iterations is the difference, averaged over the living
 (since 11 December 2026; before, the difference of the two averages, which went wrong where the living did not all
-descend from those alive a step before). Beside it, from the whole population in the same stretch, the chance that a copy is changed (and, where
+descend from those alive a step before). Beside it, from the whole population in the same stretch, the chance that a birth, and a node won, is changed (one chance for both before
+11 December 2026, which favoured lines that breed more than they conquer where brains mix at birth; and, where
 brains mutate in place, that a brain changes in a game): what a line would go through if no change were kept or
 lost for what it does.
 
@@ -48,7 +49,7 @@ import e48_line as LINE  # noqa: E402
 
 MIN_KEPT = 3
 CACHE = os.path.join(gol_store.BASE_DIR, ".pilots", "atlas", "linecard")
-VERSION = 2
+VERSION = 3
 
 
 def step_of(run_id: str) -> int:
@@ -67,8 +68,14 @@ def summary(run: Dict[str, Any], every: int, config: Dict[str, Any]) -> Dict[str
         values = [s[key] for s in whole if s[key] is not None]
         return float(np.mean(values)) if values else float("nan")
 
+    # A birth at the births' own rate and a node won at the nodes' own (since 11 December 2026; before, one rate
+    # for all copies, which favoured lines that breed more than they conquer where brains mix at birth).
+    split = all(s.get("chance_a_birth_changes") is not None for s in whole)
+    birth = mean("chance_a_birth_changes") if split else mean("chance_a_copy_changes")
     if run["in_place"]:
-        by_chance = mean("chance_a_brain_changes_in_place") * every + mean("chance_a_copy_changes") * mean("births")
+        by_chance = mean("chance_a_brain_changes_in_place") * every + birth * mean("births")
+    elif split and all(s.get("chance_a_conquest_changes") is not None for s in whole):
+        by_chance = birth * mean("births") + mean("chance_a_conquest_changes") * mean("conquests")
     else:
         by_chance = mean("chance_a_copy_changes") * mean("copies")
     changed = mean("changes") + mean("either")
@@ -76,6 +83,7 @@ def summary(run: Dict[str, Any], every: int, config: Dict[str, Any]) -> Dict[str
             "conquests": mean("conquests"), "changes": changed, "changes_by_chance": by_chance,
             "share_of_chance": changed / by_chance if by_chance > 0 else None,
             "chance_a_copy_changes": mean("chance_a_copy_changes"),
+            **({"chance_a_birth_changes": birth} if split else {}),
             "only_nudge": (1 - float(config.get("mutation_sparsity") or 0)) ** (len(config["hidden_layers"]) + 1)}
 
 
