@@ -857,6 +857,25 @@ def test_a_plan_can_play_a_kept_world_on_under_other_settings():
         refused(lambda: gol_plan.experiment_runs(write(trials_plan("E92", "sequel", [{"name": "x", "grid": {
             "run": one, "era": 8, "seed": 1, "line": "all"}}]))), "line")
 
+        # An ecology deals every agent one of many strategies, evenly, and counts each one: a list of
+        # strategies is one value of its grid, not values to try; the grammar's hundred rules by name.
+        dealt = ["turtle", "raider", "breeding-turtle"]
+        write(trials_plan("E92", "ecology", [{"name": "three", "grid": {
+            "run": one, "era": 8, "seed": "1..2", "strategies": dealt}}], T=12))
+        ecologies = gol_plan.experiment_runs("E92")
+        assert len(ecologies) == 2 and ecologies[0].trial["strategies"] == dealt
+        got = gol_trial.ecology(ecologies[0].trial, lambda world, t: False)
+        first, last = got["series"][0], got["series"][-1]
+        assert got["strategies"] == dealt and first["t"] == 0 and max(first["agents"]) - min(first["agents"]) <= 1
+        assert sum(first["agents"]) == first["world"] and sum(first["tokens"]) == 400
+        assert last["t"] == 12 or sum(a > 0 for a in last["agents"]) <= 1, last
+        assert all(p["t"] % 10 == 0 for p in got["series"][:-1])
+        assert len(gol_plan.experiment_runs(write(trials_plan("E92", "ecology", [{"name": "grammar", "grid": {
+            "run": one, "era": 8, "seed": 1, "strategies": "grammar"}}])))) == 1
+        for wrong in (["turtle"], ["turtle", "resident"], "all", ["turtle", "turtle"]):
+            refused(lambda: gol_plan.experiment_runs(write(trials_plan("E92", "ecology", [{"name": "x", "grid": {
+                "run": one, "era": 8, "seed": 1, "strategies": wrong}}]))), "ecology")
+
         # A kept world played again is the run that kept it: its settings, its seed and the random state
         # kept with the world, so its next worlds are that run's, and it may keep more of them.
         def again(name, condition, at=6, seeds="7"):

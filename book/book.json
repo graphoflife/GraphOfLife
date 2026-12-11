@@ -856,6 +856,22 @@
       ]
     },
     {
+      "id": "a-hundred-rules-in-one-world",
+      "title": "A hundred rules in one world",
+      "file": "pages/a-hundred-rules-in-one-world.md",
+      "topics": [
+        "strategies",
+        "evolution"
+      ],
+      "kind": "experiment",
+      "status": "ready",
+      "added": "2026-12-11",
+      "experiments": [
+        "E84"
+      ],
+      "summary": "Experiment 84, planned on 11 December 2026: a grammar of rules written by hand (how a rule breeds, whom its children link to, how it stakes, gives, cuts and revolts; every threshold read from what its agent sees), and a hundred of its 1,800 rules dealt in equal numbers to every agent of twelve of round 3's worlds, drawn by lot, and played for 500 iterations. Rules now answer every decision a world asks for and play in worlds of any settings. The thesis: how a rule breeds decides who lasts, and the rules that have a child whenever they can end with most of the world."
+    },
+    {
       "id": "what-a-brain-can-compute",
       "title": "What a brain can compute",
       "file": "pages/what-a-brain-can-compute.md",

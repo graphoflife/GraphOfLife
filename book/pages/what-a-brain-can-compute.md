@@ -533,7 +533,7 @@ them, so this page has no box of runs. They were made with
 <!-- turns -->
 ---
 
-← [Can a strategy written by hand beat evolution?](strategies-written-by-hand.md) · [Strategies written by hand](../README.md#strategies-written-by-hand) · [One agent in a sea of average agents](one-agent-in-a-sea-of-average-agents.md) →
+← [A hundred rules in one world](a-hundred-rules-in-one-world.md) · [Strategies written by hand](../README.md#strategies-written-by-hand) · [One agent in a sea of average agents](one-agent-in-a-sea-of-average-agents.md) →
 
 **Also about:** [Brains: what they are, and whether they matter](../README.md#brains-what-they-are-and-whether-they-matter).
 

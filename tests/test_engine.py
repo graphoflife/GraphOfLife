@@ -4490,22 +4490,153 @@ def test_the_statistics_of_a_world_of_islands_count_its_islands():
 
 
 def test_what_deals_a_brain_to_every_node_refuses_a_world_of_islands():
-    import gol_strategies
+    """A contest and an assay deal brains node by node: refused where an island's nodes share one."""
     import gol_tournament
 
     cfg = small(islands=True)
     world = new_world(cfg)
     state = world.to_checkpoint()
     for name, play in (("a contest", lambda: gol_tournament.contest(cfg.to_dict(), state, state, state, 2, 1)),
-                       ("an assay", lambda: gol_tournament.assay(cfg.to_dict(), state, 2, 1, "engine", 1, 1)),
-                       ("a planted strategy", lambda: gol_strategies.plant(world, "turtle", 0.1, 0)),
-                       ("a world filled with a strategy", lambda: gol_strategies.fill(world, "turtle"))):
+                       ("an assay", lambda: gol_tournament.assay(cfg.to_dict(), state, 2, 1, "engine", 1, 1))):
         try:
             play()
         except ValueError as exc:
             assert "islands" in str(exc), f"{name}: {exc}"
         else:
             raise AssertionError(f"{name} was played in a world of islands")
+
+
+def test_a_strategy_is_given_a_whole_island_at_a_time():
+    """Under agent islands a patch grows to the islands it touches, and each island holds one copy."""
+    import gol_strategies
+
+    world = new_world(small(islands=True))
+    turtle = gol_strategies.STRATEGY_IDS["turtle"]
+    patch = gol_strategies.plant(world, "turtle", 0.1, 0)
+    members = world.islands()
+    touched = sorted({world.island_of[u] for u in patch})
+    assert sorted(patch) == sorted(u for i in touched for u in members[i])
+    for i in touched:
+        assert len({id(world.brains[u]) for u in members[i]}) == 1
+        assert world.brains[members[i][0]].brain_id == turtle
+    world.step(record_decisions=False)
+    gol_strategies.fill(world, "turtle")
+    for i, nodes in world.islands().items():
+        assert len({id(world.brains[u]) for u in nodes}) == 1 and world.brains[nodes[0]].brain_id == turtle
+
+
+def test_a_rule_answers_every_decision_mixes_and_is_kept():
+    """
+    In a world with every optional head and messages too short for the
+    signature, a rule leaves nothing to a coin: it gives nothing, hands no link
+    over, searches for nobody, cuts nothing and pays to keep every link. A
+    resident whose mate is a rule has its own brain for a child, and a world
+    carrying a rule is checkpointed and rebuilt with the rule in place.
+    """
+    import numpy as np
+    import gol_strategies
+    from GraphOfLife import build_heads
+
+    cfg = small(allow_handover=True, allow_gifting=True, link_search="jump", link_upkeep="paid_only",
+                link_cut="either", allow_revolutions=True, mix_at_birth=True, seed=5)
+    assert cfg.message_amount < gol_strategies.SIGN
+    world = new_world(cfg)
+    turtle = gol_strategies.STRATEGY_IDS["turtle"]
+    resident = next(iter(world.brains.values()))
+    rule = gol_strategies.brain_for(cfg, "turtle")
+    assert resident.mixed_with(rule, world.rng).same_weights(resident)
+    assert rule.mixed_with(resident, world.rng).brain_id == turtle
+
+    Y = rule.forward(np.random.RandomState(3).normal(size=(cfg.n_inputs(), 4)))
+    h = build_heads(cfg)
+    for head in ("GIFT_FRACTION", "GIFT", "SEEK", "ACCEPT", "CUT", "HANDOVER"):
+        assert (Y[h[head].start] < Y[h[head].start + 1]).all(), f"{head} is not a plain no"
+    assert (Y[h["UPKEEP"].start] > Y[h["UPKEEP"].start + 1]).all()
+    for mode in ("LINK_MODE", "GIFT_MODE", "HANDOVER_MODE"):
+        assert (Y[h[mode].start] < Y[h[mode].start + 1]).all(), f"{mode} would draw"
+
+    gol_strategies.plant(world, "turtle", 0.5, 0)
+    for _ in range(3):
+        rules = {u for u, b in world.brains.items() if b.brain_id == turtle}
+        for frame in world.step(record_decisions=True):
+            d = frame["decisions"]
+            if frame["phase"] != 1:
+                continue
+            assert not [g for g in d["gifts"] if g[0] in rules]
+            assert not [c for c in d["cut"] if c[0] in rules and c[1] in rules]   # a link, in id order
+            assert not [q for q in d["proposals"] if q[0] in rules]
+            assert not [b for b in d["births"] if b["agent"] in rules and b["handed_over"]]
+    assert any(b.brain_id == turtle for b in world.brains.values())
+
+    kept = GraphOfLife.from_checkpoint(world.to_checkpoint(), cfg)
+    assert {u: b.brain_id for u, b in kept.brains.items()} == {u: b.brain_id for u, b in world.brains.items()}
+    X = np.random.RandomState(4).normal(size=(cfg.n_inputs(), 3))
+    for u, b in kept.brains.items():
+        if b.brain_id == turtle:
+            assert isinstance(b, gol_strategies.StrategyBrain)
+            assert np.array_equal(b.forward(X), world.brains[u].forward(X))
+    kept.step(record_decisions=False)
+
+
+def test_the_grammar_of_rules_does_what_its_parts_say():
+    """
+    One look, an agent of 10 tokens among strangers of 3, 20, 6 and 9: each
+    part of a grammar rule answers as its name says, thresholds read from the
+    neighbours. Then a world whose agents are dealt all hundred rules plays,
+    keeps its tokens and is kept and rebuilt.
+    """
+    import numpy as np
+    import gol_strategies as S
+    from GraphOfLife import build_heads
+
+    cfg = small(allow_gifting=True, link_cut="either", allow_revolutions=True, message_amount=5, seed=9)
+    lay, h = cfg.input_layout(), build_heads(cfg)
+    X = np.zeros((cfg.n_inputs(), 5))
+    X[lay["self"][0], 0] = 1
+    X[lay["own_tokens"][0], :] = np.log1p(10)
+    X[lay["its_tokens"][0], :] = np.log1p([10, 3, 20, 6, 9])
+
+    def answer(**parts):
+        choice = {"breed": "never", "links": "parent", "stake": "home", "gift": "none", "cut": "none",
+                  "revolt": "never", **parts}
+        return S.grammar_rule(choice)(cfg, X)
+
+    def yes(Y, head):
+        return list(np.flatnonzero(Y[h[head].start] > Y[h[head].start + 1]))
+
+    def share(Y, head):
+        return float(Y[h[head].start, 0])
+
+    stakes = lambda **p: list(answer(**p)[h["BLOTTO"], :])          # noqa: E731
+    assert stakes(stake="home") == [1, 0, 0, 0, 0]
+    assert stakes(stake="weakest") == [0, 1, 0, 0, 0]
+    assert stakes(stake="richest-takeable") == [0, 0, 0, 0, 1]
+    assert stakes(stake="cautious") == [1, 0, 0, 0, 0]              # 20 is richer: it stays home
+    assert np.allclose(stakes(stake="spread"), [10, 3, 20, 6, 9])
+    assert share(answer(breed="half-above-median"), "REPRO_FRACTION") == 0.5     # 10 is above 7.5
+    assert share(answer(breed="third-above-all"), "REPRO_FRACTION") == 0.0       # 20 is above 10
+    assert yes(answer(links="poorer"), "LINK") == [1, 3, 4] and yes(answer(links="richer"), "LINK") == [2]
+    assert yes(answer(links="kin"), "LINK") == []                   # no neighbour signs as a teammate
+    Y = answer(gift="poorer", cut="richer", revolt="always")
+    assert share(Y, "GIFT_FRACTION") == 0.5 and yes(Y, "GIFT") == [1, 3, 4]
+    assert yes(Y, "CUT") == [2] and share(Y, "REV_FRACTION") == 1.0
+    assert yes(answer(cut="strangers"), "CUT") == [1, 2, 3, 4]
+
+    assert len(S.GRAMMAR) == S.GRAMMAR_SIZE and set(S.GRAMMAR) <= set(S.STRATEGY_IDS)
+    for part, choices in S.PARTS.items():
+        counts = [sum(c[part] == x for c in S.grammar_choices()) for x in choices]
+        assert max(counts) - min(counts) <= 1, f"{part} is not used evenly"
+
+    world = new_world(cfg)
+    names = list(S.GRAMMAR)
+    for k, u in enumerate(sorted(world.brains)):
+        world.brains[u] = S.brain_for(cfg, names[k % len(names)])
+    for _ in range(3):
+        world.step(record_decisions=False)
+        assert sum(world.tokens.values()) == cfg.total_tokens
+    kept = GraphOfLife.from_checkpoint(world.to_checkpoint(), cfg)
+    assert {u: b.brain_id for u, b in kept.brains.items()} == {u: b.brain_id for u, b in world.brains.items()}
+    kept.step(record_decisions=False)
 
 
 # ---------------------------------------------------------------------------

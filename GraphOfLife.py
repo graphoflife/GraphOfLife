@@ -156,6 +156,13 @@ NO_PARENT = -1
 # it cannot be told apart from a real one.
 UNKNOWN_BIRTH = -1
 
+#: Brain ids at or above this are strategies written by hand (gol_strategies, which
+#: sets KEPT_STRATEGY when it is imported, to rebuild one from a kept world). The
+#: engine itself never makes one, and the browser's engine never sees one.
+STRATEGY_BASE = 1_900_000_000
+KEPT_STRATEGY = None
+
+
 def build_heads(cfg: SimConfig):
     """
     Which output rows mean what, for this configuration.
@@ -645,9 +652,12 @@ class Brain:
         and its bias, layer by layer up to the outputs.
 
         The copy still carries this brain's identity. Whether the mixture is a
-        new genotype is for the world to say, which owns the ids.
+        new genotype is for the world to say, which owns the ids. A mate with
+        no units, a strategy written as a rule (gol_strategies), gives none.
         """
         child = self.copy()
+        if len(other.weights) != len(self.weights):
+            return child
         if len(self.weights) == 2:
             take = rng.random_sample(self.weights[0].shape[0]) < 0.5
             child.weights[0][take] = other.weights[0][take]
@@ -3593,11 +3603,18 @@ class GraphOfLife:
 
         blob.update(self.kind.checkpoint_extras(self.cfg))
 
-        n_layers = len(self.brains[nodes[0]].weights) if nodes else 0
+        # A strategy written as a rule has no weights: it is kept as zeros of
+        # the world's shape, and its brain id says which rule to rebuild.
+        shape = make_brain(self.cfg, 0)
+        sizes = list(zip(shape.layer_sizes()[:-1], shape.layer_sizes()[1:]))
+        n_layers = len(sizes) if nodes else 0
         blob["n_layers"] = np.array([n_layers], dtype=np.int64)
         for layer in range(n_layers):
-            blob[f"W{layer}"] = np.stack([self.brains[u].weights[layer] for u in nodes])
-            blob[f"b{layer}"] = np.stack([self.brains[u].biases[layer] for u in nodes])
+            fan_in, fan_out = sizes[layer]
+            blob[f"W{layer}"] = np.stack([self.brains[u].weights[layer] if self.brains[u].weights
+                                          else np.zeros((fan_out, fan_in), shape.dtype) for u in nodes])
+            blob[f"b{layer}"] = np.stack([self.brains[u].biases[layer] if self.brains[u].biases
+                                          else np.zeros((fan_out, 1), shape.dtype) for u in nodes])
         # Under inherited_step every brain's step is part of what it is, like its weights.
         if self.cfg.inherited_step:
             blob["brain_steps"] = np.array([self.brains[u].step for u in nodes], dtype=np.int64)
@@ -3733,6 +3750,12 @@ class GraphOfLife:
             # A world kept without steps, played on under inherited_step, starts every brain at a founder's.
             if cfg.inherited_step and "brain_steps" in blob:
                 brain.step = int(blob["brain_steps"][i])
+            # A strategy written by hand is rebuilt from its id, a frozen one around the weights kept.
+            if brain.brain_id >= STRATEGY_BASE:
+                if KEPT_STRATEGY is None:
+                    raise ValueError(f"this kept world holds a strategy written by hand (brain "
+                                     f"{brain.brain_id}): import gol_strategies to rebuild it")
+                brain = KEPT_STRATEGY(cfg, brain)
 
             world._register_agent(u, int(tokens[i]), brain,
                                   int(parent_ids[i]), born=int(born_at[i]))

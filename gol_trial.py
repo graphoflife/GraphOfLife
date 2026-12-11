@@ -20,6 +20,11 @@ in its archive, or a pilot of the engine's own rules in its checkpoint
              (`rules`); its result is the strategy's agents and tokens, and the
              world's agents, links and richest holding, after every iteration.
              It ends when the strategy is gone, unless it says `play_on`
+  ecology    the world of one era, every agent dealt one of many strategies
+             written by hand in equal numbers (gol_strategies.deal), under
+             the run's rules or with some changed (`rules`); its result is
+             every strategy's agents and tokens every tenth iteration, until
+             one is left unless it says `play_on`
   sequel     the world of one era played on with its own mutations and a seed
              of its own, under the run's rules or with some of them changed
              for the trial (`rules`): what would have come next, another time.
@@ -108,6 +113,51 @@ def invasion(trial: Dict[str, Any], stop: Callable[[Any, int], bool]) -> Optiona
     return {"series": series, "patch": len(patch)}
 
 
+def ecology(trial: Dict[str, Any], stop: Callable[[Any, int], bool]) -> Optional[Dict[str, Any]]:
+    """
+    Many strategies in one world: the world of one era, every agent (every island, under agent islands)
+    dealt one of the trial's strategies in equal numbers (gol_strategies.deal), under the run's rules or
+    with some of them changed for the trial. The series holds every strategy's agents and tokens, in the
+    order of `strategies`, with the world's agents and links, every tenth iteration and at the last. It
+    ends when one strategy or none is left, unless it says `play_on`.
+    """
+    cfg = SimConfig.from_dict({**store.source_config(trial["run"]), **trial.get("rules", {})})
+    cfg.extinction_threshold = 0
+    world = GraphOfLife.GraphOfLife.from_checkpoint(store.kept_world(trial["run"], int(trial["era"])), cfg)
+    world.rng = np.random.RandomState(int(trial["seed"]))
+    names = gol_strategies.strategies_of(trial["strategies"])
+    gol_strategies.deal(world, names, int(trial["seed"]))
+    column = {gol_strategies.STRATEGY_IDS[name]: k for k, name in enumerate(names)}
+    series: List[Dict[str, Any]] = []
+
+    def count(t: int) -> Dict[str, Any]:
+        agents, tokens = [0] * len(names), [0] * len(names)
+        for u in world.G.nodes():
+            k = column[world.brains[u].brain_id]
+            agents[k] += 1
+            tokens[k] += int(world.tokens[u])
+        return {"t": t, "agents": agents, "tokens": tokens, "world": world.G.number_of_nodes(),
+                "links": world.G.number_of_edges()}
+
+    T = int(trial["T"])
+    for t in range(T + 1):
+        if t:
+            dead = gol_tournament.died_out(world.step(record_decisions=False))
+            if stop(world, t):
+                return None
+            if dead:
+                series.append({"t": t, "agents": [0] * len(names), "tokens": [0] * len(names), "world": 0,
+                               "links": 0})
+                break
+        now = count(t)
+        over = sum(a > 0 for a in now["agents"]) <= 1 and not trial.get("play_on")
+        if t % EVERY == 0 or t == T or over:
+            series.append(now)
+        if over:
+            break
+    return {"strategies": names, "series": series}
+
+
 def sequel(trial: Dict[str, Any], stop: Callable[[Any, int], bool]) -> Optional[Dict[str, Any]]:
     """
     A kept world played on: nothing planted and nothing switched off. A line is a brain and every brain
@@ -154,7 +204,7 @@ def assay(trial: Dict[str, Any], stop: Callable[[Any, int], bool]) -> Optional[D
                                 swap=trial.get("swap"))
 
 
-PLAY = {"contest": contest, "invasion": invasion, "sequel": sequel, "assay": assay}
+PLAY = {"contest": contest, "invasion": invasion, "ecology": ecology, "sequel": sequel, "assay": assay}
 
 
 def main() -> int:

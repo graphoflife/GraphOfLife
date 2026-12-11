@@ -35,14 +35,21 @@ and `resident`, a frozen copy of one evolved brain, the control.
 
 Teammates know each other by what they write: the first four numbers of every
 message a strategy sends are a fixed signature, and the fifth carries a number
-it wants its teammates to know. Every copy of a strategy carries the
+it wants its teammates to know. Where messages are shorter than the signature,
+teammates are told by the world's own sense of a side (`same_side`, under
+pooled stakes), or not at all. Every copy of a strategy carries the
 strategy's own brain id (STRATEGY_IDS), so a patch can be counted wherever its
 copies go. None of them ever mutates, and a strategy breeds true: a child of
 one is the same strategy, whatever its mate. A resident's child by a mate
-that is a strategy mixes with it unit by unit, as with any mate, which only a
-strategy with weights can be; so only those are planted in worlds whose
-brains are mixed at birth. A world carrying a rule cannot be checkpointed:
-a rule has no weights to keep.
+that is a strategy mixes with it unit by unit, as with any mate; a rule has no
+units, so a resident's child by a rule is its parent's brain again. A world
+carrying a rule is checkpointed with zeros for the rule's weights, and the
+rule is rebuilt from its brain id (`from_kept`). Under agent islands a
+strategy is given a whole island at a time, as an island's nodes share one
+brain.
+
+Every rule answers every decision the world asks for (`Writer`): what it does
+not say it does not do.
 """
 from __future__ import annotations
 
@@ -74,13 +81,26 @@ class View:
         self.tokens = np.expm1(row("its_tokens")[0, :])
         self.is_self = row("self")[0, :] > 0.5
         heard = row("message_from_it")            # what each candidate wrote to me
-        self.mate = np.all(np.abs(heard[:SIGN, :] - SIGNATURE[:, None]) < EPS, axis=0) & ~self.is_self
+        # Teammates are told by the signature where messages are long enough to carry it, else by the
+        # world's own sense of a side (`same_side`, under pooled stakes), else not at all.
+        if heard.shape[0] >= SIGN:
+            self.mate = np.all(np.abs(heard[:SIGN, :] - SIGNATURE[:, None]) < EPS, axis=0) & ~self.is_self
+        elif "same_side" in lay:
+            self.mate = (row("same_side")[0, :] > 0.5) & ~self.is_self
+        else:
+            self.mate = np.zeros(self.n, bool)
         self.word = np.round(heard[SIGN, :] * 20) if heard.shape[0] > SIGN else np.zeros(self.n)
         self.enemy = ~self.mate & ~self.is_self
 
 
 class Writer:
-    """Builds the output rows from plain decisions."""
+    """
+    Builds the output rows from plain decisions. Every head the world has is
+    answered, so nothing a rule leaves unsaid falls to a coin: no child, no
+    links, no revolt, nothing handed over or given, no search, no stranger
+    accepted, every link kept where links cost upkeep, none cut. A rule then
+    says what it does differently.
+    """
 
     def __init__(self, cfg, n):
         from GraphOfLife import build_heads
@@ -90,8 +110,29 @@ class Writer:
         self.child(0.0)
         self.no_links()
         self.revolt(0.0)
+        self.hand_over([])
+        self.give(0.0, [])
+        self.seek(0.0)
+        self.accept(False)
+        self.keep_links()
+        self.cut([])
         self.say(0)
 
+    def _share(self, head: str, share: float) -> None:
+        if head in self.h:
+            r = self.h[head]
+            self.Y[r.start, :], self.Y[r.start + 1, :] = share, 1.0 - share
+
+    def _yes_at(self, head: str, cols, mode: Optional[str] = None) -> None:
+        """Yes for these columns and no for the rest, decided rather than drawn."""
+        if head not in self.h:
+            return
+        r = self.h[head]
+        self.Y[r.start, :], self.Y[r.start + 1, :] = 0.0, 1.0
+        self.Y[r.start, cols], self.Y[r.start + 1, cols] = 1.0, 0.0
+        if mode is not None:
+            m = self.h[mode]
+            self.Y[m.start, :], self.Y[m.start + 1, :] = 0.0, 1.0
     def child(self, share: float) -> None:
         """Give this share of my tokens to a child (0: none)."""
         s = self.h["REPRO_FRACTION"]
@@ -118,15 +159,40 @@ class Writer:
         self.Y[m.start, :], self.Y[m.start + 1, :] = 1.0, 0.0        # spread, as given
 
     def revolt(self, share: float) -> None:
-        if "REV_FRACTION" in self.h:
-            r = self.h["REV_FRACTION"]
-            self.Y[r.start, :], self.Y[r.start + 1, :] = share, 1.0 - share
+        self._share("REV_FRACTION", share)
+
+    def hand_over(self, cols) -> None:
+        """Hand the links to these candidates to my newborn (allow_handover)."""
+        self._yes_at("HANDOVER", cols, "HANDOVER_MODE")
+
+    def give(self, share: float, cols) -> None:
+        """Give this share of what reproduction left me, evenly, to these candidates (allow_gifting)."""
+        self._share("GIFT_FRACTION", share)
+        self._yes_at("GIFT", cols, "GIFT_MODE")
+
+    def seek(self, share: float) -> None:
+        """Spend this share of what reproduction left me searching for strangers (link_search)."""
+        self._share("SEEK", share)
+
+    def accept(self, yes: bool) -> None:
+        """Say yes, or no, to a link with any stranger (link_search); decided, as LINK_MODE is."""
+        self._yes_at("ACCEPT", slice(None) if yes else [])
+
+    def keep_links(self, cols=slice(None)) -> None:
+        """Pay to keep the links to these candidates, by default all (link_upkeep)."""
+        self._yes_at("UPKEEP", cols)
+
+    def cut(self, cols) -> None:
+        """Cut the links to these candidates (link_cut)."""
+        self._yes_at("CUT", cols)
 
     def say(self, word: float) -> None:
+        """The signature and a word, as far as the world's messages hold them; nothing where they cannot."""
         start = self.h["MESSAGE_START"]
         m = self.cfg.message_amount
         vec = np.zeros(m)
-        vec[:SIGN] = SIGNATURE
+        if m >= SIGN:
+            vec[:SIGN] = SIGNATURE
         if m > SIGN:
             vec[SIGN] = min(word, CAP) / 20.0
         self.Y[start:start + m, :] = atanh(vec)[:, None]
@@ -283,6 +349,98 @@ RULES: Dict[str, Callable] = {"turtle": turtle, "raider": raider, "lone": lone, 
 
 
 # ---------------------------------------------------------------------------
+# A grammar of rules (the plan of 10 December 2026, Track B 2)
+# ---------------------------------------------------------------------------
+
+#: A rule of the grammar is one choice from each part. Every threshold is read from what the agent sees, its
+#: own tokens against its neighbours', so a rule fits a world of any size; "strangers" are the neighbours that
+#: are not teammates (every neighbour, where the world gives no way to tell a teammate).
+PARTS: Dict[str, tuple] = {
+    # never; a child of the least the world allows whenever it holds more; a child of half when it holds more
+    # than its neighbours' median; a child of a third when it holds more than every neighbour
+    "breed": ("never", "least", "half-above-median", "third-above-all"),
+    # whom a newborn is joined to besides its parent: nobody else, teammates, the richer or poorer, everyone
+    "links": ("parent", "kin", "richer", "poorer", "all"),
+    # everything at home; on the weakest stranger it can take; on the richest stranger it can take; spread in
+    # proportion to what each holds, its own node by its own tokens; at home while a stranger is richer than
+    # itself, else on the weakest stranger it can take
+    "stake": ("home", "weakest", "richest-takeable", "spread", "cautious"),
+    # half of what reproduction left, shared among teammates or among the poorer; or nothing
+    "gift": ("none", "kin", "poorer"),
+    # the links to strangers, or to the richer, cut; or none
+    "cut": ("none", "strangers", "richer"),
+    # every staked token a revolution token, or none
+    "revolt": ("never", "always"),
+}
+GRAMMAR_SIZE = 100
+GRAMMAR_SEED = 1210
+
+
+def grammar_name(choice: Dict[str, str]) -> str:
+    return "g:" + "/".join(choice[part] for part in PARTS)
+
+
+def grammar_rule(choice: Dict[str, str]) -> Callable:
+    """The policy of one rule of the grammar."""
+    def rule(cfg, X):
+        v, w = View(cfg, X), Writer(cfg, X.shape[1])
+        others = ~v.is_self
+        mine = v.me_tokens
+        theirs = v.tokens[others]
+        richer, poorer = others & (v.tokens > mine), others & (v.tokens < mine)
+
+        breed = choice["breed"]
+        if breed == "least":
+            _breed(cfg, v, w)
+        elif breed == "half-above-median" and theirs.size and mine > np.median(theirs):
+            w.child(0.5)
+        elif breed == "third-above-all" and (not theirs.size or mine > theirs.max()):
+            w.child(1 / 3)
+        w.link(np.flatnonzero({"parent": np.zeros(v.n, bool), "kin": v.mate, "richer": richer,
+                               "poorer": poorer, "all": others}[choice["links"]]))
+
+        stake, amounts = choice["stake"], np.eye(v.n)[0]
+        takeable = v.enemy & ((1.0 - cfg.keep_home) * mine > cfg.incumbency * v.tokens)     # _takes, at once
+        if stake == "spread":
+            amounts = np.where(v.is_self, mine, v.tokens)
+        elif takeable.any() and (stake in ("weakest", "richest-takeable")
+                                 or (stake == "cautious" and not (v.enemy & richer).any())):
+            pick = np.argmax if stake == "richest-takeable" else np.argmin
+            amounts = np.eye(v.n)[int(pick(np.where(takeable, v.tokens, -np.inf if pick is np.argmax else np.inf)))]
+        w.stake(amounts)
+        if choice["revolt"] == "always":
+            w.revolt(1.0)
+
+        if choice["gift"] != "none":
+            to = v.mate if choice["gift"] == "kin" else poorer
+            if to.any():
+                w.give(0.5, np.flatnonzero(to))
+        if choice["cut"] != "none":
+            w.cut(np.flatnonzero(v.enemy if choice["cut"] == "strangers" else richer))
+        return w.Y
+    return rule
+
+
+def grammar_choices(size: int = GRAMMAR_SIZE, seed: int = GRAMMAR_SEED) -> List[Dict[str, str]]:
+    """
+    `size` rules of the grammar, every choice of every part used as evenly as `size` allows: each part's
+    choices repeated in turn and shuffled, the shuffles drawn again until no two rules are the same.
+    """
+    while True:
+        rng = np.random.RandomState(seed)
+        columns = {part: rng.permutation(np.tile(np.array(choices), -(-size // len(choices)))[:size])
+                   for part, choices in PARTS.items()}
+        picks = [{part: str(columns[part][i]) for part in PARTS} for i in range(size)]
+        if len({grammar_name(c) for c in picks}) == size:
+            return picks
+        seed += 1
+
+
+GRAMMAR: Dict[str, Callable] = {grammar_name(c): grammar_rule(c) for c in grammar_choices()}
+RULES.update(GRAMMAR)
+
+
+# ---------------------------------------------------------------------------
 # Weights
 # ---------------------------------------------------------------------------
 
@@ -418,6 +576,7 @@ MASKS: Dict[str, Callable] = {"home-hoarder": home_hoarder, "moving-hoarder": mo
 #: ever grows at its end, so a strategy keeps its id whatever is added after it.
 STRATEGY_ORDER = ["resident", "turtle", "raider", "lone", "factory", "raider-weights", "crew", "breeding-turtle",
                   "breeding-raider", "home-hoarder", "moving-hoarder", "home-spreader", "moving-spreader"]
+STRATEGY_ORDER += list(GRAMMAR)                       # the grammar's rules, in the order they were drawn
 assert set(STRATEGY_ORDER) == {"resident", *RULES, *WEIGHTS, *MASKS}, "a strategy without an id"
 STRATEGY_IDS: Dict[str, int] = {name: STRATEGY_BASE + k for k, name in enumerate(STRATEGY_ORDER)}
 
@@ -462,7 +621,8 @@ class StrategyBrain:
     def same_weights(self, other) -> bool:
         return isinstance(other, StrategyBrain) and other.brain_id == self.brain_id
 
-    def mutate(self, brain_id, rng) -> bool:
+    def mutate(self, brain_id, rng, certain: bool = False) -> bool:
+        """A strategy never changes, even where a change is asked for (a split island's copy)."""
         return False
 
 
@@ -472,13 +632,6 @@ def brain_for(cfg, strategy: str, resident: Any = None) -> StrategyBrain:
     if strategy == "resident" or strategy in MASKS:
         return StrategyBrain(cfg, sid, policy=MASKS.get(strategy), frozen=resident.copy())
     if strategy in RULES:
-        if cfg.message_amount < SIGN:
-            raise ValueError(f"{strategy} signs its messages with {SIGN} numbers, and this world's "
-                             f"messages hold {cfg.message_amount}")
-        if cfg.mix_at_birth:
-            raise ValueError(f"{strategy} is a rule, which has no weights to mix with a mate's: "
-                             f"in a world whose brains are mixed at birth only a strategy with "
-                             f"weights can be planted")
         return StrategyBrain(cfg, sid, policy=RULES[strategy])
     return StrategyBrain(cfg, sid, frozen=WEIGHTS[strategy](cfg))
 
@@ -502,11 +655,32 @@ def patch_of(world, size: float, rng: np.random.RandomState) -> List[int]:
     return order
 
 
-def _one_brain_a_node(world) -> None:
-    """A strategy is given to nodes one at a time: refused where the nodes of an island share a brain."""
-    if world.cfg.islands:
-        raise ValueError("a strategy is planted node by node: not in a world of agent islands, "
-                         "whose nodes share their island's brain")
+def _give(world, nodes: List[int], brain: StrategyBrain) -> List[int]:
+    """
+    The strategy given to these nodes, a copy each; under agent islands to every node of each island they
+    touch, one copy an island, since an island's nodes share one brain. Returns the nodes given it.
+    """
+    if not world.cfg.islands:
+        for u in nodes:
+            world.brains[u] = brain.copy()
+        return list(nodes)
+    members = world.islands()
+    given: List[int] = []
+    for island in sorted({world.island_of[u] for u in nodes}):
+        copy = brain.copy()
+        for u in members[island]:
+            world.brains[u] = copy
+            given.append(u)
+    return given
+
+
+def from_kept(cfg, kept) -> StrategyBrain:
+    """A strategy as a checkpoint kept it (a brain with the strategy's id and the weights kept), rebuilt."""
+    name = STRATEGY_ORDER[kept.brain_id - STRATEGY_BASE]
+    brain = (StrategyBrain(cfg, kept.brain_id, policy=MASKS.get(name), frozen=kept)
+             if name == "resident" or name in MASKS else brain_for(cfg, name))
+    brain.parent_brain_id = kept.parent_brain_id
+    return brain
 
 
 def plant(world, strategy: str, size: float, place: int) -> List[int]:
@@ -517,22 +691,17 @@ def plant(world, strategy: str, size: float, place: int) -> List[int]:
     that same brain; the draw is made for every strategy, so a strategy and its control
     land on the same patch, and a mask differs from its control by its one decision.
     """
-    _one_brain_a_node(world)
     rng = np.random.RandomState(1000 + place)
     patch = patch_of(world, size, rng)
     resident = world.brains[patch[rng.randint(len(patch))]]
     brain = brain_for(world.cfg, strategy, resident)
-    for u in patch:
-        world.brains[u] = brain.copy()
-    return patch
+    return _give(world, patch, brain)
 
 
 def fill(world, strategy: str) -> None:
     """Every agent of `world` given the strategy."""
-    _one_brain_a_node(world)
     brain = brain_for(world.cfg, strategy, next(iter(world.brains.values())))
-    for u in list(world.brains):
-        world.brains[u] = brain.copy()
+    _give(world, list(world.brains), brain)
 
 
 # ---------------------------------------------------------------------------
@@ -542,10 +711,52 @@ def fill(world, strategy: str) -> None:
 #: What each kind of trial must say, and may.
 TRIAL_NEEDS = {"contest": ("run", "T", "home", "a", "b", "seed"),
                "invasion": ("run", "T", "era", "strategy", "size", "place"),
+               "ecology": ("run", "T", "era", "strategies", "seed"),
                "assay": ("run", "T", "era", "seed", "operator", "mutants", "controls"),
                "sequel": ("run", "T", "era", "seed")}
 TRIAL_MAY = {"contest": ("plant", "a_run", "b_run"), "invasion": ("background", "settle", "rules", "play_on"),
+             "ecology": ("rules", "play_on"),
              "assay": ("world_seed", "swap"), "sequel": ("rules", "line")}
+
+
+def strategies_of(spec: Any) -> List[str]:
+    """
+    The strategies an ecology deals: "grammar", the grammar's rules, or a list of names. Each must stand
+    on its own, so not the resident or a mask, which are made of a brain the world already holds.
+    """
+    names = list(GRAMMAR) if spec == "grammar" else spec
+    if not isinstance(names, list) or len(names) < 2 or len(set(names)) != len(names):
+        raise ValueError(f"an ecology deals \"grammar\" or a list of two strategies or more, each once, "
+                         f"not {spec!r}")
+    wrong = [n for n in names if n not in RULES and n not in WEIGHTS]
+    if wrong:
+        raise ValueError(f"an ecology deals rules and brains with weights of their own, not {wrong[0]!r}")
+    return names
+
+
+def deal(world, names: List[str], seed: int) -> None:
+    """
+    Every agent of `world` given one of the strategies, in equal numbers (one more for some where they do
+    not divide), shuffled by `seed`; under agent islands every island, a copy an island.
+    """
+    units = (list(world.islands().values()) if world.cfg.islands
+             else [[u] for u in sorted(world.brains)])
+    order = np.random.RandomState(seed).permutation(len(units))
+    brains = {name: brain_for(world.cfg, name) for name in names}
+    for k, i in enumerate(order):
+        copy = brains[names[k % len(names)]].copy()
+        for u in units[int(i)]:
+            world.brains[u] = copy
+
+
+def _register() -> None:
+    """Let the engine rebuild a strategy from a kept world, with the same base for strategy ids."""
+    import GraphOfLife
+    assert GraphOfLife.STRATEGY_BASE == STRATEGY_BASE, "the engine and gol_strategies disagree on strategy ids"
+    GraphOfLife.KEPT_STRATEGY = from_kept
+
+
+_register()
 
 
 def check_trial(trial: Dict[str, Any]) -> None:
@@ -562,6 +773,8 @@ def check_trial(trial: Dict[str, Any]) -> None:
     for name in ("strategy", "background"):
         if trial.get(name) is not None and trial[name] not in STRATEGY_IDS:
             raise ValueError(f"no strategy called {trial[name]!r}: there are {', '.join(STRATEGY_IDS)}")
+    if kind == "ecology":
+        strategies_of(trial["strategies"])
     from gol_config import MECHANICS
     rules = trial.get("rules", {})
     if not isinstance(rules, dict) or set(rules) - set(MECHANICS):

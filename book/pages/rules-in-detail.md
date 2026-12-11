@@ -838,6 +838,7 @@ of the messages' variety.
 - [Measuring evolution: genotypes, eras and the open-ended test](measuring-evolution.md#a-contest-step-by-step)
 - [The simplest world, and one setting that may end it](the-simplest-world.md#in-short)
 - [Can a strategy written by hand beat evolution?](strategies-written-by-hand.md#the-invasion-test)
+- [A hundred rules in one world](a-hundred-rules-in-one-world.md#rules-that-play-in-any-world)
 - [What a brain can compute](what-a-brain-can-compute.md#where-to-go-next)
 - [Other contests: a lottery, and alliances](another-game.md#stakes-counted-by-genotype)
 - [Measuring health: criteria, the health bar and diversity](measuring-health.md#the-same-position-share)
@@ -1001,6 +1002,7 @@ with and without them was the same world in every measure
 - [Does a smaller step restart evolution?](does-a-smaller-step-restart-evolution.md#what-experiment-53-found)
 - [A world of equals](a-world-of-equals.md#what-the-world-of-equals-is)
 - [The simplest world, and one setting that may end it](the-simplest-world.md#in-short)
+- [A hundred rules in one world](a-hundred-rules-in-one-world.md#the-grammar)
 - [Other contests: a lottery, and alliances](another-game.md#the-contest-worlds)
 - [How runs are made, recorded and costed](runs-and-records.md#the-statistics-file)
 

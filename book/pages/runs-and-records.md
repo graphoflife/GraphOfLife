@@ -248,6 +248,7 @@ Every page with a box *The runs behind this page* reads the lab's runs.
 - [Agent islands: does one island take the world?](agent-islands.md#in-short)
 - [A world without the game](a-world-without-the-game.md#every-combination-played-once)
 - [Can a strategy written by hand beat evolution?](strategies-written-by-hand.md#what-we-expected-of-a-crowd)
+- [A hundred rules in one world](a-hundred-rules-in-one-world.md#rules-that-play-in-any-world)
 - [What a brain can compute](what-a-brain-can-compute.md#the-check)
 - [Other contests: a lottery, and alliances](another-game.md#in-short)
 - [Rules without numbers](rules-without-numbers.md#b3-b2-without-its-numbers)

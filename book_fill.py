@@ -268,6 +268,9 @@ def trials(md: str, name: str, plan: Dict[str, Any]) -> str:
             "sequels: the world of one era played on with its own mutations and a seed of its own, and "
             "its agents, and those of one line of brains, counted after every iteration"
             if kind == "sequel" else
+            "ecologies: the world of one era, its agents dealt many strategies written by hand in equal "
+            "numbers, and every strategy's agents counted every tenth iteration"
+            if kind == "ecology" else
             "invasions: a patch of the world of one era given a strategy written by hand, and "
             "its agents counted after every iteration")
     lines = [f"**{number(len(found))} trials**, {what}; each plays {number(T)} iterations, from a "

@@ -1,0 +1,283 @@
+{
+ "id": "E84",
+ "title": "A hundred rules in one world: does how a rule breeds decide who lasts?",
+ "thesis": {
+  "claim": "When a hundred rules written by hand share a world, how a rule breeds decides who lasts, not how it stakes. The rules that have a child whenever they can end with most of the world.",
+  "why": "A node is won or lost one game at a time, but a rule that has a child whenever it holds more than the least a child may start with puts new agents into the world in every reproduction. In earlier chapters the rules that waited for thirty tokens before a child almost never had one in a late world, and rules that bred as the world's own agents do held on. Against this: a child of the least size is poor and is taken at once; a node taken gets its winner's brain, so a rule that stakes well also copies itself, into the nodes it takes; and where a rule starts with a few agents, chance alone may decide which rules are left.",
+  "confirm": "Twelve worlds of round 3 (Experiment 40) that lived their 3,000 iterations, drawn by lot, each dealt at its last kept world: every agent given one of the hundred rules of the grammar (gol_strategies.GRAMMAR: breed, links, stake, gift, cut and revolt, each choice used equally often), in equal numbers, twice with two seeds; each deal played 500 iterations, or until one rule or none is left. At its end, the rules whose breeding is 'least' (a child of the least the world allows whenever the agent holds more) hold a share of the agents; a world's share is the mean of its two deals (a deal that died counts as nought). The thesis holds if that share is above one half in at least 9 of the 12 worlds.",
+  "refute": "The share of the 'least' breeders is below one half in 4 or more of the 12 worlds. Reported beside it, with no line drawn: for each part (breed, links, stake, gift, cut, revolt) the share of the agents each of its choices holds over time, pooled and world by world; how much of the variation in the rules' end shares each part explains; the leading rule of each deal and whether one rule took a whole world; whether the two deals of one world agree; the world's agents and links over time; and the worlds' drawn settings beside the result."
+ },
+ "trials": {
+  "kind": "ecology",
+  "T": 500,
+  "workers": 2,
+  "sets": [
+   {
+    "name": "world 91 (B1-30000-42d88d-s3091), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-42d88d-s3091",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-42d88d-s3091",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 41 (B1-30000-965f1e-s3041), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-965f1e-s3041",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-965f1e-s3041",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 19 (B1-30000-b1209a-s3019), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-b1209a-s3019",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-b1209a-s3019",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 51 (B1-30000-b5a76a-s3051), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-b5a76a-s3051",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-b5a76a-s3051",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 47 (B1-30000-10c9f1-s3047), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-10c9f1-s3047",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-10c9f1-s3047",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 63 (B1-30000-924e70-s3063), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-924e70-s3063",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-924e70-s3063",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 56 (B1-30000-43985b-s3056), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-43985b-s3056",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-43985b-s3056",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 65 (B1-30000-ba3afe-s3065), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-ba3afe-s3065",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-ba3afe-s3065",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 83 (B1-30000-0d7e0c-s3083), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-0d7e0c-s3083",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-0d7e0c-s3083",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 21 (B1-30000-4aff7d-s3021), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-4aff7d-s3021",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-4aff7d-s3021",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 85 (B1-30000-801b34-s3085), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-801b34-s3085",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-801b34-s3085",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8402
+     }
+    ]
+   },
+   {
+    "name": "world 66 (B1-30000-dfd51b-s3066), dealt at 3,000",
+    "items": [
+     {
+      "run": "B1-30000-dfd51b-s3066",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8401
+     },
+     {
+      "run": "B1-30000-dfd51b-s3066",
+      "era": 3000,
+      "strategies": "grammar",
+      "seed": 8402
+     }
+    ]
+   }
+  ]
+ },
+ "panel": [
+  {
+   "run": "B1-30000-42d88d-s3091",
+   "condition": "world 91",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-965f1e-s3041",
+   "condition": "world 41",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-b1209a-s3019",
+   "condition": "world 19",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-b5a76a-s3051",
+   "condition": "world 51",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-10c9f1-s3047",
+   "condition": "world 47",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-924e70-s3063",
+   "condition": "world 63",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-43985b-s3056",
+   "condition": "world 56",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-ba3afe-s3065",
+   "condition": "world 65",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-0d7e0c-s3083",
+   "condition": "world 83",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-4aff7d-s3021",
+   "condition": "world 21",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-801b34-s3085",
+   "condition": "world 85",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-dfd51b-s3066",
+   "condition": "world 66",
+   "era": 3000
+  }
+ ]
+}
