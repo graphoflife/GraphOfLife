@@ -483,6 +483,19 @@
       "summary": "The rules of Graph of Life were chosen with physics in mind: they conserve the tokens, are the same everywhere, and are almost all local."
     },
     {
+      "id": "computational-complexity",
+      "title": "Computational complexity: what a world costs to run",
+      "file": "pages/computational-complexity.md",
+      "topics": [
+        "space",
+        "simulation"
+      ],
+      "kind": "study",
+      "status": "written",
+      "added": "2026-12-12",
+      "summary": "The work of one iteration grows in proportion to the agents and links of a world: linear, O(n). Locality (an agent looks only at its neighbours) and conservation (every agent needs a token, and a link lasts only while used, capped or paid for) make it so, and both come from physics. Measured over 570 recorded runs, time per iteration grew with the agents to the power 0.96 (median), and 1.01 pooled; the exceptions are mostly worlds whose links never lapse, where the cost follows the links."
+    },
+    {
       "id": "how-many-dimensions-does-a-world-have",
       "title": "Is a world a space? Dimension, and what folds it",
       "file": "pages/how-many-dimensions-does-a-world-have.md",

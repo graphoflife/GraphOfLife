@@ -1,0 +1,30 @@
+{
+ "runs_read": 749,
+ "within_a_run_by_agents": {
+  "runs": 570,
+  "median": 0.964,
+  "quartiles": [
+   0.778,
+   1.059
+  ],
+  "within_0.8_1.2": 359,
+  "above_1.2": 62,
+  "below_0.8": 149
+ },
+ "within_a_run_by_agents_and_links": {
+  "runs": 570,
+  "median": 0.936,
+  "quartiles": [
+   0.742,
+   1.035
+  ],
+  "within_0.8_1.2": 350,
+  "above_1.2": 43,
+  "below_0.8": 177
+ },
+ "pooled_exponent_per_weight": 1.007,
+ "pooled_points": 38543,
+ "largest_degree_exponent": 0.463,
+ "largest_degree_max": 24112,
+ "largest_degree_share_of_agents_median": 0.0271
+}

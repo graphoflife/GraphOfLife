@@ -247,6 +247,33 @@ energy in a region changes only by what flows across its boundary: a
 *continuity equation*. Stakes respect this, since a token moves only along a
 connection. The share-out does not, as above.
 
+## Why agents and links are limited
+
+Physics was not only an analogy for Graph of Life afterwards: it was the
+first source of its rules. One of its oldest lessons is that nothing comes
+free. A finite amount of energy limits how much matter there can be, and
+matter acts only on what is near it. So the work the universe does in one
+moment is in proportion to what it holds.
+
+Graph of Life takes over both halves:
+
+- **A finite store limits what exists.** Every agent needs at least one
+  token, so a world of T tokens never holds more than T agents. A link lasts
+  only while tokens cross it, or while it is paid for, or up to a cap per
+  agent. The number of tokens, fixed when a world is made, sets its scale.
+- **Locality limits the work.** An agent looks only at itself and its
+  neighbours. So one step costs work in proportion to the agents and links
+  there are, and no more.
+
+Together they make the cost of a world linear in its size. Measured over 570
+runs, the time per iteration grows with the agents to the power 0.96,
+where 1 is linear ([Computational complexity](computational-complexity.md)).
+That is what lets a world of tens of thousands of tokens run for thousands
+of iterations on one computer. Without the limits a world could grow until
+no computer could follow it, and without locality every step would cost
+more the larger the world, as when every star of a galaxy is made to pull on
+every other in a simulation of gravity.
+
 ## Agents as little calculators
 
 The laws of physics are written as differential equations. Such an equation
@@ -700,6 +727,7 @@ rules the [engine](runs-and-records.md#the-lab-the-engine-and-pilots "The progra
   compared the whole distributions at eight sizes. Most games remove a few
   agents, but the pieces a game cuts off follow P(*s*) ∝ *s*^−2 up to the size
   of the world, and the big cuts keep their share at every size.
+- **12 December 2026.** A section on why agents and links are limited, at the author's word that physics was the first source of the rules; the cost of a world measured ([Computational complexity](computational-complexity.md)).
 
 ## References
 
@@ -725,10 +753,10 @@ rules the [engine](runs-and-records.md#the-lab-the-engine-and-pilots "The progra
 <!-- turns -->
 ---
 
-[Space and dimension](../README.md#space-and-dimension) · [Is a world a space? Dimension, and what folds it](how-many-dimensions-does-a-world-have.md) →
+[Space and dimension](../README.md#space-and-dimension) · [Computational complexity: what a world costs to run](computational-complexity.md) →
 
 **Also about:** [Start here](../README.md#start-here).
 
-> [!info]- Pages that link here (20)
-> [What this notebook is about](what-this-notebook-is-about.md) · [Questioning the mechanics](questioning-the-mechanics.md) · [The rules in detail](rules-in-detail.md) · [Measuring a network: connections, hubs, distances and cuts](measuring-networks.md) · [Is a world a space? Dimension, and what folds it](how-many-dimensions-does-a-world-have.md) · [Measuring space: dimension and the random twin](measuring-space.md) · [Local rules only](local-rules-only.md) · [How far does a difference travel?](how-far-does-a-difference-travel.md) · [Particles: patterns that outlast what carries them](particles.md) · [A world as a Wolfram model: rewrites, light cones and curvature](a-world-as-a-wolfram-model.md) · [A source and a sink](a-source-and-a-sink.md) · [What a brain can compute](what-a-brain-can-compute.md) · [One agent in a sea of average agents](one-agent-in-a-sea-of-average-agents.md) · [Measuring health: criteria, the health bar and diversity](measuring-health.md) · [What B1 is, and what stood in its way](what-the-baseline-world-is.md) · [B1: lives and wealth](b1-lives-and-wealth.md) · [B1: the game and its flows](b1-the-game-and-its-flows.md) · [B1: the network, size and scaling](b1-the-network-size-and-scaling.md) · [Rounds 1 and 2 of the screen, and the criteria they were judged by](rounds-1-and-2-of-the-screen.md) · [Space at scale (side study)](space-at-scale.md)
+> [!info]- Pages that link here (21)
+> [What this notebook is about](what-this-notebook-is-about.md) · [Questioning the mechanics](questioning-the-mechanics.md) · [The rules in detail](rules-in-detail.md) · [Measuring a network: connections, hubs, distances and cuts](measuring-networks.md) · [Computational complexity: what a world costs to run](computational-complexity.md) · [Is a world a space? Dimension, and what folds it](how-many-dimensions-does-a-world-have.md) · [Measuring space: dimension and the random twin](measuring-space.md) · [Local rules only](local-rules-only.md) · [How far does a difference travel?](how-far-does-a-difference-travel.md) · [Particles: patterns that outlast what carries them](particles.md) · [A world as a Wolfram model: rewrites, light cones and curvature](a-world-as-a-wolfram-model.md) · [A source and a sink](a-source-and-a-sink.md) · [What a brain can compute](what-a-brain-can-compute.md) · [One agent in a sea of average agents](one-agent-in-a-sea-of-average-agents.md) · [Measuring health: criteria, the health bar and diversity](measuring-health.md) · [What B1 is, and what stood in its way](what-the-baseline-world-is.md) · [B1: lives and wealth](b1-lives-and-wealth.md) · [B1: the game and its flows](b1-the-game-and-its-flows.md) · [B1: the network, size and scaling](b1-the-network-size-and-scaling.md) · [Rounds 1 and 2 of the screen, and the criteria they were judged by](rounds-1-and-2-of-the-screen.md) · [Space at scale (side study)](space-at-scale.md)
 <!-- /turns -->

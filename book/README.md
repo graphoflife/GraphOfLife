@@ -123,6 +123,7 @@ view shows how the pages hang together.
 #### Space and dimension
 
 - [Physical inspiration](pages/physical-inspiration.md)
+- [Computational complexity: what a world costs to run](pages/computational-complexity.md)
 - [Is a world a space? Dimension, and what folds it](pages/how-many-dimensions-does-a-world-have.md)
 - [Local rules only](pages/local-rules-only.md)
 - [How far does a difference travel?](pages/how-far-does-a-difference-travel.md)

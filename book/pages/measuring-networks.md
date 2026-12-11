@@ -323,6 +323,7 @@ at random, a brain may choose at most 8 links
 - [Every setting](settings.md#birth_links)
 - [What keeps wealth spread?](what-keeps-wealth-spread.md#without-coalitions)
 - [Measuring tokens: inequality and flow](measuring-tokens.md#a-lazy-random-walk)
+- [Computational complexity: what a world costs to run](computational-complexity.md#where-the-cost-could-grow-faster)
 - [Particles: patterns that outlast what carries them](particles.md#in-short)
 - [A world as a Wolfram model: rewrites, light cones and curvature](a-world-as-a-wolfram-model.md#how-this-was-made)
 - [Does evolution keep going?](how-to-tell-a-world-that-keeps-evolving.md#the-network-that-holds-in-numbers)
@@ -505,6 +506,7 @@ has a radius of 36 and a diameter of 60, about twice those at 10,000
 tokens ([Distances](b1-the-network-size-and-scaling.md#distances)).
 
 <!-- used radius-and-diameter -->
+- [Computational complexity: what a world costs to run](computational-complexity.md#where-the-cost-could-grow-faster)
 - [How runs are made, recorded and costed](runs-and-records.md#the-statistics-file)
 
 > [!info]- And in the Archive (2)
