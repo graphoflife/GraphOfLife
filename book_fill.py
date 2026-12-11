@@ -379,7 +379,7 @@ def screen(md: str, name: str, plan: Dict[str, Any]) -> str:
                      f"{number(sc['iterations'])} whatever its lines do, to measure how often the rule stops a "
                      "world too early.")
     if sc.get("in_turn"):
-        lines.append(f"- **In turn:** the worlds are played in the order of the draw, {number(sc['workers'])} at "
+        lines.append(f"- **In turn:** the worlds are played in the order of the draw, {'one' if sc['workers'] == 1 else number(sc['workers'])} at "
                      "a time, for as long as the lab plays; the round is read over the worlds finished by then, "
                      "which are always the first of the draw.")
     refs = gol_screen.references(sc)
