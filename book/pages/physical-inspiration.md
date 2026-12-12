@@ -523,8 +523,17 @@ each against its own null:
 | growth with the world | the largest avalanche grows as a power of the tokens, and rescaled curves fall on one | three sizes or more: 10,000, 20,000 and 40,000 tokens |
 | a branching ratio of one | how many changes one change causes, by multistep regression (Wilting and Priesemann 2018) | it must stay near one when mutation or world size changes; one only at one setting was tuned, not found |
 | the same at every scale | agents merged step by step into ever larger groups keep the same statistics (Meshulam and others 2019) | shuffled in time, the scaling must vanish; the world's total must be taken out first |
+| a fractal structure | the network covered by boxes of growing size: the number of boxes falls as a power of their size (already recorded as the box dimension), and the network of boxes, each box made one agent, has the same law of connections and the same dimension as the network it came from (Song, Havlin and Makse 2005) | a finite dimension alone is not enough (a lattice has one): the network of boxes must look like the original at three steps of merging or more, and rewiring the links at random, each agent keeping its number of links, must destroy it |
 | the edge of chaos | twin worlds a token apart: the difference neither dies out nor takes over ([How far does a difference travel?](how-far-does-a-difference-travel.md)) | worlds pushed to either side must show order and chaos |
 | [lineages](measuring-evolution.md#families "A line of descent: the agents whose genotypes go back to one ancestor.") | sizes of lines and of their extinctions | a neutral shadow with the same births and deaths must not give the same law |
+
+A critical point is not only events of every size. At it, the structure is
+without scale too: clusters are fractals, and how alike two places are falls
+off as a power of their distance instead of within a few steps. So the
+author's "similar on each scale" can be read in space as well as in time.
+A fractal structure is still not proof of a critical point: random trees and
+some kinds of growth are fractal by their making. That is why the fractal row
+above asks for self-similarity under merging and a rewired null.
 
 **What is already known.** The side study at eight world sizes found nothing
 critical in B1 (above): likeness fades within two steps; the wander of a world
@@ -853,6 +862,7 @@ rules the [engine](runs-and-records.md#the-lab-the-engine-and-pilots "The progra
 - Salmon, J. K., Moraes, M. A., Dror, R. O. and Shaw, D. E. (2011). Parallel random numbers: as easy as 1, 2, 3. *Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis (SC11)*.
 - Schrödinger, E. (1944). *What Is Life?* Cambridge: Cambridge University Press.
 - Sethna, J. P., Dahmen, K. A. and Myers, C. R. (2001). Crackling noise. *Nature* 410, 242–250.
+- Song, C., Havlin, S. and Makse, H. A. (2005). Self-similarity of complex networks. *Nature* 433, 392–395.
 - Touboul, J. and Destexhe, A. (2017). Power-law statistics and universal scaling in the absence of criticality. *Physical Review E* 95, 012413.
 - Vespignani, A., Dickman, R., Muñoz, M. A. and Zapperi, S. (1998). Driving, conservation, and absorbing states in sandpiles. *Physical Review Letters* 81, 5676–5679.
 - Wheeler, J. A. and Ford, K. (1998). *Geons, Black Holes, and Quantum Foam: A Life in Physics*. New York: W. W. Norton.
@@ -866,6 +876,6 @@ rules the [engine](runs-and-records.md#the-lab-the-engine-and-pilots "The progra
 
 **Also about:** [Start here](../README.md#start-here).
 
-> [!info]- Pages that link here (21)
-> [What this notebook is about](what-this-notebook-is-about.md) · [Questioning the mechanics](questioning-the-mechanics.md) · [The rules in detail](rules-in-detail.md) · [Measuring a network: connections, hubs, distances and cuts](measuring-networks.md) · [Computational complexity: what a world costs to run](computational-complexity.md) · [Is a world a space? Dimension, and what folds it](how-many-dimensions-does-a-world-have.md) · [Measuring space: dimension and the random twin](measuring-space.md) · [Local rules only](local-rules-only.md) · [How far does a difference travel?](how-far-does-a-difference-travel.md) · [Particles: patterns that outlast what carries them](particles.md) · [A world as a Wolfram model: rewrites, light cones and curvature](a-world-as-a-wolfram-model.md) · [A source and a sink](a-source-and-a-sink.md) · [What a brain can compute](what-a-brain-can-compute.md) · [One agent in a sea of average agents](one-agent-in-a-sea-of-average-agents.md) · [Measuring health: criteria, the health bar and diversity](measuring-health.md) · [What B1 is, and what stood in its way](what-the-baseline-world-is.md) · [B1: lives and wealth](b1-lives-and-wealth.md) · [B1: the game and its flows](b1-the-game-and-its-flows.md) · [B1: the network, size and scaling](b1-the-network-size-and-scaling.md) · [Rounds 1 and 2 of the screen, and the criteria they were judged by](rounds-1-and-2-of-the-screen.md) · [Space at scale (side study)](space-at-scale.md)
+> [!info]- Pages that link here (23)
+> [What this notebook is about](what-this-notebook-is-about.md) · [What open-ended evolution needs here: the map](what-open-ended-evolution-needs-here.md) · [Questioning the mechanics](questioning-the-mechanics.md) · [The rules in detail](rules-in-detail.md) · [Measuring a network: connections, hubs, distances and cuts](measuring-networks.md) · [Computational complexity: what a world costs to run](computational-complexity.md) · [Is a world a space? Dimension, and what folds it](how-many-dimensions-does-a-world-have.md) · [Measuring space: dimension and the random twin](measuring-space.md) · [Local rules only](local-rules-only.md) · [How far does a difference travel?](how-far-does-a-difference-travel.md) · [Particles: patterns that outlast what carries them](particles.md) · [A world as a Wolfram model: rewrites, light cones and curvature](a-world-as-a-wolfram-model.md) · [A source and a sink](a-source-and-a-sink.md) · [What a brain can compute](what-a-brain-can-compute.md) · [One agent in a sea of average agents](one-agent-in-a-sea-of-average-agents.md) · [Measuring health: criteria, the health bar and diversity](measuring-health.md) · [What B1 is, and what stood in its way](what-the-baseline-world-is.md) · [B1: lives and wealth](b1-lives-and-wealth.md) · [B1: the game and its flows](b1-the-game-and-its-flows.md) · [B1: the network, size and scaling](b1-the-network-size-and-scaling.md) · [Rounds 1 and 2 of the screen, and the criteria they were judged by](rounds-1-and-2-of-the-screen.md) · [Space at scale (side study)](space-at-scale.md) · [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md)
 <!-- /turns -->

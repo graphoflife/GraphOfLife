@@ -13,8 +13,11 @@ A claim says:
     condition           the condition of open-ended evolution it bears on (the map page)
     where               which worlds it is about (a test on a world's facts)
     value               the reading of one world (None: this world cannot say)
-    kind                "not above" (no more than `centre`), "above" (more than `centre`), or
-                        "higher in" (the reading higher in worlds where `group` is true than where it is false)
+    kind                "not above" (no more than `centre`), "above" (more than `centre`),
+                        "higher in" (the reading higher in worlds where `group` is true than where it is false),
+                        or "falls with" / "rises with" (rank correlation of the reading with `against`)
+    since               optional, a date: a claim found by looking at the worlds is judged only on worlds
+                        made after it was written; the worlds it was found on are shown beside, not judged
     centre              the value of no effect: 1 for a ratio to chance, 0.5 for a share of coins
     matters             the smallest effect the claim counts, stated before reading
     split               optional: read separately for each value of a world's fact (B1 and B2 differ)
@@ -33,6 +36,7 @@ its meta.json and the experiments that planned it.
 """
 from __future__ import annotations
 
+import datetime
 import glob
 import json
 import math
@@ -45,6 +49,8 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "research", "method"))
 sys.path.insert(0, os.path.join(ROOT, "research", "atlas"))
+
+import numpy as np  # noqa: E402
 
 import gol_plan  # noqa: E402
 import gol_store  # noqa: E402
@@ -87,6 +93,7 @@ def facts(run: str, meta: dict, experiments: Dict[str, List[str]]) -> dict:
         "closed": cfg.source == "off" and cfg.sink == "off", "tokens": cfg.total_tokens,
         "played": int(meta.get("iteration") or 0),
         "died": status == "extinct", "lived": status not in ("extinct", "too_slow", "running"),
+        "created": float(meta.get("created_at") or 0),
     }
 
 
@@ -96,6 +103,7 @@ def worlds() -> List[dict]:
     lines = by_run("research/atlas/linecard.json")
     coins = by_run("research/atlas/e83.json")
     kingdoms = by_run("research/simple/kingdoms.json", key="runs")
+    phase = by_run("research/critical/phase.json")
     out = []
     base = gol_store.BASE_DIR
     for run in sorted(os.listdir(base)):
@@ -110,6 +118,9 @@ def worlds() -> List[dict]:
         w["middle_coins"] = (coin.get("middle against early") or {}).get("score")
         k = kingdoms.get(run)
         w["kingdom"] = None if k is None else k["first"] is not None
+        p = phase.get(run)
+        w["turnover"] = None if p is None else p["settled"]["turnover"]
+        w["frozen"] = None if p is None else p["end"]["turnover"] == 0
         out.append(w)
     return out
 
@@ -154,12 +165,51 @@ CLAIMS: List[Dict[str, Any]] = [
      "where": lambda w: is_largest(w) and w["closed"] and w["kingdom"] is not None,
      "value": lambda w: 1.0 if w["died"] else 0.0, "kind": "higher in", "group": lambda w: w["kingdom"],
      "centre": 0.0, "matters": 0.1},
+    {"id": "frozen-only-under-the-largest-stake",
+     "words": "A living world whose births and deaths have stopped by its end (its evolution over, while tokens still move) "
+              "plays the largest stake, not the lottery.",
+     "source": "found 12 December 2026 in the phase picture (research/critical/phase.py): 61 of 630 living worlds,"
+               " all under the largest stake",
+     "condition": "no end state", "since": "2026-12-12T12:00:00",
+     "where": lambda w: w["game"] and w["closed"] and not w["died"] and w["frozen"] is not None,
+     "value": lambda w: 1.0 if w["frozen"] else 0.0, "kind": "higher in", "group": is_largest,
+     "centre": 0.0, "matters": 0.05},
+    {"id": "b1-lines-fall-with-turnover",
+     "words": "In B1 worlds, lasting lines change more against chance where fewer agents are born and die.",
+     "source": "found 12 December 2026 in the phase picture: rank correlation -0.42 over 161 B1 worlds",
+     "condition": "selection sees differences", "since": "2026-12-12T12:00:00",
+     "where": lambda w: w["family"] == "B1" and w["closed"], "value": lambda w: w["lines"],
+     "against": lambda w: w["turnover"], "kind": "falls with", "centre": 0.0, "matters": 0.1},
 ]
+
+
+def rank_band(x: List[float], y: List[float], draws: int = 1000) -> Optional[Dict[str, float]]:
+    """Spearman's rank correlation and a 95% band by resampling worlds."""
+    rho = stats.spearman(x, y)
+    if rho is None:
+        return None
+    rng = np.random.default_rng(0)
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    got = []
+    for _ in range(draws):
+        pick = rng.integers(0, len(x), len(x))
+        r = stats.spearman(x[pick], y[pick])
+        if r is not None:
+            got.append(r)
+    return {"rho": rho, "low": float(np.quantile(got, 0.025)), "high": float(np.quantile(got, 0.975))}
 
 
 def judge(claim: dict, values: List[float], others: Optional[List[float]] = None) -> dict:
     """The band of a claim's reading and its outcome: holds, fails, or not shown."""
     c, m = claim["centre"], claim["matters"]
+    if claim["kind"] in ("falls with", "rises with"):
+        r = rank_band(values, others or [])
+        if r is None or len(values) < 10:
+            return {"worlds": len(values), "outcome": "not shown", "why": "too few worlds"}
+        sign = -1 if claim["kind"] == "falls with" else 1
+        low, high = sorted((sign * r["low"], sign * r["high"]))
+        outcome = "holds" if low > 0 else "fails" if high < m else "not shown"
+        return {**r, "worlds": len(values), "outcome": outcome}
     if claim["kind"] == "higher in":
         a, b = stats.band(values), stats.band(others or [])
         if a is None or b is None:
@@ -183,7 +233,17 @@ def judge(claim: dict, values: List[float], others: Optional[List[float]] = None
 
 def read(claim: dict, all_worlds: List[dict]) -> List[dict]:
     """One reading of the claim for each value of its split (one only without a split)."""
-    chosen = [w for w in all_worlds if claim["where"](w) and claim["value"](w) is not None]
+    chosen = [w for w in all_worlds if claim["where"](w) and claim["value"](w) is not None
+              and (claim.get("against") is None or claim["against"](w) is not None)]
+    since, seen = claim.get("since"), []
+    if since:
+        cut = datetime.datetime.fromisoformat(since).timestamp()
+        found = [w for w in chosen if w["created"] < cut]
+        chosen = [w for w in chosen if w["created"] >= cut]
+        if found:
+            seen = read({k: v for k, v in claim.items() if k != "since"}, found)
+            for p in seen:
+                p["part"] = f"{p['part']}, as found (not judged)"
     split: Callable[[dict], str] = (lambda w: w[claim["split"]]) if claim.get("split") else (lambda w: "all")
     out = []
     for part in sorted({split(w) for w in chosen}):
@@ -191,12 +251,17 @@ def read(claim: dict, all_worlds: List[dict]) -> List[dict]:
         if claim["kind"] == "higher in":
             verdict = judge(claim, [claim["value"](w) for w in ws if claim["group"](w)],
                             [claim["value"](w) for w in ws if not claim["group"](w)])
+        elif claim["kind"] in ("falls with", "rises with"):
+            verdict = judge(claim, [claim["value"](w) for w in ws], [claim["against"](w) for w in ws])
         else:
             verdict = judge(claim, [claim["value"](w) for w in ws])
         verdict["part"] = part
         verdict["experiments"] = sorted({e for w in ws for e in w["experiments"]})
         out.append(verdict)
-    return out
+    if since and not out:
+        out.append({"part": "new worlds", "worlds": 0, "outcome": "not shown", "why": "no world made since",
+                    "experiments": []})
+    return out + seen
 
 
 def main() -> dict:
@@ -210,12 +275,14 @@ def main() -> dict:
         for p in parts:
             if "mean" in p:
                 show = f"mean {p['mean']:.3f} ({p['low']:.3f} to {p['high']:.3f})"
+            elif "rho" in p:
+                show = f"rank correlation {p['rho']:.3f} ({p['low']:.3f} to {p['high']:.3f})"
             elif "difference" in p:
                 show = (f"{p['in']['mean']:.3f} of {p['in']['n']} against {p['out']['mean']:.3f} of {p['out']['n']},"
                         f" difference {p['difference']:.3f} ({p['low']:.3f} to {p['high']:.3f})")
             else:
                 show = p.get("why", "")
-            print(f"    {p['part']:<5} {p['outcome']:<9} {p['worlds']:>4} worlds from {len(p['experiments'])}"
+            print(f"    {p['part']:<5} {p['outcome'] if 'as found' not in p['part'] else '':<9} {p['worlds']:>4} worlds from {len(p['experiments'])}"
                   f" experiments: {show}")
         print()
     with open(OUT, "w") as f:

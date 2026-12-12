@@ -711,6 +711,7 @@ solved, but not that it is.
 
 <!-- used eras-contests-and-invasions-does-a-world-keep-getting-better -->
 - [What this notebook is about](what-this-notebook-is-about.md#a-ladder-of-four-steps)
+- [What open-ended evolution needs here: the map](what-open-ended-evolution-needs-here.md#the-conditions)
 - [The ideas this builds on](the-ideas-this-builds-on.md#where-to-go-next)
 - [How the drawn settings shape a world](how-the-drawn-settings-shape-a-world.md#what-decides-how-a-world-evolves)
 - [Did evolution happen? Fourteen ways to find out](did-evolution-happen.md#where-to-go-next)

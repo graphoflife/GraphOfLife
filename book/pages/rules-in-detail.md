@@ -827,6 +827,7 @@ of the messages' variety.
 ### Where it is used (messages)
 
 <!-- used messages -->
+- [What open-ended evolution needs here: the map](what-open-ended-evolution-needs-here.md#experiments-by-condition)
 - [How the drawn settings shape a world](how-the-drawn-settings-shape-a-world.md#why-one-setting-can-be-looked-at-alone)
 - [Candidates for open-ended evolution](candidates-for-open-ended-evolution.md#the-shortlist)
 - [Did evolution happen? Fourteen ways to find out](did-evolution-happen.md#did-something-new-appear)
@@ -1140,6 +1141,7 @@ the rounding.
 
 <!-- used how-a-brain-changes -->
 - [What this notebook is about](what-this-notebook-is-about.md#what-evolution-means-here)
+- [What open-ended evolution needs here: the map](what-open-ended-evolution-needs-here.md#the-conditions)
 - [Where the search stands](where-the-search-stands.md#in-short)
 - [A video: Graph of Life, built step by step](the-video-script.md#in-short)
 - [The ideas this builds on](the-ideas-this-builds-on.md#open-ended-evolution-what-it-would-mean)

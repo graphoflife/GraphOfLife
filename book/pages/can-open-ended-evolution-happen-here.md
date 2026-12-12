@@ -92,6 +92,33 @@ two contests. Placing stakes a token at a time, weakest or strongest
 first, adds about 90 more, in a module of its own. So the rungs below start
 without the game, then take the lottery, and climb.
 
+## The rungs at a glance (12 December 2026)
+
+Since 12 December 2026 this page serves the first goal of the research:
+prove where open-ended evolution is impossible, in the smallest worlds first
+([the map](what-open-ended-evolution-needs-here.md)). A rung counts only if
+it says which of the three readings above it rules out, and if it explains
+something the recorded worlds showed. Its assumptions are the places where a
+new mechanism would have to break it. A standing claim checks its prediction
+in every recorded world where it applies (`research/standing/standing.py`).
+
+| rung | proven? | rules out | explains | checked on every world by | a mechanism would have to break |
+|---|---|---|---|---|---|
+| [without the game, no line can gain](#without-the-game-no-line-can-gain) | yes | 1: no line can win anything | worlds without the game stop or rush ([A world without the game](a-world-without-the-game.md)) | not yet | tokens pass only to newborns (8 single changes of the smallest world break it) |
+| [a finite world must repeat](#a-finite-world-must-repeat) | yes | all three, for one fixed size: "without end" must mean "growing with the world" | nothing by itself; it fixes the form of every other rung | not needed | nothing: true of any program |
+| [under the lottery, staking is a fair bet](#under-the-lottery-staking-is-a-fair-bet) | yes | 1, as far as stakes go: no way of staking wins on average | lasting lines at chance under the lottery | lines at chance under the lottery: holds (74 worlds) | the lottery itself, incumbency 1, no pools |
+| [every line's tokens settle for good](#under-the-lottery-every-lines-tokens-settle-for-good) | yes | 2: no line's tokens keep moving one way | lines that stop trading tokens | not yet | tokens pass between lines only in the game |
+| [a line its brain does not help changes at the rate of mutation](#a-line-its-brain-does-not-help-changes-at-the-rate-of-mutation) | yes | 1, where lasting does not depend on the brain | lines at 0.96 of chance in the [median](statistics.md#many-worlds-at-once-the-median-bands-the-settled-life-and-the-spread "The middle value: half of the numbers lie below it and half above.") of 404 worlds | lines at chance under both contests: holds (404 worlds) | lasting that does not depend on the brain |
+| [a brain is a fixed function of a fixed size](#a-brain-is-a-fixed-function-of-a-fixed-size) | yes | 3, for one agent: its behaviour is bounded | why growth would have to be growth of groups | not needed | brains of fixed size, memory only in messages |
+| [on a fixed network, under the largest stake, wealth decides](#on-a-fixed-network-under-the-largest-stake-wealth-decides) | yes | 1 and 2 once a world of turtles or a kingdom that stays home is reached | the world of turtles of round 4; kingdoms, rare and followed by death | kingdoms end in death: holds (681 worlds) | a fixed network, no coalitions |
+| a frozen population is for good | **not yet** | 1: with no births and no deaths nothing is selected | 61 of 630 living worlds ended so, all under the largest stake | frozen only under the largest stake (judged on new worlds) | to be found: which rules make it a state a world cannot leave |
+
+The last row is the next rung to work on. If births and deaths, once
+stopped, can never start again under some rules, those rules have an end
+state of evolution that no brain can leave. That is a theorem about
+absorbing states, the kind physics studies at a critical point
+([A critical state as a goal](physical-inspiration.md#a-critical-state-as-a-goal-12-december-2026)).
+
 ## What can be proven now
 
 ### Without the game, no line can gain
@@ -254,7 +281,7 @@ three kept worlds or more, 404 runs from Experiment 1 on
 with a line's births and its nodes won each counted against the world's own
 chance of a birth, and of a node won, being changed:
 
-- **The [median](statistics.md#many-worlds-at-once-the-median-bands-the-settled-life-and-the-spread "The middle value: half of the numbers lie below it and half above.") ratio is 0.96**; half the runs lie between 0.92 and 0.98,
+- **The median ratio is 0.96**; half the runs lie between 0.92 and 0.98,
   and 320 of the 404 within a tenth of 1. 82 are below 0.9, where changes
   cost.
 - **Only two runs are above 1.1**, at 1.14 and 1.10, one that mixes brains
@@ -441,6 +468,10 @@ world in `research/atlas/linecard.py`.
 - **11 December 2026.** The lines rung read in 403 runs, not three: lasting
   lines change at 0.97 of chance (median), and the only ones above 1.1
   but one mix brains at birth.
+- **12 December 2026.** The page now serves the first goal of the plan of
+  12 December. A table of the rungs added: what each rules out, what it
+  explains, which standing claim checks it, and what a mechanism would have
+  to break. A new [candidate](one-iteration.md#phase-1-reproduction "An agent itself and each of its neighbours, the ones its brain looks at when it decides.") rung: a frozen population.
 
 ## References
 

@@ -108,6 +108,19 @@
       "summary": "The notebook's question: does any set of Graph of Life's rules make worlds that pass the test of open-ended evolution over 100,000 iterations? Why evolution levels off, how worlds are chosen, when the notebook changes course, and the second aim."
     },
     {
+      "id": "what-open-ended-evolution-needs-here",
+      "title": "What open-ended evolution needs here: the map",
+      "file": "pages/what-open-ended-evolution-needs-here.md",
+      "topics": [
+        "start",
+        "evolution"
+      ],
+      "kind": "overview",
+      "status": "written",
+      "added": "2026-12-12",
+      "summary": "The map that chooses what is asked next, since 12 December 2026: four goals (prove where open-ended evolution is impossible, smallest worlds first; mechanisms aimed at the proofs' assumptions; honest measures; a critical state the same at every scale), seven conditions from the literature and what the notebook knows of each (selection does not see what brains do; there is no positive sum; many worlds end in a state they cannot leave), every experiment sorted by condition, the claims read on every recorded world, and the ranked questions."
+    },
+    {
       "id": "where-the-search-stands",
       "title": "Where the search stands",
       "file": "pages/where-the-search-stands.md",

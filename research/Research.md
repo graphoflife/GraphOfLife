@@ -1,5 +1,17 @@
 # Graph of Life — the road to open-ended evolution
 
+> **Note, 12 December 2026.** This program of September was drifted from
+> after October, and its rules ("nothing below ~30 seeds is an effect", "no
+> number without its null", "every detector gets a null and a positive
+> control") were often broken by the experiments of November and December.
+> The plan of 12 December 2026 (`research/plan-2026-12-12.md`) takes them up
+> again. It has four goals: prove where open-ended evolution is impossible,
+> smallest worlds first; design mechanisms aimed at those proofs'
+> assumptions; measure honestly; and look for a critical state that is the
+> same at every scale. The map that steers the work now is
+> `book/pages/what-open-ended-evolution-needs-here.md`; this document is
+> kept as written.
+
 ## The goal
 
 > **Build open-ended evolution in this substrate, and prove it.**

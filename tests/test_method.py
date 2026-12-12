@@ -98,5 +98,20 @@ def test_a_claim_of_two_groups_compares_their_means():
     assert st.judge(claim, [1.0] * 20 + [0.0] * 180, [1.0] * 20 + [0.0] * 180)["outcome"] == "fails"
 
 
+def test_a_claim_found_by_looking_is_judged_only_on_worlds_made_after_it():
+    st = _standing()
+    rng = np.random.default_rng(2)
+    claim = {"where": lambda w: True, "value": lambda w: w["y"], "against": lambda w: w["x"],
+             "kind": "falls with", "centre": 0.0, "matters": 0.1, "since": "2026-12-12T12:00:00"}
+    old = [{"x": x, "y": -x + rng.normal(0, 0.1), "created": 0.0, "experiments": []} for x in rng.random(40)]
+    parts = st.read(claim, old)
+    assert parts[0]["part"] == "new worlds" and parts[0]["outcome"] == "not shown"
+    assert "as found" in parts[1]["part"] and parts[1]["rho"] < -0.8
+    new = [{"x": x, "y": -x + rng.normal(0, 0.1), "created": 2e9, "experiments": []} for x in rng.random(40)]
+    assert st.read(claim, old + new)[0]["outcome"] == "holds"
+    flat = [{"x": x, "y": rng.random(), "created": 2e9, "experiments": []} for x in rng.random(2000)]
+    assert st.read(claim, flat)[0]["outcome"] == "fails"
+
+
 if __name__ == "__main__":
     sys.exit(runner.main(globals()))
