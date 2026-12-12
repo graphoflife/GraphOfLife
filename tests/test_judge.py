@@ -539,12 +539,14 @@ def test_the_brain_tree_follows_births_and_conquests():
         assert one["births_only_still_brain_pairs"] == 1.0 and two["births_only_still_brain_pairs"] == 0.5
 
 
-def _drawn_frames(founders, iterations, seed, step=0.0):
+def _drawn_frames(founders, iterations, seed, step=0.0, skew=0.0):
     """
     Frames of a made-up world whose every copy draws its parent among the living: at random, or (`step` above 0)
     in proportion to a fitness each brain inherits, its log a parent's plus a normal step of that size, so that
-    fitter lines keep arising and spreading. Births about a third of the living an iteration, conquests half of
-    them; the cleanup keeps the world at its founders' number.
+    fitter lines keep arising and spreading. With `skew` above 0, every phase also gives every agent a luck of its
+    own, a normal of that size added to its log fitness and not inherited: some copy far more than others at
+    one moment, but no line keeps it. Births about a third of the living an iteration, conquests half of them;
+    the cleanup keeps the world at its founders' number.
     """
     rng = np.random.RandomState(seed)
     alive = list(range(founders))
@@ -555,6 +557,8 @@ def _drawn_frames(founders, iterations, seed, step=0.0):
 
     def chances(agents):
         g = np.array([log_fit[u] for u in agents])
+        if skew:
+            g = g + rng.normal(0.0, skew, len(agents))
         p = np.exp(g - g.max())
         return p / p.sum()
 
@@ -605,6 +609,32 @@ def test_the_shadow_world_sees_luck_as_luck_and_selection_as_selection():
     assert luck["coalescence"]["p"] is None or luck["coalescence"]["p"] > 0.01, luck["coalescence"]
     # ... and one whose fitter brains are copied more often sweeps far faster than luck would.
     assert fit["z"]["top"] > 3 and fit["z"]["life"] > 3, fit["z"]
+
+
+def test_the_shuffled_shadow_keeps_the_skew_of_a_moment_and_breaks_the_line():
+    import tempfile
+    eras = list(range(25, 151, 25))
+    with tempfile.TemporaryDirectory() as tmp:
+        # Some agents copy far more than others at every moment, but nothing of it is inherited ...
+        b, _ = _built(_drawn_frames(120, 150, 3, skew=1.5), 120, 150, eras, os.path.join(tmp, "skew"))
+        luck = BT.shadow_readings(b, 150, reps=60)
+        shuffled = BT.shadow_readings(b, 150, reps=60, shadow="shuffled")
+        # ... the luck shadow, whose parents are drawn evenly, takes the skew for lines that win;
+        assert luck["z"]["top"] > 3 or luck["z"]["life"] > 3, luck["z"]
+        # the shuffled shadow, with the same copies per parent in every phase, does not.
+        for key in ("persist", "top", "life", "active_share"):
+            assert abs(shuffled["z"][key]) < 3, (key, shuffled["z"])
+        # Where fitness is inherited, both shadows see the lines.
+        b, _ = _built(_drawn_frames(120, 150, 3, step=0.5), 120, 150, eras, os.path.join(tmp, "fit"))
+        fit = BT.shadow_readings(b, 150, reps=60, shadow="shuffled")
+        assert fit["z"]["top"] > 3 and fit["z"]["life"] > 3, fit["z"]
+    # Each shuffle is a shuffle: every position once, another for another replicate or frame, the same again.
+    for n in (1, 2, 3, 7, 100, 2049):
+        assert sorted(BT.shuffled(11, 4, 9, np.arange(n), n).tolist()) == list(range(n))
+    one = BT.shuffled(11, 0, 3, np.arange(500), 500)
+    assert one.tolist() == BT.shuffled(11, 0, 3, np.arange(500), 500).tolist()
+    assert (one != BT.shuffled(11, 1, 3, np.arange(500), 500)).mean() > 0.9
+    assert (one != BT.shuffled(11, 0, 4, np.arange(500), 500)).mean() > 0.9
 
 
 def test_the_shadow_and_the_null_lines_come_again_from_their_seed():

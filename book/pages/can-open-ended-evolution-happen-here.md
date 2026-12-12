@@ -428,6 +428,11 @@ the fixed network is a setting; round 4 will draw it.
 > can take every node and the common lock is the easiest to reach. Whether
 > that makes changed [genotypes](measuring-evolution.md#genotypes-families-and-the-common-ancestor "The identity of a brain: a number that a copy keeps and a change replaces, and that remembers the genotype it came from.") win is Experiment 87
 > ([Designing for open-ended evolution](designing-for-open-ended-evolution.md)).
+>
+> *Later the same day:* it does not. Under the largest stake with locks, the
+> lines that last changed less than chance in all four worlds (0.918 to
+> 0.945); locks spread into hundreds of kinds but were open among neighbours
+> more often than random ones would be ([Locks and keys](locks-and-keys.md#what-experiment-87-found)).
 
 > [!note] 12 December 2026: how often a world reaches a kingdom
 > Read from the statistics of every recorded run whose tokens are all its

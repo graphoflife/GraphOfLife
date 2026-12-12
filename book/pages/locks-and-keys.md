@@ -81,6 +81,56 @@ worker, beside round 4.
 > To make these runs again: `python3 gol_lab.py run E87`, or ▶ in the Research Notebook tab of a computer running `gol_server.py`. Each run writes its settings, seed and engine version beside its frames, in `GraphOfLifeRuns/<run>/meta.json` and `provenance.json`.
 <!-- /runs -->
 
+## What Experiment 87 found
+
+Read on 12 December 2026, when the four worlds with locks under the largest
+stake, the four under the lottery without locks, and three of the four under
+the lottery with locks had played (`research/locks/e87.py`, which writes
+`research/locks/e87.json`). The four worlds under the largest stake without
+locks had not started.
+
+**The thesis is refuted.** It fails if, under the largest stake, the ratio
+with locks is 1.1 or less in two or more seeds. It was 1.1 or less in all four:
+
+| condition | 8701 | 8702 | 8703 | 8704 |
+|---|---|---|---|---|
+| largest stake, locks | 0.931 | 0.940 | 0.945 | 0.918 |
+| lottery, no locks | 0.974 | 0.983 | 0.975 | 0.965 |
+| lottery, locks | 0.967 | 0.965 | 0.967 (at 2,450) | not yet |
+
+The ratio is the changes on the lines that last through the second half,
+over what chance gives them. Below 1, the lasting lines changed *less* than
+chance: unchanged genotypes did a little better. Every one of the twenty
+readings of 250 iterations in every world with locks under the largest stake
+was between 0.88 and 1.09, so the result is not one bad stretch.
+
+What the locks did do:
+
+- **They spread.** At the end, 231 to 633 kinds of lock and 438 to 718 kinds
+  of key lived in each world under the largest stake, the longest 20 to 24
+  bits long. From 54% to 69% of the links were open in each direction, more
+  than the half that random locks and keys would open.
+- **They made fewer genotypes, not more.** Under the lottery, the [effective
+  number](statistics.md#effective-numbers-how-many-kinds "How many kinds there really are, when kinds are counted by how much of the population they hold.") of genotypes (exp of the Shannon [entropy](measuring-tokens.md#entropy-and-evenness "How evenly something is shared out among the agents, from all in one place to spread perfectly evenly.") over agents) was 1,432 to
+  1,597 without locks and 980 to 1,089 with them; the worlds also held fewer
+  agents (about 3,500 against 4,400).
+
+Why the arms race did not start is not read yet. The open share above a
+half says that [neighbours](the-world.md#the-network "An agent joined to another by a connection.")' keys open their locks more often than random ones
+would, which fits the thesis's own warning: kin share their lock and key, so
+where neighbours are kin, a family is open to itself and a changed lock
+shelters a node mostly from relatives. How often neighbours are kin, and
+whether the brains learned to stake only where they can win, are the two
+readings that would tell.
+
+Still to come: the four worlds without locks under the largest stake (the
+second half of the comparison, which cannot change the verdict) and the last
+world under the lottery with locks. Without locks, B2's lines under the
+largest stake read 0.970 in the [median](statistics.md#many-worlds-at-once-the-median-bands-the-settled-life-and-the-spread "The middle value: half of the numbers lie below it and half above.") of 215 recorded worlds (0.861 to 1.101,
+`research/atlas/linecard.json`, over a whole run rather than its second half),
+so locks may have pushed the ratio a little lower. The matched seeds will
+say.
+
 ## Where to go next
 
 - [Designing for open-ended evolution](designing-for-open-ended-evolution.md):
@@ -103,3 +153,6 @@ contract and resumes to the same run.
 
 - **12 December 2026.** Built and planned, with its thesis, before any world
   was played.
+- **12 December 2026, evening.** Refuted by its largest-stake worlds: with
+  locks, the lasting lines changed less than chance (0.918 to 0.945), not
+  more. Locks spread into hundreds of kinds but were mostly open among kin.

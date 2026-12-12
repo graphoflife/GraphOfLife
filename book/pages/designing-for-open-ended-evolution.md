@@ -83,7 +83,9 @@ Each is a [setting](settings.md "One number or switch of a run's rules, fixed be
    where the key opens the lock; every key opens half of all locks. It is the
    matching-allele rule, so the common lock becomes a target. *For:* a
    selection that keeps changing, kinds side by side. Played as
-   [Experiment 87](locks-and-keys.md).
+   [Experiment 87](locks-and-keys.md): refuted the same day, the lasting
+   lines changed less than chance with locks (0.918 to 0.945), and locks
+   were open among [neighbours](the-world.md#the-network "An agent joined to another by a connection.") more often than random ones.
 2. **Places that differ.** Several kinds of [token](the-world.md#agents-and-tokens "The one thing of value in a world: every agent holds a whole number of them, and their total never changes.") or of node, each rewarding
    another way of staking, so that one world holds several niches (Avida's
    limited resources, [Lenski and others 2003](https://www.nature.com/articles/nature01568)).
@@ -91,7 +93,7 @@ Each is a [setting](settings.md "One number or switch of a run's rules, fixed be
    [Experiment 82](a-source-and-a-sink.md) broke worlds into dust without the
    cull; a version with the cull comes first.
 3. **A criterion others set.** A child is placed only if it passes a test its
-   [neighbours](the-world.md#the-network "An agent joined to another by a connection.") set, as in minimal-criterion coevolution and POET
+   neighbours set, as in minimal-criterion coevolution and POET
    ([Wang and others 2019](https://arxiv.org/abs/1901.01753)); neither too
    strict nor too loose ([Soros, Cheney and Stanley 2016](https://www.uvm.edu/neurobotics/pubs/pdf/2016_SorosCheneyStanley_HowTheStrictnessOfTheMinimalCriterionImpactsOpenEndedEvolution_ALIFE.pdf)).
    *For:* new individuals opening new ways to win.

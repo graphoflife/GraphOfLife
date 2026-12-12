@@ -610,21 +610,80 @@ _M1 = np.uint64(0xBF58476D1CE4E5B9)
 _M2 = np.uint64(0x94D049BB133111EB)
 
 
-def draw(seed: int, rep: Any, inst: Any, n: int) -> np.ndarray:
-    """
-    For each replicate and instance, a whole number from 0 to n - 1, uniform and the same whenever it is asked
-    for: the position, among the living, of the instance's parent in that shadow. A hash (splitmix64) of the
-    seed, the replicate and the instance, so that the backward and the forward walks meet the same parents.
-    """
+def _mix(seed: int, rep: Any, x: Any) -> np.ndarray:
+    """A 64-bit hash (splitmix64) of the seed, the replicate and a whole number: the same whenever it is asked for."""
     with np.errstate(over="ignore"):                     # the hash wraps around 2**64 on purpose
         salt = (np.asarray(rep, np.uint64) + np.uint64(seed % (1 << 32)) * np.uint64(1 << 32)) * _M2
-        z = np.asarray(inst, np.uint64) * _G + salt
+        z = np.asarray(x, np.uint64) * _G + salt
         z = z ^ (z >> np.uint64(30))
         z = z * _M1
         z = z ^ (z >> np.uint64(27))
         z = z * _M2
-        z = z ^ (z >> np.uint64(31))
-        return ((z >> np.uint64(32)) * np.uint64(n) >> np.uint64(32)).astype(np.int64)
+        return z ^ (z >> np.uint64(31))
+
+
+def draw(seed: int, rep: Any, inst: Any, n: int) -> np.ndarray:
+    """
+    For each replicate and instance, a whole number from 0 to n - 1, uniform and the same whenever it is asked
+    for: the position, among the living, of the instance's parent in that shadow. A hash of the seed, the
+    replicate and the instance, so that the backward and the forward walks meet the same parents.
+    """
+    return ((_mix(seed, rep, inst) >> np.uint64(32)) * np.uint64(n) >> np.uint64(32)).astype(np.int64)
+
+
+#: The two shadows. "luck": every copy's parent drawn uniformly among the living (the shadow of round 3's
+#: readings). "shuffled" (12 December 2026): each phase's real parents keep how many copies they made, but who
+#: made them is shuffled among the living, a new shuffle in every phase. The luck shadow already differs from a
+#: world where some agents copy more than others *at one moment* (the rich win), heredity or not; the shuffled
+#: shadow has that same skew in every phase and only lacks what carries it on along a line from one phase to
+#: the next. A world beats it only where success runs in lines.
+SHADOW_KINDS = ("luck", "shuffled")
+
+
+def shuffled(seed: int, rep: Any, f: int, pos: Any, n: int) -> np.ndarray:
+    """
+    Where a shuffle of the n living of frame f - 1 sends each position `pos`, for each replicate `rep` (broadcast
+    together): a different shuffle for every seed, replicate and frame, the same whenever asked for. Computed for
+    the asked positions only, by a four-round Feistel network on the fewest even number of bits that hold n,
+    walked again where it lands at n or beyond (a bijection of 0 .. n - 1, Black and Rogaway 2002).
+    """
+    rep, x = (a.ravel() for a in np.broadcast_arrays(np.asarray(rep, np.int64), np.asarray(pos, np.int64)))
+    half = max(1, (int(n - 1).bit_length() + 1) // 2)
+    mask = np.uint64((1 << half) - 1)
+    frame = np.uint64(f + 2) << np.uint64(40)
+
+    def rounds(v: np.ndarray, r: np.ndarray) -> np.ndarray:
+        left, right = v >> np.uint64(half), v & mask
+        for k in range(4):
+            step = _mix(seed, r, frame + (np.uint64(k) << np.uint64(36)) + right) & mask
+            left, right = right, left ^ step
+        return (left << np.uint64(half)) | right
+
+    y = rounds(x.astype(np.uint64), rep)
+    out = y >= np.uint64(n)
+    while out.any():
+        y[out] = rounds(y[out], rep[out])
+        out = y >= np.uint64(n)
+    return y.astype(np.int64)
+
+
+def shadow_parents(b: "Built", f: int, living: np.ndarray, rep: Any, inst: Any, seed: int,
+                   shadow: str = "luck") -> np.ndarray:
+    """
+    The positions, among `living` (the instances of frame f - 1, in the frame's order), of the shadow parents
+    of instances made in frame f, for each replicate (`rep` and `inst` broadcast together).
+    """
+    if shadow == "luck":
+        return draw(seed, rep, inst, living.size)
+    if shadow != "shuffled":
+        raise ValueError(f"no shadow called {shadow!r}")
+    order = np.argsort(living, kind="stable")
+    real = np.asarray(b.parent[np.asarray(inst, np.int64)], np.int64)
+    at = np.minimum(np.searchsorted(living[order], real), living.size - 1)
+    if not np.array_equal(living[order][at], real):
+        raise ValueError(f"a parent of frame {f} that was not alive before it")
+    reps, pos = np.broadcast_arrays(np.asarray(rep, np.int64), order[at])
+    return shuffled(seed, reps, f, pos, living.size).reshape(reps.shape)
 
 
 # ---------------------------------------------------------------------------
@@ -632,7 +691,7 @@ def draw(seed: int, rep: Any, inst: Any, n: int) -> np.ndarray:
 # ---------------------------------------------------------------------------
 
 def trace_back(b: Built, reps: Optional[Sequence[int]], seed: int = SEED,
-               keep: Sequence[int] = ()) -> Dict[str, Any]:
+               keep: Sequence[int] = (), shadow: str = "luck") -> Dict[str, Any]:
     """
     The final population's ancestry, frame by frame back to the founders: on the real tree (`reps` None) or
     in each shadow replicate of `reps`. Each lineage carries how many final agents descend through it and the
@@ -669,7 +728,7 @@ def trace_back(b: Built, reps: Optional[Sequence[int]], seed: int = SEED,
                 up = np.asarray(b.parent[sub], np.int64)
             else:
                 living = b.alive_at(f - 1)
-                up = living[draw(seed, reps_arr[key[moving] // M], sub, living.size)]
+                up = living[shadow_parents(b, f, living, reps_arr[key[moving] // M], sub, seed, shadow)]
             key[moving] = (key[moving] // M) * M + up
             jumps[moving] += count[moving]
             key, inverse = np.unique(key, return_inverse=True)
@@ -713,7 +772,7 @@ def effective_population(n: int, copies: Optional[float], ancestors_left: int) -
 # ---------------------------------------------------------------------------
 
 def era_clades(b: Built, a: int, h: int, reps: Optional[Sequence[int]], seed: int = SEED,
-               batch_elements: int = 40_000_000) -> Dict[str, Any]:
+               batch_elements: int = 40_000_000, shadow: str = "luck") -> Dict[str, Any]:
     """
     The clades of the instances alive at the start of iteration a, followed to the start of iteration h: at
     every iteration's start, how many of the living descend from each. On the real tree (`reps` None) or in
@@ -764,8 +823,8 @@ def era_clades(b: Built, a: int, h: int, reps: Optional[Sequence[int]], seed: in
                 if reps_arr is None:
                     up = local(np.asarray(b.parent[g0:g1], np.int64))[None, :]
                 else:
-                    idx = draw(seed, reps_arr[lo:hi][:, None], np.arange(g0, g1, dtype=np.int64)[None, :],
-                               before.size)
+                    idx = shadow_parents(b, f, b.alive_at(f - 1), reps_arr[lo:hi][:, None],
+                                         np.arange(g0, g1, dtype=np.int64)[None, :], seed, shadow)
                     up = before[idx]
                 lab[:, new] = np.take_along_axis(lab, np.broadcast_to(up, (rb, g1 - g0)), axis=1)
             now = local(b.alive_at(f))
@@ -998,7 +1057,8 @@ def against(real: float, shadow: np.ndarray, more: bool) -> Dict[str, Any]:
             "p": float((1 + beyond.sum()) / (shadow.size + 1))}
 
 
-def shadow_readings(b: Built, until: int, reps: int = SHADOWS, seed: int = SEED) -> Dict[str, Any]:
+def shadow_readings(b: Built, until: int, reps: int = SHADOWS, seed: int = SEED, shadow: str = "luck",
+                    eras: Optional[Sequence[int]] = None) -> Dict[str, Any]:
     """
     The real tree against `reps` shadows of pure luck: the same copies at the same moments, and the same living,
     but every copy's parent drawn uniformly among those alive just before it (`draw`). Read in both: how fast the
@@ -1006,12 +1066,14 @@ def shadow_readings(b: Built, until: int, reps: int = SHADOWS, seed: int = SEED)
     population); and in every era, how the clades of its first living fare by its end (how many persist, the
     largest's share, how long they live) and their evolutionary activity: a clade is significantly active where
     its summed size beats 99% of the shadow's clades of that era (Bedau, Snyder and Packard 1998), and the share
-    of all activity those clades hold is compared with the shadow's.
+    of all activity those clades hold is compared with the shadow's. `shadow` names the shadow (SHADOW_KINDS):
+    the luck of round 3's readings, or the shuffled shadow that keeps each phase's copies per parent; `eras`, the
+    iterations the eras end at (the kept worlds when not given).
     """
-    eras = sorted(e for e in b.snap if 0 < e <= until)
+    eras = sorted(e for e in (b.snap if eras is None else eras) if 0 < e <= until)
     started = time.time()
     real = trace_back(b, None)
-    sh = trace_back(b, np.arange(reps), seed)
+    sh = trace_back(b, np.arange(reps), seed, shadow=shadow)
     n = real["final"]
     iterations = (b.last + 1) // 2
 
@@ -1046,7 +1108,7 @@ def shadow_readings(b: Built, until: int, reps: int = SHADOWS, seed: int = SEED)
     bounds = [0] + eras
     for a, h in zip(bounds[:-1], bounds[1:]):
         rc = era_clades(b, a, h, None)
-        sc = era_clades(b, a, h, np.arange(reps), seed)
+        sc = era_clades(b, a, h, np.arange(reps), seed, shadow=shadow)
         line = np.quantile(sc["activity"].ravel(), 0.99)
         ra = rc["activity"][0]
         total = ra.sum()
@@ -1068,7 +1130,7 @@ def shadow_readings(b: Built, until: int, reps: int = SHADOWS, seed: int = SEED)
         zs = [c[key]["z"] for c in clades if c[key]["z"] is not None]
         return float(np.mean(zs)) if zs else None
 
-    return {"replicates": reps, "seed": seed, "coalescence": coalescence, "ancestors": lags,
+    return {"replicates": reps, "seed": seed, "kind": shadow, "coalescence": coalescence, "ancestors": lags,
             "effective_population": {"real": real_ne, "shadow": float(np.nanmedian(shadow_ne))
                                      if np.isfinite(shadow_ne).any() else None},
             "eras": clades,
