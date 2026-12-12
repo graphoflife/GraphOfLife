@@ -1,0 +1,801 @@
+{
+ "longest_ended": 7483,
+ "ended_by_length": {
+  "2": 2784,
+  "3": 1332,
+  "4": 829,
+  "5": 511,
+  "6": 411,
+  "7": 287,
+  "8": 203,
+  "9": 181,
+  "10": 132,
+  "11": 113,
+  "12": 114,
+  "13": 85,
+  "14": 67,
+  "15": 64,
+  "16": 52,
+  "17": 44,
+  "18": 46,
+  "19": 42,
+  "20": 34,
+  "21": 25,
+  "22": 31,
+  "23": 22,
+  "24": 21,
+  "25": 23,
+  "26": 23,
+  "27": 30,
+  "28": 19,
+  "29": 16,
+  "30": 20,
+  "31": 13,
+  "32": 14,
+  "33": 13,
+  "34": 14,
+  "35": 17,
+  "36": 20,
+  "37": 9,
+  "38": 10,
+  "39": 10,
+  "40": 4,
+  "41": 11,
+  "42": 7,
+  "43": 13,
+  "44": 12,
+  "45": 6,
+  "46": 8,
+  "47": 5,
+  "48": 3,
+  "49": 3,
+  "50": 2,
+  "51": 5,
+  "52": 1,
+  "53": 7,
+  "54": 5,
+  "55": 5,
+  "56": 6,
+  "57": 3,
+  "58": 9,
+  "59": 2,
+  "60": 6,
+  "61": 2,
+  "63": 2,
+  "64": 9,
+  "65": 4,
+  "66": 3,
+  "67": 4,
+  "68": 2,
+  "69": 2,
+  "70": 4,
+  "71": 3,
+  "72": 6,
+  "73": 5,
+  "74": 5,
+  "75": 1,
+  "76": 2,
+  "77": 4,
+  "78": 6,
+  "79": 2,
+  "80": 1,
+  "81": 2,
+  "82": 2,
+  "83": 3,
+  "84": 2,
+  "85": 4,
+  "86": 2,
+  "88": 3,
+  "89": 1,
+  "90": 1,
+  "91": 2,
+  "93": 3,
+  "95": 1,
+  "96": 1,
+  "97": 1,
+  "98": 4,
+  "101": 1,
+  "102": 2,
+  "104": 3,
+  "105": 1,
+  "106": 3,
+  "108": 1,
+  "109": 2,
+  "110": 2,
+  "114": 2,
+  "115": 3,
+  "116": 2,
+  "120": 1,
+  "124": 2,
+  "125": 1,
+  "126": 1,
+  "127": 1,
+  "128": 1,
+  "134": 1,
+  "136": 3,
+  "137": 1,
+  "138": 1,
+  "142": 1,
+  "148": 1,
+  "150": 1,
+  "151": 2,
+  "152": 1,
+  "153": 1,
+  "158": 1,
+  "161": 1,
+  "165": 2,
+  "169": 2,
+  "170": 1,
+  "173": 1,
+  "174": 1,
+  "177": 2,
+  "179": 1,
+  "197": 1,
+  "201": 1,
+  "205": 1,
+  "209": 1,
+  "210": 1,
+  "215": 1,
+  "223": 2,
+  "224": 1,
+  "226": 1,
+  "227": 1,
+  "232": 1,
+  "239": 1,
+  "255": 1,
+  "260": 1,
+  "267": 1,
+  "270": 1,
+  "272": 1,
+  "279": 1,
+  "287": 1,
+  "296": 1,
+  "306": 1,
+  "319": 1,
+  "332": 1,
+  "343": 1,
+  "358": 1,
+  "382": 1,
+  "383": 1,
+  "391": 1,
+  "405": 1,
+  "409": 1,
+  "420": 1,
+  "421": 1,
+  "431": 1,
+  "442": 1,
+  "454": 1,
+  "456": 1,
+  "491": 1,
+  "508": 1,
+  "517": 1,
+  "521": 1,
+  "554": 1,
+  "560": 1,
+  "570": 1,
+  "627": 1,
+  "683": 1,
+  "728": 1,
+  "769": 1,
+  "787": 1,
+  "820": 2,
+  "823": 1,
+  "833": 1,
+  "1037": 1,
+  "1053": 1,
+  "1197": 1,
+  "1310": 1,
+  "1456": 1,
+  "1529": 1,
+  "1591": 1,
+  "2241": 1,
+  "2535": 1,
+  "3231": 1,
+  "3428": 1,
+  "5731": 1,
+  "5849": 1,
+  "7483": 1
+ },
+ "frozen": [
+  {
+   "run": "B1-10000-01519c-s5603",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 5000,
+   "open_spell": {
+    "from": 4918,
+    "length": 82,
+    "ended": false,
+    "moved": 7440
+   },
+   "longest_ended": 1591
+  },
+  {
+   "run": "B1-10000-01519c-s5701-on6669d4",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 5000,
+   "open_spell": {
+    "from": 3974,
+    "length": 1526,
+    "ended": false,
+    "moved": 264448
+   },
+   "longest_ended": 728
+  },
+  {
+   "run": "B1-10000-20c7c7-s8040",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 1000,
+   "open_spell": {
+    "from": 717,
+    "length": 283,
+    "ended": false,
+    "moved": 34864
+   },
+   "longest_ended": 74
+  },
+  {
+   "run": "B1-10000-41301c-s8003",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 1000,
+   "open_spell": {
+    "from": 189,
+    "length": 811,
+    "ended": false,
+    "moved": 531486
+   },
+   "longest_ended": 38
+  },
+  {
+   "run": "B1-10000-4abb64-s8009",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 1000,
+   "open_spell": {
+    "from": 69,
+    "length": 931,
+    "ended": false,
+    "moved": 259507
+   },
+   "longest_ended": 0
+  },
+  {
+   "run": "B1-10000-4edeed-s8041",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 1000,
+   "open_spell": {
+    "from": 902,
+    "length": 98,
+    "ended": false,
+    "moved": 41121
+   },
+   "longest_ended": 405
+  },
+  {
+   "run": "B1-10000-5311dd-s8007",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 1000,
+   "open_spell": {
+    "from": 981,
+    "length": 19,
+    "ended": false,
+    "moved": 2896
+   },
+   "longest_ended": 116
+  },
+  {
+   "run": "B1-10000-6725ac-s8022",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 1000,
+   "open_spell": {
+    "from": 688,
+    "length": 312,
+    "ended": false,
+    "moved": 176860
+   },
+   "longest_ended": 85
+  },
+  {
+   "run": "B1-10000-763ef9-s8032",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 1000,
+   "open_spell": {
+    "from": 952,
+    "length": 48,
+    "ended": false,
+    "moved": 13287
+   },
+   "longest_ended": 84
+  },
+  {
+   "run": "B1-10000-a8525d-s002",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 3000,
+   "open_spell": {
+    "from": 96,
+    "length": 2904,
+    "ended": false,
+    "moved": 409566
+   },
+   "longest_ended": 0
+  },
+  {
+   "run": "B1-10000-a8525d-s003",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 3000,
+   "open_spell": {
+    "from": 147,
+    "length": 2853,
+    "ended": false,
+    "moved": 619631
+   },
+   "longest_ended": 0
+  },
+  {
+   "run": "B1-10000-a8525d-s004",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 3000,
+   "open_spell": {
+    "from": 79,
+    "length": 2921,
+    "ended": false,
+    "moved": 59485
+   },
+   "longest_ended": 0
+  },
+  {
+   "run": "B1-10000-a8525d-s005",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 3000,
+   "open_spell": {
+    "from": 86,
+    "length": 2914,
+    "ended": false,
+    "moved": 845609
+   },
+   "longest_ended": 0
+  },
+  {
+   "run": "B1-10000-a8525d-s008",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 3000,
+   "open_spell": {
+    "from": 348,
+    "length": 2652,
+    "ended": false,
+    "moved": 1482603
+   },
+   "longest_ended": 0
+  },
+  {
+   "run": "B1-10000-a8525d-s009",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 3000,
+   "open_spell": {
+    "from": 76,
+    "length": 2924,
+    "ended": false,
+    "moved": 830604
+   },
+   "longest_ended": 0
+  },
+  {
+   "run": "B1-10000-a8525d-s010",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 3000,
+   "open_spell": {
+    "from": 696,
+    "length": 2304,
+    "ended": false,
+    "moved": 1135741
+   },
+   "longest_ended": 0
+  },
+  {
+   "run": "B1-10000-a8525d-s011",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 3000,
+   "open_spell": {
+    "from": 91,
+    "length": 2909,
+    "ended": false,
+    "moved": 271790
+   },
+   "longest_ended": 0
+  },
+  {
+   "run": "B1-10000-a8525d-s013",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 3000,
+   "open_spell": {
+    "from": 323,
+    "length": 2677,
+    "ended": false,
+    "moved": 283819
+   },
+   "longest_ended": 0
+  },
+  {
+   "run": "B1-10000-a8525d-s014",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 3000,
+   "open_spell": {
+    "from": 361,
+    "length": 2639,
+    "ended": false,
+    "moved": 2813179
+   },
+   "longest_ended": 0
+  },
+  {
+   "run": "B1-10000-a8525d-s018",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 3000,
+   "open_spell": {
+    "from": 1364,
+    "length": 1636,
+    "ended": false,
+    "moved": 148014
+   },
+   "longest_ended": 1037
+  },
+  {
+   "run": "B1-10000-a8525d-s019",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 3000,
+   "open_spell": {
+    "from": 1961,
+    "length": 1039,
+    "ended": false,
+    "moved": 1023415
+   },
+   "longest_ended": 224
+  },
+  {
+   "run": "B1-10000-a8525d-s020",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 3000,
+   "open_spell": {
+    "from": 2025,
+    "length": 975,
+    "ended": false,
+    "moved": 761
+   },
+   "longest_ended": 91
+  },
+  {
+   "run": "B1-10000-a8525d-s023",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 3000,
+   "open_spell": {
+    "from": 440,
+    "length": 2560,
+    "ended": false,
+    "moved": 695823
+   },
+   "longest_ended": 0
+  },
+  {
+   "run": "B1-10000-a8525d-s024",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 3000,
+   "open_spell": {
+    "from": 194,
+    "length": 2806,
+    "ended": false,
+    "moved": 692883
+   },
+   "longest_ended": 0
+  },
+  {
+   "run": "B1-10000-a8525d-s026",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 3000,
+   "open_spell": {
+    "from": 78,
+    "length": 2922,
+    "ended": false,
+    "moved": 599914
+   },
+   "longest_ended": 0
+  },
+  {
+   "run": "B1-10000-a8525d-s028",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 3000,
+   "open_spell": {
+    "from": 59,
+    "length": 2941,
+    "ended": false,
+    "moved": 452917
+   },
+   "longest_ended": 0
+  },
+  {
+   "run": "B1-10000-c4b15a-s8033",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 1000,
+   "open_spell": {
+    "from": 987,
+    "length": 13,
+    "ended": false,
+    "moved": 8554
+   },
+   "longest_ended": 57
+  },
+  {
+   "run": "B1-10000-fa5dc4-s8035",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 1000,
+   "open_spell": {
+    "from": 956,
+    "length": 44,
+    "ended": false,
+    "moved": 6
+   },
+   "longest_ended": 16
+  },
+  {
+   "run": "B1-20000-63be3b-s1003",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 1865,
+   "open_spell": {
+    "from": 1809,
+    "length": 56,
+    "ended": false,
+    "moved": 52
+   },
+   "longest_ended": 79
+  },
+  {
+   "run": "B1-30000-2828dc-s3026",
+   "contest": "largest",
+   "network": "free",
+   "revolts": false,
+   "wealth_guard": "off",
+   "played": 3000,
+   "open_spell": {
+    "from": 2981,
+    "length": 19,
+    "ended": false,
+    "moved": 114
+   },
+   "longest_ended": 77
+  },
+  {
+   "run": "B1-40000-3f4b02-s6303-on210139",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 10000,
+   "open_spell": {
+    "from": 29472,
+    "length": 528,
+    "ended": false,
+    "moved": 169621
+   },
+   "longest_ended": 5731
+  },
+  {
+   "run": "B1-40000-8020c3-s6301-on210139",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 10000,
+   "open_spell": {
+    "from": 24814,
+    "length": 5186,
+    "ended": false,
+    "moved": 1835042
+   },
+   "longest_ended": 420
+  },
+  {
+   "run": "B1-40000-b7eb00-s5001-on45a3d3",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 2500,
+   "open_spell": {
+    "from": 22064,
+    "length": 436,
+    "ended": false,
+    "moved": 111479
+   },
+   "longest_ended": 169
+  },
+  {
+   "run": "B1-40000-b7eb00-s5301-one41f90",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 5000,
+   "open_spell": {
+    "from": 25503,
+    "length": 1997,
+    "ended": false,
+    "moved": 690969
+   },
+   "longest_ended": 2535
+  },
+  {
+   "run": "B1-40000-b7eb00-s5302-one41f90",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 5000,
+   "open_spell": {
+    "from": 24977,
+    "length": 2523,
+    "ended": false,
+    "moved": 257160
+   },
+   "longest_ended": 521
+  },
+  {
+   "run": "B1-40000-c8c9f2-s6302-on210139",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 10000,
+   "open_spell": {
+    "from": 26436,
+    "length": 3564,
+    "ended": false,
+    "moved": 283858
+   },
+   "longest_ended": 554
+  },
+  {
+   "run": "B1-40000-eee3e3-s6303-on210139",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "heads",
+   "played": 1500,
+   "open_spell": {
+    "from": 21349,
+    "length": 151,
+    "ended": false,
+    "moved": 47907
+   },
+   "longest_ended": 83
+  },
+  {
+   "run": "B1-40000-eee3e3-s7101-on192fc3",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "heads",
+   "played": 7500,
+   "open_spell": {
+    "from": 28773,
+    "length": 1227,
+    "ended": false,
+    "moved": 124303
+   },
+   "longest_ended": 3428
+  },
+  {
+   "run": "B1-40000-eee3e3-s7301-on1e1856",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "heads",
+   "played": 7500,
+   "open_spell": {
+    "from": 37276,
+    "length": 224,
+    "ended": false,
+    "moved": 83764
+   },
+   "longest_ended": 5849
+  },
+  {
+   "run": "B2-10000-3ec24f-s003",
+   "contest": "largest",
+   "network": "free",
+   "revolts": true,
+   "wealth_guard": "off",
+   "played": 1000,
+   "open_spell": {
+    "from": 983,
+    "length": 17,
+    "ended": false,
+    "moved": 3318
+   },
+   "longest_ended": 23
+  }
+ ]
+}

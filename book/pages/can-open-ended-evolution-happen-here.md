@@ -111,12 +111,16 @@ in every recorded world where it applies (`research/standing/standing.py`).
 | [a line its brain does not help changes at the rate of mutation](#a-line-its-brain-does-not-help-changes-at-the-rate-of-mutation) | yes | 1, where lasting does not depend on the brain | lines at 0.96 of chance in the [median](statistics.md#many-worlds-at-once-the-median-bands-the-settled-life-and-the-spread "The middle value: half of the numbers lie below it and half above.") of 404 worlds | lines at chance under both contests: holds (404 worlds) | lasting that does not depend on the brain |
 | [a brain is a fixed function of a fixed size](#a-brain-is-a-fixed-function-of-a-fixed-size) | yes | 3, for one agent: its behaviour is bounded | why growth would have to be growth of groups | not needed | brains of fixed size, memory only in messages |
 | [on a fixed network, under the largest stake, wealth decides](#on-a-fixed-network-under-the-largest-stake-wealth-decides) | yes | 1 and 2 once a world of turtles or a kingdom that stays home is reached | the world of turtles of round 4; kingdoms, rare and followed by death | kingdoms end in death: holds (681 worlds) | a fixed network, no coalitions |
-| a frozen population is for good | **not yet** | 1: with no births and no deaths nothing is selected | 61 of 630 living worlds ended so, all under the largest stake | frozen only under the largest stake (judged on new worlds) | to be found: which rules make it a state a world cannot leave |
+| a frozen population is for good | **no**: the recorded worlds refute it | | still spells, with no birth and no death while tokens move, that ended after up to 7,483 iterations: 66 spells of 200 iterations or more ended, nearly all in the worlds of equals of 40,000 tokens under the largest stake (`research/critical/frozen_spells.py`) | | |
 
-The last row is the next rung to work on. If births and deaths, once
-stopped, can never start again under some rules, those rules have an end
-state of evolution that no brain can leave. That is a theorem about
-absorbing states, the kind physics studies at a critical point
+The last row was the next rung to work on, and the recorded worlds answered
+it the same day. If births and deaths, once stopped, could never start again,
+a world would have an end state of evolution that no brain can leave. They do
+start again: a population can stand still for thousands of iterations while
+tokens move, and then a burst of births comes. So the still state is not an
+end state; at most it is a long wait. Long quiet stretches broken by bursts are
+what the Bak–Sneppen model calls punctuated equilibrium. Whether their lengths
+have no scale within one world is a question for the fourth goal
 ([A critical state as a goal](physical-inspiration.md#a-critical-state-as-a-goal-12-december-2026)).
 
 ## What can be proven now
@@ -471,7 +475,8 @@ world in `research/atlas/linecard.py`.
 - **12 December 2026.** The page now serves the first goal of the plan of
   12 December. A table of the rungs added: what each rules out, what it
   explains, which standing claim checks it, and what a mechanism would have
-  to break. A new [candidate](one-iteration.md#phase-1-reproduction "An agent itself and each of its neighbours, the ones its brain looks at when it decides.") rung: a frozen population.
+  to break. A new [candidate](one-iteration.md#phase-1-reproduction "An agent itself and each of its neighbours, the ones its brain looks at when it decides.") rung, a frozen population, refuted the same day by the
+  recorded worlds: still spells of up to 7,483 iterations ended.
 
 ## References
 

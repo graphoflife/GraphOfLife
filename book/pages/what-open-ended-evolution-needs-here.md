@@ -53,7 +53,7 @@ The list joins three sources:
 | **heredity**: a line keeps what it has long enough to be selected | Taylor's "robust reproduction"; the September blocker "heredity" | lasting lines exist in every recorded world with [frames](runs-and-records.md#what-a-run-records "A whole world as a run records it after one phase: every agent, its tokens and connections."), and a [mutation](rules-in-detail.md#how-a-brain-changes "A random change to a brain, made with a set probability when it is copied, and in B1 also after every game: a changed brain is a new genotype.") is often nearly a new brain ([What the recorded worlds show](what-the-recorded-worlds-show.md)) | partly met |
 | **selection sees differences**: what a brain does changes how its line fares | the rungs "under the lottery a stake is a fair bet" and "a line its brain does not help changes at the rate of mutation" | lasting lines change no faster than chance under both contests (a standing claim, 404 worlds); early gains are there in [B2](b1-and-b2.md "The second baseline: B1 with the rules that keep its network from breaking and its agents from staking or breeding themselves to death.") (19 worlds) | missing |
 | **something left to gain**: no way of playing that nothing beats; a target that moves with the others | Taylor's "drive for continued evolution"; the Blotto game's mixed best play | a better reply gains a little at every [era](measuring-evolution.md#eras-contests-and-invasions-does-a-world-keep-getting-better "Brains of a world at two moments, its eras, played against each other: do the later ones win?") (Experiment 28); later brains still gain slowly in B2 to 20,000 [iterations](one-iteration.md "One step of a world's time: a phase of reproduction, then a phase of the game.") (Experiment 83); Experiment 88 asks whether rules beat each other in a circle | not known |
-| **no end state**: a world does not fall into a state it cannot leave | Bedau's classes; the absorbing states of physics (Goal 4) | worlds that stop, turn to dust, turtle, or freeze their population (61 of 630 living worlds, all under the largest stake); kingdoms followed by death (57% against 18%, 681 worlds) | often missing |
+| **no end state**: a world does not fall into a state it cannot leave | Bedau's classes; the absorbing states of physics (Goal 4) | worlds that stop, turn to dust, turtle, or freeze their population (61 of 630 living worlds, all under the largest stake); kingdoms followed by death (57% against 18%, 681 worlds) | often missing (a still population is not one: it starts again) |
 | **room to grow**: what can exist is not fixed in advance | Taylor's "unlimited diversity", Soros and Stanley's unbounded phenotypes; the September blocker "the space cannot expand" | a brain is a fixed function of fixed size (proven rung); groups could grow, but the [game](one-iteration.md#phase-2-the-game "The second phase of an iteration: every agent stakes all its tokens on its own node and its neighbours', and every node goes to someone.") does not reward a body of several agents | missing for brains, open for groups |
 | **a positive sum, and places that differ**: working together makes more than its parts; not every place is alike | the September blocker "nothing is positive-sum"; Soros and Stanley's "new ways to meet the criterion" | no rule makes a surplus; a source and a sink turned worlds to dust (Experiment 82); islands and family pools gave one family the world (Experiments 78 and 80) | missing |
 | **a hard but possible criterion for life** | Soros and Stanley's minimal criterion | births need [tokens](the-world.md#agents-and-tokens "The one thing of value in a world: every agent holds a whole number of them, and their total never changes.") a parent can spare; how hard that is was never read as a question of its own | not known |
@@ -108,11 +108,15 @@ The questions are ranked by:
 
 The ranking of 12 December 2026:
 
-1. **Is a frozen population absorbing?** In 61 living worlds, births and
-   deaths had stopped by the end while tokens still moved. If no world ever
-   leaves that state, it is an end state of evolution, and a rung for Goal 1:
-   which rules make it absorbing. This is read from the recorded worlds and
-   proven where it can be. *Goal 1, no end state; reading only.*
+1. **Is a frozen population absorbing?** *Answered the same day: no.* In
+   61 living worlds, births and deaths had stopped by the end while tokens
+   still moved. Read over every recorded world
+   (`research/critical/frozen_spells.py`), still spells of up to 7,483
+   iterations ended in a burst of births: 66 spells of 200 or more ended,
+   nearly all in the worlds of equals of 40,000 tokens. A still population is a
+   long wait, not an end state. It leaves a question for Goal 4: within one
+   world, do the quiet stretches have no scale, as in punctuated equilibrium?
+   That is now part of question 6 below.
 2. **Can evolution keep a good rule?** A strong rule written into brains,
    left to evolve. If its lines do not beat chance, the lines reading cannot
    see selection, or selection cannot see a good rule; either answer changes
@@ -127,7 +131,8 @@ The ranking of 12 December 2026:
 5. **The literature's measures for every world:** MODES's change, novelty,
    ecology and complexity, and Bedau's activity against a neutral shadow.
    *Goal 3; reading only.*
-6. **Avalanches on the ladder of world sizes** (Experiment 8), with their
+6. **Avalanches on the ladder of world sizes** (Experiment 8), and the
+   lengths of quiet stretches within single worlds of equals, each with its
    nulls. *Goal 4; reading only.*
 7. **Twin worlds a token apart**
    ([How far does a difference travel?](how-far-does-a-difference-travel.md)).
@@ -152,7 +157,8 @@ Worlds needed: `python3 research/method/power.py`.
 ## How our view changed
 
 - **12 December 2026.** Written, with the plan of the same day. The
-  frozen populations were found while it was written.
+  frozen populations were found while it was written, and the first question
+  of the queue answered: they are not for good.
 
 ## References
 
