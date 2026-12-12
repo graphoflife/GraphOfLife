@@ -1321,6 +1321,22 @@
       "status": "ready",
       "added": "2026-12-12",
       "summary": "A new setting, off by default: every genotype carries a lock and a key, points on a circle, and a stake counts on another's node only where the key opens the lock; every key opens half of all locks, so whatever lock is common becomes a target (the matching-allele rule of host and parasite models). Experiment 87, planned on 12 December 2026: B2 at 10,000 tokens for 5,000 iterations, with and without locks, under the largest stake and under the lottery, four seeds each. The thesis: with locks, under the largest stake, the lines that last change faster than chance; under the lottery, locks change little."
+    },
+    {
+      "id": "the-best-rules-two-at-a-time",
+      "title": "The best rules two at a time",
+      "file": "pages/the-best-rules-two-at-a-time.md",
+      "topics": [
+        "strategies",
+        "evolution"
+      ],
+      "kind": "experiment",
+      "experiments": [
+        "E88"
+      ],
+      "status": "ready",
+      "added": "2026-12-12",
+      "summary": "Experiment 88, planned on 12 December 2026: the eight rules written by hand that did best when a hundred or two hundred shared a world (Experiments 84 and 85) meet two at a time. A world is filled with one rule, left to settle, and a twentieth of it is given another; all 56 ordered pairs, in two worlds of round 3. The thesis: invasion runs one way, with no three rules in a circle and one rule invaded by none."
     }
   ],
   "parts": [

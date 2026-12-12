@@ -1,0 +1,223 @@
+{
+ "id": "E88",
+ "title": "The best rules two at a time: does invasion run one way, or in a circle?",
+ "thesis": {
+  "claim": "Among the eight rules that did best in Experiments 84 and 85, invasion runs one way: no three of them invade each other in a circle, and one of them is invaded by none of the other seven.",
+  "why": "If the game has a way of playing that nothing beats, evolution can find it and stop there; if every way of playing is beaten by another, the target keeps moving, which is what an arms race needs (Designing for open-ended evolution). The proof page says what to expect under the largest stake: wealth decides, and a rule's success comes from how many tokens it gathers, which is one number, so the rules should fall into one order. In Experiments 84 and 85 one rule, which breeds with half when it holds more than its neighbours' median and spreads its stakes, held the most in 9 of 48 deals; spread stakes won the most. Against this: the eight differ in six parts at once (breeding, links of a newborn, stakes, gifts, cuts and revolts), and a world filled with one rule takes that rule's shape (its links, its sizes), so a rule may do well against one resident and badly against another: the shape a rule makes may be what another rule needs. A patch of a twentieth may also lose to the resident whoever it is, since the resident holds the rest of the world.",
+  "confirm": "Two of Experiment 84's twelve worlds, drawn by lot, at the world kept at iteration 3,000 (research/strategies/e88_pick.py). For every ordered pair of the eight rules: the world filled with the first (the resident), left 100 iterations to settle, then a twentieth of its agents, the nearest round an agent drawn with place 1, given the second (the invader); then 300 iterations. The invader invades the resident if its share of the world's agents at the end, the mean of the two worlds, is larger than its share when it was planted, the mean of the two worlds (a world that died, or an invader that died out, counts as nought). The thesis holds if no three rules A, B, C have A invading B, B invading C and C invading A, and at least one rule is invaded by none of the other seven.",
+  "refute": "Three rules invade each other in a circle, or every rule is invaded by at least one other. Reported beside it, with no line drawn: the table of invader shares at the end for all 56 pairs in each world; how many pairs invade each other both ways (they can live side by side) and how many neither way (whoever is there first stays); whether the two worlds agree pair by pair; whether a rule's place in Experiments 84 and 85 predicts how many rules it invades and how many invade it; which parts of a rule go with invading and with resisting; and how often the world itself died."
+ },
+ "trials": {
+  "kind": "invasion",
+  "T": 300,
+  "workers": 1,
+  "sets": [
+   {
+    "name": "resident 1: g:half-above-median/poorer/spread/none/richer/never",
+    "grid": {
+     "run": [
+      "B1-30000-b1209a-s3019",
+      "B1-30000-b5a76a-s3051"
+     ],
+     "era": 3000,
+     "background": "g:half-above-median/poorer/spread/none/richer/never",
+     "settle": 100,
+     "strategy": [
+      "g:half-above-median/all/spread/kin/strangers/never",
+      "g:never/kin/spread/none/none/never",
+      "g:half-above-median/poorer/spread/none/none/never",
+      "g:half-above-median/kin/weakest/poorer/none/always",
+      "g:least/kin/spread/poorer/strangers/never",
+      "g:half-above-median/poorer/home/none/richer/always",
+      "g:least/parent/spread/kin/none/never"
+     ],
+     "size": 0.05,
+     "place": "1"
+    }
+   },
+   {
+    "name": "resident 2: g:half-above-median/all/spread/kin/strangers/never",
+    "grid": {
+     "run": [
+      "B1-30000-b1209a-s3019",
+      "B1-30000-b5a76a-s3051"
+     ],
+     "era": 3000,
+     "background": "g:half-above-median/all/spread/kin/strangers/never",
+     "settle": 100,
+     "strategy": [
+      "g:half-above-median/poorer/spread/none/richer/never",
+      "g:never/kin/spread/none/none/never",
+      "g:half-above-median/poorer/spread/none/none/never",
+      "g:half-above-median/kin/weakest/poorer/none/always",
+      "g:least/kin/spread/poorer/strangers/never",
+      "g:half-above-median/poorer/home/none/richer/always",
+      "g:least/parent/spread/kin/none/never"
+     ],
+     "size": 0.05,
+     "place": "1"
+    }
+   },
+   {
+    "name": "resident 3: g:never/kin/spread/none/none/never",
+    "grid": {
+     "run": [
+      "B1-30000-b1209a-s3019",
+      "B1-30000-b5a76a-s3051"
+     ],
+     "era": 3000,
+     "background": "g:never/kin/spread/none/none/never",
+     "settle": 100,
+     "strategy": [
+      "g:half-above-median/poorer/spread/none/richer/never",
+      "g:half-above-median/all/spread/kin/strangers/never",
+      "g:half-above-median/poorer/spread/none/none/never",
+      "g:half-above-median/kin/weakest/poorer/none/always",
+      "g:least/kin/spread/poorer/strangers/never",
+      "g:half-above-median/poorer/home/none/richer/always",
+      "g:least/parent/spread/kin/none/never"
+     ],
+     "size": 0.05,
+     "place": "1"
+    }
+   },
+   {
+    "name": "resident 4: g:half-above-median/poorer/spread/none/none/never",
+    "grid": {
+     "run": [
+      "B1-30000-b1209a-s3019",
+      "B1-30000-b5a76a-s3051"
+     ],
+     "era": 3000,
+     "background": "g:half-above-median/poorer/spread/none/none/never",
+     "settle": 100,
+     "strategy": [
+      "g:half-above-median/poorer/spread/none/richer/never",
+      "g:half-above-median/all/spread/kin/strangers/never",
+      "g:never/kin/spread/none/none/never",
+      "g:half-above-median/kin/weakest/poorer/none/always",
+      "g:least/kin/spread/poorer/strangers/never",
+      "g:half-above-median/poorer/home/none/richer/always",
+      "g:least/parent/spread/kin/none/never"
+     ],
+     "size": 0.05,
+     "place": "1"
+    }
+   },
+   {
+    "name": "resident 5: g:half-above-median/kin/weakest/poorer/none/always",
+    "grid": {
+     "run": [
+      "B1-30000-b1209a-s3019",
+      "B1-30000-b5a76a-s3051"
+     ],
+     "era": 3000,
+     "background": "g:half-above-median/kin/weakest/poorer/none/always",
+     "settle": 100,
+     "strategy": [
+      "g:half-above-median/poorer/spread/none/richer/never",
+      "g:half-above-median/all/spread/kin/strangers/never",
+      "g:never/kin/spread/none/none/never",
+      "g:half-above-median/poorer/spread/none/none/never",
+      "g:least/kin/spread/poorer/strangers/never",
+      "g:half-above-median/poorer/home/none/richer/always",
+      "g:least/parent/spread/kin/none/never"
+     ],
+     "size": 0.05,
+     "place": "1"
+    }
+   },
+   {
+    "name": "resident 6: g:least/kin/spread/poorer/strangers/never",
+    "grid": {
+     "run": [
+      "B1-30000-b1209a-s3019",
+      "B1-30000-b5a76a-s3051"
+     ],
+     "era": 3000,
+     "background": "g:least/kin/spread/poorer/strangers/never",
+     "settle": 100,
+     "strategy": [
+      "g:half-above-median/poorer/spread/none/richer/never",
+      "g:half-above-median/all/spread/kin/strangers/never",
+      "g:never/kin/spread/none/none/never",
+      "g:half-above-median/poorer/spread/none/none/never",
+      "g:half-above-median/kin/weakest/poorer/none/always",
+      "g:half-above-median/poorer/home/none/richer/always",
+      "g:least/parent/spread/kin/none/never"
+     ],
+     "size": 0.05,
+     "place": "1"
+    }
+   },
+   {
+    "name": "resident 7: g:half-above-median/poorer/home/none/richer/always",
+    "grid": {
+     "run": [
+      "B1-30000-b1209a-s3019",
+      "B1-30000-b5a76a-s3051"
+     ],
+     "era": 3000,
+     "background": "g:half-above-median/poorer/home/none/richer/always",
+     "settle": 100,
+     "strategy": [
+      "g:half-above-median/poorer/spread/none/richer/never",
+      "g:half-above-median/all/spread/kin/strangers/never",
+      "g:never/kin/spread/none/none/never",
+      "g:half-above-median/poorer/spread/none/none/never",
+      "g:half-above-median/kin/weakest/poorer/none/always",
+      "g:least/kin/spread/poorer/strangers/never",
+      "g:least/parent/spread/kin/none/never"
+     ],
+     "size": 0.05,
+     "place": "1"
+    }
+   },
+   {
+    "name": "resident 8: g:least/parent/spread/kin/none/never",
+    "grid": {
+     "run": [
+      "B1-30000-b1209a-s3019",
+      "B1-30000-b5a76a-s3051"
+     ],
+     "era": 3000,
+     "background": "g:least/parent/spread/kin/none/never",
+     "settle": 100,
+     "strategy": [
+      "g:half-above-median/poorer/spread/none/richer/never",
+      "g:half-above-median/all/spread/kin/strangers/never",
+      "g:never/kin/spread/none/none/never",
+      "g:half-above-median/poorer/spread/none/none/never",
+      "g:half-above-median/kin/weakest/poorer/none/always",
+      "g:least/kin/spread/poorer/strangers/never",
+      "g:half-above-median/poorer/home/none/richer/always"
+     ],
+     "size": 0.05,
+     "place": "1"
+    }
+   }
+  ]
+ },
+ "panel": [
+  {
+   "run": "B1-30000-b1209a-s3019",
+   "condition": "world 19",
+   "era": 3000
+  },
+  {
+   "run": "B1-30000-b5a76a-s3051",
+   "condition": "world 51",
+   "era": 3000
+  }
+ ],
+ "rules": [
+  "g:half-above-median/poorer/spread/none/richer/never",
+  "g:half-above-median/all/spread/kin/strangers/never",
+  "g:never/kin/spread/none/none/never",
+  "g:half-above-median/poorer/spread/none/none/never",
+  "g:half-above-median/kin/weakest/poorer/none/always",
+  "g:least/kin/spread/poorer/strangers/never",
+  "g:half-above-median/poorer/home/none/richer/always",
+  "g:least/parent/spread/kin/none/never"
+ ]
+}

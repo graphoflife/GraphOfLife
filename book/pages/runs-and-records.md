@@ -259,6 +259,7 @@ Every page with a box *The runs behind this page* reads the lab's runs.
 - [Can open-ended evolution happen here at all?](can-open-ended-evolution-happen-here.md#in-short)
 - [What the recorded worlds show](what-the-recorded-worlds-show.md#what-the-recorded-worlds-show)
 - [Designing for open-ended evolution](designing-for-open-ended-evolution.md#designing-for-open-ended-evolution)
+- [The best rules two at a time](the-best-rules-two-at-a-time.md#how-this-was-made)
 
 > [!info]- And in the Archive (5)
 > [What B1 is, and what stood in its way](what-the-baseline-world-is.md#where-the-world-stands-on-the-ladder) · [B1: brains, lineages and messages](b1-brains-lineages-and-messages.md#the-experiment) · [What the switches did in pilots (indicative)](what-the-switches-did-in-pilots.md#in-short) · [Crews, breeders and B1 raiders: Experiments 33 to 35](crews-breeders-and-b1-raiders.md#how-this-was-made) · [Cooperation, help and gliders (side study)](cooperation-help-and-gliders.md#what-was-tried-to-make-helping-pay)

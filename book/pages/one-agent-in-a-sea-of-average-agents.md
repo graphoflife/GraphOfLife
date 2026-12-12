@@ -87,7 +87,7 @@ has to be built first and what it would cost, is in the notebook's history:
 <!-- turns -->
 ---
 
-← [What a brain can compute](what-a-brain-can-compute.md) · [Strategies written by hand](../README.md#strategies-written-by-hand)
+← [What a brain can compute](what-a-brain-can-compute.md) · [Strategies written by hand](../README.md#strategies-written-by-hand) · [The best rules two at a time](the-best-rules-two-at-a-time.md) →
 
 **Also about:** [Space and dimension](../README.md#space-and-dimension).
 

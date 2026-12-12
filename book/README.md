@@ -165,6 +165,7 @@ view shows how the pages hang together.
 - [Rules that remember](pages/rules-that-remember.md)
 - [What a brain can compute](pages/what-a-brain-can-compute.md)
 - [One agent in a sea of average agents](pages/one-agent-in-a-sea-of-average-agents.md)
+- [The best rules two at a time](pages/the-best-rules-two-at-a-time.md)
 
 ### Methods and look-up
 
