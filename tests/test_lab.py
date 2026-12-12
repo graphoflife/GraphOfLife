@@ -2090,5 +2090,35 @@ def test_an_identity_experiment_reports_every_variant():
         assert all(c["frames"] == 12 and c["rows"] == 12 for c in results["comparisons"])
 
 
+def test_an_evolving_plant_follows_its_whole_line_and_leaves_the_world_as_it_was():
+    # Experiment 89's planting: the patch gets an ordinary brain of one new genotype, which copies and changes.
+    # Planted in every node, every brain alive later must be counted in its line; and following the line, and
+    # drawing the situations it is read in, must leave the world's play exactly as without them.
+    import gol_trial
+    from worlds import small
+    from GraphOfLife import new_world
+    cfg = small(mutate_on_replication=True, mutation_probability=0.5)
+    followed, plain = new_world(cfg), new_world(cfg)
+    everyone = sorted(followed.G.nodes())
+    line = gol_trial.Line(followed, everyone, {"place": 1, "situations": 20})
+    first = followed.brains[everyone[0]]
+    assert first.brain_id == plain.next_brain_id and len(line.asked) == 20
+    plain.next_brain_id += 1
+    for u in everyone:
+        plain.brains[u] = first.copy()
+    assert line.read(everyone)["agreement"] == 1.0
+    grew = False
+    for _ in range(15):
+        followed.step(record_decisions=False)
+        plain.step(record_decisions=False)
+        line.follow()
+        assert all(b.brain_id in line.ids for b in followed.brains.values())
+        assert dict(followed.tokens) == dict(plain.tokens)
+        grew = grew or len(line.ids) > 1
+    assert grew, "no brain changed in fifteen iterations"
+    reading = line.read(sorted(followed.G.nodes()))
+    assert 0.0 <= reading["agreement"] <= 1.0 and reading["genotypes"] >= 1
+
+
 if __name__ == "__main__":
     sys.exit(runner.main(globals()))

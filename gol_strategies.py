@@ -764,7 +764,8 @@ TRIAL_NEEDS = {"contest": ("run", "T", "home", "a", "b", "seed"),
                "ecology": ("run", "T", "era", "strategies", "seed"),
                "assay": ("run", "T", "era", "seed", "operator", "mutants", "controls"),
                "sequel": ("run", "T", "era", "seed")}
-TRIAL_MAY = {"contest": ("plant", "a_run", "b_run"), "invasion": ("background", "settle", "rules", "play_on"),
+TRIAL_MAY = {"contest": ("plant", "a_run", "b_run"),
+             "invasion": ("background", "settle", "rules", "play_on", "evolve", "read_every", "situations"),
              "ecology": ("rules", "play_on"),
              "assay": ("world_seed", "swap"), "sequel": ("rules", "line")}
 
@@ -846,6 +847,16 @@ def check_trial(trial: Dict[str, Any]) -> None:
             raise ValueError(f"no strategy called {trial[name]!r}: there are {', '.join(STRATEGY_IDS)}")
     if kind == "ecology":
         strategies_of(trial["strategies"])
+    if trial.get("evolve") is not None:
+        if not isinstance(trial["evolve"], bool):
+            raise ValueError(f"an invasion evolves or not (true or false), not {trial['evolve']!r}")
+        if trial["evolve"] and trial["strategy"] not in WEIGHTS and trial["strategy"] != "resident":
+            raise ValueError(f"only a brain can evolve: {trial['strategy']!r} is a rule, not weights "
+                             f"(the brains: resident, {', '.join(WEIGHTS)})")
+    for name in ("read_every", "situations"):
+        if name in trial and not (isinstance(trial[name], int) and not isinstance(trial[name], bool)
+                                  and trial[name] >= 1):
+            raise ValueError(f"an evolving invasion's {name} is a whole number from 1, not {trial[name]!r}")
     from gol_config import MECHANICS
     rules = trial.get("rules", {})
     if not isinstance(rules, dict) or set(rules) - set(MECHANICS):

@@ -121,7 +121,10 @@ The ranking of 12 December 2026:
    left to evolve. If its lines do not beat chance, the lines reading cannot
    see selection, or selection cannot see a good rule; either answer changes
    the plan. It is played in B2 worlds, which differ little, so a few worlds
-   say a lot. *Goal 1 and 3, selection sees differences; about a day of the
+   say a lot. *Planned as [Experiment 89](can-evolution-keep-a-good-rule.md)
+   on 12 December 2026: the raider's weights planted as a brain that
+   mutates, in 20 places, beside the frozen raider and a resident.* *Goal 1
+   and 3, selection sees differences; about a day of the
    [lab](runs-and-records.md#the-lab-the-engine-and-pilots "The program that runs an experiment's plan as runs, each on a frozen copy of the engine, the code that plays a world.").*
 3. **Do rules beat each other in a circle?** Experiment 88, queued. *Something
    left to gain.*

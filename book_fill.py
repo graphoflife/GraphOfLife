@@ -308,6 +308,8 @@ def trials(md: str, name: str, plan: Dict[str, Any]) -> str:
              ("eras", "eras"), ("era", "at iteration"), ("strategy", "strategies"),
              ("size", "patches of"), ("place", "places"), ("background", "in a world of"),
              ("settle", "settled for"), ("rules", "with"), ("play_on", "played on when the strategy is gone"),
+             ("evolve", "planted as a brain that is copied and changes, its whole line counted"),
+             ("read_every", "its line read every"), ("situations", "in situations numbering"),
              ("operator", "mutations of"), ("mutants", "mutants"),
              ("controls", "controls"), ("seed", "coins" if kind == "contest" else "seeds"),
              ("line", "following a line of"),
@@ -322,12 +324,12 @@ def trials(md: str, name: str, plan: Dict[str, Any]) -> str:
                 fields["home"] = homes
             if "home" in fields or set(brains) - set(fields["run"]):   # and whose brains, where not the world's own
                 fields["brains"] = brains or fields["run"]
-        said = "; ".join(word if key == "play_on" else
+        said = "; ".join(word if key in ("play_on", "evolve") else
                          f"{word} " + (", ".join(f"`{v}`" for v in fields[key]) if key in ("run", "brains")
                                        else " or ".join(f"{number(len(v))} brains" for v in fields[key]) if key == "line"
                                        else sizes(fields[key]) if key == "size"
                                        else span(fields[key]))
-                         for key, word in words if key in fields)
+                         for key, word in words if key in fields and (key != "evolve" or any(fields[key])))
         lines.append(f"- **{label}** — {number(count)} trials: {said}.")
     lines.append("")
     lines.append(made_again("play these trials", name, "Each writes its settings and engine beside its result, in "

@@ -19,7 +19,9 @@ in its archive, or a pilot of the engine's own rules in its checkpoint
              the run's rules or with some of them changed for the trial
              (`rules`); its result is the strategy's agents and tokens, and the
              world's agents, links and richest holding, after every iteration.
-             It ends when the strategy is gone, unless it says `play_on`
+             It ends when the strategy is gone, unless it says `play_on`. With
+             `evolve`, the strategy is planted as an ordinary brain that
+             copies and changes, and its whole line is counted (`Line`)
   ecology    the world of one era, every agent dealt one of many strategies
              written by hand in equal numbers (gol_strategies.deal), under
              the run's rules or with some changed (`rules`); its result is
@@ -93,6 +95,7 @@ def invasion(trial: Dict[str, Any], stop: Callable[[Any, int], bool]) -> Optiona
                 return {"series": [], "patch": 0, "died_settling": t + 1}
     patch = gol_strategies.plant(world, trial["strategy"], float(trial["size"]), int(trial["place"]))
     mark = gol_strategies.STRATEGY_IDS[trial["strategy"]]
+    line = Line(world, patch, trial) if trial.get("evolve") else None
     series: List[Dict[str, int]] = []
     for t in range(int(trial["T"]) + 1):
         if t:
@@ -104,13 +107,100 @@ def invasion(trial: Dict[str, Any], stop: Callable[[Any, int], bool]) -> Optiona
                 series.append({"t": t, "agents": 0, "links": 0, "mine": 0, "tokens": 0, "richest": 0})
                 break
         ids = list(world.G.nodes())
-        mine = [u for u in ids if world.brains[u].brain_id == mark]
-        series.append({"t": t, "agents": len(ids), "links": world.G.number_of_edges(), "mine": len(mine),
-                       "tokens": int(sum(world.tokens[u] for u in mine)),
-                       "richest": int(max(world.tokens[u] for u in ids)) if ids else 0})
+        if line is not None:
+            line.follow()
+            mine = [u for u in ids if world.brains[u].brain_id in line.ids]
+        else:
+            mine = [u for u in ids if world.brains[u].brain_id == mark]
+        row = {"t": t, "agents": len(ids), "links": world.G.number_of_edges(), "mine": len(mine),
+               "tokens": int(sum(world.tokens[u] for u in mine)),
+               "richest": int(max(world.tokens[u] for u in ids)) if ids else 0}
+        if line is not None and (t % line.every == 0 or t == int(trial["T"])):
+            row.update(line.read(mine))
+        series.append(row)
         if not ids or not (mine or trial.get("play_on")):
             break
-    return {"series": series, "patch": len(patch)}
+    out = {"series": series, "patch": len(patch)}
+    if line is not None:
+        out["situations"] = len(line.asked)
+    return out
+
+
+class Line:
+    """
+    A planted strategy that evolves (`evolve` in an invasion trial): the patch is given, in place of the
+    frozen strategy, an ordinary brain with the strategy's weights (a brain set by hand, or for `resident` the
+    resident's), one new genotype shared by the patch, which then copies and changes as every brain does. Its
+    line is every genotype descending from it, followed after each phase: a genotype made in a phase comes
+    from one alive when the phase began, so none is missed. Every `every` iterations (`read_every`, 50 when not
+    given) it reads how many genotypes the line holds, and how far they still decide as the planted brain did:
+    in `situations` situations (200 when not given) drawn from the world at planting, each genotype's
+    child share and first stake's place, as research/atlas/expressed.decisions asks them; agreement is the
+    share of situations in which a genotype decides as the planted brain, averaged over the line's agents.
+    """
+
+    def __init__(self, world: Any, patch: List[int], trial: Dict[str, Any]) -> None:
+        self.world = world
+        self.every = int(trial.get("read_every", 50))
+        planted = world.brains[patch[0]]
+        first = (planted.frozen if getattr(planted, "frozen", None) is not None else planted).copy()
+        first.brain_id, first.parent_brain_id = world.next_brain_id, -1
+        world.next_brain_id += 1
+        for u in patch:
+            world.brains[u] = first.copy()
+        self.ids = {first.brain_id}
+        self.heads = GraphOfLife.build_heads(world.cfg)
+        rng = np.random.RandomState(7000 + int(trial["place"]))
+        world_rng, world.rng = world.rng, np.random.RandomState(int(trial["place"]) + 1)
+        f = world._precompute_features()
+        holders = sorted(u for u in world.G.nodes() if world.tokens.get(u, 0) >= 1)
+        count = min(int(trial.get("situations", 200)), len(holders))
+        self.asked = []
+        for u in rng.choice(holders, size=count, replace=False):
+            u = int(u)
+            self.asked.append({"X": world._inputs(u, [u] + list(f[1][u]), f[0], f[2], f[3], f[4], f[5]),
+                               "tokens": int(world.tokens[u])})
+        world.rng = world_rng
+        self.reference = self.decisions(first)
+        phase = world.blotto_phase
+
+        def followed(*args: Any, **kwargs: Any) -> Any:
+            self.follow()
+            return phase(*args, **kwargs)
+
+        world.blotto_phase = followed
+
+    def follow(self) -> None:
+        brains = self.world.brains
+        for b in brains.values():
+            if b.brain_id not in self.ids and b.parent_brain_id in self.ids:
+                self.ids.add(b.brain_id)
+
+    def decisions(self, brain: Any) -> np.ndarray:
+        out = np.zeros((len(self.asked), 2), dtype=np.int64)
+        for j, p in enumerate(self.asked):
+            Y = brain.forward(p["X"])
+            frac = Y[self.heads["REPRO_FRACTION"], :].mean(axis=1)
+            va, vb = max(0.0, float(frac[0])), max(0.0, float(frac[1]))
+            share = va / (va + vb) if va + vb > 0 else 0.5
+            tokens = int(np.floor(share * p["tokens"]))
+            out[j] = (tokens if tokens >= self.world.cfg.min_child else 0, int(np.argmax(Y[self.heads["BLOTTO"], :])))
+        return out
+
+    def read(self, mine: List[int]) -> Dict[str, Any]:
+        held: Dict[int, int] = {}
+        one: Dict[int, Any] = {}
+        for u in mine:
+            b = self.world.brains[u]
+            held[b.brain_id] = held.get(b.brain_id, 0) + 1
+            one.setdefault(b.brain_id, b)
+        if not held:
+            return {"genotypes": 0, "agreement": None}
+        agree = {g: float((self.decisions(one[g]) == self.reference).all(axis=1).mean()) for g in held}
+        total = sum(held.values())
+        return {"genotypes": len(held), "line_genotypes": len(self.ids),
+                "agreement": sum(agree[g] * held[g] for g in held) / total,
+                "agreement_least": min(agree.values())}
 
 
 def ecology(trial: Dict[str, Any], stop: Callable[[Any, int], bool]) -> Optional[Dict[str, Any]]:

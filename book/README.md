@@ -167,6 +167,7 @@ view shows how the pages hang together.
 - [What a brain can compute](pages/what-a-brain-can-compute.md)
 - [One agent in a sea of average agents](pages/one-agent-in-a-sea-of-average-agents.md)
 - [The best rules two at a time](pages/the-best-rules-two-at-a-time.md)
+- [Can evolution keep a good rule?](pages/can-evolution-keep-a-good-rule.md)
 
 ### Methods and look-up
 

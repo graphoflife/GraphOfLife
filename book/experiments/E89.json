@@ -1,0 +1,71 @@
+{
+ "id": "E89",
+ "title": "Can evolution keep a good rule?",
+ "thesis": {
+  "claim": "Evolution keeps a good rule. The raider set by hand into the weights of a B2 brain, planted as an ordinary brain that is copied and changed like every other, takes hold about as often as the same raider frozen, and where it takes hold its line still decides mostly as the raider after 1,000 iterations.",
+  "why": "A rule that wins should be held by selection: a mutant that plays worse loses its nodes, and the lines that last are the ones that kept the rule (purifying selection). The raider is such a rule: frozen, a patch of a twentieth of a world took hold in 12 of 20 places in worlds 2 and 3 of Experiment 16 (Experiment 29), and twelve units of a brain play it (What a brain can compute). Against this: in B2 one mutation changes a third to two thirds of what a brain decides and cost a line about a third of its copies within three iterations (Are mutants as fit as their parents?), every copy may mutate, and the raider's play needs a password shared with its teammates, so a mutant that forgets it raids its own team. Where mutants are made faster than selection can remove them, a good rule melts away (the error threshold, Eigen 1971). In one planting played to try the trial (world 2, place 1), the line's agreement with the planted raider was 0.93, 0.88 and 0.85 after 10, 20 and 30 iterations.",
+  "confirm": "Worlds 2 and 3 of Experiment 16 (B2-10000-s002 and -s003) as their archives keep them at iteration 2,000, ten places each, a patch of a twentieth of the world planted three ways in each place: the raider frozen (raider-weights, as Experiment 29 planted rules); the raider as an ordinary brain of one new genotype that copies and changes (evolve); and a resident's brain planted the same way (the control). Each plays 1,000 iterations. A planting's line is every genotype descending from the planted one. A planting takes hold when, at iteration 1,000, its line (or the frozen raider) is alive and holds more agents than the patch began with and more than the evolving resident planted in the same place. Agreement: in 200 situations drawn from the world at planting, the share in which a genotype of the line decides as the planted brain (the child's tokens and the first stake's place), averaged over the line's agents. The thesis holds if the evolving raider takes hold in no fewer than three places less than the frozen raider, and in at least half of the places where it takes hold its agreement at iteration 1,000 is 0.5 or more.",
+  "refute": "It fails if the evolving raider takes hold in four or more places fewer than the frozen raider, or takes hold nowhere, or its agreement at iteration 1,000 is below 0.5 in more than half of the places where it takes hold. Reported beside it, with no line drawn: the share of the world each way holds every 50 iterations; agreement and the number of genotypes of each evolving line every 50 iterations; how agreement falls for the resident's line, which carries no rule written to win.",
+  "condition": "Heredity and selection sees differences: can selection hold a rule that wins against the mutation B2 gives every copy? (What open-ended evolution needs here.)",
+  "prediction": "From Experiment 29, the frozen raider takes hold in about 12 of 20 places (at 300 iterations). From the trial's first 30 iterations, agreement falls by about 0.05 every 10 iterations at first; unless selection stops the fall, little of the rule is left by iteration 1,000. I expect the fall to level off if selection holds anything, and the evolving raider to take hold in fewer places than the frozen one.",
+  "worlds": "Twenty places a way, paired: the three ways of a place start from the same world and the same patch. Taking hold is a yes or no in each place; in Experiment 29 replays of the same plantings lost one in four to chance, so a difference of four places in twenty is the smallest this can tell from chance.",
+  "controls": "Positive: the frozen raider in the same places, what the rule does when nothing changes it. Null: a resident's brain planted as an ordinary brain in the same places, a line with no rule written to win: how often a planted line grows by chance, and how fast its agreement with its planted brain falls by mutation alone. The trial's line counting is checked on a world planted whole, where every later brain must be in the line (tests/test_lab.py).",
+  "serves": [
+   "The proof page's candidate rung: mutation outruns selection (an error threshold) in B2",
+   "The map's question 2, can evolution keep a good rule"
+  ],
+  "decision": {
+   "holds": "Evolution can keep good play once it has it; what it lacks is a way there (a crowd, Experiment 29). Next: mechanisms that make crowds of kin (Goal 2).",
+   "fails": "In B2 mutation outruns selection for a rule that needs teammates: a candidate rung for the proof page, and the case for a mutation size that is itself inherited, which waits for the author's word.",
+   "not shown": "If the frozen raider takes hold in fewer than 8 of 20 places by iteration 1,000, the comparison is too weak: plant in more places."
+  }
+ },
+ "trials": {
+  "kind": "invasion",
+  "T": 1000,
+  "workers": 1,
+  "sets": [
+   {
+    "name": "the raider, frozen",
+    "grid": {
+     "run": [
+      "B2-10000-s002",
+      "B2-10000-s003"
+     ],
+     "era": 2000,
+     "size": 0.05,
+     "place": "1..10",
+     "strategy": "raider-weights"
+    }
+   },
+   {
+    "name": "the raider, evolving",
+    "grid": {
+     "run": [
+      "B2-10000-s002",
+      "B2-10000-s003"
+     ],
+     "era": 2000,
+     "size": 0.05,
+     "place": "1..10",
+     "strategy": "raider-weights",
+     "evolve": true
+    }
+   },
+   {
+    "name": "a resident, evolving",
+    "grid": {
+     "run": [
+      "B2-10000-s002",
+      "B2-10000-s003"
+     ],
+     "era": 2000,
+     "size": 0.05,
+     "place": "1..10",
+     "strategy": "resident",
+     "evolve": true
+    }
+   }
+  ]
+ }
+}

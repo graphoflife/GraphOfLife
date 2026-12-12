@@ -1169,6 +1169,7 @@ the rounding.
 - [What the recorded worlds show](what-the-recorded-worlds-show.md#are-changes-that-alter-behaviour-kept-or-lost-test-5)
 - [Designing for open-ended evolution](designing-for-open-ended-evolution.md#which-of-it-this-engine-lacks)
 - [Locks and keys](locks-and-keys.md#the-rule)
+- [Can evolution keep a good rule?](can-evolution-keep-a-good-rule.md#can-evolution-keep-a-good-rule)
 
 > [!info]- And in the Archive (6)
 > [B1: lives and wealth](b1-lives-and-wealth.md#effective-numbers) · [B1: brains, lineages and messages](b1-brains-lineages-and-messages.md#what-lasts-long-enough-to-be-selected) · [Building B2, and the search for a healthy, rich world](building-b2-and-the-search-for-a-healthy-rich-world.md#brains-that-see-and-worlds-that-break) · [Rounds 1 and 2 of the screen, and the criteria they were judged by](rounds-1-and-2-of-the-screen.md#how-our-view-changed) · [What the switches did in pilots (indicative)](what-the-switches-did-in-pilots.md#where-to-go-next) · [Measures, atlases and assembly (side studies)](measures-atlases-and-assembly.md#brains-as-assembled-objects)
