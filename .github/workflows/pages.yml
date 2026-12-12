@@ -50,6 +50,8 @@ jobs:
         run: python3 tests/test_lab.py
       - name: The screen's judge draws its lines where the author drew them
         run: python3 tests/test_judge.py
+      - name: The shared statistics and the standing claims answer what is known
+        run: python3 tests/test_method.py
       - name: A run's statistics, and the page's registry of them
         run: python3 tests/test_series.py
       - name: The server and the static site ship and answer alike

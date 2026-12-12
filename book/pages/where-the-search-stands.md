@@ -94,6 +94,20 @@ Three things stand out.
   line while its three worlds went three different ways, and Experiments
   79 and 80 were refuted by their lines with the direction right.
 
+> [!note] How many worlds the theses had, read on 12 December 2026
+> `research/method/power.py` measured how far worlds differ in the two
+> readings most theses use ([Statistics](statistics.md#how-many-seeds-an-experiment-needs)).
+> Against that spread, the coin theses of Experiments 48, 72, 74, 75, 76 and
+> 78 played 1 to 4 worlds, and the smallest effect they could find four times
+> in five was 0.36 to 0.72 above a half: more than a share can move. Their
+> verdicts are about the worlds they played and say nothing of other worlds of
+> that kind; "refuted" there means "not shown". Experiment 83 (19 B2 worlds)
+> could see 0.05, its B1 part (11 worlds) 0.21. Experiment 87's lines, in B2
+> worlds that differ little, can see a change of 0.06 with 4 worlds a group.
+> From now on a thesis states the worlds it needs, and readings are also
+> checked on every recorded world where they apply
+> ([standing claims](how-this-notebook-is-written.md)).
+
 ## What holds across all of it
 
 ### Every world gains early and then stops
@@ -146,7 +160,7 @@ No world has passed any part of the test of open-ended evolution
 - **A line's success is mostly its place.** The same agents played again
   with their brains swapped: the place counts for far more than the brain
   (Experiment 52, the same page).
-- **Lives are short.** In 54 of round 3's 82 living worlds the [median](statistics.md#many-worlds-at-once-the-median-bands-the-settled-life-and-the-spread "The middle value: half of the numbers lie below it and half above.")
+- **Lives are short.** In 54 of round 3's 82 living worlds the median
   agent is at most two iterations old; 14 worlds have a median age of ten
   iterations or more (`research/efficient/RESULTS.md`, card A8, read from
   the recorded ages on 3 December 2026). And an old agent is an old place,
@@ -313,7 +327,7 @@ contact, and rules made local.
   25 are needed, or worlds must be pooled
   ([Did the brains get better?](round-3-eras-against-each-other.md)).
 - **Neither rank found the worlds that gained.** Health and the evolution
-  rank are unrelated to each other (a [rank correlation](statistics.md#rank-correlation "How alike two orders are: the correlation of the ranks, 1 when the orders agree and 0 when one says nothing of the other.") of 0.02), and the
+  rank are unrelated to each other (a rank correlation of 0.02), and the
   evolution rank did not tell which worlds gained in Experiment 45
   ([Candidates](candidates-for-open-ended-evolution.md)).
 - **Long runs ended undecided.** Experiments 43, 46 and 48 took days and

@@ -154,6 +154,15 @@ def figure(md: str, name: str) -> str:
             + quote(recipe_of(md, made["title"], made["recipe"]), "[!example]- How to make this figure"))
 
 
+# A thesis's parts in the order a page shows them: the claim and its lines, then the design card added on
+# 12 December 2026 (research/plan-2026-12-12.md). A part a thesis does not have is left out.
+THESIS_PARTS = [("claim", "The claim."), ("why", "Why it would be so."),
+                ("confirm", "It holds if:"), ("refute", "It fails if:"),
+                ("condition", "The condition it decides:"), ("prediction", "The size expected:"),
+                ("worlds", "Worlds needed:"), ("controls", "Controls:"),
+                ("serves", "Standing claims it also reads:"), ("decision", "What follows:")]
+
+
 def thesis(md: str, name: str) -> str:
     """
     An experiment's thesis, word for word. A thesis written while the notebook had
@@ -179,10 +188,16 @@ def thesis(md: str, name: str) -> str:
         text = re.sub(r"\b(Chapters? )(\d+(?:(?:, | and | or )\d+)*)\b", chapters, text)
         return re.sub(r"\b(?:Meta|Part) [IVXL]+\b", lambda m: f"[{m.group(0)}]({where(m.group(0))})", text)
 
-    parts = [("claim", "The claim."), ("why", "Why it would be so."),
-             ("confirm", "It holds if:"), ("refute", "It fails if:")]
-    text = "\n\n".join(f"**{label}** {numbered(said[key]) if cited else said[key]}"
-                       for key, label in parts if said.get(key))
+    def words(value) -> str:
+        # The design card's fields may be a list (claims served) or a table (one decision an outcome).
+        if isinstance(value, dict):
+            return " ".join(f"*{k[:1].upper() + k[1:]}:* {v}" for k, v in value.items())
+        if isinstance(value, list):
+            return "; ".join(str(v) for v in value) + "."
+        return str(value)
+
+    text = "\n\n".join(f"**{label}** {numbered(words(said[key])) if cited else words(said[key])}"
+                       for key, label in THESIS_PARTS if said.get(key))
     if cited and not PAGE.get("numbered"):            # said under the first such thesis of a page
         PAGE["numbered"] = True
         text += ("\n\n*Written while the notebook still numbered its chapters: each number is a link to the "

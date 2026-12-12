@@ -1,0 +1,307 @@
+{
+ "worlds": 817,
+ "claims": [
+  {
+   "id": "lottery-lines-at-chance",
+   "words": "Under the lottery, lasting lines change no faster than chance.",
+   "source": "Goal 1, rung 'Under the lottery, staking is a fair bet' (can-open-ended-evolution-happen-here.md)",
+   "condition": "selection sees differences",
+   "kind": "not above",
+   "centre": 1.0,
+   "matters": 0.1,
+   "split": "family",
+   "readings": [
+    {
+     "n": 74,
+     "mean": 0.8674518299234677,
+     "low": 0.8231076236438618,
+     "high": 0.9117960362030736,
+     "sd": 0.19073164306300203,
+     "above": 7,
+     "below": 67,
+     "smallest_effect": 0.06211703641094805,
+     "worlds": 74,
+     "outcome": "holds",
+     "part": "B1",
+     "experiments": [
+      "E40",
+      "E41",
+      "E42",
+      "E43",
+      "E79",
+      "E82"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "largest-lines-at-chance",
+   "words": "Under the largest stake too, lasting lines change no faster than chance.",
+   "source": "the guess (can-open-ended-evolution-happen-here.md, 'The guess')",
+   "condition": "selection sees differences",
+   "kind": "not above",
+   "centre": 1.0,
+   "matters": 0.1,
+   "split": "family",
+   "readings": [
+    {
+     "n": 115,
+     "mean": 0.8752590228320708,
+     "low": 0.84626070753029,
+     "high": 0.9042573381338516,
+     "sd": 0.1554861435862308,
+     "above": 10,
+     "below": 105,
+     "smallest_effect": 0.040620625749824106,
+     "worlds": 115,
+     "outcome": "holds",
+     "part": "B1",
+     "experiments": [
+      "E12",
+      "E13",
+      "E37",
+      "E38",
+      "E40",
+      "E41",
+      "E42",
+      "E43",
+      "E46",
+      "E56",
+      "E58",
+      "E79",
+      "E82"
+     ]
+    },
+    {
+     "n": 215,
+     "mean": 0.9704348274971203,
+     "low": 0.9660509697049036,
+     "high": 0.974818685289337,
+     "sd": 0.032139986642854966,
+     "above": 23,
+     "below": 192,
+     "smallest_effect": 0.006140875594491888,
+     "worlds": 215,
+     "outcome": "holds",
+     "part": "B2",
+     "experiments": [
+      "E09",
+      "E14",
+      "E15",
+      "E16",
+      "E17",
+      "E18",
+      "E19",
+      "E20",
+      "E21",
+      "E31",
+      "E32",
+      "E36",
+      "E38"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "later-brains-stop-gaining",
+   "words": "Late in a run, later brains beat earlier ones no more often than chance.",
+   "source": "the guess; Experiment 83",
+   "condition": "something left to gain",
+   "kind": "not above",
+   "centre": 0.5,
+   "matters": 0.05,
+   "split": "family",
+   "readings": [
+    {
+     "n": 11,
+     "mean": 0.6063025033577677,
+     "low": 0.4596882996819843,
+     "high": 0.7529167070335511,
+     "sd": 0.24313215126465948,
+     "above": 5,
+     "below": 5,
+     "smallest_effect": 0.20537609289173936,
+     "worlds": 11,
+     "outcome": "not shown",
+     "part": "B1",
+     "experiments": [
+      "E37",
+      "E38",
+      "E40",
+      "E43",
+      "E58",
+      "E79"
+     ]
+    },
+    {
+     "n": 19,
+     "mean": 0.5618729902704181,
+     "low": 0.5288799621126298,
+     "high": 0.5948660184282065,
+     "sd": 0.07190663779059565,
+     "above": 14,
+     "below": 5,
+     "smallest_effect": 0.046216389993822375,
+     "worlds": 19,
+     "outcome": "fails",
+     "part": "B2",
+     "experiments": [
+      "E09",
+      "E15",
+      "E16",
+      "E17",
+      "E19",
+      "E20",
+      "E21",
+      "E31",
+      "E32",
+      "E36"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "early-brains-gain",
+   "words": "Early in a run, later brains beat earlier ones.",
+   "source": "an earlier finding (did-evolution-happen.md; Experiment 83)",
+   "condition": "heredity",
+   "kind": "above",
+   "centre": 0.5,
+   "matters": 0.05,
+   "split": "family",
+   "readings": [
+    {
+     "n": 11,
+     "mean": 0.5866458802017894,
+     "low": 0.4283349348349352,
+     "high": 0.7449568255686436,
+     "sd": 0.26252900299415405,
+     "above": 7,
+     "below": 4,
+     "smallest_effect": 0.22176080220263425,
+     "worlds": 11,
+     "outcome": "not shown",
+     "part": "B1",
+     "experiments": [
+      "E37",
+      "E38",
+      "E40",
+      "E43",
+      "E58",
+      "E79"
+     ]
+    },
+    {
+     "n": 19,
+     "mean": 0.6661692236617105,
+     "low": 0.6292966001547641,
+     "high": 0.7030418471686569,
+     "sd": 0.08036201982500094,
+     "above": 19,
+     "below": 0,
+     "smallest_effect": 0.05165089848505296,
+     "worlds": 19,
+     "outcome": "holds",
+     "part": "B2",
+     "experiments": [
+      "E09",
+      "E15",
+      "E16",
+      "E17",
+      "E19",
+      "E20",
+      "E21",
+      "E31",
+      "E32",
+      "E36"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kingdoms-end-in-death",
+   "words": "Under the largest stake, a world that reaches a kingdom dies more often than one that does not.",
+   "source": "an earlier finding (research/simple/kingdoms.py, 12 December 2026)",
+   "condition": "no end state",
+   "kind": "higher in",
+   "centre": 0.0,
+   "matters": 0.1,
+   "readings": [
+    {
+     "worlds": 681,
+     "in": {
+      "n": 86,
+      "mean": 0.5697674418604651,
+      "low": 0.4623633113546707,
+      "high": 0.6771715723662596,
+      "sd": 0.4980124655755849
+     },
+     "out": {
+      "n": 595,
+      "mean": 0.17478991596638654,
+      "low": 0.14362419176059088,
+      "high": 0.2059556401721822,
+      "sd": 0.3801068623876291
+     },
+     "difference": 0.3949775258940786,
+     "low": 0.2831430517147029,
+     "high": 0.5068120000734543,
+     "outcome": "holds",
+     "part": "all",
+     "experiments": [
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08",
+      "E09",
+      "E10",
+      "E12",
+      "E13",
+      "E14",
+      "E15",
+      "E16",
+      "E17",
+      "E18",
+      "E19",
+      "E20",
+      "E21",
+      "E31",
+      "E32",
+      "E36",
+      "E37",
+      "E38",
+      "E40",
+      "E41",
+      "E42",
+      "E43",
+      "E46",
+      "E50",
+      "E53",
+      "E56",
+      "E57",
+      "E58",
+      "E60",
+      "E61",
+      "E63",
+      "E67",
+      "E69",
+      "E70",
+      "E71",
+      "E73",
+      "E77",
+      "E79",
+      "E80",
+      "E81",
+      "E82",
+      "E86",
+      "E87"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,244 @@
+{
+ "alpha": 0.05,
+ "power": 0.8,
+ "effects": {
+  "coins": [
+   0.05,
+   0.1,
+   0.2
+  ],
+  "lines": [
+   0.05,
+   0.1,
+   0.2
+  ]
+ },
+ "spread": {
+  "coins": {
+   "B2": {
+    "sd": 0.0762516189621629,
+    "worlds": 38,
+    "free": 36,
+    "within_world": 0.016410394039765706,
+    "needed": {
+     "0.05": {
+      "one group": 19,
+      "two groups, each": 37
+     },
+     "0.1": {
+      "one group": 5,
+      "two groups, each": 10
+     },
+     "0.2": {
+      "one group": 2,
+      "two groups, each": 3
+     }
+    }
+   },
+   "B1": {
+    "sd": 0.25301652158671945,
+    "worlds": 22,
+    "free": 20,
+    "within_world": 0.07350205829834339,
+    "needed": {
+     "0.05": {
+      "one group": 201,
+      "two groups, each": 402
+     },
+     "0.1": {
+      "one group": 51,
+      "two groups, each": 101
+     },
+     "0.2": {
+      "one group": 13,
+      "two groups, each": 26
+     }
+    }
+   },
+   "worlds of equals (E50 to E77)": {
+    "sd": 0.25858152429441666,
+    "worlds": 40,
+    "free": 20,
+    "within_world": 0.13496343463509247,
+    "needed": {
+     "0.05": {
+      "one group": 210,
+      "two groups, each": 420
+     },
+     "0.1": {
+      "one group": 53,
+      "two groups, each": 105
+     },
+     "0.2": {
+      "one group": 14,
+      "two groups, each": 27
+     }
+    }
+   },
+   "family pools (E78)": {
+    "sd": 0.34815606033717067,
+    "worlds": 12,
+    "free": 8,
+    "within_world": 0.10886243508694762,
+    "needed": {
+     "0.05": {
+      "one group": 381,
+      "two groups, each": 762
+     },
+     "0.1": {
+      "one group": 96,
+      "two groups, each": 191
+     },
+     "0.2": {
+      "one group": 24,
+      "two groups, each": 48
+     }
+    }
+   }
+  },
+  "lines": {
+   "B1": {
+    "sd": 0.16970620069822898,
+    "worlds": 189,
+    "free": 188,
+    "within_world": null,
+    "needed": {
+     "0.05": {
+      "one group": 91,
+      "two groups, each": 181
+     },
+     "0.1": {
+      "one group": 23,
+      "two groups, each": 46
+     },
+     "0.2": {
+      "one group": 6,
+      "two groups, each": 12
+     }
+    }
+   },
+   "B2": {
+    "sd": 0.032139986642854966,
+    "worlds": 215,
+    "free": 214,
+    "within_world": null,
+    "needed": {
+     "0.05": {
+      "one group": 4,
+      "two groups, each": 7
+     },
+     "0.1": {
+      "one group": 1,
+      "two groups, each": 2
+     },
+     "0.2": {
+      "one group": 1,
+      "two groups, each": 1
+     }
+    }
+   }
+  }
+ },
+ "past": [
+  {
+   "experiment": "E48",
+   "reading": "coins",
+   "family": "B1",
+   "worlds": 3,
+   "arms": 1,
+   "what": "later brains against earlier, 20,000 iterations apart",
+   "sd": 0.25301652158671945,
+   "smallest_effect": 0.40925317463664596
+  },
+  {
+   "experiment": "E48",
+   "reading": "lines",
+   "family": "B1",
+   "worlds": 3,
+   "arms": 1,
+   "what": "lasting lines against chance",
+   "sd": 0.16970620069822898,
+   "smallest_effect": 0.2744990760117994
+  },
+  {
+   "experiment": "E72",
+   "reading": "coins",
+   "family": "worlds of equals (E50 to E77)",
+   "worlds": 4,
+   "arms": 1,
+   "what": "later brains against earlier",
+   "sd": 0.25858152429441666,
+   "smallest_effect": 0.3622190598701867
+  },
+  {
+   "experiment": "E74",
+   "reading": "coins",
+   "family": "worlds of equals (E50 to E77)",
+   "worlds": 3,
+   "arms": 1,
+   "what": "home advantage where a world changed",
+   "sd": 0.25858152429441666,
+   "smallest_effect": 0.4182545434433309
+  },
+  {
+   "experiment": "E75",
+   "reading": "coins",
+   "family": "worlds of equals (E50 to E77)",
+   "worlds": 1,
+   "arms": 1,
+   "what": "37,500 against 30,000",
+   "sd": 0.25858152429441666,
+   "smallest_effect": 0.7244381197403734
+  },
+  {
+   "experiment": "E76",
+   "reading": "coins",
+   "family": "worlds of equals (E50 to E77)",
+   "worlds": 2,
+   "arms": 1,
+   "what": "the gain is a way to live in a thin world",
+   "sd": 0.25858152429441666,
+   "smallest_effect": 0.5122551070184502
+  },
+  {
+   "experiment": "E78",
+   "reading": "coins",
+   "family": "family pools (E78)",
+   "worlds": 3,
+   "arms": 1,
+   "what": "20,000 against 10,000 under family pools",
+   "sd": 0.34815606033717067,
+   "smallest_effect": 0.5631409841081839
+  },
+  {
+   "experiment": "E83",
+   "reading": "coins",
+   "family": "B2",
+   "worlds": 19,
+   "arms": 1,
+   "what": "last against middle, B2 worlds",
+   "sd": 0.0762516189621629,
+   "smallest_effect": 0.04900902605844452
+  },
+  {
+   "experiment": "E83",
+   "reading": "coins",
+   "family": "B1",
+   "worlds": 11,
+   "arms": 1,
+   "what": "last against middle, B1 worlds",
+   "sd": 0.25301652158671945,
+   "smallest_effect": 0.21372549999952556
+  },
+  {
+   "experiment": "E87",
+   "reading": "lines",
+   "family": "B2",
+   "worlds": 4,
+   "arms": 2,
+   "what": "locks against no locks, under each contest",
+   "sd": 0.032139986642854966,
+   "smallest_effect": 0.06366994835470818
+  }
+ ]
+}

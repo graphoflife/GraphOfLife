@@ -452,6 +452,100 @@ world's ([Which properties have no scale?](space-at-scale.md#which-properties-ha
 
 Nothing is critical: likeness fades within one or two steps at every size.
 
+### A critical state as a goal (12 December 2026)
+
+Open-ended evolution is hard to define, and every definition the notebook
+uses has a way out (a finite world must repeat, so "without end" has to mean
+"growing with the world"). On 12 December 2026 the author proposed another
+target, taken from physics: perhaps what we are looking for is a **critical
+state that is the same at every scale**. That is a state with events of every
+size, correlations across the whole world, and a largest event that grows as
+the world grows. It is now the fourth goal of the plan
+(`research/plan-2026-12-12.md`). This section says what it would mean here and
+how it would be tested.
+
+**The idea that makes it a question for these worlds.** The tokens of a
+closed world never change in number. In physics, a pile of sand on which
+no grain is added and none falls off is called a *fixed-energy sandpile*
+(Vespignani and others 1998). Such a pile has two kinds of state:
+- **active**, where grains keep toppling;
+- **absorbing**, where nothing can move any more, and the pile stays still
+  for good.
+
+Between them lies a critical point at one particular density of sand. The
+worlds of the notebook end in states that look like these two sides:
+- **The absorbing side:** worlds that stop (one token each, no births:
+  [A world without the game](a-world-without-the-game.md)), worlds of dust
+  ([A source and a sink](a-source-and-a-sink.md)), and worlds of turtles
+  where everyone stakes at home ([Round 4](round-4-an-open-round.md)).
+- **The active side:** worlds that rush, where agents live one iteration.
+
+A critical world would sit between them, at the edge of stopping, without
+falling in. Here the density is tokens per agent, and the number of agents is
+not set by hand: it grows and shrinks with the tokens. So the density might
+**tune itself** to the edge. That would be self-organised criticality (Bak,
+Tang and Wiesenfeld 1987), and it would need no hand-set number, as the
+notebook's rules ask ([Rules without numbers](rules-without-numbers.md)).
+This is a guess by analogy, not a result: on many networks the density a
+sandpile settles at differs from the critical one (Fey, Levine and Wilson
+2010).
+
+**Why it is worth a goal.**
+- It can be measured, and it can fail.
+- Evolving systems have been shown to drift toward criticality:
+  - agents that must model a varied world (Hidalgo and others 2014);
+  - networks that rewire themselves by a local rule (Bornholdt and Rohlf 2000).
+- It has been argued that Zipf's law, a power law with exponent one, is what
+  an open-ended process leaves behind (Corominas-Murtra, Seoane and Solé
+  2018).
+
+**Why it is not the same as open-ended evolution.**
+- The Bak–Sneppen model (1993) is critical by construction and never invents
+  anything: its "species" are random numbers.
+- Power laws come from many things that are not critical: mixtures,
+  [preferential attachment](measures-of-the-archived-studies.md#preferential-attachment-and-its-kernel "The well connected gaining new connections faster than the poorly connected."), random walks, a shared slow input (Touboul and
+  Destexhe 2017; Priesemann and Shriki 2018).
+- Adami (1995) read power-law lifetimes in self-copying programs as
+  criticality, and Newman and others (1997) showed a simpler cause.
+
+So the goal asks two questions:
+1. Can a world here sit at a critical point by itself?
+2. Do the worlds that evolve best sit nearer to it?
+
+**How it would be tested.** No single power law counts. A world is called
+critical only if several signatures hold together, at several world sizes,
+each against its own null:
+
+| signature | what is measured | what rules out a false one |
+|---|---|---|
+| avalanches of every size | sizes and durations of cascades of changed agents after a quiet game, fitted as Clauset, Shalizi and Newman (2009) ask | a power law must beat a lognormal and a cut-off exponential over two decades or more |
+| the crackling-noise relation | the exponents of size, duration, and size at a given duration agree, and the average shapes of avalanches fall on one curve (Sethna and others 2001; Friedman and others 2012) | the same analysis on shuffled worlds, and on agents made independent, must fail |
+| growth with the world | the largest avalanche grows as a power of the tokens, and rescaled curves fall on one | three sizes or more: 10,000, 20,000 and 40,000 tokens |
+| a branching ratio of one | how many changes one change causes, by multistep regression (Wilting and Priesemann 2018) | it must stay near one when mutation or world size changes; one only at one setting was tuned, not found |
+| the same at every scale | agents merged step by step into ever larger groups keep the same statistics (Meshulam and others 2019) | shuffled in time, the scaling must vanish; the world's total must be taken out first |
+| the edge of chaos | twin worlds a token apart: the difference neither dies out nor takes over ([How far does a difference travel?](how-far-does-a-difference-travel.md)) | worlds pushed to either side must show order and chaos |
+| [lineages](measuring-evolution.md#families "A line of descent: the agents whose genotypes go back to one ancestor.") | sizes of lines and of their extinctions | a neutral shadow with the same births and deaths must not give the same law |
+
+**What is already known.** The side study at eight world sizes found nothing
+critical in B1 (above): likeness fades within two steps; the wander of a world
+is a random walk pulled back; and the cut-off pieces have no scale only
+because the cull removes every piece cut off from the largest, wherever it
+lies. The study named a world with a local cull
+([Local rules only](local-rules-only.md)) as the test that remains.
+
+**What comes first.** The work is planned in the order of the plan, and
+nothing is played for it until a reader passes its controls:
+- **The phase picture of every recorded world.** This is reading only: each
+  world's activity against its tokens per agent, and where its fate puts it.
+  A standing claim tests whether the worlds that evolve best sit nearest the
+  edge.
+- **Avalanches rebuilt from [frames](runs-and-records.md#what-a-run-records "A whole world as a run records it after one phase: every agent, its tokens and connections.")**, on the size ladder of Experiment 8.
+- **Twin worlds**, for the edge of chaos.
+- **Rules that might hold a world at the edge** without a tuned number:
+  - a slow drive kept apart in time from the game, the textbook recipe for
+    self-organised criticality;
+  - a local cull.
+
 ## Why life is possible: a flow of low entropy
 
 Energy is conserved. And disorder always grows: that is the second law of
@@ -728,26 +822,41 @@ rules the [engine](runs-and-records.md#the-lab-the-engine-and-pilots "The progra
   agents, but the pieces a game cuts off follow P(*s*) ∝ *s*^−2 up to the size
   of the world, and the big cuts keep their share at every size.
 - **12 December 2026.** A section on why agents and links are limited, at the author's word that physics was the first source of the rules; the cost of a world measured ([Computational complexity](computational-complexity.md)).
+- **12 December 2026, later.** At the author's proposal a critical state, the same at every scale, became a goal of the research: [A critical state as a goal](#a-critical-state-as-a-goal-12-december-2026), with what the literature tests for and how a false one is told apart.
 
 ## References
 
+- Adami, C. (1995). Self-organized criticality in living systems. *Physics Letters A* 203, 29–32.
 - Ambjørn, J., Jurkiewicz, J. and Loll, R. (2005). Spectral dimension of the universe is scale dependent. *Physical Review Letters* 95, 171301.
-- Bak, P., Tang, C. and Wiesenfeld, K. (1987). Self-organized criticality: an explanation of 1/*f* noise. *Physical Review Letters* 59, 381–384.
 - Bak, P. and Sneppen, K. (1993). Punctuated equilibrium and criticality in a simple model of evolution. *Physical Review Letters* 71, 4083–4086.
-- Bénard, H. (1900). Les tourbillons cellulaires dans une nappe liquide. *Revue générale des sciences pures et appliquées* 11, 1261–1271 and 1309–1328.
+- Bak, P., Tang, C. and Wiesenfeld, K. (1987). Self-organized criticality: an explanation of 1/*f* noise. *Physical Review Letters* 59, 381–384.
 - Boltzmann, L. (1886). *Der zweite Hauptsatz der mechanischen Wärmetheorie*. Lecture to the Imperial Academy of Sciences, Vienna.
 - Bombelli, L., Lee, J., Meyer, D. and Sorkin, R. D. (1987). Space-time as a causal set. *Physical Review Letters* 59, 521–524.
+- Bornholdt, S. and Rohlf, T. (2000). Topological evolution of dynamical networks: global criticality from local dynamics. *Physical Review Letters* 84, 6114–6117.
+- Bénard, H. (1900). Les tourbillons cellulaires dans une nappe liquide. *Revue générale des sciences pures et appliquées* 11, 1261–1271 and 1309–1328.
+- Clauset, A., Shalizi, C. R. and Newman, M. E. J. (2009). Power-law distributions in empirical data. *SIAM Review* 51, 661–703.
+- Corominas-Murtra, B., Seoane, L. F. and Solé, R. (2018). Zipf's law, unbounded complexity and open-ended evolution. *Journal of the Royal Society Interface* 15, 20180395.
 - Derrida, B. and Weisbuch, G. (1986). Evolution of overlaps between configurations in random Boolean networks. *Journal de Physique* 47, 1297–1303.
+- Fey, A., Levine, L. and Wilson, D. B. (2010). Driving sandpiles to criticality and beyond. *Physical Review Letters* 104, 145703.
+- Friedman, N., Ito, S., Brinkman, B. A. W., Shimono, M., DeVille, R. E. L., Dahmen, K. A., Beggs, J. M. and Butler, T. C. (2012). Universal critical dynamics in high resolution neuronal avalanche data. *Physical Review Letters* 108, 208102.
 - Gardner, M. (1970). Mathematical games: the fantastic combinations of John Conway's new solitaire game "life". *Scientific American* 223(4), 120–123.
+- Hidalgo, J., Grilli, J., Suweis, S., Muñoz, M. A., Banavar, J. R. and Maritan, A. (2014). Information-based fitness and the emergence of criticality in living systems. *Proceedings of the National Academy of Sciences* 111, 10095–10100.
 - Jefferson, D. R. (1985). Virtual time. *ACM Transactions on Programming Languages and Systems* 7, 404–425.
 - Langton, C. G. (1990). Computation at the edge of chaos: phase transitions and emergent computation. *Physica D* 42, 12–37.
+- Meshulam, L., Gauthier, J. L., Brody, C. D., Tank, D. W. and Bialek, W. (2019). Coarse graining, fixed points, and scaling in a large population of neurons. *Physical Review Letters* 123, 178103.
 - Metz, J. A. J., Nisbet, R. M. and Geritz, S. A. H. (1992). How should we define 'fitness' for general ecological scenarios? *Trends in Ecology & Evolution* 7, 198–202.
 - Morowitz, H. J. (1968). *Energy Flow in Biology*. New York: Academic Press.
+- Newman, M. E. J., Fraser, S. M., Sneppen, K. and Tozier, W. A. (1997). Comment on "Self-organized criticality in living systems". *Physics Letters A* 228, 202–204.
 - Nicolis, G. and Prigogine, I. (1977). *Self-Organization in Nonequilibrium Systems*. New York: Wiley.
 - Noether, E. (1918). Invariante Variationsprobleme. *Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen, Mathematisch-Physikalische Klasse*, 235–257.
+- Priesemann, V. and Shriki, O. (2018). Can a time varying external drive give rise to apparent criticality in neural systems? *PLoS Computational Biology* 14, e1006081.
 - Salmon, J. K., Moraes, M. A., Dror, R. O. and Shaw, D. E. (2011). Parallel random numbers: as easy as 1, 2, 3. *Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis (SC11)*.
 - Schrödinger, E. (1944). *What Is Life?* Cambridge: Cambridge University Press.
+- Sethna, J. P., Dahmen, K. A. and Myers, C. R. (2001). Crackling noise. *Nature* 410, 242–250.
+- Touboul, J. and Destexhe, A. (2017). Power-law statistics and universal scaling in the absence of criticality. *Physical Review E* 95, 012413.
+- Vespignani, A., Dickman, R., Muñoz, M. A. and Zapperi, S. (1998). Driving, conservation, and absorbing states in sandpiles. *Physical Review Letters* 81, 5676–5679.
 - Wheeler, J. A. and Ford, K. (1998). *Geons, Black Holes, and Quantum Foam: A Life in Physics*. New York: W. W. Norton.
+- Wilting, J. and Priesemann, V. (2018). Inferring collective dynamical states from widely unobserved systems. *Nature Communications* 9, 2325.
 - Wolfram, S. (2020). A class of models with the potential to represent fundamental physics. *Complex Systems* 29(2), 107–536.
 
 <!-- turns -->

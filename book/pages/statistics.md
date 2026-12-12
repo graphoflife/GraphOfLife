@@ -892,6 +892,34 @@ seeds, not 19. Two more lessons came from the same worlds
   giant [hub](measuring-networks.md#stars-and-hubs "An agent joined to far more agents than most; a star is a world held together by a single hub."). A setting that made giant hubs twice as common would need far
   more than thirty seeds to see.
 
+#### Worlds needed for the two main readings (12 December 2026)
+
+Most theses since November read one of two things: **coins**, the share of
+contests later brains win against earlier ones in the same world (0.5 is
+chance), and **lines**, how often the lasting lines change against what chance
+gives (1 is chance). Both are already a share or a ratio, so the change asked
+for is in their own units, not a share of the mean.
+`research/method/power.py` measures how far worlds of one kind differ in them
+(about each condition's own mean) and asks the formula above how many worlds
+one group needs against chance (two groups need twice as many, each):
+
+| reading | worlds of | spread between worlds | worlds for 0.05 | for 0.1 | for 0.2 |
+|---|---|---|---|---|---|
+| coins | [B2](b1-and-b2.md "The second baseline: B1 with the rules that keep its network from breaking and its agents from staking or breeding themselves to death.") | 0.076 | 19 | 5 | 2 |
+| coins | B1 | 0.253 | 201 | 51 | 13 |
+| coins | worlds of equals (Experiments 50 to 77) | 0.259 | 210 | 53 | 14 |
+| coins | family pools (Experiment 78) | 0.348 | 381 | 96 | 24 |
+| lines | B2 | 0.032 | 4 | 1 | 1 |
+| lines | B1 | 0.170 | 91 | 23 | 6 |
+
+The B2 worlds are much alike, and a handful says a lot. B1's worlds, and the
+worlds built from it, differ so much that a question of a tenth needs about
+fifty. Contests inside one world vary far less than worlds do (a single
+contest spreads 0.016 to 0.135), so a world can be read closely with few
+contests; what does not follow is that other worlds of its kind would show the
+same. Since this date every thesis states the worlds it needs, from this
+script ([How this notebook is written](how-this-notebook-is-written.md)).
+
 ## Splitting variation: between worlds and within them
 
 A spread of numbers can often be split exactly into parts with different
@@ -1033,7 +1061,7 @@ notebook gives an effective number, it says which.
 - [When a world ends](rules-in-detail.md#when-a-world-ends): the deaths of whole worlds, counted in
   shares like the one above.
 - [How different are the agents?](b1-brains-lineages-and-messages.md#how-different-are-the-agents): the split
-  of where, who and chance, measured in B1 and [B2](b1-and-b2.md "The second baseline: B1 with the rules that keep its network from breaking and its agents from staking or breeding themselves to death.").
+  of where, who and chance, measured in B1 and B2.
 - [Measuring inequality](measuring-tokens.md#entropy-and-evenness): entropy,
   evenness and 2^*H*, the effective number of order 1.
 - [What agents say to each other](b1-brains-lineages-and-messages.md#what-agents-say-to-each-other): how many
@@ -1103,6 +1131,6 @@ notebook gives an effective number, it says which.
 
 **Also about:** [Methods and statistics](../README.md#methods-and-statistics), [Brains: what they are, and whether they matter](../README.md#brains-what-they-are-and-whether-they-matter).
 
-> [!info]- Pages that link here (30)
-> [How this notebook is written](how-this-notebook-is-written.md) · [The ideas this builds on](the-ideas-this-builds-on.md) · [How the drawn settings shape a world](how-the-drawn-settings-shape-a-world.md) · [Did the brains get better? Round 3's eras against each other](round-3-eras-against-each-other.md) · [Glossary](glossary.md) · [The rules in detail](rules-in-detail.md) · [B1 and B2: the two baselines](b1-and-b2.md) · [Measuring lives: births, deaths, ages and estates](measuring-lives.md) · [What keeps wealth spread?](what-keeps-wealth-spread.md) · [Measuring tokens: inequality and flow](measuring-tokens.md) · [Measuring a network: connections, hubs, distances and cuts](measuring-networks.md) · [Physical inspiration](physical-inspiration.md) · [Measuring space: dimension and the random twin](measuring-space.md) · [Particles: patterns that outlast what carries them](particles.md) · [Do the brains matter?](do-the-brains-matter.md) · [How big should a brain be?](how-big-should-a-brain-be.md) · [Measuring evolution: genotypes, eras and the open-ended test](measuring-evolution.md) · [A source and a sink](a-source-and-a-sink.md) · [Measuring health: criteria, the health bar and diversity](measuring-health.md) · [How runs are made, recorded and costed](runs-and-records.md) · [How worlds are measured](how-worlds-are-measured.md) · [What B1 is, and what stood in its way](what-the-baseline-world-is.md) · [B1: lives and wealth](b1-lives-and-wealth.md) · [B1: the game and its flows](b1-the-game-and-its-flows.md) · [B1: the network, size and scaling](b1-the-network-size-and-scaling.md) · [B1: brains, lineages and messages](b1-brains-lineages-and-messages.md) · [What the switches did in pilots (indicative)](what-the-switches-did-in-pilots.md) · [Space at scale (side study)](space-at-scale.md) · [Measures, atlases and assembly (side studies)](measures-atlases-and-assembly.md) · [Measures of the archived studies](measures-of-the-archived-studies.md)
+> [!info]- Pages that link here (31)
+> [Where the search stands](where-the-search-stands.md) · [How this notebook is written](how-this-notebook-is-written.md) · [The ideas this builds on](the-ideas-this-builds-on.md) · [How the drawn settings shape a world](how-the-drawn-settings-shape-a-world.md) · [Did the brains get better? Round 3's eras against each other](round-3-eras-against-each-other.md) · [Glossary](glossary.md) · [The rules in detail](rules-in-detail.md) · [B1 and B2: the two baselines](b1-and-b2.md) · [Measuring lives: births, deaths, ages and estates](measuring-lives.md) · [What keeps wealth spread?](what-keeps-wealth-spread.md) · [Measuring tokens: inequality and flow](measuring-tokens.md) · [Measuring a network: connections, hubs, distances and cuts](measuring-networks.md) · [Physical inspiration](physical-inspiration.md) · [Measuring space: dimension and the random twin](measuring-space.md) · [Particles: patterns that outlast what carries them](particles.md) · [Do the brains matter?](do-the-brains-matter.md) · [How big should a brain be?](how-big-should-a-brain-be.md) · [Measuring evolution: genotypes, eras and the open-ended test](measuring-evolution.md) · [A source and a sink](a-source-and-a-sink.md) · [Measuring health: criteria, the health bar and diversity](measuring-health.md) · [How runs are made, recorded and costed](runs-and-records.md) · [How worlds are measured](how-worlds-are-measured.md) · [What B1 is, and what stood in its way](what-the-baseline-world-is.md) · [B1: lives and wealth](b1-lives-and-wealth.md) · [B1: the game and its flows](b1-the-game-and-its-flows.md) · [B1: the network, size and scaling](b1-the-network-size-and-scaling.md) · [B1: brains, lineages and messages](b1-brains-lineages-and-messages.md) · [What the switches did in pilots (indicative)](what-the-switches-did-in-pilots.md) · [Space at scale (side study)](space-at-scale.md) · [Measures, atlases and assembly (side studies)](measures-atlases-and-assembly.md) · [Measures of the archived studies](measures-of-the-archived-studies.md)
 <!-- /turns -->

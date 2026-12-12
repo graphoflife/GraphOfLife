@@ -494,6 +494,31 @@ def test_every_number_a_thesis_cites_has_its_page():
         book_fill.thesis(f"pages/{name}.md", name)          # every page it maps to exists
 
 
+def test_a_design_card_shows_under_the_thesis_and_an_old_thesis_is_unchanged():
+    # Since 12 December 2026 a thesis may carry a design card: the condition it decides, the size expected,
+    # the worlds needed, its controls, the standing claims it also reads, and what follows each outcome.
+    import book_fill
+    card = {"claim": "C.", "why": "W.", "confirm": "Y.", "refute": "N.",
+            "condition": "selection sees differences", "prediction": "a ratio of 1.2, from the fair-bet rung",
+            "worlds": "13 a group (research/method/power.py)", "controls": "a world of random decisions",
+            "serves": ["lines at chance under the lottery", "kingdoms end in death"],
+            "decision": {"confirmed": "build A.", "refuted": "close B.", "not shown": "play 20 more worlds."}}
+    original = book_fill.read_json
+    book_fill.read_json = lambda path: ({"thesis": card} if path == "experiments/E999.json"
+                                        else {"theses": {}} if path == "legacy.json" else original(path))
+    try:
+        text = book_fill.thesis("pages/x.md", "E999")
+    finally:
+        book_fill.read_json = original
+    shown = [label for key, label in book_fill.THESIS_PARTS]
+    assert all(label in text for label in shown), [label for label in shown if label not in text]
+    assert text.index("It fails if:") < text.index("The condition it decides:") < text.index("What follows:")
+    assert "lines at chance under the lottery; kingdoms end in death." in text
+    assert "*Not shown:* play 20 more worlds." in text
+    old = book_fill.thesis("pages/locks-and-keys.md", "E87")
+    assert "The condition it decides:" not in old and "It fails if:" in old
+
+
 def test_every_link_to_a_section_or_a_picture_arrives():
     # A link to a section (`settings.md#k_neighbors`, `#what-is-set-aside`) names
     # a heading by the id GitHub gives it, which the notebook's tab gives it too

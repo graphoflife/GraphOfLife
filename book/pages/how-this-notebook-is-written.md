@@ -100,6 +100,29 @@ changes in its baseline — are listed in a box that folds away, in a last secti
 page reads as an argument and the details are there for whoever wants to make
 it again.
 
+### The design card, and claims read on every world (since 12 December 2026)
+
+A world takes hours to play, and the experiments of November and early
+December were often too small to say anything beyond the worlds they played
+([How the theses fared](where-the-search-stands.md#how-the-theses-fared)).
+Two things changed with the plan of 12 December 2026
+(`research/plan-2026-12-12.md`).
+
+- **A thesis carries a design card** under its four parts: the condition of
+  open-ended evolution it decides, the size of effect expected and where that
+  number comes from, the worlds needed
+  ([from the spread of earlier worlds](statistics.md#worlds-needed-for-the-two-main-readings-12-december-2026)),
+  the controls its reader is first run on (a world where the answer is known
+  to be "nothing", and one where it is known to be "something"), the standing
+  claims its worlds also serve, and what follows from each outcome. There are
+  three outcomes now: **holds**, **fails**, and **not shown**, when the band
+  covers both answers.
+- **Standing claims** (`research/standing/standing.py`) are read on every
+  recorded world that has the data for them, from whatever experiment it came.
+  Each states before reading what it claims, which worlds it is about, the
+  smallest effect it counts, and its source: a proven rung, a guess, or an
+  earlier finding. So every world played adds to many questions, not one.
+
 ## The rules of the research
 
 - **Evolution first.** Worlds are chosen and ranked by how they evolve:
@@ -205,6 +228,6 @@ and the page that changed it. Nothing is quietly deleted.
 
 **Also about:** [Methods and statistics](../README.md#methods-and-statistics).
 
-> [!info]- Pages that link here (4)
-> [Welcome](../README.md) · [What this notebook is about](what-this-notebook-is-about.md) · [Rules without numbers](rules-without-numbers.md) · [How worlds are measured](how-worlds-are-measured.md)
+> [!info]- Pages that link here (6)
+> [Welcome](../README.md) · [What this notebook is about](what-this-notebook-is-about.md) · [Where the search stands](where-the-search-stands.md) · [Rules without numbers](rules-without-numbers.md) · [How worlds are measured](how-worlds-are-measured.md) · [Statistics: the tools of the notebook](statistics.md)
 <!-- /turns -->
