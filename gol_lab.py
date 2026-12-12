@@ -563,7 +563,11 @@ def jobs(queue: Iterable[str], engine: Optional[str]) -> List[Job]:
     for name, cap in _caps(queue).items():
         if cap == 1:
             places = [i for i, job in enumerate(ordered) if name in job.spec.experiments]
-            for i, job in zip(places, sorted((ordered[i] for i in places), key=seconds)):
+            # Quickest first, but a readout's contests still before its runs: the predicted
+            # time of a fresh world can come out below a contest's, and a contest that waits
+            # behind the next world on one worker waits behind every world after it.
+            quick = sorted((ordered[i] for i in places), key=lambda j: (j.spec.after is None, seconds(j)))
+            for i, job in zip(places, quick):
                 ordered[i] = job
     for name in readable:
         if (read_plan(name).get("screen") or {}).get("in_turn"):

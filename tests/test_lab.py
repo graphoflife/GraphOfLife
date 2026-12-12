@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from unittest import mock
 
 import runner  # first: the repository on the path, and a runs folder of the tests' own
 
@@ -1024,6 +1025,27 @@ def test_the_lab_plays_a_readout_at_every_check_before_the_run_goes_on():
             [(4, 0, 2, 4), (8, 0, 2, 4), (8, 4, 2, 4)], rows
         assert all(0 <= r["low"] <= r["score"] <= r["high"] <= 1 for r in rows), rows
         assert status["readout"] == {"plan": gol_plan.readout_of("E91"), "runs": gol_readout.summary("E91")}
+
+
+def test_a_readout_contest_goes_first_even_on_one_worker_and_even_if_a_run_looks_quicker():
+    """
+    Round 4 (12 December 2026): kept to one worker, the lab plays an experiment's quickest jobs first,
+    and its prediction put a fresh world below a contest, so the contests of a finished world waited
+    behind the next world, and behind every world after it. A contest that can be played goes first.
+    """
+    with lab(plan("E91", seeds="1..2", iterations=8, record=ARCHIVED, readout=READOUT, workers=1)):
+        first = gol_plan.experiment_runs("E91")[0]
+        assert work(first, 4) == 0
+        real = gol_lab.predict
+
+        def runs_look_quick(config, iterations, known, frames=False):
+            got = dict(real(config, iterations, known, frames=frames))
+            got["seconds"] = 1.0 if config.get("checkpoint_every") else 1000.0
+            return got
+
+        with mock.patch.object(gol_lab, "predict", runs_look_quick):
+            order = [j.spec.trial is not None for j in gol_lab.jobs(["E91"], "x")]
+        assert order[0] and order == sorted(order, reverse=True), order
 
 
 def test_a_readout_scores_the_later_era_from_either_place():
