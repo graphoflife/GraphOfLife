@@ -779,6 +779,8 @@ def era_clades(b: Built, a: int, h: int, reps: Optional[Sequence[int]], seed: in
     each shadow replicate. Per replicate: the share of the clades still alive at h (lines that persist), the
     largest clade's share of the living at h, the mean number of iterations a clade lives (up to h - a), and
     each clade's evolutionary activity, its size summed over every iteration's start (Bedau and Packard 1992).
+    Also returned: the instances the clades start from (`anchor`, in the frame's order) and, per replicate,
+    which of them still have descendants alive at h (`lasting`), for the MODES readings (`modes`).
     """
     fa, fh = census_frame(a), census_frame(h)
     anchor = b.alive_at(fa)
@@ -806,6 +808,7 @@ def era_clades(b: Built, a: int, h: int, reps: Optional[Sequence[int]], seed: in
     step = max(1, min(R, batch_elements // max(1, width)))
     persist, top, life = np.zeros(R), np.zeros(R), np.zeros(R)
     activity = np.zeros((R, na))
+    lasting = np.zeros((R, na), bool)
     for lo in range(0, R, step):
         hi = min(R, lo + step)
         rb = hi - lo
@@ -839,7 +842,9 @@ def era_clades(b: Built, a: int, h: int, reps: Optional[Sequence[int]], seed: in
         top[lo:hi] = sizes.max(axis=1) / np.maximum(1.0, total)
         life[lo:hi] = lived.mean(axis=1)
         activity[lo:hi] = act
-    return {"persist": persist, "top": top, "life": life, "activity": activity, "clades": na}
+        lasting[lo:hi] = sizes > 0
+    return {"persist": persist, "top": top, "life": life, "activity": activity, "clades": na,
+            "anchor": anchor, "lasting": lasting}
 
 
 # ---------------------------------------------------------------------------
@@ -1057,6 +1062,40 @@ def against(real: float, shadow: np.ndarray, more: bool) -> Dict[str, Any]:
             "p": float((1 + beyond.sum()) / (shadow.size + 1))}
 
 
+def modes(lasting: np.ndarray, genos: np.ndarray, seen: List[set], last: List[Optional[set]]) -> Dict[str, np.ndarray]:
+    """
+    MODES (Dolson, Vostinar, Wiser and Ofria 2019) for one era, per replicate, with its persistence filter: the
+    components are the genotypes of the era's first living whose lines still live at its end (`lasting`, the
+    clades of era_clades; `genos`, each first living's genotype). Per replicate:
+
+        persistent  how many such genotypes
+        change      how many of them were not persistent in the era before (None in the first era read)
+        novelty     how many were never persistent in an era before
+        new_share   novelty over persistent: the share of what lasts that is new
+        ecology     the effective number of persistent genotypes, exp of the Shannon entropy of how many of
+                    the era's first living hold each
+
+    `seen` (every replicate's genotypes persistent so far) and `last` (the era before's) are updated in place.
+    """
+    R = lasting.shape[0]
+    out = {k: np.full(R, np.nan) for k in ("persistent", "change", "novelty", "new_share", "ecology")}
+    for r in range(R):
+        held = genos[lasting[r]]
+        kinds, counts = np.unique(held, return_counts=True)
+        now = set(kinds.tolist())
+        out["persistent"][r] = len(now)
+        if last[r] is not None:
+            out["change"][r] = len(now - last[r])
+        new = len(now - seen[r])
+        out["novelty"][r] = new
+        out["new_share"][r] = new / len(now) if now else np.nan
+        p = counts / counts.sum() if counts.size else counts
+        out["ecology"][r] = float(np.exp(-(p * np.log(p)).sum())) if counts.size else np.nan
+        seen[r] |= now
+        last[r] = now
+    return out
+
+
 def shadow_readings(b: Built, until: int, reps: int = SHADOWS, seed: int = SEED, shadow: str = "luck",
                     eras: Optional[Sequence[int]] = None) -> Dict[str, Any]:
     """
@@ -1106,9 +1145,21 @@ def shadow_readings(b: Built, until: int, reps: int = SHADOWS, seed: int = SEED,
     shadow_ne = np.array([ne(sh, r) or np.nan for r in range(reps)], float)
     clades = []
     bounds = [0] + eras
+    seen_real, last_real = [set()], [None]
+    seen_sh, last_sh = [set() for _ in range(reps)], [None] * reps
     for a, h in zip(bounds[:-1], bounds[1:]):
         rc = era_clades(b, a, h, None)
         sc = era_clades(b, a, h, np.arange(reps), seed, shadow=shadow)
+        mo = None
+        if a in b.snap and "geno" in b.snap[a]:
+            snap = b.snap[a]
+            order = np.argsort(snap["inst"], kind="stable")
+            at = np.minimum(np.searchsorted(snap["inst"][order], rc["anchor"]), order.size - 1)
+            if np.array_equal(snap["inst"][order][at], rc["anchor"]):
+                genos = np.asarray(snap["geno"])[order[at]]
+                rm = modes(rc["lasting"], genos, seen_real, last_real)
+                sm = modes(sc["lasting"], genos, seen_sh, last_sh)
+                mo = {k: against(float(rm[k][0]), sm[k], more=True) for k in rm}
         line = np.quantile(sc["activity"].ravel(), 0.99)
         ra = rc["activity"][0]
         total = ra.sum()
@@ -1124,10 +1175,15 @@ def shadow_readings(b: Built, until: int, reps: int = SHADOWS, seed: int = SEED,
             "top_activity": against(float(ra.max() / total) if total else math.nan,
                                     sc["activity"].max(axis=1) / np.maximum(1e-300, sc["activity"].sum(axis=1)),
                                     more=True),
+            "modes": mo,
         })
 
     def mean_z(key: str) -> Optional[float]:
         zs = [c[key]["z"] for c in clades if c[key]["z"] is not None]
+        return float(np.mean(zs)) if zs else None
+
+    def modes_z(key: str) -> Optional[float]:
+        zs = [c["modes"][key]["z"] for c in clades if c.get("modes") and c["modes"][key]["z"] is not None]
         return float(np.mean(zs)) if zs else None
 
     return {"replicates": reps, "seed": seed, "kind": shadow, "coalescence": coalescence, "ancestors": lags,
@@ -1135,6 +1191,7 @@ def shadow_readings(b: Built, until: int, reps: int = SHADOWS, seed: int = SEED,
                                      if np.isfinite(shadow_ne).any() else None},
             "eras": clades,
             "z": {k: mean_z(k) for k in ("persist", "top", "life", "active_share", "active_count", "top_activity")},
+            "modes_z": {k: modes_z(k) for k in ("persistent", "change", "novelty", "new_share", "ecology")},
             "seconds": time.time() - started}
 
 

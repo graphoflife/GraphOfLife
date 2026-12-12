@@ -637,6 +637,27 @@ def test_the_shuffled_shadow_keeps_the_skew_of_a_moment_and_breaks_the_line():
     assert (one != BT.shuffled(11, 0, 4, np.arange(500), 500)).mean() > 0.9
 
 
+def test_modes_counts_lasting_genotypes_change_novelty_and_ecology():
+    # Two replicates, three eras; the first living's genotypes, and which of their lines last.
+    seen, last = [set(), set()], [None, None]
+    genos = np.array([1, 1, 2, 3])
+    first = BT.modes(np.array([[1, 1, 1, 0], [0, 0, 0, 1]], bool), genos, seen, last)
+    assert first["persistent"].tolist() == [2, 1] and np.isnan(first["change"]).all()
+    assert first["novelty"].tolist() == [2, 1] and first["new_share"].tolist() == [1.0, 1.0]
+    # Ecology: genotype 1 held by two of the lasting, 2 by one; exp of their Shannon entropy.
+    p = np.array([2, 1]) / 3
+    assert abs(first["ecology"][0] - np.exp(-(p * np.log(p)).sum())) < 1e-12 and first["ecology"][1] == 1.0
+    genos = np.array([2, 4, 4, 3])
+    second = BT.modes(np.array([[1, 1, 0, 0], [1, 0, 0, 1]], bool), genos, seen, last)
+    assert second["change"].tolist() == [1, 1]          # 4 is new to the first, 2 to the second
+    assert second["novelty"].tolist() == [1, 1]
+    genos = np.array([1, 2, 5, 5])
+    third = BT.modes(np.array([[1, 0, 0, 0], [0, 1, 1, 0]], bool), genos, seen, last)
+    # The first had 1 two eras ago: a change from the era before, but nothing new.
+    assert third["change"].tolist() == [1, 1] and third["novelty"].tolist() == [0, 1]
+    assert third["new_share"].tolist() == [0.0, 0.5]
+
+
 def test_the_shadow_and_the_null_lines_come_again_from_their_seed():
     import tempfile
     from GraphOfLife import make_brain

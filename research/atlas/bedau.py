@@ -29,6 +29,14 @@ the era's iterations; significantly active where it beats 99% of the shadow's cl
     trend         Spearman's rank correlation of an era's excess with its place in time (three eras or more):
                   activity that keeps coming (Bedau's class 3, unbounded) does not fall
 
+And MODES (Dolson, Vostinar, Wiser and Ofria 2019), in every era that starts at a kept world, against the same
+shadows (braintree.modes): its persistence filter keeps the genotypes of the era's first living whose lines
+still live at its end; read are how many (persistent), how many were not persistent in the era before (change),
+how many never were (novelty, and new_share, its share of the persistent), and their effective number weighted
+by how many hold each (ecology). MODES has no null of its own; here each is set against what the shadow's lines
+would have kept (modes_z: positive where the real world has more). MODES's fourth measure, complexity, is not
+read: every brain of a world has the same size.
+
 The tree is built in one pass over the frames into a work folder, read, and removed.
 
     python3 research/atlas/bedau.py [--jobs 2] [--again] [--only RUN ...] [--most N]
@@ -61,8 +69,9 @@ import braintree as BT  # noqa: E402
 import gol_store  # noqa: E402
 from stats import spearman  # noqa: E402
 
+MODES_KEYS = ("persistent", "change", "novelty", "new_share", "ecology")
 CACHE = os.path.join(gol_store.BASE_DIR, ".pilots", "atlas", "bedau")
-VERSION = 1
+VERSION = 2
 
 
 def iterations(meta: Dict[str, Any]) -> int:
@@ -83,7 +92,10 @@ def summary(readings: Dict[str, Any]) -> Dict[str, Any]:
     return {"excess": float(np.mean(excess)) if excess else None,
             "late_excess": float(np.mean(late)) if late else None,
             "trend": spearman(list(range(len(excess))), excess) if len(excess) >= 3 else None,
-            "z": readings["z"]}
+            "z": readings["z"], "modes_z": readings.get("modes_z"),
+            "modes": {k: float(np.nanmean(v)) if any(np.isfinite(v)) else None
+                      for k, v in ((k, [e["modes"][k]["real"] for e in readings["eras"] if e.get("modes")
+                                        and e["modes"][k]["real"] is not None]) for k in MODES_KEYS)}}
 
 
 def card(run_id: str) -> Dict[str, Any]:
