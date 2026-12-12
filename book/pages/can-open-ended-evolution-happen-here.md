@@ -398,6 +398,21 @@ the fixed network is a setting; round 4 will draw it.
 > that makes changed [genotypes](measuring-evolution.md#genotypes-families-and-the-common-ancestor "The identity of a brain: a number that a copy keeps and a change replaces, and that remembers the genotype it came from.") win is Experiment 87
 > ([Designing for open-ended evolution](designing-for-open-ended-evolution.md)).
 
+> [!note] 12 December 2026: how often a world reaches a kingdom
+> Read from the statistics of every recorded run whose tokens are all its
+> own (797 runs, `research/simple/kingdoms.py`). Under the largest stake,
+> 86 of 681 worlds ever had one agent holding more than half of all tokens.
+> The kingdom held in a median of 12% of the games after it formed and
+> lasted to the end in 24 worlds. Where it was lost (75 worlds), it mostly
+> fell at once: in 62 the largest agent lost more than a quarter of all
+> tokens between two recorded games. In the 13 worlds without revolts, where
+> the rung says a kingdom that stays home keeps its tokens, 10 fell like
+> that, so those kingdoms had left home; with revolts, a coalition can
+> also take one. 49 of the 86 worlds died afterwards (57%, against 17% of the worlds
+> without a kingdom). So the resting state of the rung above is seldom
+> reached by brains that evolve. Every recorded world played on the free
+> network; round 4 draws the fixed one.
+
 ## How this was made
 
 The proofs are on this page. The figures they are checked against come from
