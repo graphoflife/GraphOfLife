@@ -1159,7 +1159,8 @@ def shadow_readings(b: Built, until: int, reps: int = SHADOWS, seed: int = SEED,
                 genos = np.asarray(snap["geno"])[order[at]]
                 rm = modes(rc["lasting"], genos, seen_real, last_real)
                 sm = modes(sc["lasting"], genos, seen_sh, last_sh)
-                mo = {k: against(float(rm[k][0]), sm[k], more=True) for k in rm}
+                mo = {k: against(float(rm[k][0]) if np.isfinite(rm[k][0]) else None, sm[k], more=True)
+                      for k in rm}
         line = np.quantile(sc["activity"].ravel(), 0.99)
         ra = rc["activity"][0]
         total = ra.sum()
