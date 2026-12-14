@@ -4,25 +4,149 @@
    "run": "B2-10000-s8701",
    "condition": "largest stake, no locks",
    "seed": 8701,
-   "status": "not started"
+   "status": "stopped",
+   "iteration": 5000,
+   "read_at": 5000,
+   "ratio": 0.918,
+   "eras": [
+    1.055,
+    0.935,
+    0.932,
+    0.865,
+    0.934,
+    0.935,
+    0.902,
+    0.905,
+    0.912,
+    0.951,
+    0.942,
+    0.898,
+    0.91,
+    0.902,
+    0.945,
+    0.929,
+    0.931,
+    0.934,
+    0.867,
+    0.908
+   ],
+   "ecology": {
+    "agents": 3257,
+    "genotypes": 1518,
+    "largest_share": 0.006,
+    "effective_genotypes": 1175.1
+   }
   },
   {
    "run": "B2-10000-s8702",
    "condition": "largest stake, no locks",
    "seed": 8702,
-   "status": "not started"
+   "status": "stopped",
+   "iteration": 5000,
+   "read_at": 5000,
+   "ratio": 0.931,
+   "eras": [
+    0.93,
+    1.021,
+    0.904,
+    0.919,
+    0.949,
+    0.958,
+    1.009,
+    0.943,
+    0.931,
+    0.909,
+    0.926,
+    0.933,
+    0.939,
+    0.918,
+    0.966,
+    0.924,
+    0.925,
+    0.934,
+    0.907,
+    0.942
+   ],
+   "ecology": {
+    "agents": 3417,
+    "genotypes": 1555,
+    "largest_share": 0.004,
+    "effective_genotypes": 1202.6
+   }
   },
   {
    "run": "B2-10000-s8703",
    "condition": "largest stake, no locks",
    "seed": 8703,
-   "status": "not started"
+   "status": "stopped",
+   "iteration": 5000,
+   "read_at": 5000,
+   "ratio": 0.944,
+   "eras": [
+    0.992,
+    0.91,
+    0.938,
+    0.983,
+    0.957,
+    0.925,
+    0.961,
+    0.956,
+    0.979,
+    0.936,
+    0.94,
+    0.932,
+    0.954,
+    0.948,
+    0.944,
+    0.974,
+    0.925,
+    0.937,
+    0.947,
+    0.936
+   ],
+   "ecology": {
+    "agents": 3429,
+    "genotypes": 1588,
+    "largest_share": 0.005,
+    "effective_genotypes": 1225.8
+   }
   },
   {
    "run": "B2-10000-s8704",
    "condition": "largest stake, no locks",
    "seed": 8704,
-   "status": "not started"
+   "status": "stopped",
+   "iteration": 5000,
+   "read_at": 5000,
+   "ratio": 0.921,
+   "eras": [
+    0.951,
+    0.965,
+    0.95,
+    0.937,
+    0.948,
+    0.96,
+    0.911,
+    0.945,
+    0.946,
+    0.914,
+    0.936,
+    0.915,
+    0.917,
+    0.896,
+    0.942,
+    0.903,
+    0.928,
+    0.953,
+    0.897,
+    0.925
+   ],
+   "ecology": {
+    "agents": 3504,
+    "genotypes": 1638,
+    "largest_share": 0.005,
+    "effective_genotypes": 1273.8
+   }
   },
   {
    "run": "B2-10000-45d09e-s8701",
@@ -62,7 +186,14 @@
     "locks": 231,
     "keys": 718,
     "open": 0.693,
-    "longest": 24
+    "longest": 24,
+    "same_tags": 0.234,
+    "open_same": 0.775,
+    "open_other": 0.668,
+    "self_open": 0.759,
+    "lock_bunching": 0.44,
+    "key_bunching": 0.394,
+    "lead": 0.205
    }
   },
   {
@@ -103,7 +234,14 @@
     "locks": 633,
     "keys": 534,
     "open": 0.686,
-    "longest": 20
+    "longest": 20,
+    "same_tags": 0.207,
+    "open_same": 0.759,
+    "open_other": 0.667,
+    "self_open": 0.754,
+    "lock_bunching": 0.446,
+    "key_bunching": 0.231,
+    "lead": 0.195
    }
   },
   {
@@ -144,7 +282,14 @@
     "locks": 264,
     "keys": 438,
     "open": 0.542,
-    "longest": 23
+    "longest": 23,
+    "same_tags": 0.185,
+    "open_same": 0.535,
+    "open_other": 0.543,
+    "self_open": 0.564,
+    "lock_bunching": 0.156,
+    "key_bunching": 0.186,
+    "lead": 0.147
    }
   },
   {
@@ -185,7 +330,14 @@
     "locks": 499,
     "keys": 656,
     "open": 0.633,
-    "longest": 24
+    "longest": 24,
+    "same_tags": 0.204,
+    "open_same": 0.716,
+    "open_other": 0.612,
+    "self_open": 0.711,
+    "lock_bunching": 0.419,
+    "key_bunching": 0.113,
+    "lead": 0.221
    }
   },
   {
@@ -374,7 +526,14 @@
     "locks": 661,
     "keys": 546,
     "open": 0.612,
-    "longest": 26
+    "longest": 26,
+    "same_tags": 0.219,
+    "open_same": 0.647,
+    "open_other": 0.602,
+    "self_open": 0.616,
+    "lock_bunching": 0.246,
+    "key_bunching": 0.226,
+    "lead": 0.131
    }
   },
   {
@@ -415,17 +574,24 @@
     "locks": 487,
     "keys": 458,
     "open": 0.593,
-    "longest": 24
+    "longest": 24,
+    "same_tags": 0.217,
+    "open_same": 0.635,
+    "open_other": 0.581,
+    "self_open": 0.614,
+    "lock_bunching": 0.143,
+    "key_bunching": 0.148,
+    "lead": 0.2
    }
   },
   {
    "run": "B2-10000-58cf2b-s8703",
    "condition": "lottery, locks",
    "seed": 8703,
-   "status": "running",
-   "iteration": 2450,
-   "read_at": 2250,
-   "ratio": 0.967,
+   "status": "stopped",
+   "iteration": 5000,
+   "read_at": 5000,
+   "ratio": 0.958,
    "eras": [
     0.974,
     0.97,
@@ -435,32 +601,92 @@
     0.987,
     0.978,
     0.96,
-    0.975
+    0.975,
+    0.981,
+    0.974,
+    0.943,
+    0.941,
+    0.983,
+    0.96,
+    0.953,
+    0.927,
+    0.955,
+    0.966,
+    0.98
    ],
    "ecology": {
-    "agents": 3358,
-    "genotypes": 1310,
-    "largest_share": 0.007,
-    "effective_genotypes": 980.2,
-    "locks": 221,
-    "keys": 229,
-    "open": 0.472,
-    "longest": 16
+    "agents": 3708,
+    "genotypes": 1510,
+    "largest_share": 0.005,
+    "effective_genotypes": 1155.0,
+    "locks": 460,
+    "keys": 484,
+    "open": 0.6,
+    "longest": 19,
+    "same_tags": 0.206,
+    "open_same": 0.66,
+    "open_other": 0.585,
+    "self_open": 0.638,
+    "lock_bunching": 0.134,
+    "key_bunching": 0.112,
+    "lead": 0.439
    }
   },
   {
    "run": "B2-10000-58cf2b-s8704",
    "condition": "lottery, locks",
    "seed": 8704,
-   "status": "not started"
+   "status": "stopped",
+   "iteration": 5000,
+   "read_at": 5000,
+   "ratio": 0.981,
+   "eras": [
+    0.978,
+    0.944,
+    0.954,
+    1.027,
+    1.02,
+    1.043,
+    0.998,
+    0.972,
+    0.986,
+    0.983,
+    0.947,
+    1.008,
+    0.935,
+    0.996,
+    0.981,
+    1.005,
+    1.012,
+    0.946,
+    0.994,
+    0.989
+   ],
+   "ecology": {
+    "agents": 3809,
+    "genotypes": 1536,
+    "largest_share": 0.004,
+    "effective_genotypes": 1155.6,
+    "locks": 798,
+    "keys": 627,
+    "open": 0.649,
+    "longest": 25,
+    "same_tags": 0.196,
+    "open_same": 0.713,
+    "open_other": 0.633,
+    "self_open": 0.697,
+    "lock_bunching": 0.353,
+    "key_bunching": 0.237,
+    "lead": 0.197
+   }
   }
  ],
  "verdict": {
-  "largest_pairs": 0,
-  "lottery_pairs": 3,
+  "largest_pairs": 4,
+  "lottery_pairs": 4,
   "largest_on_above_1_1": 0,
-  "largest_on_above_off": 0,
-  "lottery_within_0_1": 3,
-  "thesis": "not yet: worlds still playing"
+  "largest_on_above_off": 3,
+  "lottery_within_0_1": 4,
+  "thesis": "refuted"
  }
 }

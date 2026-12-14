@@ -31,12 +31,39 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, ROOT)
 
+import numpy as np  # noqa: E402
+
 import gol_plan  # noqa: E402
 import gol_settle  # noqa: E402
 import gol_store as store  # noqa: E402
 from GraphOfLife import opens  # noqa: E402
 
 EVERY = 250
+
+
+def _point(bits: str) -> float:
+    """A lock's or key's point on the circle, in turns: the binary fraction 0.b1b2b3..."""
+    return int(bits, 2) / (1 << len(bits)) if bits else 0.0
+
+
+def _bunching(tags: List[str]) -> Any:
+    """How bunched the agents' points are on the circle: the length of their mean direction, 1 all at one point,
+    0 spread evenly round it."""
+    if not tags:
+        return None
+    angles = 2 * math.pi * np.array([_point(t) for t in tags])
+    return round(float(np.hypot(np.cos(angles).mean(), np.sin(angles).mean())), 3)
+
+
+def _lead(locks: List[str], keys: List[str]) -> Any:
+    """How far, in turns, the keys' mean direction stands ahead of the locks' (a key opens the half circle
+    behind it, so a lead between 0 and a half opens the common locks)."""
+    if not locks:
+        return None
+    def mean_angle(tags: List[str]) -> float:
+        a = 2 * math.pi * np.array([_point(t) for t in tags])
+        return math.atan2(np.sin(a).mean(), np.cos(a).mean())
+    return round(((mean_angle(keys) - mean_angle(locks)) / (2 * math.pi)) % 1.0, 3)
 
 
 def _ecology(blob: Dict[str, Any]) -> Dict[str, Any]:
@@ -54,6 +81,20 @@ def _ecology(blob: Dict[str, Any]) -> Dict[str, Any]:
         out.update({"locks": len(set(locks)), "keys": len(set(keys)),
                     "open": round(open_ / (2 * len(edges)), 3) if edges else None,
                     "longest": max((max(len(l), len(k)) for l, k in zip(locks, keys)), default=0)})
+        # Why links are open more than half the time (read 14 December 2026): the links whose two ends carry
+        # the same lock and key (kin, mostly), how open those are and how open the rest; and the share of agents
+        # whose key opens their own lock, which is how open a link between two of the same tags is.
+        same = [(a, b) for a, b in edges if locks[a] == locks[b] and keys[a] == keys[b]]
+        other = [(a, b) for a, b in edges if not (locks[a] == locks[b] and keys[a] == keys[b])]
+
+        def share_open(links: List[Any]) -> Any:
+            got = sum(opens(keys[a], locks[b]) + opens(keys[b], locks[a]) for a, b in links)
+            return round(got / (2 * len(links)), 3) if links else None
+        out.update({"same_tags": round(len(same) / len(edges), 3) if edges else None,
+                    "open_same": share_open(same), "open_other": share_open(other),
+                    "self_open": round(sum(opens(k, l) for l, k in zip(locks, keys)) / n, 3) if n else None,
+                    "lock_bunching": _bunching(locks), "key_bunching": _bunching(keys),
+                    "lead": _lead(locks, keys)})
     return out
 
 
@@ -118,7 +159,10 @@ def main() -> None:
         eco = r.get("ecology") or {}
         print(f"{r['condition']:28s} s{r['seed']}  {str(r.get('status')):9s} {str(r.get('iteration')):>5s}  "
               f"ratio {r.get('ratio')}  largest {eco.get('largest_share')}  eff {eco.get('effective_genotypes')}"
-              + (f"  locks {eco['locks']} keys {eco['keys']} open {eco['open']}" if "locks" in eco else ""))
+              + (f"  locks {eco['locks']} keys {eco['keys']} open {eco['open']} same tags {eco['same_tags']} "
+                 f"open same {eco['open_same']} other {eco['open_other']} self {eco['self_open']} "
+                 f"bunched {eco['lock_bunching']}/{eco['key_bunching']} lead {eco['lead']}"
+                 if "locks" in eco else ""))
     v = verdict(rows)
     print(v)
     with open(os.path.join(HERE, "e87.json"), "w") as f:

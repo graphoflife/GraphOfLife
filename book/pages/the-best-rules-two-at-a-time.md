@@ -15,6 +15,11 @@ in it. If one rule resists all the others, evolution has a place to stop.
 If they beat each other in a circle, the target keeps moving, which is what
 an arms race needs ([Designing for open-ended evolution](designing-for-open-ended-evolution.md)).
 
+*Found, 14 December 2026:* the thesis is refuted by its line, but what
+decided an invasion was the world the resident had made in its 100
+[iterations](one-iteration.md "One step of a world's time: a phase of reproduction, then a phase of the game.") alone, not who invaded; resident worlds that had become kingdoms
+took no invader at all ([What Experiment 88 found](#what-experiment-88-found)).
+
 ## The eight rules
 
 The eight with the largest mean share of the world at the end of the 48
@@ -41,7 +46,7 @@ pair of equals.
 <!-- experiment E88 -->
 
 Two of Experiment 84's twelve worlds, drawn by lot, each at the world it
-kept at [iteration](one-iteration.md "One step of a world's time: a phase of reproduction, then a phase of the game.") 3,000. For every ordered pair of the eight rules, 56 in
+kept at iteration 3,000. For every ordered pair of the eight rules, 56 in
 all, the world is filled with the first rule (the resident) and left 100
 iterations to settle into the resident's shape. Then a patch of a twentieth
 of its [agents](the-world.md#agents-and-tokens "One member of a world: it lives on a node of the network, holds tokens and has a brain that takes all its decisions."), the nearest ones round one agent, is given the second rule
@@ -76,6 +81,71 @@ taking the mean of the two worlds.
 > To play these trials again: `python3 gol_lab.py run E88`, or ▶ in the Research Notebook tab of a computer running `gol_server.py`. Each writes its settings and engine beside its result, in `GraphOfLifeRuns/<trial>/meta.json` and `result.json`.
 <!-- /runs -->
 
+## What Experiment 88 found
+
+Read on 14 December 2026, all 112 trials played; no world died
+(`research/strategies/e88.py`, which writes `research/strategies/e88.json`).
+Rules are numbered as in the table above.
+
+**The thesis is refuted by its own line.** Taking the mean of the two
+worlds, 15 sets of three rules invade each other in a circle. One rule, rule
+3, was invaded by none of the other seven, as the thesis asked; but it also
+asked for no circle.
+
+**The two worlds tell different stories.**
+
+| | world 19 | world 51 |
+|---|---|---|
+| invaders that grew | 25 of 56 | 15 of 56 |
+| of them, took the whole world | 10 | 7 |
+| invaders that died out | 31 | 38 |
+| circles of three | 5 | 0 |
+| rules no other invaded | 3, 6 | 1, 3, 4, 5 |
+
+Taken alone, world 51 would have held the thesis and world 19 would have
+refuted it. Pair by pair, the two worlds agreed on 22 of the 56 invasions,
+fewer than the 29 that two unrelated draws with these rates would give. The
+circles are all world 19's, so they cannot be read as rules that beat each
+other in general.
+
+**What decides an invasion is the world the resident made, not the
+invader.** After its 100 iterations alone, the resident's world was already
+very different from rule to rule and from world to world. Rules 1 and 4,
+for example, left 406 agents in world 19 and 4,781 in world 51. Whether an
+invader grew goes with the resident's world: the 16 resident worlds (eight
+rules in two worlds) take up 57% of the variance of the outcomes, where
+shuffling the outcomes within each world gives 16% in the median and 28% at
+most in 99 shuffles in 100. The invader, read the same way, takes up 22%,
+which the shuffles reach about one time in 15.
+
+**A world that became a kingdom took no invader.** Rule 3 never breeds.
+Within its 100 iterations alone, its worlds shrank to 30 and 14 agents, the
+richest holding 92% and 54% of all [tokens](the-world.md#agents-and-tokens "The one thing of value in a world: every agent holds a whole number of them, and their total never changes."). A patch of a twentieth of them is
+one or two agents; every invader died out, most in the first iteration.
+Rules 6 and 8 did the same in world 19 (31 and 35 agents, the richest with
+84% and 63%), and took one invader between them. The rule invaded by none
+is the rule whose world becomes a kingdom: what resists is the state, not
+the play. This is the kingdom of [the proof page](can-open-ended-evolution-happen-here.md),
+reached by a rule in a hundred iterations.
+
+The other resident worlds, of hundreds to thousands of agents, were taken
+by every invader (rules 5 and 7 in world 19, which always revolt) or by
+none (rules 1, 4 and 5 in world 51), with little sign of which invader it
+was.
+
+What follows:
+
+- The question of a circle is not answered by this experiment. One planting
+  per pair per world cannot part what the rules do to each other from what
+  each resident's world is. A fair test would let the resident worlds be
+  alike in size and wealth, and plant each pair in several places.
+- Rules whose world becomes a kingdom stop the [game](one-iteration.md#phase-2-the-game "The second phase of an iteration: every agent stakes all its tokens on its own node and its neighbours', and every node goes to someone."); for [open-ended
+  evolution](measuring-evolution.md#what-would-count-as-open-ended-evolution "Evolution that keeps producing new things without end, not only up to a plateau.") that is an end state, not a winner. It adds to what the map
+  lists under "no end state".
+- A [rank correlation](statistics.md#rank-correlation "How alike two orders are: the correlation of the ranks, 1 when the orders agree and 0 when one says nothing of the other.") of a rule's place in Experiments 84 and 85 with how
+  many it invades was 0.36, and with how many invade it 0.52, with 8 rules:
+  too few to read.
+
 ## Where to go next
 
 - [A hundred rules in one world](a-hundred-rules-in-one-world.md): where the
@@ -95,3 +165,6 @@ results and the thesis; it was written before any pair was played.
 ## How our view changed
 
 - **12 December 2026.** Planned, with its thesis, before any pair was played.
+- **14 December 2026.** Refuted by its line (15 circles of three, all from
+  world 19); what decided an invasion was the world the resident had made,
+  and worlds that became kingdoms took no invader.

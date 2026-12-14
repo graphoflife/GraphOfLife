@@ -35,7 +35,8 @@ Seven conditions are on the map.
 - **Partly met:** heredity.
 - **Often missing:** a world without an end state. Many worlds end in one:
   frozen populations, kingdoms, dust, turtles.
-- **Not known:** whether anything is left to gain (Experiment 88 asks), and
+- **Not known:** whether anything is left to gain (Experiment 88 could not
+  tell: the resident's world decided its invasions), and
   whether there is a criterion for life that is hard but possible.
 - **Missing for brains, open for groups:** room to grow.
 
@@ -52,8 +53,8 @@ The list joins three sources:
 |---|---|---|---|
 | **heredity**: a line keeps what it has long enough to be selected | Taylor's "robust reproduction"; the September blocker "heredity" | lasting lines exist in every recorded world with [frames](runs-and-records.md#what-a-run-records "A whole world as a run records it after one phase: every agent, its tokens and connections."), and a [mutation](rules-in-detail.md#how-a-brain-changes "A random change to a brain, made with a set probability when it is copied, and in B1 also after every game: a changed brain is a new genotype.") is often nearly a new brain ([What the recorded worlds show](what-the-recorded-worlds-show.md)) | partly met |
 | **selection sees differences**: what a brain does changes how its line fares | the rungs "under the lottery a stake is a fair bet" and "a line its brain does not help changes at the rate of mutation" | lasting lines change no faster than chance under both contests (a standing claim, 404 worlds); early gains are there in [B2](b1-and-b2.md "The second baseline: B1 with the rules that keep its network from breaking and its agents from staking or breeding themselves to death.") (19 worlds); locks and keys did not make changed [genotypes](measuring-evolution.md#genotypes-families-and-the-common-ancestor "The identity of a brain: a number that a copy keeps and a change replaces, and that remembers the genotype it came from.") win (Experiment 87, 0.918 to 0.945 under the largest stake) | missing |
-| **something left to gain**: no way of playing that nothing beats; a target that moves with the others | Taylor's "drive for continued evolution"; the Blotto game's mixed best play | a better reply gains a little at every [era](measuring-evolution.md#eras-contests-and-invasions-does-a-world-keep-getting-better "Brains of a world at two moments, its eras, played against each other: do the later ones win?") (Experiment 28); later brains still gain slowly in B2 to 20,000 [iterations](one-iteration.md "One step of a world's time: a phase of reproduction, then a phase of the game.") (Experiment 83); Experiment 88 asks whether rules beat each other in a circle | not known |
-| **no end state**: a world does not fall into a state it cannot leave | Bedau's classes; the absorbing states of physics (Goal 4) | worlds that stop, turn to dust, turtle, or freeze their population (61 of 630 living worlds, all under the largest stake); kingdoms followed by death (57% against 18%, 681 worlds) | often missing (a still population is not one: it starts again) |
+| **something left to gain**: no way of playing that nothing beats; a target that moves with the others | Taylor's "drive for continued evolution"; the Blotto game's mixed best play | a better reply gains a little at every [era](measuring-evolution.md#eras-contests-and-invasions-does-a-world-keep-getting-better "Brains of a world at two moments, its eras, played against each other: do the later ones win?") (Experiment 28); later brains still gain slowly in B2 to 20,000 [iterations](one-iteration.md "One step of a world's time: a phase of reproduction, then a phase of the game.") (Experiment 83); eight rules written by hand, two at a time: whether an invader grew went with the world the resident had made, not with the invader, so no order or circle of rules could be read (Experiment 88) | not known |
+| **no end state**: a world does not fall into a state it cannot leave | Bedau's classes; the absorbing states of physics (Goal 4) | worlds that stop, turn to dust, turtle, or freeze their population (61 of 630 living worlds, all under the largest stake); kingdoms followed by death (57% against 18%, 681 worlds); a rule that never breeds turned two worlds into kingdoms within 100 iterations, and no invader took one (Experiment 88) | often missing (a still population is not one: it starts again) |
 | **room to grow**: what can exist is not fixed in advance | Taylor's "unlimited diversity", Soros and Stanley's unbounded phenotypes; the September blocker "the space cannot expand" | a brain is a fixed function of fixed size (proven rung); groups could grow, but the [game](one-iteration.md#phase-2-the-game "The second phase of an iteration: every agent stakes all its tokens on its own node and its neighbours', and every node goes to someone.") does not reward a body of several agents | missing for brains, open for groups |
 | **a positive sum, and places that differ**: working together makes more than its parts; not every place is alike | the September blocker "nothing is positive-sum"; Soros and Stanley's "new ways to meet the criterion" | no rule makes a surplus; a source and a sink turned worlds to dust (Experiment 82); islands and family pools gave one family the world (Experiments 78 and 80) | missing |
 | **a hard but possible criterion for life** | Soros and Stanley's minimal criterion | births need [tokens](the-world.md#agents-and-tokens "The one thing of value in a world: every agent holds a whole number of them, and their total never changes.") a parent can spare; how hard that is was never read as a question of its own | not known |
@@ -126,8 +127,14 @@ The ranking of 12 December 2026:
    mutates, in 20 places, beside the frozen raider and a resident.* *Goal 1
    and 3, selection sees differences; about a day of the
    [lab](runs-and-records.md#the-lab-the-engine-and-pilots "The program that runs an experiment's plan as runs, each on a frozen copy of the engine, the code that plays a world.").*
-3. **Do rules beat each other in a circle?** Experiment 88, queued. *Something
-   left to gain.*
+3. **Do rules beat each other in a circle?** *Played as
+   [Experiment 88](the-best-rules-two-at-a-time.md#what-experiment-88-found),
+   read 14 December 2026: not answered.* Its thesis is refuted by its line
+   (circles of three, all in one of its two worlds), but whether an invader
+   grew went with the world the resident had made (57% of the variance,
+   16% by chance), not with the invader (22%). A fair test needs resident
+   worlds alike in size and wealth and several places a pair. *Something left
+   to gain.*
 4. **Is the network the same at every scale?** Merge each box of the network
    into one agent and compare the network of boxes with the original, against
    a rewired null. *Goal 4; reading only.*
@@ -167,6 +174,12 @@ Worlds needed: `python3 research/method/power.py`.
   worlds). The mechanism line "a matching-allele contest" is closed by the
   stop rule unless a new reason appears on this map, for instance a lock that
   kin do not share.
+- **14 December 2026.** Experiment 87 read whole: locks did not move the
+  lines (at most 0.018 either way) and lowered the number of genotypes; the
+  keys stood ahead of the locks, so the race ran one way. Experiment 88 read:
+  refuted by its line, but its invasions were decided by the resident's
+  world, so question 3 stays open; resident worlds that had become kingdoms
+  took no invader.
 
 ## References
 

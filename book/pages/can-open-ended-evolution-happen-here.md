@@ -433,6 +433,9 @@ the fixed network is a setting; round 4 will draw it.
 > lines that last changed less than chance in all four worlds (0.918 to
 > 0.945); locks spread into hundreds of kinds but were open among neighbours
 > more often than random ones would be ([Locks and keys](locks-and-keys.md#what-experiment-87-found)).
+> Read whole on 14 December: locks moved the lines by at most 0.018 either
+> way, and the keys stood about a fifth of a turn ahead of the locks, so the
+> chase ran one way and settled.
 
 > [!note] 12 December 2026: how often a world reaches a kingdom
 > Read from the statistics of every recorded run whose tokens are all its
@@ -448,6 +451,17 @@ the fixed network is a setting; round 4 will draw it.
 > without a kingdom). So the resting state of the rung above is seldom
 > reached by brains that evolve. Every recorded world played on the free
 > network; round 4 draws the fixed one.
+
+> [!note] 14 December 2026: a rule that reaches the kingdom, and what it does to invaders
+> Brains that evolve seldom reach a kingdom, but a rule written by hand can.
+> In [Experiment 88](the-best-rules-two-at-a-time.md#what-experiment-88-found),
+> a world of round 3 filled with a rule that never breeds shrank within 100
+> iterations to 30 and 14 agents, the richest holding 92% and 54% of all
+> tokens. No invader of seven took either world; most died in their first
+> iteration. Two more rules did the same in one of the two worlds. A rule
+> that nothing invades turned out to be a rule whose world becomes a
+> kingdom: the resting state of the rung above, reached by play that stops
+> the game rather than by play that beats the others.
 
 ## How this was made
 

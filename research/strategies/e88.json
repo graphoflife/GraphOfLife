@@ -1,0 +1,1323 @@
+{
+ "reading": {
+  "played": 112,
+  "waiting": 0,
+  "pairs": 56,
+  "circles": [
+   [
+    "g:half-above-median/poorer/spread/none/richer/never",
+    "g:least/kin/spread/poorer/strangers/never",
+    "g:least/parent/spread/kin/none/never"
+   ],
+   [
+    "g:half-above-median/all/spread/kin/strangers/never",
+    "g:half-above-median/kin/weakest/poorer/none/always",
+    "g:least/kin/spread/poorer/strangers/never"
+   ],
+   [
+    "g:half-above-median/all/spread/kin/strangers/never",
+    "g:half-above-median/kin/weakest/poorer/none/always",
+    "g:least/parent/spread/kin/none/never"
+   ],
+   [
+    "g:half-above-median/all/spread/kin/strangers/never",
+    "g:half-above-median/poorer/home/none/richer/always",
+    "g:half-above-median/kin/weakest/poorer/none/always"
+   ],
+   [
+    "g:half-above-median/all/spread/kin/strangers/never",
+    "g:half-above-median/poorer/home/none/richer/always",
+    "g:least/parent/spread/kin/none/never"
+   ],
+   [
+    "g:half-above-median/poorer/spread/none/none/never",
+    "g:least/kin/spread/poorer/strangers/never",
+    "g:least/parent/spread/kin/none/never"
+   ],
+   [
+    "g:half-above-median/kin/weakest/poorer/none/always",
+    "g:least/kin/spread/poorer/strangers/never",
+    "g:half-above-median/poorer/spread/none/richer/never"
+   ],
+   [
+    "g:half-above-median/kin/weakest/poorer/none/always",
+    "g:least/kin/spread/poorer/strangers/never",
+    "g:half-above-median/poorer/spread/none/none/never"
+   ],
+   [
+    "g:half-above-median/kin/weakest/poorer/none/always",
+    "g:least/kin/spread/poorer/strangers/never",
+    "g:half-above-median/poorer/home/none/richer/always"
+   ],
+   [
+    "g:half-above-median/kin/weakest/poorer/none/always",
+    "g:least/kin/spread/poorer/strangers/never",
+    "g:least/parent/spread/kin/none/never"
+   ],
+   [
+    "g:half-above-median/kin/weakest/poorer/none/always",
+    "g:half-above-median/poorer/home/none/richer/always",
+    "g:least/parent/spread/kin/none/never"
+   ],
+   [
+    "g:half-above-median/kin/weakest/poorer/none/always",
+    "g:least/parent/spread/kin/none/never",
+    "g:half-above-median/poorer/spread/none/richer/never"
+   ],
+   [
+    "g:half-above-median/kin/weakest/poorer/none/always",
+    "g:least/parent/spread/kin/none/never",
+    "g:half-above-median/poorer/spread/none/none/never"
+   ],
+   [
+    "g:half-above-median/kin/weakest/poorer/none/always",
+    "g:least/parent/spread/kin/none/never",
+    "g:half-above-median/poorer/home/none/richer/always"
+   ],
+   [
+    "g:half-above-median/poorer/home/none/richer/always",
+    "g:least/parent/spread/kin/none/never",
+    "g:half-above-median/poorer/spread/none/richer/never"
+   ],
+   [
+    "g:half-above-median/poorer/home/none/richer/always",
+    "g:least/parent/spread/kin/none/never",
+    "g:half-above-median/poorer/spread/none/none/never"
+   ]
+  ],
+  "uninvaded": [
+   "g:never/kin/spread/none/none/never"
+  ],
+  "invaded_by": {
+   "g:half-above-median/poorer/spread/none/richer/never": 3,
+   "g:half-above-median/all/spread/kin/strangers/never": 6,
+   "g:never/kin/spread/none/none/never": 0,
+   "g:half-above-median/poorer/spread/none/none/never": 3,
+   "g:half-above-median/kin/weakest/poorer/none/always": 7,
+   "g:least/kin/spread/poorer/strangers/never": 3,
+   "g:half-above-median/poorer/home/none/richer/always": 7,
+   "g:least/parent/spread/kin/none/never": 5
+  },
+  "invading": {
+   "g:half-above-median/poorer/spread/none/richer/never": 5,
+   "g:half-above-median/all/spread/kin/strangers/never": 2,
+   "g:never/kin/spread/none/none/never": 5,
+   "g:half-above-median/poorer/spread/none/none/never": 5,
+   "g:half-above-median/kin/weakest/poorer/none/always": 4,
+   "g:least/kin/spread/poorer/strangers/never": 6,
+   "g:half-above-median/poorer/home/none/richer/always": 2,
+   "g:least/parent/spread/kin/none/never": 5
+  },
+  "both_ways": 9,
+  "neither_way": 3,
+  "worlds_agree": 0.39285714285714285,
+  "place_vs_invading": 0.3571428571428572,
+  "place_vs_invaded": 0.523809523809524,
+  "worlds_died": 0,
+  "per_world": {
+   "B1-30000-b1209a-s3019": {
+    "circles": 5,
+    "grew": 25,
+    "died_out": 31,
+    "took_all": 10,
+    "uninvaded": [
+     "g:never/kin/spread/none/none/never",
+     "g:least/kin/spread/poorer/strangers/never"
+    ],
+    "settled": {
+     "g:half-above-median/poorer/spread/none/richer/never": {
+      "agents": 406,
+      "richest_share": 0.003,
+      "invaders_grew": 3,
+      "invaders": 7
+     },
+     "g:half-above-median/all/spread/kin/strangers/never": {
+      "agents": 187,
+      "richest_share": 0.008,
+      "invaders_grew": 4,
+      "invaders": 7
+     },
+     "g:never/kin/spread/none/none/never": {
+      "agents": 30,
+      "richest_share": 0.922,
+      "invaders_grew": 0,
+      "invaders": 7
+     },
+     "g:half-above-median/poorer/spread/none/none/never": {
+      "agents": 406,
+      "richest_share": 0.003,
+      "invaders_grew": 3,
+      "invaders": 7
+     },
+     "g:half-above-median/kin/weakest/poorer/none/always": {
+      "agents": 1572,
+      "richest_share": 0.002,
+      "invaders_grew": 7,
+      "invaders": 7
+     },
+     "g:least/kin/spread/poorer/strangers/never": {
+      "agents": 31,
+      "richest_share": 0.839,
+      "invaders_grew": 0,
+      "invaders": 7
+     },
+     "g:half-above-median/poorer/home/none/richer/always": {
+      "agents": 563,
+      "richest_share": 0.002,
+      "invaders_grew": 7,
+      "invaders": 7
+     },
+     "g:least/parent/spread/kin/none/never": {
+      "agents": 35,
+      "richest_share": 0.634,
+      "invaders_grew": 1,
+      "invaders": 7
+     }
+    }
+   },
+   "B1-30000-b5a76a-s3051": {
+    "circles": 0,
+    "grew": 15,
+    "died_out": 38,
+    "took_all": 7,
+    "uninvaded": [
+     "g:half-above-median/poorer/spread/none/richer/never",
+     "g:never/kin/spread/none/none/never",
+     "g:half-above-median/poorer/spread/none/none/never",
+     "g:half-above-median/kin/weakest/poorer/none/always"
+    ],
+    "settled": {
+     "g:half-above-median/poorer/spread/none/richer/never": {
+      "agents": 4781,
+      "richest_share": 0.001,
+      "invaders_grew": 0,
+      "invaders": 7
+     },
+     "g:half-above-median/all/spread/kin/strangers/never": {
+      "agents": 2857,
+      "richest_share": 0.003,
+      "invaders_grew": 4,
+      "invaders": 7
+     },
+     "g:never/kin/spread/none/none/never": {
+      "agents": 14,
+      "richest_share": 0.543,
+      "invaders_grew": 0,
+      "invaders": 7
+     },
+     "g:half-above-median/poorer/spread/none/none/never": {
+      "agents": 4781,
+      "richest_share": 0.001,
+      "invaders_grew": 0,
+      "invaders": 7
+     },
+     "g:half-above-median/kin/weakest/poorer/none/always": {
+      "agents": 3634,
+      "richest_share": 0.001,
+      "invaders_grew": 0,
+      "invaders": 7
+     },
+     "g:least/kin/spread/poorer/strangers/never": {
+      "agents": 870,
+      "richest_share": 0.018,
+      "invaders_grew": 4,
+      "invaders": 7
+     },
+     "g:half-above-median/poorer/home/none/richer/always": {
+      "agents": 3129,
+      "richest_share": 0.001,
+      "invaders_grew": 1,
+      "invaders": 7
+     },
+     "g:least/parent/spread/kin/none/never": {
+      "agents": 515,
+      "richest_share": 0.113,
+      "invaders_grew": 6,
+      "invaders": 7
+     }
+    }
+   }
+  },
+  "what_decides": {
+   "resident": {
+    "real": 0.567,
+    "shuffled_median": 0.156,
+    "shuffled_99": 0.278,
+    "p": 0.0005
+   },
+   "invader": {
+    "real": 0.222,
+    "shuffled_median": 0.156,
+    "shuffled_99": 0.278,
+    "p": 0.0665
+   }
+  },
+  "thesis": "refuted"
+ },
+ "table": [
+  {
+   "resident": "g:half-above-median/all/spread/kin/strangers/never",
+   "invader": "g:half-above-median/kin/weakest/poorer/none/always",
+   "planted": 0.0491,
+   "end": 0.5,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0481,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0501,
+     "end": 1.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/all/spread/kin/strangers/never",
+   "invader": "g:half-above-median/poorer/home/none/richer/always",
+   "planted": 0.0491,
+   "end": 0.045,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0481,
+     "end": 0.09,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0501,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/all/spread/kin/strangers/never",
+   "invader": "g:half-above-median/poorer/spread/none/none/never",
+   "planted": 0.0491,
+   "end": 0.5,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0481,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0501,
+     "end": 1.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/all/spread/kin/strangers/never",
+   "invader": "g:half-above-median/poorer/spread/none/richer/never",
+   "planted": 0.0491,
+   "end": 0.5,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0481,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0501,
+     "end": 1.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/all/spread/kin/strangers/never",
+   "invader": "g:least/kin/spread/poorer/strangers/never",
+   "planted": 0.0491,
+   "end": 0.832,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0481,
+     "end": 1.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0501,
+     "end": 0.6639,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/all/spread/kin/strangers/never",
+   "invader": "g:least/parent/spread/kin/none/never",
+   "planted": 0.0491,
+   "end": 0.5018,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0481,
+     "end": 1.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0501,
+     "end": 0.0035,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/all/spread/kin/strangers/never",
+   "invader": "g:never/kin/spread/none/none/never",
+   "planted": 0.0491,
+   "end": 0.5,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0481,
+     "end": 1.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0501,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/kin/weakest/poorer/none/always",
+   "invader": "g:half-above-median/all/spread/kin/strangers/never",
+   "planted": 0.0502,
+   "end": 0.1628,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0503,
+     "end": 0.3256,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0501,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/kin/weakest/poorer/none/always",
+   "invader": "g:half-above-median/poorer/home/none/richer/always",
+   "planted": 0.0502,
+   "end": 0.1206,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0503,
+     "end": 0.2268,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0501,
+     "end": 0.0144,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/kin/weakest/poorer/none/always",
+   "invader": "g:half-above-median/poorer/spread/none/none/never",
+   "planted": 0.0502,
+   "end": 0.431,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0503,
+     "end": 0.8619,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0501,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/kin/weakest/poorer/none/always",
+   "invader": "g:half-above-median/poorer/spread/none/richer/never",
+   "planted": 0.0502,
+   "end": 0.431,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0503,
+     "end": 0.8619,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0501,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/kin/weakest/poorer/none/always",
+   "invader": "g:least/kin/spread/poorer/strangers/never",
+   "planted": 0.0502,
+   "end": 0.3636,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0503,
+     "end": 0.7273,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0501,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/kin/weakest/poorer/none/always",
+   "invader": "g:least/parent/spread/kin/none/never",
+   "planted": 0.0502,
+   "end": 0.1264,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0503,
+     "end": 0.2529,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0501,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/kin/weakest/poorer/none/always",
+   "invader": "g:never/kin/spread/none/none/never",
+   "planted": 0.0502,
+   "end": 0.5,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0503,
+     "end": 1.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0501,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/poorer/home/none/richer/always",
+   "invader": "g:half-above-median/all/spread/kin/strangers/never",
+   "planted": 0.0498,
+   "end": 0.4074,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0497,
+     "end": 0.8148,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0499,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/poorer/home/none/richer/always",
+   "invader": "g:half-above-median/kin/weakest/poorer/none/always",
+   "planted": 0.0498,
+   "end": 0.0668,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0497,
+     "end": 0.0516,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0499,
+     "end": 0.082,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/poorer/home/none/richer/always",
+   "invader": "g:half-above-median/poorer/spread/none/none/never",
+   "planted": 0.0498,
+   "end": 0.4704,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0497,
+     "end": 0.9409,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0499,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/poorer/home/none/richer/always",
+   "invader": "g:half-above-median/poorer/spread/none/richer/never",
+   "planted": 0.0498,
+   "end": 0.4704,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0497,
+     "end": 0.9409,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0499,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/poorer/home/none/richer/always",
+   "invader": "g:least/kin/spread/poorer/strangers/never",
+   "planted": 0.0498,
+   "end": 0.47,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0497,
+     "end": 0.94,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0499,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/poorer/home/none/richer/always",
+   "invader": "g:least/parent/spread/kin/none/never",
+   "planted": 0.0498,
+   "end": 0.1214,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0497,
+     "end": 0.2428,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0499,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/poorer/home/none/richer/always",
+   "invader": "g:never/kin/spread/none/none/never",
+   "planted": 0.0498,
+   "end": 0.3839,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0497,
+     "end": 0.7679,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0499,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/poorer/spread/none/none/never",
+   "invader": "g:half-above-median/all/spread/kin/strangers/never",
+   "planted": 0.0496,
+   "end": 0.0,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0493,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.05,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/poorer/spread/none/none/never",
+   "invader": "g:half-above-median/kin/weakest/poorer/none/always",
+   "planted": 0.0496,
+   "end": 0.0,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0493,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.05,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/poorer/spread/none/none/never",
+   "invader": "g:half-above-median/poorer/home/none/richer/always",
+   "planted": 0.0496,
+   "end": 0.0,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0493,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.05,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/poorer/spread/none/none/never",
+   "invader": "g:half-above-median/poorer/spread/none/richer/never",
+   "planted": 0.0496,
+   "end": 0.0,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0493,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.05,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/poorer/spread/none/none/never",
+   "invader": "g:least/kin/spread/poorer/strangers/never",
+   "planted": 0.0496,
+   "end": 0.5,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0493,
+     "end": 1.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.05,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/poorer/spread/none/none/never",
+   "invader": "g:least/parent/spread/kin/none/never",
+   "planted": 0.0496,
+   "end": 0.5,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0493,
+     "end": 1.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.05,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/poorer/spread/none/none/never",
+   "invader": "g:never/kin/spread/none/none/never",
+   "planted": 0.0496,
+   "end": 0.5,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0493,
+     "end": 1.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.05,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/poorer/spread/none/richer/never",
+   "invader": "g:half-above-median/all/spread/kin/strangers/never",
+   "planted": 0.0496,
+   "end": 0.0,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0493,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.05,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/poorer/spread/none/richer/never",
+   "invader": "g:half-above-median/kin/weakest/poorer/none/always",
+   "planted": 0.0496,
+   "end": 0.0,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0493,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.05,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/poorer/spread/none/richer/never",
+   "invader": "g:half-above-median/poorer/home/none/richer/always",
+   "planted": 0.0496,
+   "end": 0.0,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0493,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.05,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/poorer/spread/none/richer/never",
+   "invader": "g:half-above-median/poorer/spread/none/none/never",
+   "planted": 0.0496,
+   "end": 0.0,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0493,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.05,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/poorer/spread/none/richer/never",
+   "invader": "g:least/kin/spread/poorer/strangers/never",
+   "planted": 0.0496,
+   "end": 0.5,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0493,
+     "end": 1.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.05,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/poorer/spread/none/richer/never",
+   "invader": "g:least/parent/spread/kin/none/never",
+   "planted": 0.0496,
+   "end": 0.5,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0493,
+     "end": 1.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.05,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:half-above-median/poorer/spread/none/richer/never",
+   "invader": "g:never/kin/spread/none/none/never",
+   "planted": 0.0496,
+   "end": 0.5,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0493,
+     "end": 1.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.05,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:least/kin/spread/poorer/strangers/never",
+   "invader": "g:half-above-median/all/spread/kin/strangers/never",
+   "planted": 0.0575,
+   "end": 0.0,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0645,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0506,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:least/kin/spread/poorer/strangers/never",
+   "invader": "g:half-above-median/kin/weakest/poorer/none/always",
+   "planted": 0.0575,
+   "end": 0.3419,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0645,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0506,
+     "end": 0.6839,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:least/kin/spread/poorer/strangers/never",
+   "invader": "g:half-above-median/poorer/home/none/richer/always",
+   "planted": 0.0575,
+   "end": 0.0352,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0645,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0506,
+     "end": 0.0704,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:least/kin/spread/poorer/strangers/never",
+   "invader": "g:half-above-median/poorer/spread/none/none/never",
+   "planted": 0.0575,
+   "end": 0.5,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0645,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0506,
+     "end": 1.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:least/kin/spread/poorer/strangers/never",
+   "invader": "g:half-above-median/poorer/spread/none/richer/never",
+   "planted": 0.0575,
+   "end": 0.5,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0645,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0506,
+     "end": 1.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:least/kin/spread/poorer/strangers/never",
+   "invader": "g:least/parent/spread/kin/none/never",
+   "planted": 0.0575,
+   "end": 0.0,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0645,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0506,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:least/kin/spread/poorer/strangers/never",
+   "invader": "g:never/kin/spread/none/none/never",
+   "planted": 0.0575,
+   "end": 0.0096,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0645,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0506,
+     "end": 0.0192,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:least/parent/spread/kin/none/never",
+   "invader": "g:half-above-median/all/spread/kin/strangers/never",
+   "planted": 0.0538,
+   "end": 0.0,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0571,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0505,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:least/parent/spread/kin/none/never",
+   "invader": "g:half-above-median/kin/weakest/poorer/none/always",
+   "planted": 0.0538,
+   "end": 0.4741,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0571,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0505,
+     "end": 0.9483,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:least/parent/spread/kin/none/never",
+   "invader": "g:half-above-median/poorer/home/none/richer/always",
+   "planted": 0.0538,
+   "end": 0.3888,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0571,
+     "end": 0.1333,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0505,
+     "end": 0.6443,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:least/parent/spread/kin/none/never",
+   "invader": "g:half-above-median/poorer/spread/none/none/never",
+   "planted": 0.0538,
+   "end": 0.5,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0571,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0505,
+     "end": 1.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:least/parent/spread/kin/none/never",
+   "invader": "g:half-above-median/poorer/spread/none/richer/never",
+   "planted": 0.0538,
+   "end": 0.5,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0571,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0505,
+     "end": 1.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:least/parent/spread/kin/none/never",
+   "invader": "g:least/kin/spread/poorer/strangers/never",
+   "planted": 0.0538,
+   "end": 0.1963,
+   "invades": true,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0571,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0505,
+     "end": 0.3925,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:least/parent/spread/kin/none/never",
+   "invader": "g:never/kin/spread/none/none/never",
+   "planted": 0.0538,
+   "end": 0.0315,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0571,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0505,
+     "end": 0.0631,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:never/kin/spread/none/none/never",
+   "invader": "g:half-above-median/all/spread/kin/strangers/never",
+   "planted": 0.069,
+   "end": 0.0,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0667,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0714,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:never/kin/spread/none/none/never",
+   "invader": "g:half-above-median/kin/weakest/poorer/none/always",
+   "planted": 0.069,
+   "end": 0.0,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0667,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0714,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:never/kin/spread/none/none/never",
+   "invader": "g:half-above-median/poorer/home/none/richer/always",
+   "planted": 0.069,
+   "end": 0.0,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0667,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0714,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:never/kin/spread/none/none/never",
+   "invader": "g:half-above-median/poorer/spread/none/none/never",
+   "planted": 0.069,
+   "end": 0.0,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0667,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0714,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:never/kin/spread/none/none/never",
+   "invader": "g:half-above-median/poorer/spread/none/richer/never",
+   "planted": 0.069,
+   "end": 0.0,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0667,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0714,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:never/kin/spread/none/none/never",
+   "invader": "g:least/kin/spread/poorer/strangers/never",
+   "planted": 0.069,
+   "end": 0.0,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0667,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0714,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  },
+  {
+   "resident": "g:never/kin/spread/none/none/never",
+   "invader": "g:least/parent/spread/kin/none/never",
+   "planted": 0.069,
+   "end": 0.0,
+   "invades": false,
+   "worlds": {
+    "B1-30000-b1209a-s3019": {
+     "planted": 0.0667,
+     "end": 0.0,
+     "died": false
+    },
+    "B1-30000-b5a76a-s3051": {
+     "planted": 0.0714,
+     "end": 0.0,
+     "died": false
+    }
+   }
+  }
+ ]
+}
