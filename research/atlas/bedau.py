@@ -41,7 +41,7 @@ The tree is built in one pass over the frames into a work folder, read, and remo
 
     python3 research/atlas/bedau.py [--jobs 2] [--again] [--only RUN ...] [--most N]
         one file per run in GraphOfLifeRuns/.pilots/atlas/bedau/, the table in research/atlas/bedau.json,
-        the smallest worlds first
+        the smallest worlds first; the reading across worlds (reading()) in research/atlas/bedau_reading.json
 """
 from __future__ import annotations
 
@@ -51,6 +51,7 @@ import os
 import shutil
 import sys
 import time
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from typing import Any, Dict, List, Optional
 
@@ -62,11 +63,13 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "research", "screen"))
 sys.path.insert(0, os.path.join(ROOT, "research", "method"))
+sys.path.insert(0, os.path.join(ROOT, "research", "standing"))
 
 import numpy as np  # noqa: E402
 
 import braintree as BT  # noqa: E402
 import gol_store  # noqa: E402
+import stats  # noqa: E402
 from stats import spearman  # noqa: E402
 
 MODES_KEYS = ("persistent", "change", "novelty", "new_share", "ecology")
@@ -79,10 +82,14 @@ def iterations(meta: Dict[str, Any]) -> int:
 
 
 def readable(run_id: str) -> bool:
-    """A run whose every frame was kept: the tree needs them all."""
+    """
+    A run whose every frame was kept, from its first: the tree needs them all. A run that went on from another's
+    world (the sequels of Experiment 67) keeps its frames from where it began, and its tree has no roots here.
+    """
     meta = gol_store.load_meta(run_id)
     n = iterations(meta)
-    return n > 0 and int(meta.get("frame_count") or 0) >= 2 * n
+    return (n > 0 and int(meta.get("frame_count") or 0) >= 2 * n
+            and os.path.exists(gol_store.frame_path(run_id, 0)))
 
 
 def summary(readings: Dict[str, Any]) -> Dict[str, Any]:
@@ -167,6 +174,81 @@ def write(cards: List[Dict[str, Any]]) -> None:
                    "worlds": [short(c) for c in cards]}, f, indent=0)
 
 
+def write_reading(cards: List[Dict[str, Any]]) -> Dict[str, Any]:
+    got = reading([short(c) for c in cards])
+    with open(os.path.join(HERE, "bedau_reading.json"), "w") as f:
+        json.dump(got, f, indent=1)
+    return got
+
+
+def rising_by_chance(eras: int, at_least: float, draws: int = 20000, seed: int = 0) -> float:
+    """The chance that eras in random order show a rank correlation with time of `at_least` or more."""
+    rng = np.random.default_rng(seed + eras)
+    t = np.arange(eras)
+    got = sum((spearman(t, rng.permutation(eras)) or 0.0) >= at_least for _ in range(draws))
+    return got / draws
+
+
+def reading(cards: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """
+    Read 15 December 2026, across every world read: by family and game, how far lines outlast each shadow
+    (excess, early and late), whether that falls over a run (trend; Bedau's class 3 would not fall), how fast
+    the real lines come to one ancestor against the shadow's, and whether the worlds where lines outlast the
+    shadow most are those where other readings see evolution (lasting lines against chance, research/atlas/
+    linecard.json; later brains against earlier ones, research/atlas/e83.json).
+    """
+    from standing import by_run, experiments_of_runs  # noqa: E402
+    from gol_config import SimConfig
+    lines, coins = by_run("research/atlas/linecard.json"), by_run("research/atlas/e83.json")
+    experiments = experiments_of_runs()
+    groups: Dict[str, List[Dict[str, Any]]] = {}
+    for c in cards:
+        if "shuffled" not in c:
+            continue
+        cfg = SimConfig.from_dict(gol_store.load_meta(c["run"]).get("config") or {})
+        groups.setdefault(f"{c['run'].split('-')[0]}, {cfg.contest if cfg.game else 'no game'}", []).append(c)
+    chance: Dict[int, float] = {}
+    out: Dict[str, Any] = {}
+    for name, cs in sorted(groups.items(), key=lambda g: -len(g[1])):
+        row: Dict[str, Any] = {"worlds": len(cs), "eras_median": float(np.median([len(c["eras"]) for c in cs]))}
+        for kind in BT.SHADOW_KINDS:
+            row[kind] = {k: stats.band([c[kind][k] for c in cs if c[kind][k] is not None])
+                         for k in ("excess", "late_excess", "trend")}
+            row[kind]["excess_above_0"] = sum((c[kind]["excess"] or 0) > 0 for c in cs)
+        sh = [c["shuffled"] for c in cs]
+        trended = [(len(c["eras"]), c["shuffled"]["trend"]) for c in cs if c["shuffled"]["trend"] is not None]
+        for n, _ in trended:
+            if n not in chance:
+                chance[n] = rising_by_chance(n, 0.5)
+        rising = sum(t >= 0.5 for _, t in trended)
+        rng = np.random.default_rng(1)
+        p = np.array([chance[n] for n, _ in trended])
+        by_chance = (rng.random((20000, p.size)) < p).sum(axis=1) if p.size else np.zeros(1)
+        row["trend_rising"] = {"of": len(trended), "above_0": sum(t > 0 for _, t in trended),
+                               "at_least_0.5": rising,
+                               "at_least_0.5_by_chance": round(float(p.sum()), 1),
+                               "chance_of_as_many": round(float((by_chance >= rising).mean()), 3),
+                               "experiments": dict(sorted(Counter(
+                                   e for c in cs if (c["shuffled"]["trend"] or -1) >= 0.5
+                                   for e in experiments.get(c["run"], [])).items()))}
+        real = [s["coalescence"]["real"] for s in sh if s["coalescence"]["real"] is not None]
+        shadow = [s["coalescence"]["shadow_median"] for s in sh if s["coalescence"]["shadow_median"] is not None]
+        row["one_ancestor"] = {"worlds": len(real), "real_median": float(np.median(real)) if real else None,
+                               "shadow_median": float(np.median(shadow)) if shadow else None}
+        row["persistent_z_median"] = float(np.median([s["modes_z"]["persistent"] for s in sh
+                                                      if s.get("modes_z") and s["modes_z"]["persistent"] is not None]))
+        row["with"] = {}
+        for other, table, get in (("lines", lines, lambda r: r.get("share_of_chance")),
+                                  ("later coins", coins, lambda r: (r.get("last against middle") or {}).get("score"))):
+            pairs = [(c["shuffled"]["excess"], get(table[c["run"]])) for c in cs
+                     if c["run"] in table and get(table[c["run"]]) is not None]
+            if len(pairs) >= 10:
+                row["with"][other] = {"worlds": len(pairs),
+                                      "rho": spearman([a for a, _ in pairs], [b for _, b in pairs])}
+        out[name] = row
+    return out
+
+
 def main() -> None:
     from scorecard import runs
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
@@ -190,6 +272,10 @@ def main() -> None:
                 write(cards)
     if not a.only:
         write(cards)
+        for name, row in write_reading(cards).items():
+            sh = row["shuffled"]
+            print(f"  {name}: {row['worlds']} worlds, excess {sh['excess']['mean']:+.3f}, late "
+                  f"{sh['late_excess']['mean']:+.3f}, trend rising {row['trend_rising']}")
     print(f"{sum('luck' in c for c in cards)} read, {sum('skipped' in c for c in cards)} skipped, "
           f"{sum('error' in c for c in cards)} with errors")
 

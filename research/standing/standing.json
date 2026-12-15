@@ -1,5 +1,5 @@
 {
- "worlds": 817,
+ "worlds": 831,
  "claims": [
   {
    "id": "lottery-lines-at-chance",
@@ -391,6 +391,169 @@
       "E82",
       "E86",
       "E87"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lines-outlast-the-shuffled-shadow",
+   "words": "Lines of descent hold more of the activity than in a shadow that keeps who bred how much at each moment but not along lines (Bedau's activity).",
+   "source": "found 15 December 2026 in 728 worlds (research/atlas/bedau.py): 666 of them above the shadow, the 24 with no game among them",
+   "condition": "heredity",
+   "since": "2026-12-15T12:00:00",
+   "kind": "above",
+   "centre": 0.0,
+   "matters": 0.05,
+   "split": "family",
+   "readings": [
+    {
+     "part": "new worlds",
+     "worlds": 0,
+     "outcome": "not shown",
+     "why": "no world made since",
+     "experiments": []
+    },
+    {
+     "n": 503,
+     "mean": 0.24229568931636683,
+     "low": 0.22106265605107683,
+     "high": 0.2635287225816568,
+     "sd": 0.23810364126121122,
+     "above": 451,
+     "below": 52,
+     "smallest_effect": 0.02974307375026872,
+     "worlds": 503,
+     "outcome": "holds",
+     "part": "B1, as found (not judged)",
+     "experiments": [
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08",
+      "E10",
+      "E12",
+      "E13",
+      "E37",
+      "E38",
+      "E40",
+      "E41",
+      "E42",
+      "E43",
+      "E46",
+      "E56",
+      "E58",
+      "E79",
+      "E80",
+      "E81",
+      "E82"
+     ]
+    },
+    {
+     "n": 225,
+     "mean": 0.2759335569887068,
+     "low": 0.2578624309890203,
+     "high": 0.29400468298839333,
+     "sd": 0.1355334449976488,
+     "above": 215,
+     "below": 10,
+     "smallest_effect": 0.025313897766915863,
+     "worlds": 225,
+     "outcome": "holds",
+     "part": "B2, as found (not judged)",
+     "experiments": [
+      "E09",
+      "E14",
+      "E15",
+      "E16",
+      "E17",
+      "E18",
+      "E19",
+      "E20",
+      "E21",
+      "E31",
+      "E32",
+      "E36",
+      "E38"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "activity-does-not-rise",
+   "words": "How far lines outlast that shadow does not rise over a run (no world in Bedau's class 3).",
+   "source": "found 15 December 2026 in 404 worlds with three eras or more (research/atlas/bedau.py): the rank correlation with time is 0.5 or more in 20, where chance gives about 30",
+   "condition": "no end state",
+   "since": "2026-12-15T12:00:00",
+   "kind": "not above",
+   "centre": 0.0,
+   "matters": 0.1,
+   "split": "family",
+   "readings": [
+    {
+     "part": "new worlds",
+     "worlds": 0,
+     "outcome": "not shown",
+     "why": "no world made since",
+     "experiments": []
+    },
+    {
+     "n": 189,
+     "mean": -0.34266622113656675,
+     "low": -0.3951589799685195,
+     "high": -0.290173462304614,
+     "sd": 0.36082806117672783,
+     "above": 28,
+     "below": 160,
+     "smallest_effect": 0.07353146287610819,
+     "worlds": 189,
+     "outcome": "holds",
+     "part": "B1, as found (not judged)",
+     "experiments": [
+      "E12",
+      "E13",
+      "E37",
+      "E38",
+      "E40",
+      "E41",
+      "E42",
+      "E43",
+      "E46",
+      "E56",
+      "E58",
+      "E79",
+      "E82"
+     ]
+    },
+    {
+     "n": 215,
+     "mean": -0.27211272596313985,
+     "low": -0.3417821142587638,
+     "high": -0.2024433376675159,
+     "sd": 0.5107768808588493,
+     "above": 73,
+     "below": 142,
+     "smallest_effect": 0.09759235660409779,
+     "worlds": 215,
+     "outcome": "holds",
+     "part": "B2, as found (not judged)",
+     "experiments": [
+      "E09",
+      "E14",
+      "E15",
+      "E16",
+      "E17",
+      "E18",
+      "E19",
+      "E20",
+      "E21",
+      "E31",
+      "E32",
+      "E36",
+      "E38"
      ]
     }
    ]

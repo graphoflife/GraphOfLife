@@ -51,11 +51,11 @@ The list joins three sources:
 
 | condition | where it comes from | what says so here | belief on 12 December 2026 |
 |---|---|---|---|
-| **heredity**: a line keeps what it has long enough to be selected | Taylor's "robust reproduction"; the September blocker "heredity" | lasting lines exist in every recorded world with [frames](runs-and-records.md#what-a-run-records "A whole world as a run records it after one phase: every agent, its tokens and connections."), and a [mutation](rules-in-detail.md#how-a-brain-changes "A random change to a brain, made with a set probability when it is copied, and in B1 also after every game: a changed brain is a new genotype.") is often nearly a new brain ([What the recorded worlds show](what-the-recorded-worlds-show.md)) | partly met |
+| **heredity**: a line keeps what it has long enough to be selected | Taylor's "robust reproduction"; the September blocker "heredity" | lasting lines exist in every recorded world with [frames](runs-and-records.md#what-a-run-records "A whole world as a run records it after one phase: every agent, its tokens and connections."), and a [mutation](rules-in-detail.md#how-a-brain-changes "A random change to a brain, made with a set probability when it is copied, and in B1 also after every game: a changed brain is a new genotype.") is often nearly a new brain ([What the recorded worlds show](what-the-recorded-worlds-show.md)); breeding runs in lines beyond two shadows in nearly all of 728 worlds, also with no [game](one-iteration.md#phase-2-the-game "The second phase of an iteration: every agent stakes all its tokens on its own node and its neighbours', and every node goes to someone."), and less as a run goes on (Bedau's activity) | partly met |
 | **selection sees differences**: what a brain does changes how its line fares | the rungs "under the lottery a stake is a fair bet" and "a line its brain does not help changes at the rate of mutation" | lasting lines change no faster than chance under both contests (a standing claim, 404 worlds); early gains are there in [B2](b1-and-b2.md "The second baseline: B1 with the rules that keep its network from breaking and its agents from staking or breeding themselves to death.") (19 worlds); locks and keys did not make changed [genotypes](measuring-evolution.md#genotypes-families-and-the-common-ancestor "The identity of a brain: a number that a copy keeps and a change replaces, and that remembers the genotype it came from.") win (Experiment 87, 0.918 to 0.945 under the largest stake) | missing |
 | **something left to gain**: no way of playing that nothing beats; a target that moves with the others | Taylor's "drive for continued evolution"; the Blotto game's mixed best play | a better reply gains a little at every [era](measuring-evolution.md#eras-contests-and-invasions-does-a-world-keep-getting-better "Brains of a world at two moments, its eras, played against each other: do the later ones win?") (Experiment 28); later brains still gain slowly in B2 to 20,000 [iterations](one-iteration.md "One step of a world's time: a phase of reproduction, then a phase of the game.") (Experiment 83); eight rules written by hand, two at a time: whether an invader grew went with the world the resident had made, not with the invader, so no order or circle of rules could be read (Experiment 88) | not known |
 | **no end state**: a world does not fall into a state it cannot leave | Bedau's classes; the absorbing states of physics (Goal 4) | worlds that stop, turn to dust, turtle, or freeze their population (61 of 630 living worlds, all under the largest stake); kingdoms followed by death (57% against 18%, 681 worlds); a rule that never breeds turned two worlds into kingdoms within 100 iterations, and no invader took one (Experiment 88) | often missing (a still population is not one: it starts again) |
-| **room to grow**: what can exist is not fixed in advance | Taylor's "unlimited diversity", Soros and Stanley's unbounded phenotypes; the September blocker "the space cannot expand" | a brain is a fixed function of fixed size (proven rung); groups could grow, but the [game](one-iteration.md#phase-2-the-game "The second phase of an iteration: every agent stakes all its tokens on its own node and its neighbours', and every node goes to someone.") does not reward a body of several agents | missing for brains, open for groups |
+| **room to grow**: what can exist is not fixed in advance | Taylor's "unlimited diversity", Soros and Stanley's unbounded phenotypes; the September blocker "the space cannot expand" | a brain is a fixed function of fixed size (proven rung); groups could grow, but the game does not reward a body of several agents | missing for brains, open for groups |
 | **a positive sum, and places that differ**: working together makes more than its parts; not every place is alike | the September blocker "nothing is positive-sum"; Soros and Stanley's "new ways to meet the criterion" | no rule makes a surplus; a source and a sink turned worlds to dust (Experiment 82); islands and family pools gave one family the world (Experiments 78 and 80) | missing |
 | **a hard but possible criterion for life** | Soros and Stanley's minimal criterion | births need [tokens](the-world.md#agents-and-tokens "The one thing of value in a world: every agent holds a whole number of them, and their total never changes.") a parent can spare; how hard that is was never read as a question of its own | not known |
 
@@ -97,6 +97,8 @@ was written. On 12 December 2026, over 817 recorded worlds:
 | a world that reaches a kingdom dies more often | an earlier finding | holds (681 worlds, 50 experiments) |
 | a world whose births and deaths stop plays the largest stake | found 12 December | judged on new worlds only |
 | in B1, lines change more against chance where fewer agents are born and die | found 12 December | judged on new worlds only |
+| lines hold more of the activity than a shadow that keeps who bred how much at each moment (Bedau) | found 15 December (666 of 728 worlds, the 24 with no game among them) | judged on new worlds only |
+| how far lines outlast that shadow does not rise over a run | found 15 December (20 of 404 worlds rise, about 30 by chance) | judged on new worlds only |
 
 ## What is asked next
 
@@ -140,7 +142,12 @@ The ranking of 12 December 2026:
    a rewired null. *Goal 4; reading only.*
 5. **The literature's measures for every world:** MODES's change, novelty,
    ecology and complexity, and Bedau's activity against a neutral shadow.
-   *Goal 3; reading only.*
+   *Goal 3; reading only.* *Read 15 December 2026 in 728 worlds
+   ([tests 3 and 6](what-the-recorded-worlds-show.md#do-lines-outlast-luck-and-does-that-keep-going-tests-3-and-6)):
+   lines outlast both shadows almost everywhere, less as a run goes on (no
+   world in Bedau's class 3 beyond chance), and most where there is no game;
+   activity counts agents, so the next step is a reader that counts a
+   line's tokens.*
 6. **Avalanches on the ladder of world sizes** (Experiment 8), and the
    lengths of quiet stretches within single worlds of equals, each with its
    nulls. *Goal 4; reading only.*
@@ -174,6 +181,9 @@ Worlds needed: `python3 research/method/power.py`.
   worlds). The mechanism line "a matching-allele contest" is closed by the
   stop rule unless a new reason appears on this map, for instance a lock that
   kin do not share.
+- **15 December 2026.** Question 5 read: Bedau's activity and MODES in 728
+  worlds. Breeding runs in lines, but the game is not needed for it, and it
+  falls over a run.
 - **14 December 2026.** Experiment 87 read whole: locks did not move the
   lines (at most 0.018 either way) and lowered the number of genotypes; the
   keys stood ahead of the locks, so the race ran one way. Experiment 88 read:

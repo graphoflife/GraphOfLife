@@ -104,6 +104,7 @@ def worlds() -> List[dict]:
     coins = by_run("research/atlas/e83.json")
     kingdoms = by_run("research/simple/kingdoms.json", key="runs")
     phase = by_run("research/critical/phase.json")
+    activity = {c["run"]: c for c in (load("research/atlas/bedau.json") or {}).get("worlds", []) if "shuffled" in c}
     out = []
     base = gol_store.BASE_DIR
     for run in sorted(os.listdir(base)):
@@ -121,6 +122,9 @@ def worlds() -> List[dict]:
         p = phase.get(run)
         w["turnover"] = None if p is None else p["settled"]["turnover"]
         w["frozen"] = None if p is None else p["end"]["turnover"] == 0
+        a = (activity.get(run) or {}).get("shuffled") or {}
+        w["activity"] = a.get("excess")
+        w["activity_trend"] = a.get("trend")
         out.append(w)
     return out
 
@@ -174,6 +178,21 @@ CLAIMS: List[Dict[str, Any]] = [
      "where": lambda w: w["game"] and w["closed"] and not w["died"] and w["frozen"] is not None,
      "value": lambda w: 1.0 if w["frozen"] else 0.0, "kind": "higher in", "group": is_largest,
      "centre": 0.0, "matters": 0.05},
+    {"id": "lines-outlast-the-shuffled-shadow",
+     "words": "Lines of descent hold more of the activity than in a shadow that keeps who bred how much at each "
+              "moment but not along lines (Bedau's activity).",
+     "source": "found 15 December 2026 in 728 worlds (research/atlas/bedau.py): 666 of them above the shadow,"
+               " the 24 with no game among them",
+     "condition": "heredity", "since": "2026-12-15T12:00:00",
+     "where": lambda w: True, "value": lambda w: w["activity"], "kind": "above", "centre": 0.0, "matters": 0.05,
+     "split": "family"},
+    {"id": "activity-does-not-rise",
+     "words": "How far lines outlast that shadow does not rise over a run (no world in Bedau's class 3).",
+     "source": "found 15 December 2026 in 404 worlds with three eras or more (research/atlas/bedau.py):"
+               " the rank correlation with time is 0.5 or more in 20, where chance gives about 30",
+     "condition": "no end state", "since": "2026-12-15T12:00:00",
+     "where": lambda w: True, "value": lambda w: w["activity_trend"], "kind": "not above", "centre": 0.0,
+     "matters": 0.1, "split": "family"},
     {"id": "b1-lines-fall-with-turnover",
      "words": "In B1 worlds, lasting lines change more against chance where fewer agents are born and die.",
      "source": "found 12 December 2026 in the phase picture: rank correlation -0.42 over 161 B1 worlds",

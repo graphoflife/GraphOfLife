@@ -183,6 +183,14 @@ directly.
 > a line can sweep because it sits in a good place. Test 4 asks what is
 > selected.
 
+> [!note] 15 December 2026: read in every world, against a second shadow
+> Read in 728 recorded worlds, against luck and against a shadow that keeps
+> who bred how much at each moment but not along lines. Lines outlast both
+> in nearly every world, and less as a run goes on. Worlds with no game
+> read highest, so this test sees that breeding runs in lines, not that the
+> game rewards a way of playing
+> ([What the recorded worlds show](what-the-recorded-worlds-show.md#do-lines-outlast-luck-and-does-that-keep-going-tests-3-and-6)).
+
 ### 4 · Selection on behaviour, measured
 
 - **Asks:** which behaviours bring more children, and does the population
@@ -280,6 +288,14 @@ tests ask whether round 3 levels off, and where.
   then only wandered ([Every era against three](every-era-against-three.md)).
 - **Cost:** hours; it reuses the kept worlds and the family tree.
 - **From:** Dolson, Vostinar, Wiser and Ofria (2019).
+
+> [!note] 15 December 2026: change, novelty and ecology read
+> Read in 728 recorded worlds, each against the shadow's lines. Fewer lines
+> last an era than in the shadow, and since a genotype seldom lasts an era,
+> change and novelty count about the same genotypes as the lasting ones do;
+> they add nothing to test 3 here. Complexity is not read: every brain of
+> a world has the same size
+> ([What the recorded worlds show](what-the-recorded-worlds-show.md#do-lines-outlast-luck-and-does-that-keep-going-tests-3-and-6)).
 
 ### 7 · How much room is left
 
@@ -527,6 +543,10 @@ covariance. Skyrms, B. (2010), *Signals*.
 
 ## How our view changed
 
+- **15 December 2026.** Tests 3 and 6 read in 728 recorded worlds, test 3
+  against a second shadow that keeps the skew of each moment. Test 3 holds
+  almost everywhere but also without a game, so it reads heredity of
+  breeding, not selection on play.
 - **11 December 2026.** Tests 5, 7, 8, 9, 10 and 11 were run on every
   recorded world they apply to, with no thesis
   ([What the recorded worlds show](what-the-recorded-worlds-show.md#the-evolution-tests-read-in-every-world)).

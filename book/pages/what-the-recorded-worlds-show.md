@@ -245,13 +245,13 @@ thesis.
 > **To make it again:** `python3 book_figures.py recorded`.
 <!-- /figure -->
 
-- If evolution climbed towards a strategy nothing beats, a lone agent's [best
-  reply](measuring-evolution.md#exploitability "How much better than a world's brains the best reply to them would do: zero only at the top.") to the others would gain less and less. It does not: in the median
+- If evolution climbed towards a strategy nothing beats, a lone agent's best
+  reply to the others would gain less and less. It does not: in the median
   run it gains 0.73 of a node a game at the first kept world and 0.76 at
   the last, and the last over the first is 1.02 in the median of 130 runs
   (46 below 0.9, 52 above 1.1).
 - The room left stays as it was, as the notebook found in its two longest
-  worlds, where a best reply gained about one node a game at every [era](measuring-evolution.md#eras-contests-and-invasions-does-a-world-keep-getting-better "Brains of a world at two moments, its eras, played against each other: do the later ones win?")
+  worlds, where a best reply gained about one node a game at every era
   ([Every era against three](every-era-against-three.md)). The worlds of
   equals even end with more room than they began with (1.26).
 - The check knows only the plain game (all stakes at once, the largest
@@ -357,6 +357,72 @@ thesis.
   agent islands ([Experiment 80](agent-islands.md)).
 - Where a brain sits in the network has nothing to do with what kind of
   brain it is. No roles have formed.
+
+### Do lines outlast luck, and does that keep going? (tests 3 and 6)
+
+Test 3 was first run on round 3 alone, against one shadow. Since 15
+December 2026 `research/atlas/bedau.py` reads every world whose frames were
+all kept from its first: 728 worlds. Each is set against two shadows, 100
+of each:
+
+- **luck:** the same copies at the same moments, every copy's parent drawn
+  evenly among the living;
+- **shuffled:** each phase's parents keep how many copies they made, but
+  who made them is drawn anew in every phase. A world can beat this shadow
+  only where success runs in lines. Where some agents breed far more than
+  others at one moment but nothing of it is passed on, the luck shadow is
+  fooled and this one is not (tested on made-up worlds in
+  `tests/test_judge.py`).
+
+The reading is Bedau's: the share of all activity (a line's agents summed
+over the iterations) held by lines more active than 99 in 100 of the
+shadow's, in the real world less in the shadow, averaged over the
+[eras](measuring-evolution.md#eras-contests-and-invasions-does-a-world-keep-getting-better).
+Late is the same over the second half of the eras.
+
+| worlds | number | against luck | against shuffled | late, against shuffled |
+|---|---|---|---|---|
+| [B1](b1-and-b2.md "The first baseline: the algorithm exactly as a new run is offered it."), largest stake | 396 | 0.33 | 0.25 | 0.19 |
+| [B2](b1-and-b2.md "The second baseline: B1 with the rules that keep its network from breaking and its agents from staking or breeding themselves to death."), largest stake | 225 | 0.27 | 0.28 | 0.26 |
+| B1, lottery | 83 | 0.13 | 0.11 | 0.06 |
+| B1, no game (Experiment 81) | 24 | 0.55 | 0.61 | 0.38 |
+
+- **Lines outlast both shadows in nearly every world**: in 350 of 396,
+  215 of 225, 77 of 83 and 24 of 24 against the shuffled shadow. The luck
+  shadow that round 3 was read against was fooled only a little, in B1
+  under the largest stake.
+- **A few lines take the world.** The living meet their one ancestor sooner
+  than in the shuffled shadow: in the median world after 1,476 iterations
+  against 4,426 in B2, 263 against 837 under the lottery, and 453 against
+  612 in B1 under the largest stake. Fewer lines last an era than in the
+  shadow (MODES's count of lasting lines, median z of −8.9, −5.0 and −2.3).
+  MODES's change, novelty and ecology say the same, since a genotype seldom
+  lasts an era: they add nothing here.
+- **It does not keep going.** In worlds with three eras or more, how much
+  the lines outlast the shadow falls over the run. Its rank [correlation](statistics.md#two-numbers-together-correlation-a-fitted-line-and-logarithmic-axes "Whether two quantities go up and down together, from −1 to 1.")
+  with time is 0.5 or more in 1 of 115 B1 worlds under the largest stake,
+  18 of 215 B2 worlds and 1 of 74 lottery worlds; eras in random order would
+  give 12.7, 12.3 and 4.6. In Bedau's classes these worlds are class 2,
+  activity that is bounded; none is class 3 beyond chance. (B2's 18 is a
+  little above chance, 6.5% to get as many, and 4 of the 18 are from the 10
+  worlds of Experiment 19: worth a look, not a finding.)
+- **The game is not needed for it.** The worlds with no game read highest
+  of all. Without the game no line can gain a token
+  ([the first rung](can-open-ended-evolution-happen-here.md)). But
+  activity counts agents, not tokens. A brain that breeds more splits its
+  line's tokens into more agents, and since the brain is copied, that runs
+  in the line. So what this test sees is that breeding runs in lines, not
+  that the game rewards a way of playing.
+- **It does not go with the other readings of evolution.** Across worlds,
+  how far lines outlast the shadow has nothing to do with how fast the
+  lasting lines change against chance (rank correlations of −0.13, 0.12 and
+  −0.27 over 115, 215 and 74 worlds). In B2 it goes against later brains
+  beating earlier ones (−0.55 over 19 worlds).
+
+So test 3 holds almost everywhere, but it reads something the game does not
+make. To speak of what the [proof rungs](can-open-ended-evolution-happen-here.md)
+speak of, the activity would have to count a line's tokens, not its agents;
+that reader is not built yet.
 
 ## The ends of each reading
 
@@ -482,8 +548,9 @@ worlds) and the shortest half-lives.
 
 Run `python3 research/atlas/scorecard.py`, `research/atlas/keptcard.py`,
 `research/atlas/linecard.py` and the evolution tests' readers
-`expressed.py`, `room.py --per-condition`, `messages.py`, `kin.py`, `kinds.py`
-and `roles.py` in the same folder (each caches one file a run in
+`expressed.py`, `room.py --per-condition`, `messages.py`, `kin.py`, `kinds.py`,
+`roles.py` and `bedau.py` (which also writes `research/atlas/bedau_reading.json`)
+in the same folder (each caches one file a run in
 `GraphOfLifeRuns/.pilots/atlas/`), then `research/atlas/outliers.py` to join
 them into `research/atlas/outliers.json`, and `python3 book_figures.py
 recorded` for the figures and numbers (`book_chapters/recorded.py`). Nothing
@@ -493,6 +560,10 @@ line card.
 
 ## How our view changed
 
+- **15 December 2026.** Tests 3 and 6 added: Bedau's activity against two
+  shadows and MODES, read in 728 worlds (`research/atlas/bedau.py`). The 63
+  worlds that began from another run's world (Experiment 67's sequels) have
+  no roots and are left out.
 - **11 December 2026, later still.** The lines reading corrected: chance
   now counts births and nodes won each at their own rate. The 24 runs that
   seemed to favour changed brains, 23 of them mixing brains at birth, were
