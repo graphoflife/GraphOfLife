@@ -300,6 +300,18 @@ So in the worlds played, a lasting line changes about as often as chance
 makes it, or a little less: the neutral picture, with mild costs. The
 rung holds in the worlds that copy brains and in those that mix them.
 
+> [!note] 16 December 2026: where the brain does help
+> The rung's assumption is that lasting does not depend on the brain.
+> [Experiment 89](can-evolution-keep-a-good-rule.md#what-experiment-89-found)
+> planted a brain that clearly helps, the raider set by hand into a B2
+> brain's weights, as an ordinary brain that mutates. After 1,000 iterations
+> its line was about 72 changes deep, yet still decided as planted in 0.77
+> of 200 situations, where mutation alone would leave 0.34: selection held
+> about two thirds of what mutation would have changed. So where a brain
+> helps this much, selection holds it, and mutation does not outrun it: the
+> error threshold the experiment's card named as a [candidate](one-iteration.md#phase-1-reproduction "An agent itself and each of its neighbours, the ones its brain looks at when it decides.") rung is not one
+> in B2. The resident's brain, planted the same way, was held by 2% to 30%.
+
 ### A brain is a fixed function of a fixed size
 
 A brain is a network of fixed shape. Shown the same inputs, it decides the
@@ -494,7 +506,7 @@ world in `research/atlas/linecard.py`.
 - **12 December 2026.** The page now serves the first goal of the plan of
   12 December. A table of the rungs added: what each rules out, what it
   explains, which standing claim checks it, and what a mechanism would have
-  to break. A new [candidate](one-iteration.md#phase-1-reproduction "An agent itself and each of its neighbours, the ones its brain looks at when it decides.") rung, a frozen population, refuted the same day by the
+  to break. A new candidate rung, a frozen population, refuted the same day by the
   recorded worlds: still spells of up to 7,483 iterations ended.
 
 ## References

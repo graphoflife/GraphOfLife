@@ -157,6 +157,11 @@ No world has passed any part of the test of open-ended evolution
   while its lines let only small changes through, and then loses it too. The mutation
   draws weights afresh faster than selection holds them
   ([A hundred thousand iterations](a-hundred-thousand-iterations.md#nothing-of-a-brain-lasts)).
+  *16 December 2026:* this holds for the brains these worlds evolve, not for
+  every brain. A rule that wins clearly, planted as a brain that mutates,
+  was held over 1,000 iterations: its line still decided as planted in 0.77
+  of situations about 72 changes on, where mutation alone leaves 0.34
+  ([Experiment 89](can-evolution-keep-a-good-rule.md#what-experiment-89-found)).
 - **A line's success is mostly its place.** The same agents played again
   with their brains swapped: the place counts for far more than the brain
   (Experiment 52, the same page).

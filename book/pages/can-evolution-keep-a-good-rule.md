@@ -16,6 +16,13 @@ evolution can keep good play once it has it, and what it lacks is a way
 there. If the rule melts, mutation outruns selection in B2, a [candidate](one-iteration.md#phase-1-reproduction "An agent itself and each of its neighbours, the ones its brain looks at when it decides.") rung
 for [the proof page](can-open-ended-evolution-happen-here.md).
 
+*Found, 16 December 2026:* the thesis holds. The evolving raider took hold
+in all 20 places, and after 1,000 iterations its line still decided as
+planted in about three situations in four, far more than mutation alone
+would leave. It also won more than the frozen raider, which lost ground in
+the second half everywhere it lived
+([What Experiment 89 found](#what-experiment-89-found)).
+
 ## Why ask
 
 The map ([What open-ended evolution needs here](what-open-ended-evolution-needs-here.md))
@@ -98,6 +105,84 @@ trials on one worker, after Experiment 88.
 > To play these trials again: `python3 gol_lab.py run E89`, or ▶ in the Research Notebook tab of a computer running `gol_server.py`. Each writes its settings and engine beside its result, in `GraphOfLifeRuns/<trial>/meta.json` and `result.json`.
 <!-- /runs -->
 
+## What Experiment 89 found
+
+Read on 16 December 2026, all 60 trials played
+(`research/strategies/e89.py`, which writes `research/strategies/e89.json`).
+
+**The thesis holds.** The frozen raider took hold in 18 of the 20 places,
+the evolving raider in all 20, and in every one of them its line's
+agreement with the planted brain at iteration 1,000 was above 0.5 (0.72 to
+0.82). The prediction from Experiment 29 was 12 places for the frozen
+raider; there the raider was a rule written in Python and was judged against
+frozen residents.
+
+| at iteration 1,000 | the raider, frozen | the raider, evolving | a resident, evolving |
+|---|---|---|---|
+| took hold, of 20 places | 18 | 20 | grew in 4, alive in 9 |
+| share of the agents ([median](statistics.md#many-worlds-at-once-the-median-bands-the-settled-life-and-the-spread "The middle value: half of the numbers lie below it and half above.") of 20) | 0.43 | 0.76 | 0 |
+| share of the tokens (median of 20) | 0.28 | 0.63 | 0 |
+| agreement with the planted brain (median of the living lines) | | 0.77 | 0.56 |
+
+**Selection held the rule.** To see how much of the agreement selection
+kept, each planted brain was also changed again and again by the world's
+own mutation with nothing selected, 60 times in each place, and asked the
+same 200 situations. Read after the trials were seen:
+
+- Mutation alone takes the raider apart quickly. After one change the
+  planted brain still decides as before in 0.81 of the situations, after 16
+  in 0.49, after 64 in 0.35. The resident's brain fares about the same (0.90,
+  0.53 and 0.29).
+- The line went deep. Counting the genotypes it made per agent it held puts
+  the line's genotypes about 25 changes from the planted brain by iteration
+  1,000. That count is too low: in the worlds' own family trees, from
+  iteration 1,000 to 2,000, the lineages that last carry 46 and 44 changes
+  where the same count gives 16.6 and 15.0. They run through agents that
+  copy more than others. Scaled by that, the raider's line is about 72
+  changes deep.
+- At those depths mutation alone would leave 0.46 or 0.34. The line kept
+  0.77, so in the median line selection held 58% to 66% of what mutation
+  alone would have changed. Over the run, agreement fell from 0.84 at
+  iteration 50 to 0.80 at 500 and 0.77 at 1,000, while mutation alone would
+  have taken it from 0.85 to 0.46 at the lower depth. The fall levelled off,
+  which is what the prediction expected if selection held anything.
+- The resident's lines kept 0.56. That is about what mutation alone leaves
+  at the lower depth (0.54) and more than at the higher (0.36): selection
+  held 2% to 30% of the resident's brain, depending on the depth. Whether it
+  holds anything of an ordinary brain is not shown here.
+
+**Evolving, the raider won more than frozen.** The evolving raider held
+more tokens than the frozen one in all 20 places, and more agents in 19.
+Up to iteration 500 the two were alike (0.41 and 0.39 of the tokens, medians).
+After it, the frozen raider lost ground in all 18 places where it lived
+(from 0.39 to 0.32 of the tokens), and the evolving raider gained in 19 of
+20 (from 0.41 to 0.63). In two places the frozen raider died out, at
+iterations 364 and 386, and the evolving raider took 76% and 85% of the
+agents. Two causes are possible, and this experiment cannot tell them apart:
+the residents learn to resist a raider that cannot change, or the raider's
+rule has a weakness that its mutants mend. A trial in which the residents
+cannot change would tell.
+
+What follows:
+
+- Evolution keeps good play once it has it. In B2, mutation does not outrun
+  selection for a rule that wins this clearly: the error threshold is not a
+  rung here.
+- So the lines reading, which finds lasting lines changing at about the rate
+  of chance in every recorded world, does not mean that selection is blind.
+  It counts changes, not what they do: the raider's line went on changing,
+  about 72 changes deep, while selection held most of what it decides. What
+  ordinary brains decide is held only weakly, here (2% to 30% of the
+  resident's brain) as in the recorded worlds
+  ([test 5](what-the-recorded-worlds-show.md#are-changes-that-alter-behaviour-kept-or-lost-test-5)).
+  Selection sees a rule that wins this much; the changes that ordinary
+  worlds make mostly do not differ this much in what they win.
+- The planted rule was not an end point. Its line went on to win more than
+  the rule itself did, and the frozen rule lost ground. Once a large step is
+  taken, something is left to gain.
+- What the design card said for this outcome stands: what evolution lacks is
+  a way to a rule like this (a crowd, Experiment 29).
+
 ## Where to go next
 
 - [Strategies written by hand](strategies-written-by-hand.md): the raider,
@@ -111,12 +196,21 @@ trials on one worker, after Experiment 88.
 
 The trial is `invasion` with `evolve` in `gol_trial.py` (the class `Line`),
 the plan `book/experiments/E89.json`; the raider's weights are
-`gol_strategies.raider_weights`.
+`gol_strategies.raider_weights`. The reading is `python3
+research/strategies/e89.py` (about three minutes). It rebuilds each
+planting's world and situations as the trial built them, checks them against
+the trial's first row, changes the planted brains with the [engine](runs-and-records.md#the-lab-the-engine-and-pilots "The program that runs an experiment's plan as runs, each on a frozen copy of the engine, the code that plays a world.")'s own
+`mutate`, and builds the family trees of worlds 2 and 3 to check the depth
+count.
 
 ## How our view changed
 
 - **12 December 2026.** Planned, with its thesis and its design card, before
   any trial was played.
+- **16 December 2026.** Read: the thesis holds. Beside it, read after the
+  trials were seen: what mutation alone leaves, the depth of the lines
+  checked on the worlds' own family trees, and the evolving raider winning
+  more than the frozen one.
 
 ## References
 
