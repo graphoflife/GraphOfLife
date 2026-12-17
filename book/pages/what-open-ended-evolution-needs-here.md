@@ -55,7 +55,7 @@ The list joins three sources:
 |---|---|---|---|
 | **heredity**: a line keeps what it has long enough to be selected | Taylor's "robust reproduction"; the September blocker "heredity" | lasting lines exist in every recorded world with [frames](runs-and-records.md#what-a-run-records "A whole world as a run records it after one phase: every agent, its tokens and connections."), and a [mutation](rules-in-detail.md#how-a-brain-changes "A random change to a brain, made with a set probability when it is copied, and in B1 also after every game: a changed brain is a new genotype.") is often nearly a new brain ([What the recorded worlds show](what-the-recorded-worlds-show.md)); breeding runs in lines beyond two shadows in nearly all of 728 worlds, also with no [game](one-iteration.md#phase-2-the-game "The second phase of an iteration: every agent stakes all its tokens on its own node and its neighbours', and every node goes to someone."), and less as a run goes on (Bedau's activity) | partly met |
 | **selection sees differences**: what a brain does changes how its line fares | the rungs "under the lottery a stake is a fair bet" and "a line its brain does not help changes at the rate of mutation" | lasting lines change no faster than chance under both contests (a standing claim, 404 worlds); early gains are there in [B2](b1-and-b2.md "The second baseline: B1 with the rules that keep its network from breaking and its agents from staking or breeding themselves to death.") (19 worlds); locks and keys did not make changed [genotypes](measuring-evolution.md#genotypes-families-and-the-common-ancestor "The identity of a brain: a number that a copy keeps and a change replaces, and that remembers the genotype it came from.") win (Experiment 87, 0.918 to 0.945 under the largest stake); a rule that wins clearly, planted as a brain that mutates, is held: its line still decides as planted in 0.77 of situations after about 72 changes, where mutation alone leaves 0.34, while an ordinary brain is held by 2% to 30% (Experiment 89) | partly met: seen for a rule that wins clearly, weak for ordinary brains |
-| **something left to gain**: no way of playing that nothing beats; a target that moves with the others | Taylor's "drive for continued evolution"; the Blotto game's mixed best play | a better reply gains a little at every [era](measuring-evolution.md#eras-contests-and-invasions-does-a-world-keep-getting-better "Brains of a world at two moments, its eras, played against each other: do the later ones win?") (Experiment 28); later brains still gain slowly in B2 to 20,000 [iterations](one-iteration.md "One step of a world's time: a phase of reproduction, then a phase of the game.") (Experiment 83); eight rules written by hand, two at a time: whether an invader grew went with the world the resident had made, not with the invader, so no order or circle of rules could be read (Experiment 88); the raider, planted as a brain that mutates, went on to hold 0.63 of a world's [tokens](the-world.md#agents-and-tokens "The one thing of value in a world: every agent holds a whole number of them, and their total never changes.") where the same rule frozen held 0.28, and the frozen rule lost ground after iteration 500 in all 18 places where it lived (Experiment 89) | not known; seen after a large step |
+| **something left to gain**: no way of playing that nothing beats; a target that moves with the others | Taylor's "drive for continued evolution"; the Blotto game's mixed best play | a better reply gains a little at every [era](measuring-evolution.md#eras-contests-and-invasions-does-a-world-keep-getting-better "Brains of a world at two moments, its eras, played against each other: do the later ones win?") (Experiment 28); later brains still gain slowly in B2 to 20,000 [iterations](one-iteration.md "One step of a world's time: a phase of reproduction, then a phase of the game.") (Experiment 83); eight rules written by hand, two at a time: whether an invader grew went with the world the resident had made, not with the invader, so no order or circle of rules could be read (Experiment 88); the raider, planted as a brain that mutates, went on to hold 0.63 of a world's [tokens](the-world.md#agents-and-tokens "The one thing of value in a world: every agent holds a whole number of them, and their total never changes.") where the same rule frozen held 0.28, and the frozen rule lost ground after iteration 500 in all 18 places where it lived (Experiment 89); with no brain mutating, the frozen rule took half as much and lost nearly all of it wherever it lived, below its share with mutation in all 18 places that differ: the residents pushed it back with the brains they had, and their mutation held them back (Experiment 90) | not known; seen after a large step |
 | **no end state**: a world does not fall into a state it cannot leave | Bedau's classes; the absorbing states of physics (Goal 4) | worlds that stop, turn to dust, turtle, or freeze their population (61 of 630 living worlds, all under the largest stake); kingdoms followed by death (57% against 18%, 681 worlds); a rule that never breeds turned two worlds into kingdoms within 100 iterations, and no invader took one (Experiment 88) | often missing (a still population is not one: it starts again) |
 | **room to grow**: what can exist is not fixed in advance | Taylor's "unlimited diversity", Soros and Stanley's unbounded phenotypes; the September blocker "the space cannot expand" | a brain is a fixed function of fixed size (proven rung); groups could grow, but the game does not reward a body of several agents | missing for brains, open for groups |
 | **a positive sum, and places that differ**: working together makes more than its parts; not every place is alike | the September blocker "nothing is positive-sum"; Soros and Stanley's "new ways to meet the criterion" | no rule makes a surplus; a source and a sink turned worlds to dust (Experiment 82); islands and family pools gave one family the world (Experiments 78 and 80) | missing |
@@ -71,8 +71,8 @@ kind, as `research/method/power.py` reads them
 | condition | experiments |
 |---|---|
 | heredity | 9, 12, 16, 49 to 53, 56 to 63 (the size of a mutation), 48 (few worlds) |
-| selection sees differences | 7, 45, 72 to 76 (few worlds), 83, 87 |
-| something left to gain | 28, 29, 30, 33 to 35 (rules by hand), 84, 85, 88 |
+| selection sees differences | 7, 45, 72 to 76 (few worlds), 83, 87, 89 |
+| something left to gain | 28, 29, 30, 33 to 35 (rules by hand), 84, 85, 88 to 90 |
 | no end state | 64 to 71, 73, 77 (wealth and head counts), 79, 80, 81, 82, 86, and the kingdoms read on 12 December |
 | room to grow | 6 ([messages](rules-in-detail.md#messages "Numbers an agent writes to itself and to each neighbour every phase, which their brains read.")), 85 (senses) |
 | a positive sum, places that differ | 46, 78 (family pools, few worlds), 80 (islands), 82 (a source and a sink) |
@@ -177,7 +177,27 @@ The ranking of 12 December 2026:
    frozen rule has no mutants of its own, so its fall needs a cause in the
    residents or in its own spread; the rule's mutants explain only why the
    evolving raider gained. Experiment 90 tells the residents' new mutants
-   from the causes that need none.*
+   from the causes that need none.* *Read 17 December 2026: not the
+   residents' mutants
+   ([What Experiment 90 found](why-does-a-frozen-rule-lose-ground.md#what-experiment-90-found)).*
+   With no brain mutating, the frozen raider fell in all 15 places where it
+   lived at iteration 500, and ended below its share with mutation in all 18
+   places where the two differ. The residents grew back with the brains they
+   already had, and their mutation held them back. A frozen rule loses
+   ground here to selection sorting the variety a world already has, not to
+   a target that new mutants move. What the evolving raider's mutants
+   changed is not read yet.
+10. **Does mutation hold the residents back?** *Added 17 December 2026, from
+   Experiment 90.* Where no brain mutated, the residents grew back around a
+   frozen raider, and the world grew larger and more even than it ever was
+   while its brains mutated. In B2 one child in five gets a changed brain.
+   If most changes make worse players, mutation is a load, and a rule that
+   does not change escapes it. Two tests: worlds 2 and 3 played on from
+   iteration 2,000 with mutation off and on and no raider (does the world
+   grow without it?), and the frozen raider's 20 plantings at half and
+   double B2's chance of a change (does its share rise with the chance?).
+   *Selection sees differences, and something left to gain; a small lab
+   run.*
 
 Round 4 plays on in the background as the broad search; each of its worlds is
 read by every claim.
@@ -219,6 +239,10 @@ Worlds needed: `python3 research/method/power.py`.
   added.
 - **17 December 2026.** Question 9 planned as Experiment 90: the frozen
   raider among residents that cannot mutate.
+- **17 December 2026, evening.** Experiment 90 read: question 9 answered,
+  not the residents' mutants. The residents pushed the frozen raider back
+  with the brains they had, and their mutation helped it. Question 10
+  added: does mutation hold the residents back?
 
 ## References
 

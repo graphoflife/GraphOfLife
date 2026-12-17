@@ -1379,7 +1379,7 @@
       "experiments": [
         "E90"
       ],
-      "status": "ready",
+      "status": "analysed",
       "added": "2026-12-17",
       "summary": "Experiment 90, planned on 17 December 2026: the frozen raider of Experiment 89 planted again in the same 20 places, with mutation switched off for every brain. Does it still lose ground after iteration 500, or were the residents' new mutants what beat it?"
     }

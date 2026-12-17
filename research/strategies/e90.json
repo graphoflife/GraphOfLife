@@ -2,17 +2,17 @@
  "experiment": "E90",
  "control": "E89",
  "reading": {
-  "verdict": "not read yet: 0 of 20 places played",
+  "verdict": "fails",
   "fall": {
    "places": 20,
-   "played": 0,
-   "alive": 0,
-   "fell": 0,
-   "chance": null,
-   "tokens_at": null,
-   "tokens_end": null,
-   "agents_at": null,
-   "agents_end": null
+   "played": 20,
+   "alive": 15,
+   "fell": 15,
+   "chance": 3.0517578125e-05,
+   "tokens_at": 0.1994,
+   "tokens_end": 0.0029,
+   "agents_at": 0.33670653173873044,
+   "agents_end": 0.004666011787819254
   },
   "control_fall": {
    "places": 20,
@@ -26,17 +26,61 @@
    "agents_end": 0.47487625561111124
   },
   "paired": {
-   "pairs": 0,
+   "pairs": 20,
    "above": 0,
-   "below": 0,
-   "chance": null,
-   "difference": null
+   "below": 18,
+   "chance": 1.0,
+   "difference": -0.25245
   }
  },
  "over_time": {
   "E90": {
-   "tokens": {},
-   "agents": {}
+   "tokens": {
+    "0": 0.042499999999999996,
+    "50": 0.09125,
+    "100": 0.13224999999999998,
+    "150": 0.1805,
+    "200": 0.20174999999999998,
+    "250": 0.19619999999999999,
+    "300": 0.20255,
+    "350": 0.1991,
+    "400": 0.18585000000000002,
+    "450": 0.19045,
+    "500": 0.182,
+    "550": 0.16444999999999999,
+    "600": 0.15605,
+    "650": 0.1466,
+    "700": 0.12675,
+    "750": 0.10595,
+    "800": 0.07505,
+    "850": 0.032600000000000004,
+    "900": 0.00795,
+    "950": 0.00095,
+    "1000": 0.0
+   },
+   "agents": {
+    "0": 0.050041989789953625,
+    "50": 0.16816412625618798,
+    "100": 0.23495571169712393,
+    "150": 0.3090440876744598,
+    "200": 0.33263537187225073,
+    "250": 0.33530257155755894,
+    "300": 0.339843308286337,
+    "350": 0.33750180833593996,
+    "400": 0.30830589282689924,
+    "450": 0.32081695258194,
+    "500": 0.31102085000989876,
+    "550": 0.27679804089146015,
+    "600": 0.2592924096235532,
+    "650": 0.252103306873177,
+    "700": 0.2207076909877518,
+    "750": 0.18960179950063055,
+    "800": 0.13508728032549203,
+    "850": 0.06188801011474597,
+    "900": 0.014231139812389028,
+    "950": 0.0019022207369734693,
+    "1000": 0.0
+   }
   },
   "E89": {
    "tokens": {
@@ -89,26 +133,166 @@
  },
  "plantings": {
   "E90": {
-   "B2-10000-s002 1": null,
-   "B2-10000-s002 2": null,
-   "B2-10000-s002 3": null,
-   "B2-10000-s002 4": null,
-   "B2-10000-s002 5": null,
-   "B2-10000-s002 6": null,
-   "B2-10000-s002 7": null,
-   "B2-10000-s002 8": null,
-   "B2-10000-s002 9": null,
-   "B2-10000-s002 10": null,
-   "B2-10000-s003 1": null,
-   "B2-10000-s003 2": null,
-   "B2-10000-s003 3": null,
-   "B2-10000-s003 4": null,
-   "B2-10000-s003 5": null,
-   "B2-10000-s003 6": null,
-   "B2-10000-s003 7": null,
-   "B2-10000-s003 8": null,
-   "B2-10000-s003 9": null,
-   "B2-10000-s003 10": null
+   "B2-10000-s002 1": {
+    "tokens_at": 0.2013,
+    "tokens_end": 0.0,
+    "agents_at": 0.3374631268436578,
+    "agents_end": 0.0,
+    "most_at": 459,
+    "died_at": 911
+   },
+   "B2-10000-s002 2": {
+    "tokens_at": 0.1532,
+    "tokens_end": 0.0,
+    "agents_at": 0.2581849511774842,
+    "agents_end": 0.0,
+    "most_at": 295,
+    "died_at": 907
+   },
+   "B2-10000-s002 3": {
+    "tokens_at": 0.2001,
+    "tokens_end": 0.0,
+    "agents_at": 0.33670653173873044,
+    "agents_end": 0.0,
+    "most_at": 300,
+    "died_at": 979
+   },
+   "B2-10000-s002 4": {
+    "tokens_at": 0.1676,
+    "tokens_end": 0.0175,
+    "agents_at": 0.2757087270705948,
+    "agents_end": 0.025198637911464244,
+    "most_at": 377,
+    "died_at": null
+   },
+   "B2-10000-s002 5": {
+    "tokens_at": 0.1559,
+    "tokens_end": 0.0,
+    "agents_at": 0.27088989441930617,
+    "agents_end": 0.0,
+    "most_at": 214,
+    "died_at": 963
+   },
+   "B2-10000-s002 6": {
+    "tokens_at": 0.1964,
+    "tokens_end": 0.0029,
+    "agents_at": 0.3273665048543689,
+    "agents_end": 0.004666011787819254,
+    "most_at": 291,
+    "died_at": null
+   },
+   "B2-10000-s002 7": {
+    "tokens_at": 0.1994,
+    "tokens_end": 0.001,
+    "agents_at": 0.33981992448446124,
+    "agents_end": 0.0016332244517032197,
+    "most_at": 578,
+    "died_at": null
+   },
+   "B2-10000-s002 8": {
+    "tokens_at": 0.1719,
+    "tokens_end": 0.0423,
+    "agents_at": 0.29579625652040503,
+    "agents_end": 0.07593340060544904,
+    "most_at": 383,
+    "died_at": null
+   },
+   "B2-10000-s002 9": {
+    "tokens_at": 0.1662,
+    "tokens_end": 0.0,
+    "agents_at": 0.27003386004514673,
+    "agents_end": 0.0,
+    "most_at": 194,
+    "died_at": 835
+   },
+   "B2-10000-s002 10": {
+    "tokens_at": 0.1921,
+    "tokens_end": 0.1038,
+    "agents_at": 0.32624544349939244,
+    "agents_end": 0.17785234899328858,
+    "most_at": 254,
+    "died_at": null
+   },
+   "B2-10000-s003 1": {
+    "tokens_at": 0.2199,
+    "tokens_end": 0.0588,
+    "agents_at": 0.36803331197950034,
+    "agents_end": 0.11270553064275038,
+    "most_at": 229,
+    "died_at": null
+   },
+   "B2-10000-s003 2": {
+    "tokens_at": 0.0,
+    "tokens_end": 0.0,
+    "agents_at": 0.0,
+    "agents_end": 0.0,
+    "most_at": 24,
+    "died_at": 287
+   },
+   "B2-10000-s003 3": {
+    "tokens_at": 0.2597,
+    "tokens_end": 0.2173,
+    "agents_at": 0.4192691029900332,
+    "agents_end": 0.34144196951934347,
+    "most_at": 359,
+    "died_at": null
+   },
+   "B2-10000-s003 4": {
+    "tokens_at": 0.2868,
+    "tokens_end": 0.0216,
+    "agents_at": 0.448062520351677,
+    "agents_end": 0.036591478696741855,
+    "most_at": 453,
+    "died_at": null
+   },
+   "B2-10000-s003 5": {
+    "tokens_at": 0.226,
+    "tokens_end": 0.1443,
+    "agents_at": 0.3812643301670488,
+    "agents_end": 0.2597602213341531,
+    "most_at": 290,
+    "died_at": null
+   },
+   "B2-10000-s003 6": {
+    "tokens_at": 0.0,
+    "tokens_end": 0.0,
+    "agents_at": 0.0,
+    "agents_end": 0.0,
+    "most_at": 83,
+    "died_at": 282
+   },
+   "B2-10000-s003 7": {
+    "tokens_at": 0.0,
+    "tokens_end": 0.0,
+    "agents_at": 0.0,
+    "agents_end": 0.0,
+    "most_at": 21,
+    "died_at": 318
+   },
+   "B2-10000-s003 8": {
+    "tokens_at": 0.0,
+    "tokens_end": 0.0,
+    "agents_at": 0.0,
+    "agents_end": 0.0,
+    "most_at": 2,
+    "died_at": 365
+   },
+   "B2-10000-s003 9": {
+    "tokens_at": 0.0,
+    "tokens_end": 0.0,
+    "agents_at": 0.0,
+    "agents_end": 0.0,
+    "most_at": 0,
+    "died_at": 356
+   },
+   "B2-10000-s003 10": {
+    "tokens_at": 0.2627,
+    "tokens_end": 0.0,
+    "agents_at": 0.418013856812933,
+    "agents_end": 0.0,
+    "most_at": 344,
+    "died_at": 960
+   }
   },
   "E89": {
    "B2-10000-s002 1": {
@@ -271,6 +455,262 @@
     "most_at": 568,
     "died_at": null
    }
+  }
+ },
+ "afterwards": {
+  "below_by_chance": 3.814697265625e-06,
+  "died_out": {
+   "E90": 11,
+   "E89": 2
+  },
+  "most_at": {
+   "E90": 290.5,
+   "E89": 451.0
+  },
+  "worlds_beside": {
+   "E90": {
+    "0": {
+     "places": 20,
+     "agents": 3207.0,
+     "residents": 3046.5,
+     "links": 8485.0,
+     "richest": 36.5
+    },
+    "250": {
+     "places": 20,
+     "agents": 3175.5,
+     "residents": 2136.0,
+     "links": 8314.0,
+     "richest": 30.0
+    },
+    "500": {
+     "places": 15,
+     "agents": 3292,
+     "residents": 2218,
+     "links": 8571,
+     "richest": 29
+    },
+    "750": {
+     "places": 15,
+     "agents": 3548,
+     "residents": 2858,
+     "links": 9312,
+     "richest": 23
+    },
+    "1000": {
+     "places": 9,
+     "agents": 3964,
+     "residents": 3663,
+     "links": 10013,
+     "richest": 23
+    }
+   },
+   "E89": {
+    "0": {
+     "places": 20,
+     "agents": 3207.0,
+     "residents": 3046.5,
+     "links": 8485.0,
+     "richest": 36.5
+    },
+    "250": {
+     "places": 20,
+     "agents": 2885.0,
+     "residents": 1488.5,
+     "links": 7791.5,
+     "richest": 40.0
+    },
+    "500": {
+     "places": 18,
+     "agents": 2745.5,
+     "residents": 1291.5,
+     "links": 7405.0,
+     "richest": 37.0
+    },
+    "750": {
+     "places": 18,
+     "agents": 2828.5,
+     "residents": 1429.5,
+     "links": 7793.0,
+     "richest": 33.0
+    },
+    "1000": {
+     "places": 18,
+     "agents": 2841.0,
+     "residents": 1503.0,
+     "links": 7958.5,
+     "richest": 35.0
+    }
+   }
+  },
+  "worlds_at_the_end": {
+   "E90": {
+    "B2-10000-s002 10": {
+     "agents": 3874,
+     "residents": 3185,
+     "richest": 22
+    },
+    "B2-10000-s002 4": {
+     "agents": 4405,
+     "residents": 4294,
+     "richest": 18
+    },
+    "B2-10000-s002 6": {
+     "agents": 4072,
+     "residents": 4053,
+     "richest": 20
+    },
+    "B2-10000-s002 7": {
+     "agents": 4286,
+     "residents": 4279,
+     "richest": 23
+    },
+    "B2-10000-s002 8": {
+     "agents": 3964,
+     "residents": 3663,
+     "richest": 16
+    },
+    "B2-10000-s003 1": {
+     "agents": 3345,
+     "residents": 2968,
+     "richest": 26
+    },
+    "B2-10000-s003 3": {
+     "agents": 3412,
+     "residents": 2247,
+     "richest": 25
+    },
+    "B2-10000-s003 4": {
+     "agents": 3990,
+     "residents": 3844,
+     "richest": 31
+    },
+    "B2-10000-s003 5": {
+     "agents": 3253,
+     "residents": 2408,
+     "richest": 29
+    }
+   },
+   "E89": {
+    "B2-10000-s002 1": {
+     "agents": 2963,
+     "residents": 1503,
+     "richest": 33
+    },
+    "B2-10000-s002 10": {
+     "agents": 3079,
+     "residents": 2028,
+     "richest": 29
+    },
+    "B2-10000-s002 2": {
+     "agents": 2881,
+     "residents": 1700,
+     "richest": 35
+    },
+    "B2-10000-s002 3": {
+     "agents": 2768,
+     "residents": 1503,
+     "richest": 37
+    },
+    "B2-10000-s002 4": {
+     "agents": 2711,
+     "residents": 1624,
+     "richest": 26
+    },
+    "B2-10000-s002 5": {
+     "agents": 2939,
+     "residents": 1790,
+     "richest": 35
+    },
+    "B2-10000-s002 6": {
+     "agents": 3111,
+     "residents": 1842,
+     "richest": 30
+    },
+    "B2-10000-s002 7": {
+     "agents": 3006,
+     "residents": 2011,
+     "richest": 66
+    },
+    "B2-10000-s002 8": {
+     "agents": 2856,
+     "residents": 1731,
+     "richest": 42
+    },
+    "B2-10000-s002 9": {
+     "agents": 2974,
+     "residents": 1827,
+     "richest": 34
+    },
+    "B2-10000-s003 1": {
+     "agents": 2915,
+     "residents": 1409,
+     "richest": 38
+    },
+    "B2-10000-s003 10": {
+     "agents": 2631,
+     "residents": 1097,
+     "richest": 35
+    },
+    "B2-10000-s003 2": {
+     "agents": 2607,
+     "residents": 1108,
+     "richest": 30
+    },
+    "B2-10000-s003 3": {
+     "agents": 2714,
+     "residents": 1160,
+     "richest": 34
+    },
+    "B2-10000-s003 4": {
+     "agents": 2729,
+     "residents": 1207,
+     "richest": 33
+    },
+    "B2-10000-s003 5": {
+     "agents": 2635,
+     "residents": 1214,
+     "richest": 35
+    },
+    "B2-10000-s003 7": {
+     "agents": 2826,
+     "residents": 1364,
+     "richest": 50
+    },
+    "B2-10000-s003 9": {
+     "agents": 2805,
+     "residents": 1104,
+     "richest": 44
+    }
+   }
+  },
+  "sources_before": {
+   "B2-10000-s002": {
+    "from": 1000,
+    "to": 1999,
+    "least": 3000,
+    "median": 3391.0,
+    "most": 3751,
+    "richest": 41.0
+   },
+   "B2-10000-s003": {
+    "from": 1000,
+    "to": 1999,
+    "least": 3273,
+    "median": 3448.0,
+    "most": 3603,
+    "richest": 42.0
+   }
+  },
+  "same_on_another_python": {
+   "same": 16,
+   "differ": 0,
+   "first": [
+    "python 3.11.14, numpy 2.3.4"
+   ],
+   "again": [
+    "python 3.12.3, numpy 2.5.1"
+   ]
   }
  }
 }

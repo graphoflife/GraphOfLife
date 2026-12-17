@@ -22,6 +22,12 @@ Reported beside it, with no line: both experiments' shares of the tokens and of 
 (the median over the places, a raider gone counted as none), and the iteration at which each planting held
 the most tokens.
 
+Read after the trials were seen (17 December 2026), also with no line: the paired line read the other way;
+in how many places each raider died out; the world around the raider while each trial lasted (its agents, the
+residents', its links and its richest holding); the two worlds with their brains mutating and no raider over
+the 1,000 iterations before the planting; and whether the trials first played on another Python by mistake
+(GraphOfLifeRuns/.archive/2026-12-17-python3.11) have the same records as when played again.
+
     python3 research/strategies/e90.py      prints the reading and writes research/strategies/e90.json
 """
 from __future__ import annotations
@@ -49,6 +55,15 @@ Planting = Dict[str, Any]
 Plantings = Dict[Tuple[str, int], Optional[Planting]]
 
 
+def _frozen_trials(name: str):
+    """A plan's frozen raiders: (world, place), the trial's run id and the trial."""
+    for found in gol_plan.trials_of(name):
+        trial = found["trial"]
+        if trial["strategy"] != "raider-weights" or trial.get("evolve"):
+            continue
+        yield (trial["run"], int(trial["place"])), gol_plan.trial_id_for(trial), trial
+
+
 def frozen_raiders(name: str) -> Plantings:
     """
     A plan's frozen raiders: (world, place) to the raider's share of the world's tokens and of its agents after
@@ -56,13 +71,8 @@ def frozen_raiders(name: str) -> Plantings:
     need not be on this machine.
     """
     out: Plantings = {}
-    for found in gol_plan.trials_of(name):
-        trial = found["trial"]
-        if trial["strategy"] != "raider-weights" or trial.get("evolve"):
-            continue
-        run_id = gol_plan.trial_id_for(trial)
+    for key, run_id, trial in _frozen_trials(name):
         path = os.path.join(gol_store.run_dir(run_id), "result.json")
-        key = (trial["run"], int(trial["place"]))
         if not os.path.exists(path):
             out[key] = None
             continue
@@ -159,6 +169,127 @@ def per_place(plantings: Plantings) -> Dict[str, Optional[Dict[str, Any]]]:
     return out
 
 
+# --------------------------------------------------------------------------------------------------------------
+# Read after the trials were seen (17 December 2026), with no line drawn
+# --------------------------------------------------------------------------------------------------------------
+
+ERA = 2000      # the iteration the raider was planted at, in both plans
+SOURCES = ("B2-10000-s002", "B2-10000-s003")
+#: Where the trials first played by mistake on another Python were set aside (the folder's NOTE.txt says why).
+ARCHIVE = os.path.join(gol_store.BASE_DIR, ".archive", "2026-12-17-python3.11")
+
+
+def worlds_beside(name: str, every: int = 250) -> Dict[int, Optional[Dict[str, Any]]]:
+    """
+    The world around the raider every `every` iterations: the medians, over the places still played then, of
+    the world's agents, of the residents' (every agent that is not the raider's), of its links and of its
+    richest holding. A trial stops when its raider is gone, so a place counts only while it lasted (`places`).
+    """
+    played = []
+    for _key, run_id, _trial in _frozen_trials(name):
+        path = os.path.join(gol_store.run_dir(run_id), "result.json")
+        if os.path.exists(path):
+            with open(path) as f:
+                played.append(json.load(f)["result"]["series"])
+    T = max((len(s) - 1 for s in played), default=0)
+    out: Dict[int, Optional[Dict[str, Any]]] = {}
+    for t in range(0, T + 1, every):
+        rows = [s[t] for s in played if t < len(s)]
+        out[t] = {"places": len(rows),
+                  "agents": median(r["agents"] for r in rows),
+                  "residents": median(r["agents"] - r["mine"] for r in rows),
+                  "links": median(r["links"] for r in rows),
+                  "richest": median(r["richest"] for r in rows)} if rows else None
+    return out
+
+
+def worlds_at_the_end(name: str) -> Dict[str, Dict[str, int]]:
+    """Each place played to its last iteration (its raider still alive): the world's agents, the residents' and
+    its richest holding then."""
+    out: Dict[str, Dict[str, int]] = {}
+    for (world, place), run_id, trial in _frozen_trials(name):
+        path = os.path.join(gol_store.run_dir(run_id), "result.json")
+        if not os.path.exists(path):
+            continue
+        with open(path) as f:
+            series = json.load(f)["result"]["series"]
+        if len(series) > int(trial["T"]):
+            last = series[int(trial["T"])]
+            out[f"{world} {place}"] = {"agents": last["agents"], "residents": last["agents"] - last["mine"],
+                                       "richest": last["richest"]}
+    return dict(sorted(out.items()))
+
+
+def sources_before() -> Optional[Dict[str, Dict[str, Any]]]:
+    """
+    The two worlds the raider was planted in, with their brains mutating and no raider, over the last 1,000
+    iterations their runs played before it was planted: their agents (least, median, most) and the median of
+    their richest holding, at the end of each iteration. None if a run's record is not on this machine.
+    """
+    import gol_record
+    out: Dict[str, Dict[str, Any]] = {}
+    for run in SOURCES:
+        try:
+            rows = gol_record.read_stats(run)
+        except (OSError, ValueError):
+            return None
+        last = {}
+        for row in rows:
+            last[row["iteration"]] = row
+        span = [last[t] for t in sorted(last) if ERA - 1000 <= t < ERA]
+        agents = [row["nodes"] for row in span]
+        out[run] = {"from": span[0]["iteration"], "to": span[-1]["iteration"], "least": min(agents),
+                    "median": median(agents), "most": max(agents),
+                    "richest": median(row["maxTokens"] for row in span)}
+    return out
+
+
+def same_on_another_python(name: str) -> Optional[Dict[str, Any]]:
+    """
+    Sixteen of this plan's trials were first played on another Python by mistake and set aside in ARCHIVE, and
+    the lab then played every trial again on its own. How many of those set aside have the same record, row
+    for row, as the trial played again, and on which Pythons and numpys each set was played. None if the
+    folder is not on this machine.
+    """
+    if not os.path.isdir(ARCHIVE):
+        return None
+
+    def environment(result: Dict[str, Any]) -> str:
+        env = result.get("environment") or {}
+        return f"python {env.get('python')}, numpy {env.get('numpy')}"
+
+    same, differ, old_envs, new_envs = 0, 0, set(), set()
+    for _key, run_id, _trial in _frozen_trials(name):
+        old, new = os.path.join(ARCHIVE, run_id, "result.json"), os.path.join(gol_store.run_dir(run_id), "result.json")
+        if not (os.path.exists(old) and os.path.exists(new)):
+            continue
+        with open(old) as f:
+            a = json.load(f)
+        with open(new) as f:
+            b = json.load(f)
+        old_envs.add(environment(a))
+        new_envs.add(environment(b))
+        if a["result"]["series"] == b["result"]["series"]:
+            same += 1
+        else:
+            differ += 1
+    return {"same": same, "differ": differ, "first": sorted(old_envs), "again": sorted(new_envs)}
+
+
+def afterwards(test: Plantings, control: Plantings, pairs: Dict[str, Any]) -> Dict[str, Any]:
+    places = {NAME: per_place(test), CONTROL: per_place(control)}
+    return {
+        # The paired line read the other way, since every place that differs ended below the control.
+        "below_by_chance": (stats.at_least_by_chance(pairs["below"], pairs["above"] + pairs["below"])
+                            if pairs["above"] + pairs["below"] else None),
+        "died_out": {n: sum(v is not None and v["died_at"] is not None for v in p.values()) for n, p in places.items()},
+        "most_at": {n: median(v["most_at"] for v in p.values() if v is not None) for n, p in places.items()},
+        "worlds_beside": {NAME: worlds_beside(NAME), CONTROL: worlds_beside(CONTROL)},
+        "worlds_at_the_end": {NAME: worlds_at_the_end(NAME), CONTROL: worlds_at_the_end(CONTROL)},
+        "sources_before": sources_before(),
+        "same_on_another_python": same_on_another_python(NAME)}
+
+
 def main() -> Dict[str, Any]:
     test, control = frozen_raiders(NAME), frozen_raiders(CONTROL)
     theirs = fall(control)
@@ -167,7 +298,8 @@ def main() -> Dict[str, Any]:
     out = {"experiment": NAME, "control": CONTROL,
            "reading": {"verdict": verdict(own, pairs), "fall": own, "control_fall": theirs, "paired": pairs},
            "over_time": {NAME: curves(test), CONTROL: curves(control)},
-           "plantings": {NAME: per_place(test), CONTROL: per_place(control)}}
+           "plantings": {NAME: per_place(test), CONTROL: per_place(control)},
+           "afterwards": afterwards(test, control, pairs)}
     with open(os.path.join(HERE, "e90.json"), "w") as f:
         json.dump(out, f, indent=1)
         f.write("\n")
@@ -186,3 +318,21 @@ if __name__ == "__main__":
         print(f"paired with Experiment 89: above in {p['above']}, below in {p['below']} of {p['pairs']} places"
               + (f" (a fair coin: {p['chance']:.2g}); median difference {p['difference']:+.3f}" if p["chance"] else ""))
     print("verdict:", r["verdict"])
+    a = got["afterwards"]
+    print(f"read afterwards: below the control in {p['below']} of {p['above'] + p['below']} places that differ "
+          f"(a fair coin: {a['below_by_chance']:.2g}); died out in {a['died_out'][NAME]} places "
+          f"({a['died_out'][CONTROL]} in Experiment 89); the most tokens held at iteration {a['most_at'][NAME]:g} "
+          f"(Experiment 89: {a['most_at'][CONTROL]:g}), medians")
+    for name in (NAME, CONTROL):
+        print(f"the world beside the raider, {name}:")
+        for t, w in a["worlds_beside"][name].items():
+            if w:
+                print(f"  {t:5}: {w['places']:2} places, agents {w['agents']:g}, residents {w['residents']:g}, "
+                      f"links {w['links']:g}, richest {w['richest']:g}")
+    for run, s in (a["sources_before"] or {}).items():
+        print(f"{run} from {s['from']} to {s['to']}, mutating, no raider: agents {s['least']} to {s['most']} "
+              f"(median {s['median']:g}), richest {s['richest']:g} (median)")
+    same = a["same_on_another_python"]
+    if same:
+        print(f"played on {', '.join(same['first'])} and again on {', '.join(same['again'])}: "
+              f"the same record in {same['same']} of {same['same'] + same['differ']}")

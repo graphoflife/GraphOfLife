@@ -166,6 +166,12 @@ mutants of its own, so only the first cause, or one that needs no mutant at
 all, can explain its fall; its twenty plantings are played again with no
 brain mutating as Experiment 90
 ([Why does a frozen rule lose ground?](why-does-a-frozen-rule-lose-ground.md)).
+*17 December 2026, evening:* with no brain mutating, the frozen raider fell
+further, in all 15 places where it lived at iteration 500, and ended below
+its share here in all 18 places where the two differ
+([What Experiment 90 found](why-does-a-frozen-rule-lose-ground.md#what-experiment-90-found)).
+The residents need no new mutant to push it back, and their mutation helped
+it.
 
 What follows:
 
@@ -217,6 +223,8 @@ count.
   trials were seen: what mutation alone leaves, the depth of the lines
   checked on the worlds' own family trees, and the evolving raider winning
   more than the frozen one.
+- **17 December 2026.** Experiment 90 answered what this page left open
+  about the frozen raider's fall: it needs no new resident mutant.
 
 ## References
 
