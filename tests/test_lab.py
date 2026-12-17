@@ -73,8 +73,8 @@ def lab(*plans, baseline=TINY):
         # 25 October 2026) paused every test before it began.
         gol_lab.DISK_MARGIN = 0
         try:
-            # The tests' lab runs on the tests' own Python. Without one of its own, a lab
-            # that has made runs before (here, by work()) starts nothing until told which.
+            # The tests' lab runs on the tests' own Python, said here once rather than
+            # found again in every test (gol_lab._own_python).
             gol_lab.adopt_python()
             yield tmp
         finally:
@@ -1800,12 +1800,15 @@ def test_a_lab_under_other_libraries_than_its_own_starts_nothing():
         assert gol_lab._environment_problem({"python": other + "-gone", "environment": here}) is None
 
 
-def test_a_lab_takes_its_python_when_it_first_starts_but_does_not_guess_it_later():
+def test_a_lab_finds_a_python_with_the_libraries_its_runs_were_made_with():
     """
-    A lab that has never made a run takes the Python it first runs on as its
-    own. One that has made runs and has no Python of its own cannot know which
-    Python they were made on, and asks: on 17 December 2026 it would have taken
-    the server's python3.11 for runs made on python3.12.
+    A lab that has made no run takes the Python it runs on as its own. One that
+    has made runs and has no Python of its own finds one by itself (the author,
+    17 December 2026: python3.12, with no setup step): a Python of the laptop
+    with the libraries most of its runs were made with, the one running it if it
+    has them, or else the first on the PATH. Most, not the newest: the newest had
+    been made on the server's python3.11 by mistake. If no Python has them, the
+    lab starts nothing and says which libraries it needs.
     """
     with lab(plan("E91", seeds="1", iterations=2)):
         gol_lab._update_control(lambda control: control.update(python=None, environment=None))
@@ -1816,21 +1819,46 @@ def test_a_lab_takes_its_python_when_it_first_starts_but_does_not_guess_it_later
         assert control["python"] == sys.executable and control["environment"] == gol_lab._environment()
         assert gol_lab.status()["experiments"]["E91"]["state"] == "finished"
 
-    with lab(plan("E91", seeds="1", iterations=4)):
-        spec = gol_plan.experiment_runs("E91")[0]
-        assert work(spec, 2) == 0
+    with lab(plan("E91", seeds="1..3", iterations=4)) as tmp:
+        here = gol_lab._environment()
+        specs = gol_plan.experiment_runs("E91")
+        for spec in specs:
+            assert work(spec, 2) == 0
         gol_lab._update_control(lambda control: control.update(python=None, environment=None))
         gol_lab.request(run="E91")
         with contextlib.redirect_stdout(io.StringIO()):
             assert gol_lab.run_lab() == 0
-        control = gol_lab.read_control()
-        assert control["paused"] and "gol_lab.py python" in control["reason"], control
-        assert control["environment"] is None and gol_store.load_meta(spec.run_id)["iteration"] == 2
-        gol_lab.adopt_python()                                       # what `gol_lab.py python` does
-        gol_lab.request(run="E91")
-        with contextlib.redirect_stdout(io.StringIO()):
-            assert gol_lab.run_lab() == 0
-        assert gol_store.load_meta(spec.run_id)["iteration"] == 4
+        assert gol_lab.read_control()["python"] == sys.executable, "the Python running the lab has them"
+        assert [gol_store.load_meta(s.run_id)["iteration"] for s in specs] == [4, 4, 4]
+
+        path = os.path.join(gol_store.run_dir(specs[-1].run_id), "provenance.json")
+        with open(path) as f:
+            provenance = json.load(f)
+        provenance["sessions"][0]["environment"]["numpy"] = "0.0.1"
+        with open(path, "w") as f:
+            json.dump(provenance, f)
+        assert gol_lab._runs_made_with() == here, "one run made under other libraries outvoted the rest"
+
+        # Another Python has them and the one running the lab has not: the lab takes that one, asked by running it.
+        other = os.path.join(tmp, "bin", "python3.99")
+        os.makedirs(os.path.dirname(other))
+        with open(other, "w") as f:
+            f.write(f'#!/bin/sh\nexec "{sys.executable}" "$@"\n')
+        os.chmod(other, 0o755)
+        gol_lab._update_control(lambda control: control.update(python=None, environment=None))
+        with mock.patch.dict(os.environ, {"PATH": os.path.dirname(other)}), \
+                mock.patch.object(gol_lab, "_environment", lambda: {**here, "numpy": "0.0.2"}):
+            assert gol_lab._pythons() == [sys.executable, other]
+            assert gol_lab._own_python() is None
+            control = gol_lab.read_control()
+            assert control["python"] == other and control["environment"] == here, control
+
+            # No Python has them.
+            gol_lab._update_control(lambda control: control.update(python=None, environment=None))
+            os.remove(other)
+            said = gol_lab._own_python()
+            assert said and "no Python on this laptop" in said and f"numpy {here['numpy']}" in said, said
+            assert gol_lab.read_control()["environment"] is None
 
 
 def test_every_command_starts_again_on_the_labs_own_python():

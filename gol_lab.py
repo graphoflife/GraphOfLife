@@ -36,14 +36,15 @@ What it costs is measured, not guessed: every recorded iteration carries its
 seconds and the process's peak memory (gol_record), and the estimates — time,
 memory, disk — are fitted to those.
 
-The lab has a Python of its own, kept in its control file with the libraries
-it had when it became the lab's. A run goes on only under the libraries it was
-made with (gol_worker.py), so every command here starts itself again on that
-Python, whichever one started it: the server's ▶ starts the lab with the
-server's own. A lab that finds other libraries than its own starts nothing and
-pauses, saying which moved (17 December 2026: started by a server on
-python3.11, the lab marked a run of python3.12 as blocked for good and made
-new runs on python3.11).
+The lab runs on a Python of this laptop that has the libraries its runs were
+made with, as a run goes on only under those (gol_worker.py). It finds one by
+itself, the first time it is started (the libraries most of its runs were made
+with, and the first Python that has them), and keeps it in its control file.
+Every command here starts itself again on that Python, whichever one started
+it: the server's ▶ starts the lab with the server's own. A lab that finds
+other libraries than its own starts nothing and pauses, saying which moved
+(17 December 2026: started by a server on python3.11, the lab marked a run of
+python3.12 as blocked for good and made new runs on python3.11).
 """
 from __future__ import annotations
 
@@ -367,18 +368,79 @@ def _usable(python: Optional[str]) -> bool:
 def adopt_python() -> Dict[str, Any]:
     """
     Make the Python this runs on the lab's own, with the libraries it has now: what `gol_lab.py python`
-    does, and what a lab with no past does by itself when it first starts (_environment_problem).
+    does, and what a lab that has made no run does by itself (_own_python).
     """
     python, environment = sys.executable, _environment()
     return _update_control(lambda control: control.update(python=python, environment=environment))
 
 
-def _has_a_past() -> bool:
-    """Whether the lab has frozen an engine before, and so has made runs, under a Python it did not keep."""
+def _runs_made_with() -> Optional[Dict[str, Any]]:
+    """
+    The libraries most of the lab's runs were made with, by the first session of each, or None if it has
+    made none. Most, not the newest: on 17 December 2026 the newest had been made on the server's
+    python3.11 by mistake, and the 826 before it on python3.12.
+    """
+    counts: Dict[Tuple[Any, ...], int] = {}
+    for run_id in os.listdir(store.BASE_DIR):
+        try:
+            sessions = gol_worker.read_provenance(run_id)["sessions"]
+        except (OSError, ValueError):
+            continue                  # a run on a disk that is away, or a record cut short
+        made = sessions[0].get("environment") if sessions else None
+        if made:
+            key = tuple(made.get(name) for name in gol_worker.FINGERPRINT)
+            counts[key] = counts.get(key, 0) + 1
+    if not counts:
+        return None
+    return dict(zip(gol_worker.FINGERPRINT, max(counts, key=counts.get)))
+
+
+def _pythons() -> List[str]:
+    """Where the lab looks for a Python: the one running this, then every python3 and python3.N on the PATH."""
+    found = [sys.executable]
+    for folder in dict.fromkeys(os.environ.get("PATH", "").split(os.pathsep)):
+        try:
+            names = sorted(os.listdir(folder))
+        except OSError:
+            continue
+        found += [os.path.join(folder, name) for name in names if re.fullmatch(r"python3(\.\d+)?", name)]
+    return [python for python in dict.fromkeys(found) if _usable(python)]
+
+
+def _environment_of(python: str) -> Optional[Dict[str, Any]]:
+    """The libraries a Python has, as far as a run goes, asked of it; None if it cannot run the engine."""
+    if python == sys.executable:
+        return _environment()
+    asked = ("import json, gol_worker; here = gol_worker.environment(); "
+             "print(json.dumps({name: here[name] for name in gol_worker.FINGERPRINT}))")
     try:
-        return bool(os.listdir(os.path.join(lab_dir(), "engines")))
-    except FileNotFoundError:
-        return False
+        done = subprocess.run([python, "-B", "-c", asked], cwd=HERE, capture_output=True, text=True)
+        return json.loads(done.stdout) if done.returncode == 0 else None
+    except (OSError, ValueError):
+        return None
+
+
+def _own_python() -> Optional[str]:
+    """
+    Give the lab a Python of its own if it has none yet, or say why it cannot have one. A lab that has made
+    no run takes the Python it runs on. One that has made runs finds, by itself, a Python on this laptop
+    with the libraries most of them were made with, so that they can go on (the author, 17 December 2026:
+    python3.12, with no setup step): the Python running this if it has them, or else the first on the PATH.
+    """
+    if read_control()["environment"] is not None:
+        return None
+    wanted = _runs_made_with()
+    if wanted is None:
+        adopt_python()
+        return None
+    found = next((python for python in _pythons() if _environment_of(python) == wanted), None)
+    if found is None:
+        return (f"no Python on this laptop has the libraries the lab's runs were made with ({_described(wanted)}), "
+                f"so the lab has started nothing. Put them back, or make a Python the lab's own with "
+                f"`<python> gol_lab.py python` (runs made under other libraries cannot go on under it), "
+                f"then press ▶.")
+    _update_control(lambda control: control.update(python=found, environment=wanted))
+    return None
 
 
 def _environment_problem(control: Dict[str, Any]) -> Optional[str]:
@@ -386,19 +448,14 @@ def _environment_problem(control: Dict[str, Any]) -> Optional[str]:
     Why this lab may start nothing, if it may not: it runs under other libraries than the lab's own Python
     had when it became the lab's, and a run goes on only under the ones it was made with. Asked before
     anything is started, so that no run is made under the wrong ones, and none is refused and marked.
-
-    A lab with no Python of its own yet takes the one it runs on, unless it has made runs before: it cannot
-    know which Python those were made on, so it asks. (Its first start after 17 December 2026 would have
-    been by a server on python3.11, and its runs were made on python3.12.)
+    A lab with no Python of its own yet first finds one (_own_python).
     """
+    if control["environment"] is None:
+        missing = _own_python()
+        if missing:
+            return missing
+        control = read_control()
     kept, here = control["environment"], _environment()
-    if kept is None:
-        if not _has_a_past():
-            adopt_python()
-            return None
-        return ("the lab has made runs before and does not know yet which Python is its own, so it has started "
-                "nothing. Run `<python> gol_lab.py python` once with the Python its runs were made on, then "
-                f"press ▶. This lab runs on {sys.executable}: {_described(here)}.")
     changes = _changes(kept, here)
     if not changes:
         return None
@@ -442,13 +499,16 @@ def _refused_for_its_environment(run_id: str) -> Optional[str]:
 
 def _on_the_labs_python(argv: List[str]) -> None:
     """
-    Start this command again on the lab's own Python, if it was started on another one and that one is
-    there: the server's ▶ starts the lab on the server's own Python, and a command typed by hand runs on
-    whatever Python the shell finds. Only once: a Python that starts yet another (a wrapper) is left as it
-    is, and the lab then pauses if the libraries are not the lab's own (_environment_problem).
+    Start this command again on the lab's own Python, finding it first if it has none yet (_own_python), if
+    it was started on another one and that one is there: the server's ▶ starts the lab on the server's own
+    Python, and a command typed by hand runs on whatever Python the shell finds. Only once: a Python that
+    starts yet another (a wrapper) is left as it is, and the lab then pauses if the libraries are not the
+    lab's own (_environment_problem).
     """
+    if os.environ.get(MOVED) or _own_python():
+        return
     python = read_control()["python"]
-    if python == sys.executable or not _usable(python) or os.environ.get(MOVED):
+    if python == sys.executable or not _usable(python):
         return
     sys.stdout.flush()
     sys.stderr.flush()
