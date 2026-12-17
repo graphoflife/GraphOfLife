@@ -21,10 +21,13 @@ own pairing's mean: the pairings one lag back together, and those against one
 fixed era together. Pooled over every pairing of a run, as it was until 22
 November 2026, the pairings against an early era, which the later brains win
 outright with next to no spread, made the band of the pairings near 0.5
-narrower than their own coins say. While no pairing of a kind has two coins,
-the largest spread a number between 0 and 1 can have, 0.5, stands in. The
-band is the score plus and minus two of its standard errors, kept between 0
-and 1.
+narrower than their own coins say. While no pairing of a kind has two coins
+there is nothing to measure its spread from: the largest spread a number
+between 0 and 1 can have, 0.5, stands in, and the pairing says that its band
+is not measured (`measured`), so that a chart need not draw a band that only
+says one coin cannot tell (round 4 plays one coin a pairing: 17 December
+2026). The band is the score plus and minus two of its standard errors, kept
+between 0 and 1.
 
 In round 3's worlds most contests end with one side holding every agent
 (Experiment 45), so one contest says little more than who won: four coins
@@ -36,7 +39,7 @@ from __future__ import annotations
 import json
 import math
 import os
-from typing import Any, Dict, Iterable, List, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 import gol_plan
 import gol_store as store
@@ -61,15 +64,22 @@ def contests(name: str) -> List[Dict[str, Any]]:
     return found
 
 
-def spread(pairings: Iterable[List[float]]) -> float:
-    """One coin's standard deviation, pooled over pairings, each coin against its own pairing's mean."""
+#: The largest standard deviation a number between 0 and 1 can have: what stands in for a spread not measured.
+WIDEST = 0.5
+
+
+def spread(pairings: Iterable[List[float]]) -> Optional[float]:
+    """
+    One coin's standard deviation, pooled over pairings, each coin against its own pairing's mean; None while
+    no pairing has two coins to measure it from.
+    """
     squares, freedom = 0.0, 0
     for scores in pairings:
         if len(scores) > 1:
             mean = sum(scores) / len(scores)
             squares += sum((s - mean) ** 2 for s in scores)
             freedom += len(scores) - 1
-    return math.sqrt(squares / freedom) if freedom else 0.5
+    return math.sqrt(squares / freedom) if freedom else None
 
 
 def kind(readout: Dict[str, Any], era: int, other: int) -> Tuple[str, int]:
@@ -91,18 +101,18 @@ def summary(name: str) -> Dict[str, List[Dict[str, Any]]]:
     out: Dict[str, List[Dict[str, Any]]] = {}
     for run, pairings in coins.items():
         means = {pair: [sum(s) / 2 for s in per_coin.values() if len(s) == 2] for pair, per_coin in pairings.items()}
-        one: Dict[Tuple[str, int], float] = {}
+        one: Dict[Tuple[str, int], Optional[float]] = {}
         for k in {kind(readout, *pair) for pair in means}:
             one[k] = spread(scores for pair, scores in means.items() if kind(readout, *pair) == k)
         rows = []
         for (era, other), scores in sorted(means.items()):
             if not scores:
                 continue
-            score = sum(scores) / len(scores)
-            half = 2 * one[kind(readout, era, other)] / math.sqrt(len(scores))
+            score, sd = sum(scores) / len(scores), one[kind(readout, era, other)]
+            half = 2 * (WIDEST if sd is None else sd) / math.sqrt(len(scores))
             rows.append({"era": era, "against": other, "coins": len(scores),
                          "contests": sum(len(s) for s in pairings[(era, other)].values()),
                          "score": round(score, 4), "low": round(max(0.0, score - half), 4),
-                         "high": round(min(1.0, score + half), 4)})
+                         "high": round(min(1.0, score + half), 4), "measured": sd is not None})
         out[run] = rows
     return out

@@ -1600,8 +1600,16 @@ function test_a_readout_draws_each_check_and_says_what_waits() {
   assert(html.includes('waits for its run to reach this check'), html);
   assert(html.includes('book-run-skipped') && html.includes('its run ended at iteration 7,000'), html);
   assert((html.match(/class="book-readout-dot"/g) || []).length === 3, 'not every pairing was drawn');
+  assert((html.match(/<line x1=/g) || []).length === 3, 'not every pairing got its band');
   assert(html.includes('s4003 · seed 1') && html.includes('5000 against 2500: 0.50 (0.20 to 0.80)'), html);
   assert(html.includes('against 0') && html.includes('against 2500 before'), 'the legend lost a series');
+  // With one coin a pairing has no spread to measure: its dot is drawn without a band, and the note says why.
+  const single = Book.liveHtml('E48', { ...status, readout: { plan: { ...status.readout.plan, coins: 1 },
+    runs: { 'B1-10000-ab12cd-s001': [
+      { era: 2500, against: 0, coins: 1, contests: 2, score: 0.9, low: 0, high: 1, measured: false }] } } }, lab);
+  assert((single.match(/class="book-readout-dot"/g) || []).length === 1, 'the dot of one coin was lost');
+  assert(!single.includes('<line x1='), 'a band was drawn for one coin');
+  assert(single.includes('2500 against 0: 0.90 (no band') && single.includes('no band is drawn'), single);
   assert(!Book.liveHtml('E02', { ...status, readout: null }, lab).includes('book-readout'),
     'a plan without a readout drew one');
 }

@@ -872,8 +872,9 @@ const Book = {
 
   /**
    * What each run's readout says so far (gol_readout): at every check, the later era's score
-   * against each earlier era it played, a dot with its band, one colour for each fixed era and
-   * each lag. Above the dashed middle line, 0.5, the later brains spread better.
+   * against each earlier era it played, a dot with its band (none where the band could not be
+   * measured, as with one coin a pairing), one colour for each fixed era and each lag. Above the
+   * dashed middle line, 0.5, the later brains spread better.
    */
   readoutHtml(readout, runs) {
     if (!readout) return '';
@@ -890,10 +891,13 @@ const Book = {
       const y = v => H - pad - (H - 2 * pad) * v;
       const marks = readout.runs[r.id].map(row => {
         const c = colours[which(row) % colours.length];
+        // A pairing whose spread could not be measured (no pairing of its kind with two coins yet) gets no
+        // band: the widest, 0 to 1, would only say that one coin cannot tell.
+        const banded = row.measured !== false;
         return `<g><title>${formatNumber(row.era)} against ${formatNumber(row.against)}: ${row.score.toFixed(2)} (${
-          row.low.toFixed(2)} to ${row.high.toFixed(2)}), ${row.coins} coin${row.coins === 1 ? '' : 's'}, ${
-          row.contests} contests</title>`
-          + `<line x1="${x(row)}" x2="${x(row)}" y1="${y(row.low)}" y2="${y(row.high)}" stroke="${c}"/>`
+          banded ? `${row.low.toFixed(2)} to ${row.high.toFixed(2)}` : 'no band: a band needs two coins in a pairing'
+        }), ${row.coins} coin${row.coins === 1 ? '' : 's'}, ${row.contests} contests</title>`
+          + (banded ? `<line x1="${x(row)}" x2="${x(row)}" y1="${y(row.low)}" y2="${y(row.high)}" stroke="${c}"/>` : '')
           + `<line class="book-readout-dot" x1="${x(row)}" x2="${x(row)}" y1="${y(row.score)}" y2="${
             y(row.score)}" stroke="${c}"/></g>`;
       }).join('');
@@ -908,7 +912,11 @@ const Book = {
       .join(' ');
     return `<div class="book-readout"><p class="book-note">Readout, every ${formatNumber(plan.every)} iterations: `
       + `the later brains' share of the agents against earlier ones, ${plan.coins} coin${plan.coins === 1 ? '' : 's'} `
-      + `each played both ways, with two standard errors either side; 0.5 is a tie (dashed). ${legend}</p>`
+      + (plan.coins === 1
+        ? 'each played both ways. One coin has no spread to measure, so no band is drawn, and one dot says little '
+          + 'on its own: read the dots together, over checks and runs. 0.5 is a tie (dashed). '
+        : 'each played both ways, with two standard errors either side; 0.5 is a tie (dashed). ')
+      + `${legend}</p>`
       + (charts || '<p class="book-note">No check has been played yet.</p>') + '</div>';
   },
 

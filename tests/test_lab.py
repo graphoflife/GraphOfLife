@@ -1079,7 +1079,7 @@ def test_a_readout_scores_the_later_era_from_either_place():
     those one lag back, and those against one fixed era, each on their own.
     """
     import gol_readout
-    assert gol_readout.spread([[0.5], [1.0]]) == 0.5, "no pairing with two coins: the widest spread stands in"
+    assert gol_readout.spread([[0.5], [1.0]]) is None, "no pairing with two coins: no spread to measure"
     assert abs(gol_readout.spread([[0.0, 1.0], [0.5, 0.5, 0.5]]) - (0.5 / 3) ** 0.5) < 1e-12
     with lab(plan("E91", seeds="1", iterations=4, record=ARCHIVED, readout={**READOUT, "lags": [], "eras": [0]})):
         run = gol_plan.experiment_runs("E91")[0]
@@ -1101,13 +1101,13 @@ def test_a_readout_scores_the_later_era_from_either_place():
         write({(4, 0, 1): 0.3, (4, 0, 2): None})
         [row] = gol_readout.summary("E91")[run.run_id]
         assert row["coins"] == 1 and row["contests"] == 3 and abs(row["score"] - 0.8) < 1e-12, row
-        assert row["low"] == 0.0 and row["high"] == 1.0, row
+        assert row["low"] == 0.0 and row["high"] == 1.0 and not row["measured"], row
         write(shares)
         [row] = gol_readout.summary("E91")[run.run_id]
         # Coin 1: 0.9 in place B and 1 - 0.3 in place A, so 0.8; coin 2: 1.0 and 1 - 0.0, so 1.0.
         # One coin's spread is then 0.1 * sqrt(2), its standard error over two coins 0.1.
         assert row["coins"] == 2 and row["contests"] == 4 and abs(row["score"] - 0.9) < 1e-12, row
-        assert row["high"] == 1.0 and abs(row["low"] - 0.7) < 1e-4, row
+        assert row["high"] == 1.0 and abs(row["low"] - 0.7) < 1e-4 and row["measured"], row
     # Pairings one lag back share a spread, and so do those against one fixed era, each kind apart: the
     # pairings against era 0, won outright, do not narrow the band of those one lag back.
     assert gol_readout.kind(READOUT, 8, 4) == ("lag", 4) and gol_readout.kind(READOUT, 8, 0) == ("era", 0)
