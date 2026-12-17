@@ -73,6 +73,9 @@ def lab(*plans, baseline=TINY):
         # 25 October 2026) paused every test before it began.
         gol_lab.DISK_MARGIN = 0
         try:
+            # The tests' lab runs on the tests' own Python. Without one of its own, a lab
+            # that has made runs before (here, by work()) starts nothing until told which.
+            gol_lab.adopt_python()
             yield tmp
         finally:
             gol_store.BASE_DIR, gol_plan.PLANS, gol_lab._git, gol_lab.DISK_MARGIN = saved
@@ -1724,11 +1727,15 @@ def test_a_worker_imports_only_its_snapshot():
         assert "refusing" in done.stderr
 
 
-def test_a_changed_environment_is_refused():
+def test_a_changed_environment_pauses_the_lab_and_leaves_the_run_as_it_was():
     """
     A run started on one numpy does not go on under another: a last-bit
-    difference in a sum is a different history. The worker refuses and says
-    which library moved, and the lab treats the run as blocked.
+    difference in a sum is a different history. Its worker refuses, and marks
+    the run as blocked, as the worker of every snapshot does. But it is the lab
+    that runs under the wrong libraries, not the run (17 December 2026: started
+    by a server on python3.11, the lab blocked a run of python3.12 for good).
+    The mark does not block the run; the lab pauses and says which library
+    moved; and back under the libraries the run was made with, it goes on.
     """
     with lab(plan("E91", seeds="1", iterations=4)):
         spec = gol_plan.experiment_runs("E91")[0]
@@ -1736,13 +1743,127 @@ def test_a_changed_environment_is_refused():
         path = os.path.join(gol_store.run_dir(spec.run_id), "provenance.json")
         with open(path) as f:
             provenance = json.load(f)
+        made_with = provenance["sessions"][0]["environment"]["numpy"]
         provenance["sessions"][0]["environment"]["numpy"] = "0.0.1"
         with open(path, "w") as f:
             json.dump(provenance, f)
 
-        assert work(spec, 4) == gol_lab.EXIT_REFUSED
-        state = gol_lab.run_state(spec, None)
-        assert state["state"] == "blocked" and "numpy 0.0.1" in state["reason"], state
+        assert work(spec, 4) == gol_lab.EXIT_REFUSED                    # the worker's check holds
+        assert gol_lab.run_state(spec, None)["state"] == "waiting", "the worker's mark blocked the run"
+        gol_lab.request(run="E91")
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert gol_lab.run_lab() == 0
+        control = gol_lab.read_control()
+        assert control["paused"] and spec.run_id in control["reason"], control
+        assert f"numpy 0.0.1 → {made_with}" in control["reason"], control["reason"]
+        meta = gol_store.load_meta(spec.run_id)
+        assert not meta.get("lab_blocked") and meta["checkpoint_iteration"] == 2, meta
+
+        provenance["sessions"][0]["environment"]["numpy"] = made_with
+        with open(path, "w") as f:
+            json.dump(provenance, f)
+        gol_lab.request(run="E91")
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert gol_lab.run_lab() == 0
+        assert gol_store.load_meta(spec.run_id)["iteration"] == 4
+        assert gol_lab.status()["experiments"]["E91"]["state"] == "finished"
+
+
+def test_a_lab_under_other_libraries_than_its_own_starts_nothing():
+    """
+    The lab keeps its own Python, and the libraries it had when it became the
+    lab's (17 December 2026: the server's ▶ started the lab on the server's
+    python3.11, and it made new runs and trials under it, which the lab's own
+    python3.12 would then refuse to go on with). Under any other libraries it
+    starts nothing, not even a new run, and says which moved and what to do.
+    """
+    with lab(plan("E91", seeds="1", iterations=2)) as tmp:
+        here = gol_lab._environment()
+        gol_lab._update_control(lambda control: control["environment"].update(numpy="0.0.1"))
+        gol_lab.request(run="E91")
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert gol_lab.run_lab() == 0
+        control = gol_lab.read_control()
+        assert control["paused"] and f"numpy 0.0.1 → {here['numpy']}" in control["reason"], control
+        assert "gol_lab.py python" in control["reason"], control["reason"]
+        assert not os.path.exists(gol_store.run_dir(gol_plan.experiment_runs("E91")[0].run_id))
+
+        # Started on another Python than its own, the lab is told to start there; one that is gone is named so.
+        other = os.path.join(tmp, "python")
+        with open(other, "w") as f:
+            f.write("#!/bin/sh\n")
+        os.chmod(other, 0o755)
+        kept = {**here, "numpy": "0.0.1"}
+        assert "press ▶" in gol_lab._environment_problem({"python": other, "environment": kept})
+        assert "is not there" in gol_lab._environment_problem({"python": other + "-gone", "environment": kept})
+        # The libraries are what count, not where the Python is.
+        assert gol_lab._environment_problem({"python": other + "-gone", "environment": here}) is None
+
+
+def test_a_lab_takes_its_python_when_it_first_starts_but_does_not_guess_it_later():
+    """
+    A lab that has never made a run takes the Python it first runs on as its
+    own. One that has made runs and has no Python of its own cannot know which
+    Python they were made on, and asks: on 17 December 2026 it would have taken
+    the server's python3.11 for runs made on python3.12.
+    """
+    with lab(plan("E91", seeds="1", iterations=2)):
+        gol_lab._update_control(lambda control: control.update(python=None, environment=None))
+        gol_lab.request(run="E91")
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert gol_lab.run_lab() == 0
+        control = gol_lab.read_control()
+        assert control["python"] == sys.executable and control["environment"] == gol_lab._environment()
+        assert gol_lab.status()["experiments"]["E91"]["state"] == "finished"
+
+    with lab(plan("E91", seeds="1", iterations=4)):
+        spec = gol_plan.experiment_runs("E91")[0]
+        assert work(spec, 2) == 0
+        gol_lab._update_control(lambda control: control.update(python=None, environment=None))
+        gol_lab.request(run="E91")
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert gol_lab.run_lab() == 0
+        control = gol_lab.read_control()
+        assert control["paused"] and "gol_lab.py python" in control["reason"], control
+        assert control["environment"] is None and gol_store.load_meta(spec.run_id)["iteration"] == 2
+        gol_lab.adopt_python()                                       # what `gol_lab.py python` does
+        gol_lab.request(run="E91")
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert gol_lab.run_lab() == 0
+        assert gol_store.load_meta(spec.run_id)["iteration"] == 4
+
+
+def test_every_command_starts_again_on_the_labs_own_python():
+    """
+    The server's ▶ starts the lab with the server's Python, and a command typed
+    by hand runs on whatever Python the shell finds. Each starts itself again
+    on the lab's own, once: here a stand-in for it, which notes that it was used
+    and hands on to the tests' Python. The command that chooses the lab's Python
+    is the one that runs where it was started.
+    """
+    with lab() as tmp:
+        used, python = os.path.join(tmp, "used"), os.path.join(tmp, "python")
+        with open(python, "w") as f:
+            f.write(f'#!/bin/sh\necho "$@" >> "{used}"\nexec "{sys.executable}" "$@"\n')
+        os.chmod(python, 0o755)
+        gol_lab._update_control(lambda control: control.update(python=python))
+        env = {k: v for k, v in os.environ.items() if k != gol_lab.MOVED}
+        env["GOL_RUNS_DIR"] = gol_store.BASE_DIR
+        script = os.path.join(runner.ROOT, "gol_lab.py")
+
+        done = subprocess.run([sys.executable, "-B", script, "pause"], env=env,
+                              capture_output=True, text=True, timeout=120)
+        assert done.returncode == 0, done.stderr
+        with open(used) as f:
+            assert f.read().split() == ["-B", script, "pause"], "not started again, or more than once"
+        assert gol_lab.read_control()["paused"]
+
+        os.remove(used)
+        done = subprocess.run([sys.executable, "-B", script, "python"], env=env,
+                              capture_output=True, text=True, timeout=120)
+        assert done.returncode == 0 and not os.path.exists(used), done.stderr
+        assert gol_lab.read_control()["python"] == sys.executable
+        assert gol_lab.read_control()["environment"] == gol_lab._environment()
 
 
 def test_a_terminated_worker_resumes_to_the_same_run():

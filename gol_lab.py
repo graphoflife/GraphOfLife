@@ -17,8 +17,9 @@ start it again at any point, from the Research Notebook tab or from here:
     python3 gol_lab.py verify E02     re-run a few of its runs and compare
     python3 gol_lab.py analyse E02    write its results and figures into the book
     python3 gol_lab.py costs          refit what a simulation costs, for the book too
+    python3.12 gol_lab.py python      make the Python this runs on the lab's own
 
-Three things about it are deliberate.
+Four things about it are deliberate.
 
 A run is named for what it is — baseline, world size, what differs, seed — and
 not for who asked for it, so two experiments that need the same run share it,
@@ -34,6 +35,15 @@ first checks that the newest copy reproduces the older ones' runs.
 What it costs is measured, not guessed: every recorded iteration carries its
 seconds and the process's peak memory (gol_record), and the estimates — time,
 memory, disk — are fitted to those.
+
+The lab has a Python of its own, kept in its control file with the libraries
+it had when it became the lab's. A run goes on only under the libraries it was
+made with (gol_worker.py), so every command here starts itself again on that
+Python, whichever one started it: the server's ▶ starts the lab with the
+server's own. A lab that finds other libraries than its own starts nothing and
+pauses, saying which moved (17 December 2026: started by a server on
+python3.11, the lab marked a run of python3.12 as blocked for good and made
+new runs on python3.11).
 """
 from __future__ import annotations
 
@@ -261,7 +271,9 @@ def schedule(durations: List[float], workers: int) -> float:
 # ----------------------------------------------------------------------------
 
 def _control_defaults() -> Dict[str, Any]:
-    return {"queue": [], "paused": False, "workers": DEFAULT_WORKERS, "reason": None}
+    # "python" and "environment": the lab's own Python and the libraries it had when it became the lab's.
+    return {"queue": [], "paused": False, "workers": DEFAULT_WORKERS, "reason": None,
+            "python": None, "environment": None}
 
 
 def read_control() -> Dict[str, Any]:
@@ -316,6 +328,133 @@ def _pause(reason: Optional[str]) -> None:
     _log(f"paused: {reason}")
 
 
+# ----------------------------------------------------------------------------
+# The lab's own Python
+# ----------------------------------------------------------------------------
+
+#: How the worker of every snapshot ever taken begins the mark it leaves in a run's metadata when it will not
+#: go on under other libraries than the ones the run was made with (gol_worker.py, unchanged since 2 October 2026).
+ENVIRONMENT_MARK = "the environment changed: "
+
+#: Set for a command started again on the lab's own Python, so that it is not started again a second time.
+MOVED = "GOL_LAB_MOVED"
+
+_HERE: Dict[str, Any] = {}
+
+
+def _environment() -> Dict[str, Any]:
+    """This Python and its libraries, as far as a run's arithmetic goes (gol_worker.FINGERPRINT)."""
+    if not _HERE:
+        here = gol_worker.environment()
+        _HERE.update({key: here[key] for key in gol_worker.FINGERPRINT})
+    return dict(_HERE)
+
+
+def _changes(before: Dict[str, Any], after: Dict[str, Any]) -> str:
+    """What differs between two environments, said the way the worker says it: "numpy 2.5.1 → 2.3.4"."""
+    return "; ".join(f"{key} {before.get(key)} → {after.get(key)}" for key in gol_worker.FINGERPRINT
+                     if before.get(key) != after.get(key))
+
+
+def _described(environment: Dict[str, Any]) -> str:
+    return ", ".join(f"{key} {environment.get(key)}" for key in gol_worker.FINGERPRINT)
+
+
+def _usable(python: Optional[str]) -> bool:
+    return bool(python) and os.access(python, os.X_OK)
+
+
+def adopt_python() -> Dict[str, Any]:
+    """
+    Make the Python this runs on the lab's own, with the libraries it has now: what `gol_lab.py python`
+    does, and what a lab with no past does by itself when it first starts (_environment_problem).
+    """
+    python, environment = sys.executable, _environment()
+    return _update_control(lambda control: control.update(python=python, environment=environment))
+
+
+def _has_a_past() -> bool:
+    """Whether the lab has frozen an engine before, and so has made runs, under a Python it did not keep."""
+    try:
+        return bool(os.listdir(os.path.join(lab_dir(), "engines")))
+    except FileNotFoundError:
+        return False
+
+
+def _environment_problem(control: Dict[str, Any]) -> Optional[str]:
+    """
+    Why this lab may start nothing, if it may not: it runs under other libraries than the lab's own Python
+    had when it became the lab's, and a run goes on only under the ones it was made with. Asked before
+    anything is started, so that no run is made under the wrong ones, and none is refused and marked.
+
+    A lab with no Python of its own yet takes the one it runs on, unless it has made runs before: it cannot
+    know which Python those were made on, so it asks. (Its first start after 17 December 2026 would have
+    been by a server on python3.11, and its runs were made on python3.12.)
+    """
+    kept, here = control["environment"], _environment()
+    if kept is None:
+        if not _has_a_past():
+            adopt_python()
+            return None
+        return ("the lab has made runs before and does not know yet which Python is its own, so it has started "
+                "nothing. Run `<python> gol_lab.py python` once with the Python its runs were made on, then "
+                f"press ▶. This lab runs on {sys.executable}: {_described(here)}.")
+    changes = _changes(kept, here)
+    if not changes:
+        return None
+    python = control["python"]
+    if python == sys.executable:
+        where = f"the libraries of the lab's own Python, {python}, have changed since it became the lab's"
+        ways = ["put them back as they were"]
+    elif _usable(python):
+        where = f"this lab runs on {sys.executable}, not on the lab's own Python, {python}"
+        ways = ["press ▶ to start it on its own Python"]
+    else:
+        where = f"this lab runs on {sys.executable}, and the lab's own Python, {python}, is not there"
+        ways = ["make a Python with its libraries the lab's own with `<python> gol_lab.py python`"]
+    ways.append(f"make this one the lab's own as it is now with `{sys.executable} gol_lab.py python` "
+                f"(runs made under the old libraries cannot go on under the new)")
+    return (f"{where} ({changes}). A run goes on only under the libraries it was made with, so the lab has "
+            f"started nothing: {', or '.join(ways)}.")
+
+
+def _refused_for_its_environment(run_id: str) -> Optional[str]:
+    """
+    Why the lab pauses, if a worker refused a run because the libraries are not the ones the run was made
+    with. The worker of every snapshot then marks the run as blocked for good. But it was the lab that ran
+    under the wrong libraries, not the run, and the run goes on once the lab is back under its own; and the
+    next run would be refused the same way. So the mark comes off (nor is it read as a block meanwhile,
+    _run_state), and the lab pauses with the worker's reason instead.
+    """
+    try:
+        mark = store.load_meta(run_id).get("lab_blocked") or ""
+    except (OSError, ValueError):
+        return None
+    if not mark.startswith(ENVIRONMENT_MARK):
+        return None
+    store.update_meta(run_id, lab_blocked=None)
+    return (f"{run_id} was made under other libraries than this lab runs on, {sys.executable} "
+            f"({mark[len(ENVIRONMENT_MARK):]}), and its worker would not go on with it. The lab has paused, and "
+            f"the run is as it was. If the lab's Python is the wrong one, make the right one its own with "
+            f"`<python> gol_lab.py python` and press ▶; if the run was made under the wrong one, it cannot go "
+            f"on under the lab's.")
+
+
+def _on_the_labs_python(argv: List[str]) -> None:
+    """
+    Start this command again on the lab's own Python, if it was started on another one and that one is
+    there: the server's ▶ starts the lab on the server's own Python, and a command typed by hand runs on
+    whatever Python the shell finds. Only once: a Python that starts yet another (a wrapper) is left as it
+    is, and the lab then pauses if the libraries are not the lab's own (_environment_problem).
+    """
+    python = read_control()["python"]
+    if python == sys.executable or not _usable(python) or os.environ.get(MOVED):
+        return
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os.execve(python, [python, "-B", os.path.abspath(__file__), *argv], {**os.environ, MOVED: python})
+
+
 def lab_alive() -> bool:
     return store.is_locked(os.path.join(lab_dir(), "lab.lock"))
 
@@ -324,7 +463,10 @@ def spawn_lab() -> bool:
     """
     Start the lab in the background, unless one is running, and say whether it
     did. In a session of its own, so it outlives whatever started it: closing
-    the page or restarting the server leaves an experiment running.
+    the page or restarting the server leaves an experiment running. Started on
+    the server's Python, it starts itself again on its own (_on_the_labs_python):
+    done there and not here, it holds for a lab started by hand too, and needs
+    no new server.
     """
     if lab_alive():
         return False
@@ -467,9 +609,14 @@ def _run_state(spec: RunSpec, engine: Optional[str]) -> Dict[str, Any]:
     if what_it_is(meta["config"]) != what_it_is(spec.config):
         return {**state, "state": "blocked",
                 "reason": f"{spec.run_id} exists with other settings than the plan gives it"}
-    # Blocked by its worker, which says so in the run's own metadata when the
-    # environment it was made in has changed; or by the lab, in its own record.
-    blocked = meta.get("lab_blocked") or _blocked().get(spec.run_id)
+    # Blocked by its worker, in the run's own metadata, or by the lab, in its own
+    # record. Not by the worker's mark that the libraries are not the run's: that
+    # was the lab's fault, which it checks itself and pauses for, and the run goes
+    # on once the lab is back under its own (_refused_for_its_environment).
+    mark = meta.get("lab_blocked")
+    if mark and mark.startswith(ENVIRONMENT_MARK):
+        mark = None
+    blocked = mark or _blocked().get(spec.run_id)
     if blocked:
         return {**state, "state": "blocked", "reason": blocked}
     if meta.get("status") in ENDED:
@@ -645,7 +792,7 @@ def run_lab() -> int:
     crashes: Dict[str, int] = {}
     budget = MEMORY_SHARE * _memory_bytes() / 2**20
     known = fit_costs()
-    _log(f"lab started, pid {os.getpid()}, {budget:,.0f} MB for workers")
+    _log(f"lab started, pid {os.getpid()}, on {sys.executable}, {budget:,.0f} MB for workers")
 
     try:
         while True:
@@ -673,6 +820,12 @@ def _tick(running: Dict[str, Tuple[subprocess.Popen, Job, Dict[str, Any]]], cras
     """
     control = read_control()
     stopping = asked["stop"] or control["paused"]
+    # Asked every turn, not only at the start: a lab whose own Python is changed while it runs pauses, and
+    # ▶ starts it again on the new one.
+    problem = None if stopping else _environment_problem(control)
+    if problem:
+        _pause(problem)
+        stopping = True
     if stopping:
         for proc, _job, _ in running.values():
             if proc.poll() is None and not getattr(proc, "_asked", False):
@@ -716,6 +869,9 @@ def _tick(running: Dict[str, Tuple[subprocess.Popen, Job, Dict[str, Any]]], cras
             continue
         del running[run_id]
         _log(f"{run_id} ended with {code}")
+        refused = _refused_for_its_environment(run_id) if code == EXIT_REFUSED else None
+        if refused:
+            _pause(refused)
         if code not in (0, EXIT_FAULT, EXIT_REFUSED) and not stopping:
             meta = store.load_meta(run_id) if os.path.isdir(store.run_dir(run_id)) else {}
             crashes[run_id] = crashes.get(run_id, 0) + 1
@@ -991,7 +1147,7 @@ def _status() -> Dict[str, Any]:
     return {
         "lab": {"alive": alive, "paused": control["paused"], "reason": control["reason"],
                 "queue": control["queue"], "workers": control["workers"],
-                "cores": os.cpu_count()},
+                "cores": os.cpu_count(), "python": control["python"]},
         "disk": {"free": disk.free, "total": disk.total},
         "memory": {"total": _memory_bytes()},
         "costs": known,
@@ -1024,7 +1180,23 @@ def main() -> int:
     analyse = commands.add_parser("analyse", help="write an experiment's results into the book")
     analyse.add_argument("experiment")
     commands.add_parser("costs", help="refit what a simulation costs, and write it for the book")
+    commands.add_parser("python", help="make the Python this runs on the lab's own")
     args = parser.parse_args()
+    # Every command but the one that chooses the lab's Python runs on it: the lab and its
+    # workers, and the runs that verify and analyse make again.
+    if args.command != "python":
+        _on_the_labs_python(sys.argv[1:])
+
+    if args.command == "python":
+        before = read_control()
+        control = adopt_python()
+        print(f"the lab's own Python is now {control['python']}: {_described(control['environment'])}")
+        if before["python"] and (before["python"], before["environment"]) != (control["python"],
+                                                                                control["environment"]):
+            print(f"it was {before['python']}: {_described(before['environment'] or {})}")
+        if lab_alive():
+            print("a lab is running: it moves to this Python when it next starts (pause it, then press ▶)")
+        return 0
 
     if args.command == "plan":
         control = read_control()

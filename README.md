@@ -206,7 +206,13 @@ paused and continued at any time. The same from a terminal:
 python3 gol_lab.py plan E02      # what it needs, and how long it will take
 python3 gol_lab.py run E02       # run it here; Ctrl-C pauses
 python3 gol_lab.py analyse E02   # its results and figures, into book/
+python3 gol_lab.py python        # make the Python this runs on the lab's own
 ```
+
+A run goes on only under the libraries it was made with, so the lab keeps a
+Python of its own: every command, and the ▶ button, runs on it whichever
+Python started them, and a lab under other libraries starts nothing and says
+why.
 
 ## Checking that it still works
 
