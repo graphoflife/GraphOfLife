@@ -768,6 +768,10 @@ TRIAL_MAY = {"contest": ("plant", "a_run", "b_run"),
              "invasion": ("background", "settle", "rules", "play_on", "evolve", "read_every", "situations"),
              "ecology": ("rules", "play_on"),
              "assay": ("world_seed", "swap"), "sequel": ("rules", "line")}
+#: What a trial's `rules` may change besides the world's mechanics: how often its brains change
+#: (Experiment 90 plays a world where none does). The other parameters are the size of the world and
+#: the shape of its brains and messages, which the kept world it plays from was made with.
+TRIAL_PARAMETERS = ("mutation_probability",)
 
 
 def strategies_of(spec: Any) -> List[str]:
@@ -859,8 +863,12 @@ def check_trial(trial: Dict[str, Any]) -> None:
             raise ValueError(f"an evolving invasion's {name} is a whole number from 1, not {trial[name]!r}")
     from gol_config import MECHANICS
     rules = trial.get("rules", {})
-    if not isinstance(rules, dict) or set(rules) - set(MECHANICS):
-        raise ValueError(f"a trial's rules are settings of the world it plays in, changed for the trial, not {rules!r}")
+    if not isinstance(rules, dict) or set(rules) - set(MECHANICS) - set(TRIAL_PARAMETERS):
+        raise ValueError(f"a trial's rules are settings of the world it plays in, changed for the trial (its "
+                         f"mechanics, or {', '.join(TRIAL_PARAMETERS)}), not {rules!r}")
+    chance = rules.get("mutation_probability", 0.0)
+    if isinstance(chance, bool) or not isinstance(chance, (int, float)) or not 0.0 <= chance <= 1.0:
+        raise ValueError(f"a trial's mutation_probability is a chance from 0 to 1, not {chance!r}")
     line = trial.get("line", [0])
     if not isinstance(line, list) or not line or not all(isinstance(b, int) and not isinstance(b, bool) for b in line):
         raise ValueError(f"a sequel's line is the brains of a line, a list of their numbers, not {line!r}")

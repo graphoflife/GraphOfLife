@@ -161,7 +161,11 @@ iterations 364 and 386, and the evolving raider took 76% and 85% of the
 agents. Two causes are possible, and this experiment cannot tell them apart:
 the residents learn to resist a raider that cannot change, or the raider's
 rule has a weakness that its mutants mend. A trial in which the residents
-cannot change would tell.
+cannot change would tell. *17 December 2026:* the frozen raider has no
+mutants of its own, so only the first cause, or one that needs no mutant at
+all, can explain its fall; its twenty plantings are played again with no
+brain mutating as Experiment 90
+([Why does a frozen rule lose ground?](why-does-a-frozen-rule-lose-ground.md)).
 
 What follows:
 
@@ -191,6 +195,8 @@ What follows:
   brain's weights.
 - [What open-ended evolution needs here](what-open-ended-evolution-needs-here.md):
   the question this answers.
+- [Why does a frozen rule lose ground?](why-does-a-frozen-rule-lose-ground.md):
+  Experiment 90, the frozen raider again where no brain mutates.
 
 ## How this was made
 

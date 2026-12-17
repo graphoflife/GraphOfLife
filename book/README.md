@@ -168,6 +168,7 @@ view shows how the pages hang together.
 - [One agent in a sea of average agents](pages/one-agent-in-a-sea-of-average-agents.md)
 - [The best rules two at a time](pages/the-best-rules-two-at-a-time.md)
 - [Can evolution keep a good rule?](pages/can-evolution-keep-a-good-rule.md)
+- [Why does a frozen rule lose ground?](pages/why-does-a-frozen-rule-lose-ground.md)
 
 ### Methods and look-up
 

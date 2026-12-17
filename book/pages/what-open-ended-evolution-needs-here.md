@@ -171,7 +171,13 @@ The ranking of 12 December 2026:
    that moves, or the rule has a weakness its mutants mend. Planting the
    frozen raider among residents that cannot change tells which; reading the
    evolving raider's brains at the end says what it changed. *Something left
-   to gain; a small lab run.*
+   to gain; a small lab run.* *Planned as
+   [Experiment 90](why-does-a-frozen-rule-lose-ground.md) on 17 December
+   2026: the frozen raider's 20 plantings again, with no brain mutating. A
+   frozen rule has no mutants of its own, so its fall needs a cause in the
+   residents or in its own spread; the rule's mutants explain only why the
+   evolving raider gained. Experiment 90 tells the residents' new mutants
+   from the causes that need none.*
 
 Round 4 plays on in the background as the broad search; each of its worlds is
 read by every claim.
@@ -211,6 +217,8 @@ Worlds needed: `python3 research/method/power.py`.
   rule that wins clearly, though little of what ordinary brains decide. The
   frozen rule lost ground where the evolving one gained, so question 9 is
   added.
+- **17 December 2026.** Question 9 planned as Experiment 90: the frozen
+  raider among residents that cannot mutate.
 
 ## References
 

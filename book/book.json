@@ -1366,6 +1366,22 @@
       "status": "analysed",
       "added": "2026-12-12",
       "summary": "Experiment 89, planned on 12 December 2026: the raider set by hand into a brain's weights, planted as a brain that mutates, followed for 1,000 iterations. Does selection keep a rule that wins, or does mutation take it apart (an error threshold)?"
+    },
+    {
+      "id": "why-does-a-frozen-rule-lose-ground",
+      "title": "Why does a frozen rule lose ground?",
+      "file": "pages/why-does-a-frozen-rule-lose-ground.md",
+      "topics": [
+        "strategies",
+        "evolution"
+      ],
+      "kind": "experiment",
+      "experiments": [
+        "E90"
+      ],
+      "status": "ready",
+      "added": "2026-12-17",
+      "summary": "Experiment 90, planned on 17 December 2026: the frozen raider of Experiment 89 planted again in the same 20 places, with mutation switched off for every brain. Does it still lose ground after iteration 500, or were the residents' new mutants what beat it?"
     }
   ],
   "parts": [

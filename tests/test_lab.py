@@ -838,6 +838,28 @@ def test_a_plan_can_play_a_kept_world_on_under_other_settings():
         refused(lambda: gol_plan.experiment_runs(write(trials_plan("E92", "invasion", [{"name": "x", "grid": {
             "run": one, "era": 8, "strategy": "resident", "size": 1, "place": 1, "rules": {"seed": 2}}}]))), "rules")
 
+        # An invasion may also switch mutation off (Experiment 90): then no brain changes and the world
+        # makes no new genotype, where the same planting under the world's own chance makes some.
+        def genotype_counters(rules):
+            write(trials_plan("E92", "invasion", [{"name": "x", "grid": {
+                "run": one, "era": 8, "strategy": "resident", "size": 1, "place": 1, "play_on": True,
+                **rules}}], T=6))
+            spec, counters = gol_plan.experiment_runs("E92")[0], []
+
+            def watch(world, t):
+                counters.append(world.next_brain_id)
+                return False
+            gol_trial.invasion(spec.trial, watch)
+            return spec, counters
+        still, counters = genotype_counters({"rules": {"mutation_probability": 0}})
+        assert still.config["mutation_probability"] == 0 and len(counters) > 1 and len(set(counters)) == 1, counters
+        assert len(set(genotype_counters({})[1])) > 1
+        for wrong, word in (({"mutation_probability": 2}, "mutation_probability"),
+                            ({"mutation_probability": True}, "mutation_probability"),
+                            ({"hidden_layers": [4]}, "rules")):
+            refused(lambda: gol_plan.experiment_runs(write(trials_plan("E92", "invasion", [{"name": "x", "grid": {
+                "run": one, "era": 8, "strategy": "resident", "size": 1, "place": 1, "rules": wrong}}]))), word)
+
         # A sequel plays a kept world on with nothing planted, under a changed rule if it says so, and
         # follows a line of brains: here every brain of the world, so the line is the whole world.
         brains = sorted(set(gol_store.load_archive(one, 8)["brain_ids"].tolist()))

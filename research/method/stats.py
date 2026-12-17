@@ -99,3 +99,13 @@ def smallest_effect(sd: float, worlds: int, arms: int = 1) -> float:
     if worlds < 1:
         raise ValueError("at least one world")
     return _z() * sd * math.sqrt(arms / worlds)
+
+
+def at_least_by_chance(k: int, n: int) -> float:
+    """
+    The chance that a fair coin comes up the same way at least k times in n tosses: the one-sided sign
+    test, for n paired readings that differ (ties left out), k of them one way.
+    """
+    if not 0 <= k <= n:
+        raise ValueError(f"{k} of {n} is not a count of tosses")
+    return sum(math.comb(n, i) for i in range(k, n + 1)) / 2 ** n

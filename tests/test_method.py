@@ -52,6 +52,19 @@ def test_the_band_is_two_standard_errors_and_counts_both_sides():
     assert S.band([0.5]) is None
 
 
+def test_the_sign_test_counts_a_fair_coins_tail():
+    # 18 of 18 one way: 2^-18; 15 of 20: (C(20,15) + ... + C(20,20)) / 2^20 = 21700 / 1048576.
+    assert abs(S.at_least_by_chance(18, 18) - 2 ** -18) < 1e-15
+    assert abs(S.at_least_by_chance(15, 20) - 21700 / 2 ** 20) < 1e-15
+    assert S.at_least_by_chance(0, 7) == 1.0
+    for k, n in ((-1, 3), (4, 3)):
+        try:
+            S.at_least_by_chance(k, n)
+            raise AssertionError(f"{k} of {n} was taken as a count of tosses")
+        except ValueError:
+            pass
+
+
 def test_spearman_averages_ties_and_knows_a_flat_side():
     assert abs(S.spearman([1, 2, 3, 4], [10, 20, 30, 40]) - 1) < 1e-12
     assert abs(S.spearman([1, 2, 3, 4], [4, 3, 2, 1]) + 1) < 1e-12

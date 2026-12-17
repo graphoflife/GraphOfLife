@@ -1,0 +1,46 @@
+{
+  "id": "E90",
+  "title": "Why does a frozen rule lose ground?",
+  "thesis": {
+    "claim": "A frozen rule loses ground to the residents' new mutants. The raider, frozen, lost ground after iteration 500 in all 18 places of Experiment 89 where it was still alive; planted again in the same places with mutation switched off for every brain, it no longer does.",
+    "why": "In Experiment 89 the frozen raider held a median 0.39 of the world's tokens at iteration 500 and 0.32 at iteration 1,000, less in 18 of the 18 places where it was alive at 500, while the same raider as an ordinary brain that changes went from 0.41 to 0.63. A rule that never changes is a target that stands still: any resident mutant that copes with it better, by keeping its tokens out of reach or by staking at home beside a raider, spreads, and the raider cannot answer (the Red Queen, Van Valen 1973). Against this: the fall may need no new mutant at all. The residents at planting already differ, and selection among them can raise the ones that cope better without any mutation; or the raider may hold itself back, since the more it spreads, the more of its neighbours are teammates it does not raid and the fewer strangers next door it can take.",
+    "confirm": "Worlds 2 and 3 of Experiment 16 (B2-10000-s002 and -s003) as their archives keep them at iteration 2,000, the same ten places each as Experiment 89, the raider frozen (raider-weights) planted in a patch of a twentieth of the world exactly as there, with one change: no brain mutates (mutation_probability 0, so every child and every agent after a game keeps its brain). Each plays 1,000 iterations. The raider fell in a place if its share of the world's tokens at iteration 1,000 is below its share at iteration 500 (a raider gone by then holds none). The thesis holds if, of the places where the raider is alive at iteration 500, it fell in no more than half, and its share of the tokens at iteration 1,000 is above Experiment 89's in the same place in at least three quarters of the places where the two differ.",
+    "refute": "It fails if the raider fell in three quarters or more of the places where it is alive at iteration 500: then the fall needs no new mutant. Anything between is not shown, and so is a reading where the raider is alive at iteration 500 in fewer than three quarters of the places. Reported beside it, with no line drawn: both experiments' shares of the tokens and of the agents every 50 iterations, and the iteration at which each planting held the most tokens.",
+    "condition": "Something left to gain: a rule that stops changing should lose to a world that keeps changing, the moving target an arms race needs. Does it here, and is it the residents' mutation that moves the target? (What open-ended evolution needs here, question 9.)",
+    "prediction": "If new resident mutants are what the raider loses to, it should hold its ground after iteration 500: about as many places rise as fall, against 18 of 18 falling in Experiment 89, and in most places it should end above Experiment 89's share. I expect the fall to shrink but not to vanish, since the residents at planting already differ and selection among them needs no mutation.",
+    "worlds": "Twenty places, each paired with the same place of Experiment 89: the same world, the same patch and the same seed. If the fall needs new mutants, the change from 18 of 18 falling is large. A fair coin puts three quarters of 20 places one way about twice in a hundred tries (research/method/stats.py), so the paired line is a sign test at about 2%.",
+    "controls": "Positive: Experiment 89's frozen raider, the same plantings with mutation on, already played. This experiment's reader (research/strategies/e90.py) was run on it first and finds what that experiment's own reader found, a fall in 18 of the 18 places where it was alive at iteration 500. Null: if mutation does not matter, each place ends as likely above Experiment 89's share as below it (the sign test). The switch itself: a small invasion with mutation off makes no new genotype, where the same planting with mutation on makes some (tests/test_lab.py).",
+    "serves": [
+      "The map's question 9: why a frozen rule loses ground",
+      "The map's condition 'something left to gain': is there a moving target here, and what moves it"
+    ],
+    "decision": {
+      "holds": "The residents answer a rule that stands still by mutation: in these worlds any rule that stops changing is caught, which is the moving target an arms race needs. Next: does the same hold among the world's own lines (a resident line frozen at its best against the rest), and can a mechanism keep both sides changing (Goal 2)?",
+      "fails": "The fall needs no new mutant: selection among the residents as planted, or the raider's own spread, is enough. Next: tell those two apart, by planting the raider among residents that are all one brain, where selection has nothing to choose from.",
+      "not shown": "Plant in ten more places of each world (places 11 to 20), or read the fall over a longer run."
+    }
+  },
+  "trials": {
+    "kind": "invasion",
+    "T": 1000,
+    "workers": 1,
+    "sets": [
+      {
+        "name": "the raider, frozen, where no brain mutates",
+        "grid": {
+          "run": [
+            "B2-10000-s002",
+            "B2-10000-s003"
+          ],
+          "era": 2000,
+          "size": 0.05,
+          "place": "1..10",
+          "strategy": "raider-weights",
+          "rules": {
+            "mutation_probability": 0
+          }
+        }
+      }
+    ]
+  }
+}
