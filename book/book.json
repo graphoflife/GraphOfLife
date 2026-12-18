@@ -1382,6 +1382,23 @@
       "status": "analysed",
       "added": "2026-12-17",
       "summary": "Experiment 90, planned on 17 December 2026: the frozen raider of Experiment 89 planted again in the same 20 places, with mutation switched off for every brain. Does it still lose ground after iteration 500, or were the residents' new mutants what beat it?"
+    },
+    {
+      "id": "does-mutation-hold-the-residents-back",
+      "title": "Does mutation hold the residents back?",
+      "file": "pages/does-mutation-hold-the-residents-back.md",
+      "topics": [
+        "strategies",
+        "evolution"
+      ],
+      "kind": "experiment",
+      "experiments": [
+        "E91",
+        "E92"
+      ],
+      "status": "ready",
+      "added": "2026-12-18",
+      "summary": "Experiments 91 and 92, planned on 18 December 2026: worlds 2 and 3 played on from iteration 2,000 with no raider, with and without mutation (does a world grow when no brain mutates?), and the frozen raider's 20 plantings where the residents' brains mutate half and twice as often as in B2 (does it gain with their chance of a mutation?). Is mutation here a load?"
     }
   ],
   "parts": [

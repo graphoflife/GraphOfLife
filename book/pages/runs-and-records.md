@@ -263,6 +263,7 @@ Every page with a box *The runs behind this page* reads the lab's runs.
 - [The best rules two at a time](the-best-rules-two-at-a-time.md#how-this-was-made)
 - [Can evolution keep a good rule?](can-evolution-keep-a-good-rule.md#how-this-was-made)
 - [Why does a frozen rule lose ground?](why-does-a-frozen-rule-lose-ground.md#how-this-was-made)
+- [Does mutation hold the residents back?](does-mutation-hold-the-residents-back.md#what-could-make-it-so)
 
 > [!info]- And in the Archive (5)
 > [What B1 is, and what stood in its way](what-the-baseline-world-is.md#where-the-world-stands-on-the-ladder) · [B1: brains, lineages and messages](b1-brains-lineages-and-messages.md#the-experiment) · [What the switches did in pilots (indicative)](what-the-switches-did-in-pilots.md#in-short) · [Crews, breeders and B1 raiders: Experiments 33 to 35](crews-breeders-and-b1-raiders.md#how-this-was-made) · [Cooperation, help and gliders (side study)](cooperation-help-and-gliders.md#what-was-tried-to-make-helping-pay)

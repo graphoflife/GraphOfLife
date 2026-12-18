@@ -199,6 +199,8 @@ its brains mutated. Two tests would tell. Play the worlds on with mutation
 off and with it on and no raider: do they grow without it? And plant the
 raider at half and double B2's chance of a change: does its share rise with
 the chance?
+*18 December 2026:* both tests planned, as Experiments 91 and 92
+([Does mutation hold the residents back?](does-mutation-hold-the-residents-back.md)).
 
 What follows:
 
@@ -223,6 +225,8 @@ What follows:
 - [What open-ended evolution needs here](what-open-ended-evolution-needs-here.md#what-is-asked-next):
   question 9, which this answers, and question 10, which it raises: does
   mutation hold the residents back?
+- [Does mutation hold the residents back?](does-mutation-hold-the-residents-back.md):
+  Experiments 91 and 92, the two tests of question 10.
 
 ## How this was made
 

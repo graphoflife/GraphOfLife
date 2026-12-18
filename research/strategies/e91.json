@@ -1,0 +1,148 @@
+{
+ "experiment": "E91",
+ "reading": {
+  "verdict": "not read yet: 0 of 20 pairs played",
+  "played": 0,
+  "trials": 40,
+  "pairs": 0,
+  "larger": 0,
+  "smaller": 0,
+  "chance": null,
+  "difference": null,
+  "by_world": {
+   "B2-10000-s002": {
+    "pairs": 0,
+    "larger": 0,
+    "smaller": 0,
+    "chance": null,
+    "difference": null
+   },
+   "B2-10000-s003": {
+    "pairs": 0,
+    "larger": 0,
+    "smaller": 0,
+    "chance": null,
+    "difference": null
+   }
+  }
+ },
+ "control": {
+  "pairs": 9,
+  "larger": 9,
+  "smaller": 0,
+  "chance": 0.001953125,
+  "difference": 694.2060000000001,
+  "places": {
+   "B2-10000-s002 4": {
+    "E90": 3924.1,
+    "E89": 2828.1
+   },
+   "B2-10000-s002 6": {
+    "E90": 3680.1,
+    "E89": 3068.4
+   },
+   "B2-10000-s002 7": {
+    "E90": 3861.8,
+    "E89": 2930.0
+   },
+   "B2-10000-s002 8": {
+    "E90": 3646.4,
+    "E89": 2885.8
+   },
+   "B2-10000-s002 10": {
+    "E90": 3557.7,
+    "E89": 2971.4
+   },
+   "B2-10000-s003 1": {
+    "E90": 3274.4,
+    "E89": 2580.2
+   },
+   "B2-10000-s003 3": {
+    "E90": 3251.6,
+    "E89": 2603.4
+   },
+   "B2-10000-s003 4": {
+    "E90": 3499.3,
+    "E89": 2491.9
+   },
+   "B2-10000-s003 5": {
+    "E90": 3167.5,
+    "E89": 2673.0
+   }
+  }
+ },
+ "beside": {
+  "over_time": {},
+  "at_the_end": {},
+  "sources_before": {
+   "B2-10000-s002": [
+    {
+     "from": 1000,
+     "to": 1249,
+     "mean": 3416,
+     "least": 3171,
+     "most": 3651,
+     "richest": 94.5
+    },
+    {
+     "from": 1250,
+     "to": 1499,
+     "mean": 3558,
+     "least": 3430,
+     "most": 3751,
+     "richest": 41.0
+    },
+    {
+     "from": 1500,
+     "to": 1749,
+     "mean": 3310,
+     "least": 3106,
+     "most": 3542,
+     "richest": 36.0
+    },
+    {
+     "from": 1750,
+     "to": 1999,
+     "mean": 3081,
+     "least": 3000,
+     "most": 3182,
+     "richest": 34.0
+    }
+   ],
+   "B2-10000-s003": [
+    {
+     "from": 1000,
+     "to": 1249,
+     "mean": 3487,
+     "least": 3415,
+     "most": 3574,
+     "richest": 41.0
+    },
+    {
+     "from": 1250,
+     "to": 1499,
+     "mean": 3504,
+     "least": 3399,
+     "most": 3603,
+     "richest": 42.0
+    },
+    {
+     "from": 1500,
+     "to": 1749,
+     "mean": 3394,
+     "least": 3273,
+     "most": 3557,
+     "richest": 48.0
+    },
+    {
+     "from": 1750,
+     "to": 1999,
+     "mean": 3364,
+     "least": 3275,
+     "most": 3444,
+     "richest": 38.0
+    }
+   ]
+  }
+ }
+}

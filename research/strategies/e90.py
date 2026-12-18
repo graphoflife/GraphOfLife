@@ -55,35 +55,40 @@ Planting = Dict[str, Any]
 Plantings = Dict[Tuple[str, int], Optional[Planting]]
 
 
-def _frozen_trials(name: str):
-    """A plan's frozen raiders: (world, place), the trial's run id and the trial."""
+def _frozen_trials(name: str, chance: Optional[float] = None):
+    """
+    A plan's frozen raiders: (world, place), the trial's run id and the trial. With a `chance`, only those played
+    where a copied brain mutates with that chance (Experiment 92 plants the raider at two).
+    """
     for found in gol_plan.trials_of(name):
         trial = found["trial"]
         if trial["strategy"] != "raider-weights" or trial.get("evolve"):
             continue
+        if chance is not None and trial.get("rules", {}).get("mutation_probability") != chance:
+            continue
         yield (trial["run"], int(trial["place"])), gol_plan.trial_id_for(trial), trial
 
 
-def frozen_raiders(name: str) -> Plantings:
+def planting(run_id: str, trial: Dict[str, Any]) -> Optional[Planting]:
     """
-    A plan's frozen raiders: (world, place) to the raider's share of the world's tokens and of its agents after
-    every iteration, None while unplayed. Read from each trial's own record, so the worlds they were planted in
-    need not be on this machine.
+    A trial's raider: its share of the world's tokens and of its agents after every iteration, None while
+    unplayed. Read from the trial's own record, so the world it was planted in need not be on this machine.
     """
-    out: Plantings = {}
-    for key, run_id, trial in _frozen_trials(name):
-        path = os.path.join(gol_store.run_dir(run_id), "result.json")
-        if not os.path.exists(path):
-            out[key] = None
-            continue
-        with open(path) as f:
-            series = json.load(f)["result"]["series"]
-        assert [row["t"] for row in series] == list(range(len(series))), f"{run_id}: a series with a gap"
-        total = int(gol_store.load_meta(run_id)["config"]["total_tokens"])
-        out[key] = {"T": int(trial["T"]),
-                    "tokens": [row["tokens"] / total for row in series],
-                    "agents": [row["mine"] / row["agents"] if row["agents"] else 0.0 for row in series]}
-    return out
+    path = os.path.join(gol_store.run_dir(run_id), "result.json")
+    if not os.path.exists(path):
+        return None
+    with open(path) as f:
+        series = json.load(f)["result"]["series"]
+    assert [row["t"] for row in series] == list(range(len(series))), f"{run_id}: a series with a gap"
+    total = int(gol_store.load_meta(run_id)["config"]["total_tokens"])
+    return {"T": int(trial["T"]),
+            "tokens": [row["tokens"] / total for row in series],
+            "agents": [row["mine"] / row["agents"] if row["agents"] else 0.0 for row in series]}
+
+
+def frozen_raiders(name: str, chance: Optional[float] = None) -> Plantings:
+    """A plan's frozen raiders (at one chance of a mutation, if given): (world, place) to each one's planting."""
+    return {key: planting(run_id, trial) for key, run_id, trial in _frozen_trials(name, chance)}
 
 
 def share_at(planting: Planting, t: int, of: str = "tokens") -> float:
@@ -179,14 +184,14 @@ SOURCES = ("B2-10000-s002", "B2-10000-s003")
 ARCHIVE = os.path.join(gol_store.BASE_DIR, ".archive", "2026-12-17-python3.11")
 
 
-def worlds_beside(name: str, every: int = 250) -> Dict[int, Optional[Dict[str, Any]]]:
+def worlds_beside(name: str, every: int = 250, chance: Optional[float] = None) -> Dict[int, Optional[Dict[str, Any]]]:
     """
     The world around the raider every `every` iterations: the medians, over the places still played then, of
     the world's agents, of the residents' (every agent that is not the raider's), of its links and of its
     richest holding. A trial stops when its raider is gone, so a place counts only while it lasted (`places`).
     """
     played = []
-    for _key, run_id, _trial in _frozen_trials(name):
+    for _key, run_id, _trial in _frozen_trials(name, chance):
         path = os.path.join(gol_store.run_dir(run_id), "result.json")
         if os.path.exists(path):
             with open(path) as f:
@@ -203,11 +208,11 @@ def worlds_beside(name: str, every: int = 250) -> Dict[int, Optional[Dict[str, A
     return out
 
 
-def worlds_at_the_end(name: str) -> Dict[str, Dict[str, int]]:
+def worlds_at_the_end(name: str, chance: Optional[float] = None) -> Dict[str, Dict[str, int]]:
     """Each place played to its last iteration (its raider still alive): the world's agents, the residents' and
     its richest holding then."""
     out: Dict[str, Dict[str, int]] = {}
-    for (world, place), run_id, trial in _frozen_trials(name):
+    for (world, place), run_id, trial in _frozen_trials(name, chance):
         path = os.path.join(gol_store.run_dir(run_id), "result.json")
         if not os.path.exists(path):
             continue

@@ -197,7 +197,11 @@ The ranking of 12 December 2026:
    grow without it?), and the frozen raider's 20 plantings at half and
    double B2's chance of a change (does its share rise with the chance?).
    *Selection sees differences, and something left to gain; a small lab
-   run.*
+   run.* *Planned as
+   [Experiments 91 and 92](does-mutation-hold-the-residents-back.md) on 18
+   December 2026, one for each test, each with its thesis and design card:
+   the world without a raider, ten [seeds](rules-in-detail.md#seeds-and-the-random-stream "The number that fixes every random choice of a run: the same settings and the same seed make the same world.") in each world both ways, and the
+   raider at 0.1 and 0.4 in its 20 places.*
 
 Round 4 plays on in the background as the broad search; each of its worlds is
 read by every claim.
@@ -243,6 +247,9 @@ Worlds needed: `python3 research/method/power.py`.
   not the residents' mutants. The residents pushed the frozen raider back
   with the brains they had, and their mutation helped it. Question 10
   added: does mutation hold the residents back?
+- **18 December 2026.** Question 10 planned as Experiments 91 and 92: the
+  two worlds played on with and without mutation and no raider, and the
+  frozen raider where the residents mutate half and twice as often.
 
 ## References
 

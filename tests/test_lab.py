@@ -883,6 +883,17 @@ def test_a_plan_can_play_a_kept_world_on_under_other_settings():
         refused(lambda: gol_plan.experiment_runs(write(trials_plan("E92", "sequel", [{"name": "x", "grid": {
             "run": one, "era": 8, "seed": 1, "line": "all"}}]))), "line")
 
+        # A sequel may switch mutation off as well (Experiment 91): then the world makes no new genotype,
+        # where the same sequel under the world's own chance makes some.
+        def sequel_genotypes(rules):
+            write(trials_plan("E92", "sequel", [{"name": "x", "grid": {"run": one, "era": 8, "seed": 1, **rules}}], T=6))
+            spec, counters = gol_plan.experiment_runs("E92")[0], []
+            gol_trial.sequel(spec.trial, lambda world, t: counters.append(world.next_brain_id) or False)
+            return spec, counters
+        still, counters = sequel_genotypes({"rules": {"mutation_probability": 0}})
+        assert still.config["mutation_probability"] == 0 and len(counters) > 1 and len(set(counters)) == 1, counters
+        assert len(set(sequel_genotypes({})[1])) > 1
+
         # An ecology deals every agent one of many strategies, evenly, and counts each one: a list of
         # strategies is one value of its grid, not values to try; the grammar's hundred rules by name.
         dealt = ["turtle", "raider", "breeding-turtle"]

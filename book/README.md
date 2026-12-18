@@ -169,6 +169,7 @@ view shows how the pages hang together.
 - [The best rules two at a time](pages/the-best-rules-two-at-a-time.md)
 - [Can evolution keep a good rule?](pages/can-evolution-keep-a-good-rule.md)
 - [Why does a frozen rule lose ground?](pages/why-does-a-frozen-rule-lose-ground.md)
+- [Does mutation hold the residents back?](pages/does-mutation-hold-the-residents-back.md)
 
 ### Methods and look-up
 

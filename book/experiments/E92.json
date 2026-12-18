@@ -1,0 +1,62 @@
+{
+  "id": "E92",
+  "title": "Does the frozen raider gain with the residents' chance of a mutation?",
+  "thesis": {
+    "claim": "The frozen raider gains with the residents' chance of a mutation. Planted in the same 20 places as in Experiments 89 and 90, it ends with more of the world's tokens where the residents' brains mutate twice as often as in B2, and with less where they mutate half as often.",
+    "why": "With no brain mutating (Experiment 90), the frozen raider held a median 0.003 of the world's tokens at iteration 1,000 in the places where it lived at iteration 500; with B2's chance of 0.2 (Experiment 89), 0.32. The raider's own brains never change, so only the residents' mutation differed. If most mutations make a brain play worse, the residents carry a load of worse players that the raider, all exact copies, does not: the mutation load (Haldane 1937; Muller 1950). If every mutation made a brain worse, the residents would be worth, once mutation and selection balance, about 1 − p of what they would be worth without mutation, where p is the chance that a copy mutates, whatever each mutation costs (Haldane 1937): 0.9 at 0.1, 0.8 at 0.2, 0.6 at 0.4. So the raider should gain step by step with the chance. Against this: what mutation does for the raider may not grow with the chance. A little mutation may already be enough to keep the residents from settling on the few brains that beat it, so that 0.1 does what 0.2 does; and more mutation also gives selection more to choose from, so that at 0.4 the residents may find answers they do not find at 0.2.",
+    "confirm": "The raider frozen (raider-weights) planted in a patch of a twentieth of worlds 2 and 3 of Experiment 16 (B2-10000-s002 and -s003) as their archives keep them at iteration 2,000, in the same ten places each as Experiments 89 and 90 (the same world, patch and seed), with one change: a copied brain mutates with a chance of 0.1 (half B2's) in one set and 0.4 (twice B2's) in the other. Each plays 1,000 iterations. A place's share is the raider's share of the world's tokens at iteration 1,000 (a raider gone by then holds none). The thesis holds if the share at 0.4 is above Experiment 89's in the same place in at least three quarters of the places where the two differ, and the share at 0.1 below Experiment 89's in at least three quarters of the places where those two differ.",
+    "refute": "It fails if the share at 0.4 is below Experiment 89's in three quarters or more of the places where the two differ, or the share at 0.1 above it in three quarters or more: then the raider does not gain step by step with the residents' chance of a mutation. Anything between is not shown. Reported beside it, with no line drawn: the four chances side by side in each place (none from Experiment 90, 0.1, 0.2 from Experiment 89, 0.4); the shares of the tokens and of the agents every 50 iterations; the fall from iteration 500 to 1,000 at each chance; where and when the raider died out; and the world around it (its agents, the residents', its links and its richest holding).",
+    "condition": "Something left to gain: is a rule that does not mutate ahead only because the others carry a load of worse mutants, and does its lead grow with their chance of a mutation? (What open-ended evolution needs here, question 10.)",
+    "prediction": "If the load is what helps the raider, at 0.4 it should end above Experiment 89's share in most places, and at 0.1 between Experiments 90 and 89. By the rough size above, going from 0.2 to 0.4 costs the residents about as much as going from none to 0.2 did (from 0.8 to 0.6, against from 1 to 0.8), and going down to 0.1 half as much, so I expect the gain at 0.4 to be clear, and the loss at 0.1 to be smaller and less sure.",
+    "worlds": "Twenty places at each chance, each paired with the same place of Experiment 89: the same world, the same patch and the same seed. In Experiment 89 the raider was still alive at iteration 1,000 in 18 of the 20 places, so nearly every pair can differ. A fair coin puts three quarters of 20 places one way about twice in a hundred tries (research/method/stats.py), so each line is a sign test at about 2%; both hold together by chance about four times in 10,000.",
+    "controls": "Positive: Experiments 90 and 89, the same plantings with no brain mutating and with B2's chance, already played. This experiment's reader (research/strategies/e92.py) was run on them first and finds, place by place, the shares at iteration 1,000 that their reader found (research/strategies/e90.json). Null: if the chance does not matter once brains mutate at all, each place ends as likely above Experiment 89's share as below it (the sign test). The switch is Experiment 90's: the chance is a rule of the trial (tests/test_lab.py).",
+    "serves": [
+      "The map's question 10: does mutation hold the residents back?",
+      "The map's condition 'something left to gain': is a rule that does not mutate ahead only because the others carry a load?"
+    ],
+    "decision": {
+      "holds": "Mutation is a load here, and it grows with the chance: the residents' own mutations hold them back, and a rule that does not mutate escapes this. Much of why the frozen raider held ground in Experiment 89 is then the residents' load, not the rule. Read with Experiment 91: if the world also grows with mutation off, the load is on the world as a whole. Next: is the load in the brains (most mutations make worse players: count a mutant's copies beside its parent's in B2, as Experiment 49 did in B1) or in what a mutation breaks between neighbours?",
+      "fails": "The raider does not gain step by step with the residents' chance. If 0.4 helps it less than 0.2, more mutation also gives the residents answers, and some chance between helps it most; if 0.1 helps it as much as 0.2, a little mutation does it all, which points at what any mutation breaks (groups of one brain, or the messages the residents share) rather than at a load. Next: plant the raider among residents that all have one brain, at B2's chance.",
+      "not shown": "Plant in ten more places of each world (places 11 to 20) at the chance whose line is not shown."
+    }
+  },
+  "trials": {
+    "kind": "invasion",
+    "T": 1000,
+    "workers": 1,
+    "sets": [
+      {
+        "name": "the raider, frozen, where brains mutate half as often as in B2",
+        "grid": {
+          "run": [
+            "B2-10000-s002",
+            "B2-10000-s003"
+          ],
+          "era": 2000,
+          "size": 0.05,
+          "place": "1..10",
+          "strategy": "raider-weights",
+          "rules": {
+            "mutation_probability": 0.1
+          }
+        }
+      },
+      {
+        "name": "the raider, frozen, where brains mutate twice as often as in B2",
+        "grid": {
+          "run": [
+            "B2-10000-s002",
+            "B2-10000-s003"
+          ],
+          "era": 2000,
+          "size": 0.05,
+          "place": "1..10",
+          "strategy": "raider-weights",
+          "rules": {
+            "mutation_probability": 0.4
+          }
+        }
+      }
+    ]
+  }
+}

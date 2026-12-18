@@ -1,0 +1,55 @@
+{
+  "id": "E91",
+  "title": "Does the world grow when no brain mutates?",
+  "thesis": {
+    "claim": "Mutation holds the world back. Played on from iteration 2,000 with no raider in it, worlds 2 and 3 of Experiment 16 grow larger where no brain mutates than where their brains mutate as in B2.",
+    "why": "In Experiment 90, where no brain mutated, the residents grew back around the frozen raider, and the world ended larger and more even than in the 1,000 iterations before the planting, when its brains mutated: in world 2 the five places played to the end held 3,874 to 4,405 agents, against 3,000 to 3,751 before. That was read after the trials were seen, against the world at another time, and with a raider in it. In B2 a brain is copied at every birth and onto every node an agent takes, and each copy mutates with a chance of 0.2. If most mutations make a brain play worse, every generation carries some worse players, and the brains that selection raises keep being diluted: a mutation load (Haldane 1937; Muller 1950). With mutation off, selection works undiluted, the brains that leave the most copies take over, and the world should hold more agents, raider or not. Against this: the growth may need the raider. The residents that pushed it back may be a kind that makes a larger world, raised by the fight with the raider rather than freed from a load; with no raider, selection may raise other kinds, and the world stay as it was.",
+    "confirm": "Worlds 2 and 3 of Experiment 16 (B2-10000-s002 and -s003) as their archives keep them at iteration 2,000, each played on for 1,000 iterations with nothing planted, two ways: no brain mutates (mutation_probability 0), and brains mutate as in B2 (its own chance, 0.2); ten seeds each (1 to 10). A world's size is its number of agents averaged over iterations 501 to 1,000 of the trial (a world that dies counts as none from then on). A pair is the same world with the same seed, played both ways: twenty pairs. The thesis holds if the world where no brain mutates is the larger in at least three quarters of the pairs (15 of the 20).",
+    "refute": "It fails if the world where no brain mutates is the larger in half of the pairs or fewer (10 of the 20): then stopping mutation does not by itself make the world larger, and the growth in Experiment 90 needed the raider. Anything between is not shown. Reported beside it, with no line drawn: each world's pairs on their own; each way's agents, links and richest holding every 50 iterations; the sizes at iteration 1,000; and the two worlds over the 1,000 iterations their runs played before iteration 2,000.",
+    "condition": "Selection sees differences: if most mutations make a brain worse, mutation dilutes what selection raises. Does it here, so much that a world held back by its own mutations grows when they stop? (What open-ended evolution needs here, question 10.)",
+    "prediction": "If the growth around the raider was the load lifted, each world should grow as it did there: world 2 to near 4,000 agents by iteration 1,000, where with its brains mutating it held 3,000 to 3,751 in the 1,000 iterations before. I expect world 2 to be the larger without mutation in every pair, and world 3 in most, since in Experiment 90 only one of its four places played to the end grew past what it had held before (3,990, against at most 3,603).",
+    "worlds": "Twenty pairs, ten seeds in each world. Over the 1,000 iterations before iteration 2,000, with brains mutating, a world's agents averaged over 250 iterations moved between 3,081 and 3,558 (world 2) and between 3,364 and 3,504 (world 3), while around the raider in Experiment 90 world 2 ended above 3,850 in every place played to the end (research/strategies/e91.py, from the runs' own records). If the load lifted is what grew it, the effect stands well clear of the world's own wandering. A fair coin gives 15 or more of 20 about twice in a hundred tries (research/method/stats.py).",
+    "controls": "Positive: the same measure on Experiments 90 and 89, the frozen raider with no brain mutating and with B2's chance, where the world with no brain mutating grew around the raider. This experiment's reader (research/strategies/e91.py) was run on them first: in the places played to iteration 1,000 in both, it must find Experiment 90's world the larger in at least three quarters. Null: if mutation does not change the world's size, each pair goes either way with even chances (the sign test). The switch: a sequel with mutation off makes no new genotype, where the same sequel under the world's own chance makes some (tests/test_lab.py).",
+    "serves": [
+      "The map's question 10: does mutation hold the residents back?",
+      "The map's condition 'selection sees differences': does mutation dilute what selection raises?"
+    ],
+    "decision": {
+      "holds": "Mutation holds the world back: stopped, the world grows, with no raider needed. What a world becomes here is set partly by its own mutations, which make worse players that selection keeps removing. Read with Experiment 92: if the raider also gains with the residents' chance, the load explains both. Next: is the load in the brains (most mutations make worse players: count a mutant's copies beside its parent's in B2, as Experiment 49 did in B1) or in what a mutation breaks between neighbours?",
+      "fails": "Stopping mutation does not by itself make the world larger: the growth in Experiment 90 came with pushing the raider back. Whatever mutation does for the raider (Experiment 92), it is not a load on the world as a whole.",
+      "not shown": "Ten more seeds in each world (11 to 20), or the worlds read over a longer play."
+    }
+  },
+  "trials": {
+    "kind": "sequel",
+    "T": 1000,
+    "workers": 1,
+    "sets": [
+      {
+        "name": "no raider, no brain mutates",
+        "grid": {
+          "run": [
+            "B2-10000-s002",
+            "B2-10000-s003"
+          ],
+          "era": 2000,
+          "seed": "1..10",
+          "rules": {
+            "mutation_probability": 0
+          }
+        }
+      },
+      {
+        "name": "no raider, brains mutate as in B2",
+        "grid": {
+          "run": [
+            "B2-10000-s002",
+            "B2-10000-s003"
+          ],
+          "era": 2000,
+          "seed": "1..10"
+        }
+      }
+    ]
+  }
+}
